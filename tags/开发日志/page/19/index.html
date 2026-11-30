@@ -190,6 +190,24 @@
   <div class="widget-body"><div class="ui-collection" data-layout="list" data-variant="nav" data-density="compact">
   
     
+<a class="ui-collection__item card-hover card-hover--spotlight" href="/2026/11/30/2026-11-30-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9C%E7%BB%99Agent%E4%BC%9A%E8%AF%9D%E5%81%9A%E4%BD%93%E6%A3%80DSH%E4%BB%A3%E7%90%86%E8%A1%8C%E4%B8%BA%E5%88%86%E6%9E%90%E5%B8%88/" title="开发日志｜给 Agent 会话做体检：DSH 代理行为分析师 v0.2.0 → v0.3.6">
+  
+  
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">开发日志｜给 Agent 会话做体检：DSH 代理行为分析师 v0.2.0 → v0.3.6</span>
+      
+      
+    </span>
+  
+  
+  
+  
+</a>
+
+  
+    
 <a class="ui-collection__item card-hover card-hover--spotlight" href="/2025/08/04/2025-08-04-%E5%A4%A7%E6%A8%A1%E5%9E%8B%E9%9B%86%E6%88%90AI%E9%97%AE%E8%AF%8A/" title="大模型集成AI问诊">
   
   
@@ -351,24 +369,6 @@
 </a>
 
   
-    
-<a class="ui-collection__item card-hover card-hover--spotlight" href="/2026/07/15/2026-07-15-%E6%8E%A5%E5%8F%A3%E6%96%87%E6%A1%A3%EF%BD%9CSwagger/" title="接口文档｜Swagger">
-  
-  
-  
-    <span class="ui-collection__content">
-      
-      <span class="ui-collection__title">接口文档｜Swagger</span>
-      
-      
-    </span>
-  
-  
-  
-  
-</a>
-
-  
 </div></div>
   
 </widget>
@@ -391,7 +391,26 @@
 
 <div class="navbar top"><div class="navbar-blur"><div class="navbar-container"><nav class="post"><a href="/">近期发布</a><a href="/categories/">分类</a><a class="active" href="/tags/">标签：开发日志</a><a href="/archives/">归档</a></nav></div></div></div>
 
-<div class="post-list post"><div class="post-card-wrap slide-up"><a class="post-card post card-hover card-hover--spotlight card-hover--tilt" href="/2025/06/10/2025-06-10-%E4%B8%A2%E5%8C%85%E4%B8%8E%E9%87%8D%E4%BC%A0%EF%BD%9CTCP%E5%8F%AF%E9%9D%A0%E6%80%A7%E7%A1%AE%E8%AE%A4/">
+<div class="post-list post"><div class="post-card-wrap slide-up"><a class="post-card post card-hover card-hover--spotlight card-hover--tilt" href="/2025/06/11/2025-06-11-%E5%90%8C%E6%AD%A5%E6%9C%BA%E5%88%B6review%EF%BD%9C%E4%B8%89%E5%A4%A7%E9%97%AE%E9%A2%98%E6%80%BB%E6%A0%A1%E9%AA%8C/">
+<article class="md-text"><h2 class="post-title">同步机制review｜三大问题总校验</h2><div class="excerpt"><p>今天做一次同步机制的专项 Review，把用户点名的三大问题（延迟&#x2F;丢包&#x2F;同步错乱）整体校验一遍。
+校验清单：
+
+
+
+问题
+机制
+状态
+
+
+
+延迟
+本地预测 + 30Hz 广播 + TCP_NODELAY
+✅ 操作无感，往返 2ms
+
+
+丢包
+TCP...</p></div><div class="meta cap"><span class="cap" id="post-meta"><svg class="icon" data-icon="default:calendar" aria-hidden="true"></svg><time datetime="2025-06-11T12:00:00.000Z">2025-06-11</time></span><span class="cap breadcrumb"><svg class="icon" data-icon="default:category" aria-hidden="true"></svg><span>多人联机对战</span></span></div></article>
+</a></div><div class="post-card-wrap slide-up"><a class="post-card post card-hover card-hover--spotlight card-hover--tilt" href="/2025/06/10/2025-06-10-%E4%B8%A2%E5%8C%85%E4%B8%8E%E9%87%8D%E4%BC%A0%EF%BD%9CTCP%E5%8F%AF%E9%9D%A0%E6%80%A7%E7%A1%AE%E8%AE%A4/">
 <article class="md-text"><h2 class="post-title">丢包与重传｜TCP可靠性确认</h2><div class="excerpt"><p>今天专项处理”丢包”问题（用户点名）。虽然 TCP 保证可靠传输，但要验证并理解在什么情况下会出现问题。
 TCP 可靠性机制复习（写进文档）：序号 + ACK + 超时重传 + 快速重传。TCP 不会丢应用层数据，但可能：
 
@@ -432,14 +451,10 @@ SDL 事件采集：
 <article class="md-text"><h2 class="post-title">客户端架构｜网络与渲染分层</h2><div class="excerpt"><p>今天搭客户端整体架构。客户端分层清晰，后面功能才加得动。
 客户端分层：
 1234567891011121314main.c ├── NetClient (网络层) │    ├── connect&#x2F;disconnect │    ├── send_i...</p></div><div class="meta cap"><span class="cap" id="post-meta"><svg class="icon" data-icon="default:calendar" aria-hidden="true"></svg><time datetime="2025-05-26T12:00:00.000Z">2025-05-26</time></span><span class="cap breadcrumb"><svg class="icon" data-icon="default:category" aria-hidden="true"></svg><span>多人联机对战</span></span></div></article>
-</a></div><div class="post-card-wrap slide-up"><a class="post-card post card-hover card-hover--spotlight card-hover--tilt" href="/2025/05/23/2025-05-23-%E8%BE%93%E5%85%A5%E5%A4%84%E7%90%86%EF%BD%9C%E5%AE%A2%E6%88%B7%E7%AB%AF%E6%8C%87%E4%BB%A4%E6%B5%81%E8%BD%AC/">
-<article class="md-text"><h2 class="post-title">输入处理｜客户端指令流转</h2><div class="excerpt"><p>今天打通输入通道：客户端按键 → 服务器 → 游戏逻辑的完整链路。
-客户端（采集输入）：
-123456789&#x2F;* 键盘状态（SDL 事件更新） *&#x2F;static uint8_t g_keys[512];void collect_input(Input...</p></div><div class="meta cap"><span class="cap" id="post-meta"><svg class="icon" data-icon="default:calendar" aria-hidden="true"></svg><time datetime="2025-05-23T12:00:00.000Z">2025-05-23</time></span><span class="cap breadcrumb"><svg class="icon" data-icon="default:category" aria-hidden="true"></svg><span>多人联机对战</span></span></div></article>
 </a></div></div>
 
   <div class='paginator-wrap dis-select slide-up'>
-  <a class="extend prev" rel="prev" href="/tags/%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97/page/18/"><svg class="icon" data-icon="default:arrow-left" aria-hidden="true"></svg></a><a class="page-number" href="/tags/%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97/">1</a><span class="space">&hellip;</span><a class="page-number" href="/tags/%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97/page/17/">17</a><a class="page-number" href="/tags/%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97/page/18/">18</a><span class="page-number current">19</span><a class="page-number" href="/tags/%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97/page/20/">20</a><a class="page-number" href="/tags/%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97/page/21/">21</a><span class="space">&hellip;</span><a class="page-number" href="/tags/%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97/page/30/">30</a><a class="extend next" rel="next" href="/tags/%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97/page/20/"><svg class="icon" data-icon="default:arrow-right" aria-hidden="true"></svg></a>
+  <a class="extend prev" rel="prev" href="/tags/%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97/page/18/"><svg class="icon" data-icon="default:arrow-left" aria-hidden="true"></svg></a><a class="page-number" href="/tags/%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97/">1</a><span class="space">&hellip;</span><a class="page-number" href="/tags/%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97/page/17/">17</a><a class="page-number" href="/tags/%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97/page/18/">18</a><span class="page-number current">19</span><a class="page-number" href="/tags/%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97/page/20/">20</a><a class="page-number" href="/tags/%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97/page/21/">21</a><span class="space">&hellip;</span><a class="page-number" href="/tags/%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97/page/31/">31</a><a class="extend next" rel="next" href="/tags/%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97/page/20/"><svg class="icon" data-icon="default:arrow-right" aria-hidden="true"></svg></a>
   </div>
 
 

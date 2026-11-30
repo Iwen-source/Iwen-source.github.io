@@ -190,6 +190,24 @@
   <div class="widget-body"><div class="ui-collection" data-layout="list" data-variant="nav" data-density="compact">
   
     
+<a class="ui-collection__item card-hover card-hover--spotlight" href="/2026/11/30/2026-11-30-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9C%E7%BB%99Agent%E4%BC%9A%E8%AF%9D%E5%81%9A%E4%BD%93%E6%A3%80DSH%E4%BB%A3%E7%90%86%E8%A1%8C%E4%B8%BA%E5%88%86%E6%9E%90%E5%B8%88/" title="开发日志｜给 Agent 会话做体检：DSH 代理行为分析师 v0.2.0 → v0.3.6">
+  
+  
+  
+    <span class="ui-collection__content">
+      
+      <span class="ui-collection__title">开发日志｜给 Agent 会话做体检：DSH 代理行为分析师 v0.2.0 → v0.3.6</span>
+      
+      
+    </span>
+  
+  
+  
+  
+</a>
+
+  
+    
 <a class="ui-collection__item card-hover card-hover--spotlight" href="/2025/08/04/2025-08-04-%E5%A4%A7%E6%A8%A1%E5%9E%8B%E9%9B%86%E6%88%90AI%E9%97%AE%E8%AF%8A/" title="大模型集成AI问诊">
   
   
@@ -351,24 +369,6 @@
 </a>
 
   
-    
-<a class="ui-collection__item card-hover card-hover--spotlight" href="/2026/07/15/2026-07-15-%E6%8E%A5%E5%8F%A3%E6%96%87%E6%A1%A3%EF%BD%9CSwagger/" title="接口文档｜Swagger">
-  
-  
-  
-    <span class="ui-collection__content">
-      
-      <span class="ui-collection__title">接口文档｜Swagger</span>
-      
-      
-    </span>
-  
-  
-  
-  
-</a>
-
-  
 </div></div>
   
 </widget>
@@ -391,7 +391,10 @@
 
 <div class="navbar top"><div class="navbar-blur"><div class="navbar-container"><nav class="post"><a href="/">近期发布</a><a href="/categories/">分类</a><a class="active" href="/tags/">标签：开发日志</a><a href="/archives/">归档</a></nav></div></div></div>
 
-<div class="post-list post"><div class="post-card-wrap slide-up"><a class="post-card post card-hover card-hover--spotlight card-hover--tilt" href="/2024/08/09/2024-08-09-%E5%AD%98%E6%A1%A3%E4%B8%8E%E6%A3%80%E6%9F%A5%E7%82%B9%EF%BD%9C%E8%BF%9B%E5%BA%A6%E6%8C%81%E4%B9%85%E5%8C%96/">
+<div class="post-list post"><div class="post-card-wrap slide-up"><a class="post-card post card-hover card-hover--spotlight card-hover--tilt" href="/2024/08/12/2024-08-12-UI%E7%B3%BB%E7%BB%9F%EF%BD%9CHUD%E8%8F%9C%E5%8D%95%E4%B8%8E%E7%8A%B6%E6%80%81%E6%A0%8F/">
+<article class="md-text"><h2 class="post-title">UI系统｜HUD菜单与状态栏</h2><div class="excerpt"><p>今天集中开发 UI 系统：HUD（游戏内）、菜单、暂停界面。之前 UI 是零散的，今天统一成组件框架。
+123456789101112131415161718192021class UIElement {public:    virtual void...</p></div><div class="meta cap"><span class="cap" id="post-meta"><svg class="icon" data-icon="default:calendar" aria-hidden="true"></svg><time datetime="2024-08-12T11:30:00.000Z">2024-08-12</time></span><span class="cap breadcrumb"><svg class="icon" data-icon="default:category" aria-hidden="true"></svg><span>2D横版闯关游戏</span></span></div></article>
+</a></div><div class="post-card-wrap slide-up"><a class="post-card post card-hover card-hover--spotlight card-hover--tilt" href="/2024/08/09/2024-08-09-%E5%AD%98%E6%A1%A3%E4%B8%8E%E6%A3%80%E6%9F%A5%E7%82%B9%EF%BD%9C%E8%BF%9B%E5%BA%A6%E6%8C%81%E4%B9%85%E5%8C%96/">
 <article class="md-text"><h2 class="post-title">存档与检查点｜进度持久化</h2><div class="excerpt"><p>今天完善存档系统，实现进度持久化。
 存档内容（JSON）：
 12345678910{  &quot;version&quot;: 1,  &quot;player&quot;: { &quot;coins&quot;: 128, &quot;hp&quot;: 3 },  &quot;levels&quot;: [    { &quot;id&quot;: 1, &quot;u...</p></div><div class="meta cap"><span class="cap" id="post-meta"><svg class="icon" data-icon="default:calendar" aria-hidden="true"></svg><time datetime="2024-08-09T11:30:00.000Z">2024-08-09</time></span><span class="cap breadcrumb"><svg class="icon" data-icon="default:category" aria-hidden="true"></svg><span>2D横版闯关游戏</span></span></div></article>
@@ -438,13 +441,10 @@ Boss 状态机：
 <article class="md-text"><h2 class="post-title">生命与伤害｜受击无敌帧与击退</h2><div class="excerpt"><p>今天把玩家的生命与伤害系统完善，这是游戏”惩罚机制”的核心。
 生命值管理：
 1234567891011class Player : public Entity {public:    void takeDamage(int dmg, const Ve...</p></div><div class="meta cap"><span class="cap" id="post-meta"><svg class="icon" data-icon="default:calendar" aria-hidden="true"></svg><time datetime="2024-07-30T11:30:00.000Z">2024-07-30</time></span><span class="cap breadcrumb"><svg class="icon" data-icon="default:category" aria-hidden="true"></svg><span>2D横版闯关游戏</span></span></div></article>
-</a></div><div class="post-card-wrap slide-up"><a class="post-card post card-hover card-hover--spotlight card-hover--tilt" href="/2024/07/29/2024-07-29-%E9%81%93%E5%85%B7%E7%B3%BB%E7%BB%9F%EF%BD%9C%E9%87%91%E5%B8%81%E4%B8%8E%E5%A2%9E%E7%9B%8A%E6%95%88%E6%9E%9C/">
-<article class="md-text"><h2 class="post-title">道具系统｜金币与增益效果</h2><div class="excerpt"><p>今天实现道具系统，第一波道具：金币、红心（回血）、护盾。
-123456789101112enum class ItemType { COIN, HEART, SHIELD, POWERUP };struct ItemData {    ItemTyp...</p></div><div class="meta cap"><span class="cap" id="post-meta"><svg class="icon" data-icon="default:calendar" aria-hidden="true"></svg><time datetime="2024-07-29T12:00:00.000Z">2024-07-29</time></span><span class="cap breadcrumb"><svg class="icon" data-icon="default:category" aria-hidden="true"></svg><span>2D横版闯关游戏</span></span></div></article>
 </a></div></div>
 
   <div class='paginator-wrap dis-select slide-up'>
-  <a class="extend prev" rel="prev" href="/tags/%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97/page/25/"><svg class="icon" data-icon="default:arrow-left" aria-hidden="true"></svg></a><a class="page-number" href="/tags/%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97/">1</a><span class="space">&hellip;</span><a class="page-number" href="/tags/%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97/page/24/">24</a><a class="page-number" href="/tags/%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97/page/25/">25</a><span class="page-number current">26</span><a class="page-number" href="/tags/%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97/page/27/">27</a><a class="page-number" href="/tags/%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97/page/28/">28</a><span class="space">&hellip;</span><a class="page-number" href="/tags/%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97/page/30/">30</a><a class="extend next" rel="next" href="/tags/%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97/page/27/"><svg class="icon" data-icon="default:arrow-right" aria-hidden="true"></svg></a>
+  <a class="extend prev" rel="prev" href="/tags/%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97/page/25/"><svg class="icon" data-icon="default:arrow-left" aria-hidden="true"></svg></a><a class="page-number" href="/tags/%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97/">1</a><span class="space">&hellip;</span><a class="page-number" href="/tags/%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97/page/24/">24</a><a class="page-number" href="/tags/%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97/page/25/">25</a><span class="page-number current">26</span><a class="page-number" href="/tags/%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97/page/27/">27</a><a class="page-number" href="/tags/%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97/page/28/">28</a><span class="space">&hellip;</span><a class="page-number" href="/tags/%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97/page/31/">31</a><a class="extend next" rel="next" href="/tags/%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97/page/27/"><svg class="icon" data-icon="default:arrow-right" aria-hidden="true"></svg></a>
   </div>
 
 
