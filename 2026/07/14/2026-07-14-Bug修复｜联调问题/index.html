@@ -236,7 +236,7 @@
     
      <div class="post-meta-item wordcount">
         
-          <i class="fas fa-pencil-alt"></i> <span class="post-count">723 字</span>
+          <i class="fas fa-pencil-alt"></i> <span class="post-count">706 字</span>
            
         
           <i class="far fa-clock"></i> <span class="post-count">3 分钟</span>
@@ -252,15 +252,13 @@
         <div><p>联调阶段修了不少问题，挑三个有代表性的。</p>
 <p><strong>1. NIfTI 方向错乱</strong><br>前端看到的图像上下颠倒。根因是 SimpleITK 读出来的方向矩阵和前端假设的 RAS 不一致，而且部分文件头缺失方向信息。</p>
 <blockquote>
-<p>源码：<code>ct-workbench/python-service/src/ct_rebuild_service/imaging.py</code>（<a target="_blank" rel="noopener" href="https://github.com/Iwen-source/cloud-hospital-ct-workbench/blob/main/ct-workbench/python-service/src/ct_rebuild_service/imaging.py#L131-L137">imaging.py#L131-L137</a>）</p>
+<p>源码：<code>ct-workbench/python-service/src/ct_rebuild_service/imaging.py</code>（<a target="_blank" rel="noopener" href="https://github.com/Iwen-source/cloud-hospital-ct-workbench/blob/main/ct-workbench/python-service/src/ct_rebuild_service/imaging.py#L131-L135">imaging.py#L131-L135</a>）</p>
 </blockquote>
 <figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">def</span> <span class="title function_">orient_nifti_canonical</span>(<span class="params">img: sitk.Image</span>) -&gt; sitk.Image:</span><br><span class="line">    <span class="keyword">try</span>:</span><br><span class="line">        <span class="keyword">return</span> sitk.DICOMOrient(img, <span class="string">&quot;RAS&quot;</span>)</span><br><span class="line">    <span class="keyword">except</span> Exception:</span><br><span class="line">        <span class="keyword">return</span> img</span><br></pre></td></tr></table></figure>
 
 <p>修法：读取后强制 canonical 化，并对 RAW 文件头缺失方向的情况，按数据集的约定兜底。</p>
-<p><strong>2. 端口漂移</strong><br>文档写 8089&#x2F;8088，脚本按 8081&#x2F;8098 跑，<code>Start-Sleep</code> 后探活全失败。根因是 <code>application.yml</code> 里的端口和文档、脚本三处各写一份。修法是把端口表提到脚本顶部，启动时统一 <code>-Dserver.port</code> 覆盖：</p>
-<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="variable">$ports</span> = <span class="selector-tag">@</span>&#123;</span><br><span class="line">    gateway      = <span class="number">8080</span></span><br><span class="line">    auth         = <span class="number">8081</span></span><br><span class="line">    appointment  = <span class="number">8089</span></span><br><span class="line">    clinical     = <span class="number">8082</span></span><br><span class="line">    ct           = <span class="number">8098</span></span><br><span class="line">    python       = <span class="number">8018</span></span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
-
-<p><strong>3. 工作台患者为空</strong><br>医院端建的测试患者没有绑定 <code>ct_patient</code>，工作台按 <code>hospital_patient_id</code> 查不到。修法是补一个启动初始化器，按病历号把 NIfTI 目录里的患者和医院端患者绑定起来：</p>
+<p><strong>2. 端口漂移</strong><br>文档写 8089&#x2F;8088，脚本按 8081&#x2F;8098 跑，<code>Start-Sleep</code> 后探活全失败。修法是所有启动脚本统一 <code>-Dserver.port</code> 覆盖，并把端口表放进 <code>start.ps1</code> 顶部常量。</p>
+<p><strong>3. 工作台患者为空</strong><br>医院端建的测试患者没有绑定 <code>ct_patient</code>，工作台按 <code>hospital_patient_id</code> 查不到。修法是补一个初始化器 <code>NiftiPatientBindingInitializer</code>，启动时按患者姓名&#x2F;病历号做一次绑定，同时前端在空列表时提示“请先在医院端建档”。</p>
 <blockquote>
 <p>源码：<code>hospital-platform/backend/ct-service/src/main/java/com/bababoyi/ctrebuild/workbench/NiftiPatientBindingInitializer.java</code>（<a target="_blank" rel="noopener" href="https://github.com/Iwen-source/cloud-hospital-ct-workbench/blob/main/hospital-platform/backend/ct-service/src/main/java/com/bababoyi/ctrebuild/workbench/NiftiPatientBindingInitializer.java#L1-L50">NiftiPatientBindingInitializer.java#L1-L50</a>）</p>
 </blockquote>

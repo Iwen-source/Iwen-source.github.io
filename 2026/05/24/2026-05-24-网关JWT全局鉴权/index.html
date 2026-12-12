@@ -234,7 +234,7 @@
     
      <div class="post-meta-item wordcount">
         
-          <i class="fas fa-pencil-alt"></i> <span class="post-count">505 字</span>
+          <i class="fas fa-pencil-alt"></i> <span class="post-count">515 字</span>
            
         
           <i class="far fa-clock"></i> <span class="post-count">2 分钟</span>
@@ -264,7 +264,7 @@
 <blockquote>
 <p>源码：<code>hospital-platform/backend/gateway-service/src/main/java/com/neusoft/filter/AuthGlobalFilter.java</code>（<a target="_blank" rel="noopener" href="https://github.com/Iwen-source/cloud-hospital-ct-workbench/blob/main/hospital-platform/backend/gateway-service/src/main/java/com/neusoft/filter/AuthGlobalFilter.java#L56-L61">AuthGlobalFilter.java#L56-L61</a>）</p>
 </blockquote>
-<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">    <span class="keyword">return</span> unauthorized(exchange, <span class="string">&quot;未登录或Token无效&quot;</span>);</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line">token = token.substring(prefix.length());</span><br><span class="line"></span><br><span class="line"><span class="keyword">if</span> (isTokenBlacklisted(token)) &#123;</span><br></pre></td></tr></table></figure>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">    <span class="keyword">return</span> unauthorized(exchange, <span class="string">&quot;未登录或Token无效&quot;</span>);</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line">token = token.substring(prefix.length());</span><br><span class="line"></span><br><span class="line"><span class="keyword">if</span> (isTokenBlacklisted(token)) &#123;</span><br><span class="line"><span class="comment">// ...（此处截断，后续代码省略）</span></span><br></pre></td></tr></table></figure>
 
 <p>踩坑：</p>
 <ul>

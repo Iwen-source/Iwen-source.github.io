@@ -236,7 +236,7 @@
     
      <div class="post-meta-item wordcount">
         
-          <i class="fas fa-pencil-alt"></i> <span class="post-count">113 字</span>
+          <i class="fas fa-pencil-alt"></i> <span class="post-count">295 字</span>
            
         
           <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
@@ -248,6 +248,11 @@
 
   
   
+    <div id="toc" class="toc">
+          <h1>目录</h1>
+          <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%85%8D%E7%BD%AE%E9%A1%B9%E7%9A%84%E7%9C%9F%E5%AE%9E%E5%BD%A2%E6%80%81"><span class="toc-number">1.</span> <span class="toc-text">配置项的真实形态</span></a></li></ol>
+      </div>
+    
   <div class="content">
         <div><p>Provider 不写死在配置文件里，而是存在数据库 <code>ai_provider_settings</code>，管理员在页面上配 base_url、api_key、model、用途。</p>
 <blockquote>
@@ -256,6 +261,11 @@
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">public</span> <span class="keyword">synchronized</span> <span class="type">List</span>&lt;AiProviderResponse&gt; <span class="title function_">list</span><span class="params">()</span> &#123;</span><br><span class="line">    <span class="keyword">return</span> list(AiConfigScope.CT_WORKBENCH);</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 
 <p><code>api_key</code> 落库前做加密（AES，密钥来自环境变量），接口返回时永远脱敏成 <code>sk-****</code>。切换 Provider 不需要重启，<code>AiConfigScope</code> 每次调用按用途读取最新配置。</p>
+<h2 id="配置项的真实形态"><a href="#配置项的真实形态" class="headerlink" title="配置项的真实形态"></a>配置项的真实形态</h2><p>AI 相关配置全部走环境变量，默认关闭，避免没配模型时主流程被拖死：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><span class="line">&gt; 源码：`hospital-platform/backend/ct-service/src/main/resources/application.yml`（[application.yml#L30-L42](https://github.com/Iwen-source/cloud-hospital-ct-workbench/blob/main/hospital-platform/backend/ct-service/src/main/resources/application.yml#L30-L42)）</span><br><span class="line"></span><br><span class="line">```yaml</span><br><span class="line">  auth:</span><br><span class="line">    enabled: $&#123;CT_AUTH_ENABLED:false&#125;</span><br><span class="line">    allow-dev-headers: $&#123;CT_AUTH_ALLOW_DEV_HEADERS:true&#125;</span><br><span class="line">    token-prefix: $&#123;CT_AUTH_TOKEN_PREFIX:Bearer &#125;</span><br><span class="line"></span><br><span class="line">ai:</span><br><span class="line">  provider: openai-compatible</span><br><span class="line">  enabled: $&#123;AI_ENABLED:false&#125;</span><br><span class="line">  base-url: $&#123;OPENAI_BASE_URL:http://127.0.0.1:11434/v1&#125;</span><br><span class="line">  api-key: $&#123;OPENAI_API_KEY:&#125;</span><br><span class="line">  model: $&#123;OPENAI_MODEL:gpt-4o-mini&#125;</span><br><span class="line">  temperature: $&#123;OPENAI_TEMPERATURE:0.2&#125;</span><br><span class="line">  timeout-seconds: $&#123;AI_TIMEOUT_SECONDS:120&#125;</span><br></pre></td></tr></table></figure>
+<pre><code>
+`provider: openai-compatible` 意味着后端只认 OpenAI 协议，本地 Ollama、vLLM、线上兼容网关都能接，换模型只改 `OPENAI_BASE_URL` / `OPENAI_MODEL` 两个环境变量。
+</code></pre>
 </div>
         
           <div class="post-copyright">

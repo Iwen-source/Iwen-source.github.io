@@ -536,10 +536,10 @@ AI 接口做了降级，模型不可用时主流程不受影响。
             
              <div class="post-meta-item wordcount">
                 
-                  <i class="fas fa-pencil-alt"></i> <span class="post-count">278 字</span>
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">572 字</span>
                    
                 
-                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
+                  <i class="far fa-clock"></i> <span class="post-count">2 分钟</span>
                                        
               </div>
              
@@ -637,7 +637,7 @@ README 的“30 秒上手”真正有用的...
             
              <div class="post-meta-item wordcount">
                 
-                  <i class="fas fa-pencil-alt"></i> <span class="post-count">723 字</span>
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">706 字</span>
                    
                 
                   <i class="far fa-clock"></i> <span class="post-count">3 分钟</span>
@@ -650,7 +650,7 @@ README 的“30 秒上手”真正有用的...
                   联调阶段修了不少问题，挑三个有代表性的。
 1. NIfTI 方向错乱前端看到的图像上下颠倒。根因是 SimpleITK 读出来的方向矩阵和前端假设的 RAS 不一致，而且部分文件头缺失方向信息。
 
-源码：ct-workbench/python-service/src/ct_rebuild_service/imaging.py（imaging.py#L131-L137）
+源码：ct-workbench/python-service/src/ct_rebuild_service/imaging.py（imaging.py#L131-L135）
 
 12345def orient_nifti_canonical(img: sitk.Image) -&gt; sitk....
              

@@ -390,10 +390,10 @@
             
              <div class="post-meta-item wordcount">
                 
-                  <i class="fas fa-pencil-alt"></i> <span class="post-count">1.1k 字</span>
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">754 字</span>
                    
                 
-                  <i class="far fa-clock"></i> <span class="post-count">6 分钟</span>
+                  <i class="far fa-clock"></i> <span class="post-count">4 分钟</span>
                                        
               </div>
              
@@ -402,7 +402,7 @@
             
                   医院端是 Vue 3 + TypeScript + Vite，分包按角色：views/auth、views/patient、views/doctor、views/admin、views/check、views/disposal。
 
-源码：hospital-platform/frontend/src/api/request.ts（request.ts#L1-L208）
+源码：hospital-platform/frontend/src/api/request.ts（request.ts#L1-L100）
 
 1234567891011121314151617181920212223242526272829303132333435...
              
@@ -502,7 +502,7 @@
             
                   Montage 把整卷切片拼成一张网格图，用于快速浏览和写报告配图。
 
-源码：ct-workbench/python-service/src/ct_rebuild_service/imaging.py（imaging.py#L1381-L1397）
+源码：ct-workbench/python-service/src/ct_rebuild_service/imaging.py（imaging.py#L1381-L1395）
 
 123456789101112131415def save_montage(input_path: str, out_path: Path, ww: float = 350, wl: float = 50) -&gt; Path:    _i...
              
@@ -540,10 +540,10 @@
             
              <div class="post-meta-item wordcount">
                 
-                  <i class="fas fa-pencil-alt"></i> <span class="post-count">332 字</span>
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">427 字</span>
                    
                 
-                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
+                  <i class="far fa-clock"></i> <span class="post-count">2 分钟</span>
                                        
               </div>
              
@@ -552,9 +552,9 @@
             
                   金属伪影是 CT 的经典问题：高密度金属（种植牙、钢板）产生放射状条纹。检测思路是阈值 + 形态学 + 连通域。
 
-源码：ct-workbench/python-service/src/ct_rebuild_service/imaging.py（imaging.py#L1345-L1352）
+源码：ct-workbench/python-service/src/ct_rebuild_service/imaging.py（imaging.py#L1345-L1367）
 
-12345678def build_metal_artifact_mask(    volume: np.ndarray,    hu_low: int,    hu_high: int,    g...
+1234567891011121314151617181920212223def build_metal_artifact_mask(    volume: np.ndarray,    hu_lo...
              
           </div>
         </div>
@@ -590,10 +590,10 @@
             
              <div class="post-meta-item wordcount">
                 
-                  <i class="fas fa-pencil-alt"></i> <span class="post-count">366 字</span>
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">431 字</span>
                    
                 
-                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
+                  <i class="far fa-clock"></i> <span class="post-count">2 分钟</span>
                                        
               </div>
              
@@ -602,9 +602,9 @@
             
                   3D 预览有两条路：静态 PNG（/api/render/static-3d.png）和交互式 Plotly HTML（/api/render/plotly-3d.html）。
 
-源码：ct-workbench/python-service/src/ct_rebuild_service/main.py（main.py#L383-L393）
+源码：ct-workbench/python-service/src/ct_rebuild_service/main.py（main.py#L383-L411）
 
-1234567891011def static_3d(    inputPath: str = Query(...),    maskPath: st...
+1234567891011121314151617181920212223242526272829def static_3d(    inputPat...
              
           </div>
         </div>
@@ -640,7 +640,7 @@
             
              <div class="post-meta-item wordcount">
                 
-                  <i class="fas fa-pencil-alt"></i> <span class="post-count">165 字</span>
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">219 字</span>
                    
                 
                   <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
@@ -690,7 +690,7 @@
             
              <div class="post-meta-item wordcount">
                 
-                  <i class="fas fa-pencil-alt"></i> <span class="post-count">198 字</span>
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">282 字</span>
                    
                 
                   <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
@@ -702,9 +702,9 @@
             
                   切片接口 GET /api/volume/slice.png 返回 PNG，前端 &lt;img&gt; 直接显示。核心是“取层 → 窗宽窗位 → 着色 → PNG”。
 
-源码：ct-workbench/python-service/src/ct_rebuild_service/main.py（main.py#L317-L334）
+源码：ct-workbench/python-service/src/ct_rebuild_service/main.py（main.py#L317-L361）
 
-123456789101112131415161718def volume_slice(    inputPath: str = Query(...),   ...
+1234567891011121314151617181920212223242526272829303132333435363738394041424344...
              
           </div>
         </div>

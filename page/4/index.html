@@ -252,7 +252,7 @@
             
                   Python 服务只有一个入口 main.py，按“渲染&#x2F;分析”两类接口组织，所有重任务都过同一个并发保护。
 
-源码：ct-workbench/python-service/src/ct_rebuild_service/main.py（main.py#L52-L91）
+源码：ct-workbench/python-service/src/ct_rebuild_service/main.py（main.py#L52-L89）
 
 1234567891011121314151617181920212223242526272829303132333435363738def guarded_task(kind: str, input_path:...
              
@@ -290,7 +290,7 @@
             
              <div class="post-meta-item wordcount">
                 
-                  <i class="fas fa-pencil-alt"></i> <span class="post-count">362 字</span>
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">229 字</span>
                    
                 
                   <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
@@ -302,9 +302,9 @@
             
                   CT 库 ct_workbench 与医院库分开，表统一 ct_ 前缀，hospital_* 字段是逻辑外键（不建物理外键，方便和医院库解耦）。
 
-源码：ct-workbench/database/schema.sql（schema.sql#L1-L40）
+源码：ct-workbench/database/schema.sql（schema.sql#L1-L19）
 
-12345678910111213141516171819202122232425262728293031323334353637383940-- CT Workbench PostgreSQL schema for hospital...
+12345678910111213141516171819-- CT Workbench PostgreSQL schema for hospital integration.-- Naming follows the hospita...
              
           </div>
         </div>
@@ -390,7 +390,7 @@
             
              <div class="post-meta-item wordcount">
                 
-                  <i class="fas fa-pencil-alt"></i> <span class="post-count">113 字</span>
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">295 字</span>
                    
                 
                   <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
