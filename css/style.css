@@ -2214,11 +2214,14 @@ img {
 #local-search-input {
   color: #999;
   border: 1px solid #d0d0d0;
-  height: 33px;
-  line-height: 33px;
-  margin-right: 5px;
-  padding: 0 10px;
-  width: 268px;
+  height: 36px;
+  line-height: 34px;
+  margin-right: 6px;
+  padding: 0 12px;
+  width: 280px;
+  box-sizing: border-box;
+  font-size: 14px;
+  background: transparent;
 }
 .search-btn {
   background: none repeat scroll 0 0 #03a9f4;
@@ -2226,12 +2229,13 @@ img {
   border-radius: 0;
   color: #fff;
   cursor: pointer;
-  height: 35px;
-  line-height: 33px;
+  height: 36px;
+  line-height: 34px;
   padding: 0;
   vertical-align: baseline !important;
   width: 76px;
   text-align: center;
+  box-sizing: border-box;
   vertical-align: middle;
   white-space: nowrap;
   margin-bottom: 0;
@@ -2241,6 +2245,7 @@ img {
   position: relative;
 }
 #local-search-result {
+  text-align: left;
   max-width: 650px;
   margin: 3em auto;
   border-top: 1px dashed #898fa0;
@@ -2248,7 +2253,7 @@ img {
   padding-top: 30px;
 }
 .search-result-title {
-  color: #000;
+  color: var(--text);
   font-weight: 900;
   font-size: 25px !important;
 }
@@ -2257,7 +2262,8 @@ img {
   text-decoration: underline;
 }
 .search-result {
-  color: #413f3f;
+  color: var(--text);
+  opacity: 0.75;
 }
 #local-search-result li {
   list-style: none;
@@ -2266,6 +2272,44 @@ img {
 #local-search-result .search-keyword {
   color: #1a98ff;
   font-weight: 1000;
+}
+/* 首页搜索落地 */
+.home-search {
+  padding: 60px 0 0;
+}
+.home-search-title {
+  font-family: 'Noto Serif SC', serif, sans-serif;
+  font-size: 56px;
+  font-weight: 500;
+  letter-spacing: 4px;
+  line-height: 1.3;
+  padding-bottom: 0.55em;
+}
+.home-search-title .lens {
+  font-size: 0.82em;
+  vertical-align: 0.02em;
+}
+.home-search .content {
+  max-width: 650px;
+  margin: 0 auto;
+}
+@media screen and (max-width: 700px) {
+  .home-search {
+    padding-top: 32px;
+  }
+  .home-search-title {
+    font-size: 40px;
+    letter-spacing: 2px;
+  }
+  .motto {
+    font-size: 1.1em;
+    padding: 0 12px;
+    text-wrap: balance;
+    word-break: keep-all;
+  }
+  #local-search-input {
+    width: 210px;
+  }
 }
 @-moz-keyframes heartAnimate {
   0%, 100% {

@@ -57,8 +57,14 @@
     else if (posts.length) results.textContent = '暂无匹配文章。';
   }
 
+  const initial = new URLSearchParams(window.location.search).get('q');
+  if (initial) input.value = initial;
+
   input.addEventListener('input', render);
-  button?.addEventListener('click', () => input.focus());
+  button?.addEventListener('click', () => {
+    if (input.value.trim()) render();
+    input.focus();
+  });
   fetch(input.dataset.index).then((response) => {
     if (!response.ok) throw new Error('搜索索引不可用');
     return response.json();

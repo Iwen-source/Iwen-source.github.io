@@ -214,486 +214,21 @@
      
 </header>
 
+    <article class="post-wrap page home-search">
+  <h1 class="pagetitle home-search-title">翻<span class="lens">🔍</span>卷</h1>
+  <section class="content">
     
-
-  <div id="recent-posts">
-    
-      <div class="recent-post-item">
-          <div class="post-title ">
-            <a href="/2024/07/11/2024-07-11-%E5%9C%BA%E6%99%AF%E7%AE%A1%E7%90%86%EF%BD%9C%E5%9C%BA%E6%99%AF%E5%88%87%E6%8D%A2%E4%B8%8E%E8%B5%84%E6%BA%90%E9%A2%84%E5%8A%A0%E8%BD%BD/">场景管理｜场景切换与资源预加载</a>
-          </div>
-          <div class="post-meta">
-            
-            
-              <div class="post-meta-item date">
-                <span title="发表于 2024.07.11"><i class="far fa-calendar-alt"></i> 2024.07.11</span>
-              </div>
-              <div class="post-meta-item updated">
-                <span title="更新于 2026.12.13"><i class="far fa-calendar-check"></i> 2026.12.13</span>
-              </div>
-             
-            
-              <div class="post-meta-item categories">
-                
-                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/2D%E6%A8%AA%E7%89%88%E9%97%AF%E5%85%B3%E6%B8%B8%E6%88%8F/">2D横版闯关游戏</a>
-                
-              </div>
-             
-            
-             <div class="post-meta-item wordcount">
-                
-                  <i class="fas fa-pencil-alt"></i> <span class="post-count">251 字</span>
-                   
-                
-                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
-                                       
-              </div>
-             
-        </div>
-          <div class="content">
-            
-                  今天完善场景管理，重点解决切换场景时的资源加载卡顿问题。
-场景切换流程设计：
-
-changeTo 触发 → 进入 Loading 状态；
-后台加载目标场景的资源和地图；
-加载完成 → 切换场景 → 显示”关卡 X 开始”过渡动画。
-
-12345678910class LoadingScene : public Scene &#123;public:    void update(float dt) override &#123;        if (m_loader.tick()) &#...
-             
-          </div>
-        </div>
-      <div class="post-footer">
-        
-        <div class="readmore"><a href="/2024/07/11/2024-07-11-%E5%9C%BA%E6%99%AF%E7%AE%A1%E7%90%86%EF%BD%9C%E5%9C%BA%E6%99%AF%E5%88%87%E6%8D%A2%E4%B8%8E%E8%B5%84%E6%BA%90%E9%A2%84%E5%8A%A0%E8%BD%BD/">阅读全文 »</a></div>   
-        
-    </div>
-    
-      <div class="recent-post-item">
-          <div class="post-title ">
-            <a href="/2024/07/09/2024-07-09-%E5%AE%9E%E4%BD%93%E7%BB%84%E4%BB%B6%E8%AE%BE%E8%AE%A1%EF%BD%9CEntity%E5%9F%BA%E7%B1%BB%E4%B8%8E%E7%BB%84%E4%BB%B6%E5%8C%96/">实体组件设计｜Entity基类与组件化</a>
-          </div>
-          <div class="post-meta">
-            
-            
-              <div class="post-meta-item date">
-                <span title="发表于 2024.07.09"><i class="far fa-calendar-alt"></i> 2024.07.09</span>
-              </div>
-              <div class="post-meta-item updated">
-                <span title="更新于 2026.12.13"><i class="far fa-calendar-check"></i> 2026.12.13</span>
-              </div>
-             
-            
-              <div class="post-meta-item categories">
-                
-                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/2D%E6%A8%AA%E7%89%88%E9%97%AF%E5%85%B3%E6%B8%B8%E6%88%8F/">2D横版闯关游戏</a>
-                
-              </div>
-             
-            
-             <div class="post-meta-item wordcount">
-                
-                  <i class="fas fa-pencil-alt"></i> <span class="post-count">367 字</span>
-                   
-                
-                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
-                                       
-              </div>
-             
-        </div>
-          <div class="content">
-            
-                  今天定实体系统的架构。早期方案是”继承树”：Player : Entity、Enemy : Entity……但后来发现玩家和敌人有很多公共能力（移动、受击、碰撞），继承会让代码越改越乱。
-改用**组合（组件化）**思路：
-12345678910111213141516class Entity &#123;public:    void update(float dt);    void render(Renderer&amp; r);    void addComponent(std::s...
-             
-          </div>
-        </div>
-      <div class="post-footer">
-        
-        <div class="readmore"><a href="/2024/07/09/2024-07-09-%E5%AE%9E%E4%BD%93%E7%BB%84%E4%BB%B6%E8%AE%BE%E8%AE%A1%EF%BD%9CEntity%E5%9F%BA%E7%B1%BB%E4%B8%8E%E7%BB%84%E4%BB%B6%E5%8C%96/">阅读全文 »</a></div>   
-        
-    </div>
-    
-      <div class="recent-post-item">
-          <div class="post-title ">
-            <a href="/2024/07/08/2024-07-08-%E8%B5%84%E6%BA%90%E7%AE%A1%E7%90%86%E5%99%A8%EF%BD%9C%E7%BA%B9%E7%90%86%E5%AD%97%E4%BD%93%E9%9F%B3%E9%A2%91%E7%BB%9F%E4%B8%80%E7%AE%A1%E7%90%86/">资源管理器｜纹理字体音频统一管理</a>
-          </div>
-          <div class="post-meta">
-            
-            
-              <div class="post-meta-item date">
-                <span title="发表于 2024.07.08"><i class="far fa-calendar-alt"></i> 2024.07.08</span>
-              </div>
-              <div class="post-meta-item updated">
-                <span title="更新于 2026.12.13"><i class="far fa-calendar-check"></i> 2026.12.13</span>
-              </div>
-             
-            
-              <div class="post-meta-item categories">
-                
-                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/2D%E6%A8%AA%E7%89%88%E9%97%AF%E5%85%B3%E6%B8%B8%E6%88%8F/">2D横版闯关游戏</a>
-                
-              </div>
-             
-            
-             <div class="post-meta-item wordcount">
-                
-                  <i class="fas fa-pencil-alt"></i> <span class="post-count">368 字</span>
-                   
-                
-                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
-                                       
-              </div>
-             
-        </div>
-          <div class="content">
-            
-                  今天实现统一的资源管理器 ResourceManager，用模板 + 缓存管理三种资源：纹理、字体、音频。
-1234567891011class ResourceManager &#123;public:    static SDL_Texture* loadTexture(const std::string&amp; path);    static TTF_Font*    loadFont(const std::string&amp; path, int size);    stat...
-             
-          </div>
-        </div>
-      <div class="post-footer">
-        
-        <div class="readmore"><a href="/2024/07/08/2024-07-08-%E8%B5%84%E6%BA%90%E7%AE%A1%E7%90%86%E5%99%A8%EF%BD%9C%E7%BA%B9%E7%90%86%E5%AD%97%E4%BD%93%E9%9F%B3%E9%A2%91%E7%BB%9F%E4%B8%80%E7%AE%A1%E7%90%86/">阅读全文 »</a></div>   
-        
-    </div>
-    
-      <div class="recent-post-item">
-          <div class="post-title ">
-            <a href="/2024/07/06/2024-07-06-%E8%BE%93%E5%85%A5%E7%B3%BB%E7%BB%9F%EF%BD%9C%E9%94%AE%E7%9B%98%E4%BA%8B%E4%BB%B6%E5%A4%84%E7%90%86%E4%B8%8E%E6%98%A0%E5%B0%84/">输入系统｜键盘事件处理与映射</a>
-          </div>
-          <div class="post-meta">
-            
-            
-              <div class="post-meta-item date">
-                <span title="发表于 2024.07.06"><i class="far fa-calendar-alt"></i> 2024.07.06</span>
-              </div>
-              <div class="post-meta-item updated">
-                <span title="更新于 2026.12.13"><i class="far fa-calendar-check"></i> 2026.12.13</span>
-              </div>
-             
-            
-              <div class="post-meta-item categories">
-                
-                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/2D%E6%A8%AA%E7%89%88%E9%97%AF%E5%85%B3%E6%B8%B8%E6%88%8F/">2D横版闯关游戏</a>
-                
-              </div>
-             
-            
-             <div class="post-meta-item wordcount">
-                
-                  <i class="fas fa-pencil-alt"></i> <span class="post-count">363 字</span>
-                   
-                
-                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
-                                       
-              </div>
-             
-        </div>
-          <div class="content">
-            
-                  今天封装输入系统。目标：让游戏逻辑不直接依赖 SDL 事件，而是通过”抽象按键”判断，方便后面做按键自定义。
-1234567891011enum class Action &#123; MOVE_LEFT, MOVE_RIGHT, JUMP, ATTACK, PAUSE &#125;;class InputManager &#123;public:    void bind(SDL_Keycode key, Action action);  // 按键→动作 映射    bool isAc...
-             
-          </div>
-        </div>
-      <div class="post-footer">
-        
-        <div class="readmore"><a href="/2024/07/06/2024-07-06-%E8%BE%93%E5%85%A5%E7%B3%BB%E7%BB%9F%EF%BD%9C%E9%94%AE%E7%9B%98%E4%BA%8B%E4%BB%B6%E5%A4%84%E7%90%86%E4%B8%8E%E6%98%A0%E5%B0%84/">阅读全文 »</a></div>   
-        
-    </div>
-    
-      <div class="recent-post-item">
-          <div class="post-title ">
-            <a href="/2024/07/05/2024-07-05-%E6%B8%B2%E6%9F%93%E6%9E%B6%E6%9E%84%EF%BD%9C%E5%88%86%E5%B1%82%E6%B8%B2%E6%9F%93%E4%B8%8E%E7%BB%98%E5%88%B6%E9%A1%BA%E5%BA%8F/">渲染架构｜分层渲染与绘制顺序</a>
-          </div>
-          <div class="post-meta">
-            
-            
-              <div class="post-meta-item date">
-                <span title="发表于 2024.07.05"><i class="far fa-calendar-alt"></i> 2024.07.05</span>
-              </div>
-              <div class="post-meta-item updated">
-                <span title="更新于 2026.12.13"><i class="far fa-calendar-check"></i> 2026.12.13</span>
-              </div>
-             
-            
-              <div class="post-meta-item categories">
-                
-                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/2D%E6%A8%AA%E7%89%88%E9%97%AF%E5%85%B3%E6%B8%B8%E6%88%8F/">2D横版闯关游戏</a>
-                
-              </div>
-             
-            
-             <div class="post-meta-item wordcount">
-                
-                  <i class="fas fa-pencil-alt"></i> <span class="post-count">253 字</span>
-                   
-                
-                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
-                                       
-              </div>
-             
-        </div>
-          <div class="content">
-            
-                  今天设计渲染架构，重点解决绘制顺序问题。2D 游戏里先画谁后画谁直接决定画面正确性。
-引入”渲染层”概念，用枚举定义绘制优先级：
-123456789enum class RenderLayer &#123;    BACKGROUND = 0,  // 背景    TILEMAP,         // 瓦片地图    ITEMS,           // 道具    ENTITIES,        // 玩家/敌人    PARTICLES,       // 粒子特效    UI,...
-             
-          </div>
-        </div>
-      <div class="post-footer">
-        
-        <div class="readmore"><a href="/2024/07/05/2024-07-05-%E6%B8%B2%E6%9F%93%E6%9E%B6%E6%9E%84%EF%BD%9C%E5%88%86%E5%B1%82%E6%B8%B2%E6%9F%93%E4%B8%8E%E7%BB%98%E5%88%B6%E9%A1%BA%E5%BA%8F/">阅读全文 »</a></div>   
-        
-    </div>
-    
-      <div class="recent-post-item">
-          <div class="post-title ">
-            <a href="/2024/07/03/2024-07-03-%E6%B8%B8%E6%88%8F%E7%8A%B6%E6%80%81%E6%9C%BA%EF%BD%9C%E8%8F%9C%E5%8D%95%E6%B8%B8%E6%88%8F%E6%9A%82%E5%81%9C%E5%88%87%E6%8D%A2/">游戏状态机｜菜单游戏暂停切换</a>
-          </div>
-          <div class="post-meta">
-            
-            
-              <div class="post-meta-item date">
-                <span title="发表于 2024.07.03"><i class="far fa-calendar-alt"></i> 2024.07.03</span>
-              </div>
-              <div class="post-meta-item updated">
-                <span title="更新于 2026.12.13"><i class="far fa-calendar-check"></i> 2026.12.13</span>
-              </div>
-             
-            
-              <div class="post-meta-item categories">
-                
-                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/2D%E6%A8%AA%E7%89%88%E9%97%AF%E5%85%B3%E6%B8%B8%E6%88%8F/">2D横版闯关游戏</a>
-                
-              </div>
-             
-            
-             <div class="post-meta-item wordcount">
-                
-                  <i class="fas fa-pencil-alt"></i> <span class="post-count">345 字</span>
-                   
-                
-                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
-                                       
-              </div>
-             
-        </div>
-          <div class="content">
-            
-                  今天实现游戏状态机，管理 主菜单&#x2F;游戏&#x2F;暂停&#x2F;结算 之间的切换。用状态模式实现：
-12345678910111213141516171819class Scene &#123;public:    virtual void enter() = 0;    virtual void exit() = 0;    virtual void handleEvent(const SDL_Event&amp; e) = 0;    virtual void update...
-             
-          </div>
-        </div>
-      <div class="post-footer">
-        
-        <div class="readmore"><a href="/2024/07/03/2024-07-03-%E6%B8%B8%E6%88%8F%E7%8A%B6%E6%80%81%E6%9C%BA%EF%BD%9C%E8%8F%9C%E5%8D%95%E6%B8%B8%E6%88%8F%E6%9A%82%E5%81%9C%E5%88%87%E6%8D%A2/">阅读全文 »</a></div>   
-        
-    </div>
-    
-      <div class="recent-post-item">
-          <div class="post-title ">
-            <a href="/2024/07/02/2024-07-02-%E4%B8%BB%E5%BE%AA%E7%8E%AF%E8%AE%BE%E8%AE%A1%EF%BD%9C%E6%B8%B8%E6%88%8F%E5%BE%AA%E7%8E%AF%E4%B8%8E%E5%B8%A7%E7%8E%87%E6%8E%A7%E5%88%B6/">主循环设计｜游戏循环与帧率控制</a>
-          </div>
-          <div class="post-meta">
-            
-            
-              <div class="post-meta-item date">
-                <span title="发表于 2024.07.02"><i class="far fa-calendar-alt"></i> 2024.07.02</span>
-              </div>
-              <div class="post-meta-item updated">
-                <span title="更新于 2026.12.13"><i class="far fa-calendar-check"></i> 2026.12.13</span>
-              </div>
-             
-            
-              <div class="post-meta-item categories">
-                
-                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/2D%E6%A8%AA%E7%89%88%E9%97%AF%E5%85%B3%E6%B8%B8%E6%88%8F/">2D横版闯关游戏</a>
-                
-              </div>
-             
-            
-             <div class="post-meta-item wordcount">
-                
-                  <i class="fas fa-pencil-alt"></i> <span class="post-count">352 字</span>
-                   
-                
-                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
-                                       
-              </div>
-             
-        </div>
-          <div class="content">
-            
-                  今天设计核心中的核心——游戏主循环。这是整个引擎的心脏，所有系统都挂在上面。
-123456789101112void Game::run() &#123;    Uint32 last = SDL_GetTicks();    while (m_running) &#123;        Uint32 now = SDL_GetTicks();        float dt = (now - last) / 1000.0f;        last = now;        hand...
-             
-          </div>
-        </div>
-      <div class="post-footer">
-        
-        <div class="readmore"><a href="/2024/07/02/2024-07-02-%E4%B8%BB%E5%BE%AA%E7%8E%AF%E8%AE%BE%E8%AE%A1%EF%BD%9C%E6%B8%B8%E6%88%8F%E5%BE%AA%E7%8E%AF%E4%B8%8E%E5%B8%A7%E7%8E%87%E6%8E%A7%E5%88%B6/">阅读全文 »</a></div>   
-        
-    </div>
-    
-      <div class="recent-post-item">
-          <div class="post-title ">
-            <a href="/2024/07/01/2024-07-01-%E8%B0%83%E8%AF%95%E5%B7%A5%E5%85%B7%EF%BD%9CGDB%E4%B8%8E%E6%97%A5%E5%BF%97%E7%B3%BB%E7%BB%9F/">调试工具｜GDB与日志系统</a>
-          </div>
-          <div class="post-meta">
-            
-            
-              <div class="post-meta-item date">
-                <span title="发表于 2024.07.01"><i class="far fa-calendar-alt"></i> 2024.07.01</span>
-              </div>
-              <div class="post-meta-item updated">
-                <span title="更新于 2026.12.13"><i class="far fa-calendar-check"></i> 2026.12.13</span>
-              </div>
-             
-            
-              <div class="post-meta-item categories">
-                
-                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/2D%E6%A8%AA%E7%89%88%E9%97%AF%E5%85%B3%E6%B8%B8%E6%88%8F/">2D横版闯关游戏</a>
-                
-              </div>
-             
-            
-             <div class="post-meta-item wordcount">
-                
-                  <i class="fas fa-pencil-alt"></i> <span class="post-count">348 字</span>
-                   
-                
-                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
-                                       
-              </div>
-             
-        </div>
-          <div class="content">
-            
-                  今天把调试体系搭起来。第一个是 GDB 断点调试：gdb ./game 进入调试器，break 下断点、run 运行、bt 看调用栈。给全组写了 GDB 常用命令速查表。
-第二个是分级日志系统，封装成单例：
-123456789enum class LogLevel &#123; DEBUG, INFO, WARN, ERROR &#125;;class Logger &#123;public:    static Logger&amp; instance();    void log(Lo...
-             
-          </div>
-        </div>
-      <div class="post-footer">
-        
-        <div class="readmore"><a href="/2024/07/01/2024-07-01-%E8%B0%83%E8%AF%95%E5%B7%A5%E5%85%B7%EF%BD%9CGDB%E4%B8%8E%E6%97%A5%E5%BF%97%E7%B3%BB%E7%BB%9F/">阅读全文 »</a></div>   
-        
-    </div>
-    
-      <div class="recent-post-item">
-          <div class="post-title ">
-            <a href="/2024/06/29/2024-06-29-%E8%B5%84%E6%BA%90%E7%9B%AE%E5%BD%95%E7%BA%A6%E5%AE%9A%EF%BD%9C%E8%B5%84%E4%BA%A7%E7%BB%84%E7%BB%87%E8%A7%84%E8%8C%83/">资源目录约定｜资产组织规范</a>
-          </div>
-          <div class="post-meta">
-            
-            
-              <div class="post-meta-item date">
-                <span title="发表于 2024.06.29"><i class="far fa-calendar-alt"></i> 2024.06.29</span>
-              </div>
-              <div class="post-meta-item updated">
-                <span title="更新于 2026.12.13"><i class="far fa-calendar-check"></i> 2026.12.13</span>
-              </div>
-             
-            
-              <div class="post-meta-item categories">
-                
-                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/2D%E6%A8%AA%E7%89%88%E9%97%AF%E5%85%B3%E6%B8%B8%E6%88%8F/">2D横版闯关游戏</a>
-                
-              </div>
-             
-            
-             <div class="post-meta-item wordcount">
-                
-                  <i class="fas fa-pencil-alt"></i> <span class="post-count">345 字</span>
-                   
-                
-                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
-                                       
-              </div>
-             
-        </div>
-          <div class="content">
-            
-                  今天定资源目录的组织规范。资源一多就容易乱，先约定好结构：
-123456789101112assets/├── images/│   ├── player/     # 玩家各动作帧│   ├── enemies/    # 敌人贴图│   ├── tiles/      # 瓦片│   ├── items/      # 道具│   └── ui/         # 界面素材├── audio/│   ├── bgm/        # 背景音乐│   └── sfx/        ...
-             
-          </div>
-        </div>
-      <div class="post-footer">
-        
-        <div class="readmore"><a href="/2024/06/29/2024-06-29-%E8%B5%84%E6%BA%90%E7%9B%AE%E5%BD%95%E7%BA%A6%E5%AE%9A%EF%BD%9C%E8%B5%84%E4%BA%A7%E7%BB%84%E7%BB%87%E8%A7%84%E8%8C%83/">阅读全文 »</a></div>   
-        
-    </div>
-    
-      <div class="recent-post-item">
-          <div class="post-title ">
-            <a href="/2024/06/28/2024-06-28-%E6%9E%84%E5%BB%BA%E8%84%9A%E6%9C%AC%EF%BD%9C%E8%87%AA%E5%8A%A8%E5%8C%96%E6%9E%84%E5%BB%BA%E4%B8%8E%E6%A3%80%E6%9F%A5/">构建脚本｜自动化构建与检查</a>
-          </div>
-          <div class="post-meta">
-            
-            
-              <div class="post-meta-item date">
-                <span title="发表于 2024.06.28"><i class="far fa-calendar-alt"></i> 2024.06.28</span>
-              </div>
-              <div class="post-meta-item updated">
-                <span title="更新于 2026.12.13"><i class="far fa-calendar-check"></i> 2026.12.13</span>
-              </div>
-             
-            
-              <div class="post-meta-item categories">
-                
-                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/2D%E6%A8%AA%E7%89%88%E9%97%AF%E5%85%B3%E6%B8%B8%E6%88%8F/">2D横版闯关游戏</a>
-                
-              </div>
-             
-            
-             <div class="post-meta-item wordcount">
-                
-                  <i class="fas fa-pencil-alt"></i> <span class="post-count">348 字</span>
-                   
-                
-                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
-                                       
-              </div>
-             
-        </div>
-          <div class="content">
-            
-                  今天写自动化构建脚本，目标是”一条命令完成构建+测试”。写了一个 build.sh：
-12345#!/bin/bashset -ecmake -B build -DCMAKE_BUILD_TYPE=Debugcmake --build build -j$(nproc)ctest --test-dir build --output-on-failure
+<div id="site_search">
+    <div class="form-group">
+     <input type="search" id="local-search-input" name="q" aria-label="搜索" placeholder="搜索" class="st-search-input st-default-search-input form-control" data-index="/search-index.json"/>
+     <button type="button" class="search-btn btn" aria-label="搜索"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="M15.5 15.5 21 21"></path></svg></button>
+    </div>  
+   <div id="local-search-result" aria-live="polite"></div>
+   </div>
 
 
-set -e：任何一步失败立即退出，避免带着错误继续；
--j$(nproc)：并行编译，8核机器编译时间从40秒降到8秒；
-ctest：...
-             
-          </div>
-        </div>
-      <div class="post-footer">
-        
-        <div class="readmore"><a href="/2024/06/28/2024-06-28-%E6%9E%84%E5%BB%BA%E8%84%9A%E6%9C%AC%EF%BD%9C%E8%87%AA%E5%8A%A8%E5%8C%96%E6%9E%84%E5%BB%BA%E4%B8%8E%E6%A3%80%E6%9F%A5/">阅读全文 »</a></div>   
-        
-    </div>
-    
-  </div>
-
-
-
-<nav class="paginator">
-      
-            <a class="prev" href="/page/28/">< 上一页</a>
-            
-            
-            <a class="next" href="/page/30/">下一页 ></a>
-            
-</nav>
+  </section>
+</article>
 
     
 <a id="gotop" href="javascript:" title="返回顶部"><i class="fa fa-arrow-up"></i></a>
@@ -704,13 +239,11 @@ ctest：...
 
 
 
-    
-<div id="bottom-outer">
+    <div id="bottom-outer">
     <div id="bottom-inner">
         © 2026 <i class="fa fa-heart" id="heart"></i> JeremyWard
         <br>
-        Powered by 
-        <a target="_blank" rel="noopener" href="http://hexo.io">hexo</a> | Theme is <a target="_blank" rel="noopener" href="https://github.com/a2396837/hexo-theme-blank/">blank</a>
+        由 <a target="_blank" rel="noopener" href="http://hexo.io">Hexo</a> 装订 · Theme 御猫手作 · Bug 已归档
         
     </div>  
   </div>
@@ -729,6 +262,8 @@ ctest：...
 
  
 
+  <script src="/js/local-search.js" defer></script>
+  
 
 
 
@@ -765,6 +300,8 @@ ctest：...
   
 
 
+  <script src="/js/firework.js"></script>
+  
 
 
   
@@ -800,7 +337,6 @@ $table.each(function () {
   $(this).wrap('<div class="table-wrap"></div>')
 })
 </script>
-
 
 
   </body>
