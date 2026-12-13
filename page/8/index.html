@@ -48,6 +48,8 @@
     
       <link rel="stylesheet" href="/css/about-projects.css">
     
+      <link rel="stylesheet" href="/css/post-demos.css">
+    
       <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free/css/all.min.css">
     
       <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@latest/dist/jquery.fancybox.min.css">
@@ -215,6 +217,56 @@
     
 
   <div id="recent-posts">
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
+            <a href="/2025/10/10/2025-10-10-%E6%9C%80%E7%BB%88%E7%89%88%E6%9C%AC%E5%8F%91%E5%B8%83%EF%BD%9Cv1.0%E5%AE%9A%E7%89%88/">最终版本发布｜v1.0定版</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2025.10.10"><i class="far fa-calendar-alt"></i> 2025.10.10</span>
+              </div>
+              <div class="post-meta-item updated">
+                <span title="更新于 2026.09.23"><i class="far fa-calendar-check"></i> 2026.09.23</span>
+              </div>
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E5%A4%9A%E4%BA%BA%E8%81%94%E6%9C%BA%E5%AF%B9%E6%88%98/">多人联机对战</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">425 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+                  今天发布项目最终版本 v1.0，代码冻结。
+v1.0 变更日志（整理成 CHANGELOG.md）：
+1234567891011## [1.0.0] - 2025-10-10### Added- 画面表现增强：地面纹理、履带扬尘、子弹拖尾- 观战自由视角 + 观战面板- UDP/TCP 对比实验文档### Fixed- 低配机器渲染优化（低画质模式）- 键盘设备选择### Changed- 广播频率 30Hz 默认- 演示模式 --demo
+
+发布动作：
+
+git tag v1.0.0 +...
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2025/10/10/2025-10-10-%E6%9C%80%E7%BB%88%E7%89%88%E6%9C%AC%E5%8F%91%E5%B8%83%EF%BD%9Cv1.0%E5%AE%9A%E7%89%88/">阅读全文 »</a></div>   
+        
+    </div>
     
       <div class="recent-post-item">
           <div class="post-title ">
@@ -703,58 +755,6 @@ gzip压缩
       <div class="post-footer">
         
         <div class="readmore"><a href="/2025/09/21/2025-09-21-%E5%89%8D%E7%AB%AFNginx%E9%85%8D%E7%BD%AE/">阅读全文 »</a></div>   
-        
-    </div>
-    
-      <div class="recent-post-item">
-          <div class="post-title ">
-            <a href="/2025/09/20/2025-09-20-%E5%90%8E%E7%AB%AFDockerfile/">后端Dockerfile</a>
-          </div>
-          <div class="post-meta">
-            
-            
-              <div class="post-meta-item date">
-                <span title="发表于 2025.09.20"><i class="far fa-calendar-alt"></i> 2025.09.20</span>
-              </div>
-              <div class="post-meta-item updated">
-                <span title="更新于 2026.09.30"><i class="far fa-calendar-check"></i> 2026.09.30</span>
-              </div>
-             
-            
-              <div class="post-meta-item categories">
-                
-                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E4%B8%87%E8%B1%A1%E6%99%BA%E6%9E%A2%E9%A1%B9%E7%9B%AE/">万象智枢项目</a>
-                
-              </div>
-             
-            
-             <div class="post-meta-item wordcount">
-                
-                  <i class="fas fa-pencil-alt"></i> <span class="post-count">239 字</span>
-                   
-                
-                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
-                                       
-              </div>
-             
-        </div>
-          <div class="content">
-            
-                  今天写后端Dockerfile：
-
-多阶段构建
-
-Maven打包→JRE运行
-
-
-核心实现（真实代码，来自仓库 backend/Dockerfile）
-123456789101112131415161718192021222324# 后端构建FROM maven:3.9-eclipse-temurin-17 AS buildWORKDIR /appCOPY pom.xml .RUN mvn dependency:go-offline -B -qCOPY src ./srcRUN mvn p...
-             
-          </div>
-        </div>
-      <div class="post-footer">
-        
-        <div class="readmore"><a href="/2025/09/20/2025-09-20-%E5%90%8E%E7%AB%AFDockerfile/">阅读全文 »</a></div>   
         
     </div>
     

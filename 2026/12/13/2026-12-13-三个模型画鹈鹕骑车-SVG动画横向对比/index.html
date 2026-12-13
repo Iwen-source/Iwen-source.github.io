@@ -1,0 +1,618 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+  <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  
+    <link rel="icon" href="/img/avatar.png">
+  
+  
+      <meta name="author" content="JeremyWard">
+  
+  
+      <meta name="subtitle" content="AI Agent · FED工程师 · 全栈开发工程师 · 软件工程">
+  
+  
+      <meta name="description" content="记录AI Agent、大模型应用、后端开发、项目实战，作为个人技术作品集，展示实习、课程项目与竞赛经历">
+  
+  
+      <meta name="keywords" content=",AI Agent,大模型应用,全栈开发,后端开发,软件工程,Python,PyTorch,Spring Cloud,Vue3,LangChain,FastAPI,C/C++,Linux,RAG,项目作品集">
+  
+  
+
+  
+
+  <title>同一句提示词，三个模型画鹈鹕骑车：从 10 KB 到 52 KB 的 SVG 动画对比 | JeremyWard</title>
+
+  
+
+  
+
+  
+
+  <link rel="stylesheet" href="/css/style.css" >
+  <link rel="stylesheet" href="/css/partial/dark.css" >
+
+  
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin="">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;700&amp;display=swap"  media="print" onload="this.media='all'">
+  
+  
+  
+
+  
+    
+      <link rel="stylesheet" href="/css/partial/highlight/atom-one-light.css">
+    
+      <link rel="stylesheet" href="/css/about-projects.css">
+    
+      <link rel="stylesheet" href="/css/post-demos.css">
+    
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free/css/all.min.css">
+    
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@latest/dist/jquery.fancybox.min.css">
+    
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/a2396837/CDN@latest/css/iconfont.css">
+    
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css">
+    
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.5.7/dist/jquery.fancybox.min.css">
+    
+  
+
+  
+    <script src="/js/todark.js"></script>
+    
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+  <body>
+    
+<div class="nav index" style="height: 60px;">
+    <div class="title animated fadeInDown">
+        <div class="layui-container">
+                <div class="nav-title"><a href="/" title="JeremyWard">JeremyWard</a></div>
+            <div class="nav-list">
+                <button type="button" aria-label="站点导航" aria-controls="site-navigation" aria-expanded="false"><span></span><span></span><span></span></button>
+                <ul class="layui-nav" id="site-navigation" lay-filter="">
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/search/ ">
+                            <i class=" fas fa-search-plus " style="color: rgb(3 169 244);"></i>
+                            <span class="layui-nav-item-name">搜索</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/ ">
+                            <i class=" fab fa-fort-awesome " style="color: rgb(255 107 107);"></i>
+                            <span class="layui-nav-item-name">首页</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/archives/ ">
+                            <i class=" fas fa-archive " style="color: rgb(10 189 227);"></i>
+                            <span class="layui-nav-item-name">时间线</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/tags/ ">
+                            <i class=" fas fa-hashtag " style="color: rgb(254 202 87);"></i>
+                            <span class="layui-nav-item-name">标签</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/categories/ ">
+                            <i class=" far fa-folder-open " style="color: rgb(29 209 161);"></i>
+                            <span class="layui-nav-item-name">分类</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/about/ ">
+                            <i class=" fab fa-grav " style="color: rgb(154 106 247);"></i>
+                            <span class="layui-nav-item-name">关于</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/guestbook/ ">
+                            <i class=" fab fa-telegram " style="color: hsl(205deg 100% 50%);"></i>
+                            <span class="layui-nav-item-name">留言</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/link/ ">
+                            <i class=" fab fa-weixin " style="color: hsl(152deg 73% 45%);"></i>
+                            <span class="layui-nav-item-name">友链</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/shuoshuo/ ">
+                            <i class=" fas fa-coffee " style="color:#31c7c1;"></i>
+                            <span class="layui-nav-item-name">说说</span>
+                        </a>
+                    </li>
+                    
+                    
+                        <li class="layui-nav-item" id="btn-toggle-dark">🌙</li>
+                    
+                    <span class="layui-nav-bar" style="left: 342px; top: 78px; width: 0px; opacity: 0;"></span>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+    
+<header class="header">
+        
+            <div class="logo">
+                    <a href="/"><img src="/img/avatar.png" alt="JeremyWard"></a>
+            </div>
+         
+     
+
+            <div class="motto">
+                <span>AI Agent · FED工程师 · 全栈开发工程师 · 软件工程</span>
+            </div>
+    
+    
+            <div class="social">
+                
+                        <a class="social-icon" href="https://github.com/Iwen-source" target="_blank" rel="noopener" aria-label="GitHub" style="color:#1898ed">
+                            <i class="fab fa-github" aria-hidden="true"></i>
+                          </a>
+                 
+                        <a class="social-icon" href="mailto:dod98017@gmail.com" target="_blank" rel="noopener" aria-label="Email" style="color:#dc2685">
+                            <i class="far fa-envelope" aria-hidden="true"></i>
+                          </a>
+                 
+            </div>
+     
+</header>
+
+    
+<article id="post">
+  <div class="post-title">同一句提示词，三个模型画鹈鹕骑车：从 10 KB 到 52 KB 的 SVG 动画对比</div>
+  
+<div class="post-meta">
+    
+    
+      <div class="post-meta-item date">
+        <span title="发表于 2026.12.13"><i class="far fa-calendar-alt"></i> 2026.12.13</span>
+      </div>
+      <div class="post-meta-item updated">
+        <span title="更新于 2026.12.13"><i class="far fa-calendar-check"></i> 2026.12.13</span>
+      </div>
+     
+    
+      <div class="post-meta-item categories">
+        
+          <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/AI-%E5%AE%9E%E8%B7%B5/">AI 实践</a>
+        
+      </div>
+     
+    
+     <div class="post-meta-item wordcount">
+        
+          <i class="fas fa-pencil-alt"></i> <span class="post-count">1.9k 字</span>
+           
+        
+          <i class="far fa-clock"></i> <span class="post-count">7 分钟</span>
+                               
+      </div>
+     
+</div>
+
+
+  
+  
+    <div id="toc" class="toc">
+          <h1>目录</h1>
+          <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E3%80%81%E6%B5%8B%E8%AF%95%E6%80%8E%E4%B9%88%E5%81%9A%E7%9A%84"><span class="toc-number">1.</span> <span class="toc-text">一、测试怎么做的</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C%E3%80%81%E4%B8%89%E4%BB%BD%E4%BD%9C%E5%93%81%EF%BC%8C%E7%9B%B4%E6%8E%A5%E7%9C%8B"><span class="toc-number">2.</span> <span class="toc-text">二、三份作品，直接看</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#GPT-6-3-Astra%EF%BC%9A10-KB-%E7%94%BB%E5%87%BA%E4%BA%86%E6%9C%80%E5%A5%BD%E7%9A%84%E8%A7%92%E8%89%B2"><span class="toc-number">2.1.</span> <span class="toc-text">GPT-6.3-Astra：10 KB 画出了最好的角色</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Gemini-4-Neon%EF%BC%9A%E5%94%AF%E4%B8%80%E5%81%9A%E4%BA%86%E5%AE%8C%E6%95%B4%E4%BA%A4%E4%BA%92%E9%9D%A2%E6%9D%BF%E7%9A%84%E4%B8%80%E4%BB%BD"><span class="toc-number">2.2.</span> <span class="toc-text">Gemini 4 Neon：唯一做了完整交互面板的一份</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#DeepSeek-V4-1-Flash%EF%BC%9A%E5%A3%B0%E6%98%8E%E5%BC%8F%E5%8A%A8%E7%94%BB%EF%BC%8C%E8%A7%82%E6%84%9F%E6%9C%80%E5%B9%B3"><span class="toc-number">2.3.</span> <span class="toc-text">DeepSeek V4.1 Flash：声明式动画，观感最平</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89%E3%80%81%E9%80%90%E9%A1%B9%E5%AF%B9%E6%AF%94"><span class="toc-number">3.</span> <span class="toc-text">三、逐项对比</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B%E3%80%81%E5%B7%AE%E5%88%AB%E5%87%BA%E5%9C%A8%E5%93%AA"><span class="toc-number">4.</span> <span class="toc-text">四、差别出在哪</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%94%E3%80%81%E8%AF%84%E5%88%86%E6%98%8E%E7%BB%86"><span class="toc-number">5.</span> <span class="toc-text">五、评分明细</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AD%E3%80%81%E8%87%AA%E5%B7%B1%E5%A4%8D%E7%8E%B0"><span class="toc-number">6.</span> <span class="toc-text">六、自己复现</span></a></li></ol>
+      </div>
+    
+  <div class="content">
+        <div><p>同一句提示词分别交给三个模型：<strong>「创建一个 HTML，内容是 SVG，绘制一个鹈鹕骑自行车的 2D 动画。」</strong> 三份产出都能直接在浏览器里播放，我把原始文件原样内嵌在下面三个框里，没有改一行代码。按 1 分制：GPT-6.3-Astra 0.89，Gemini 4 Neon 0.86，DeepSeek V4.1 Flash 0.66。</p>
+<span id="more"></span>
+
+<h2 id="一、测试怎么做的"><a href="#一、测试怎么做的" class="headerlink" title="一、测试怎么做的"></a>一、测试怎么做的</h2><p>提示词只有一句，没有追加要求：不给参考图，不限定体积，不要求交互。三个模型各输出一个单文件 HTML，内容全内联，零外部依赖，断网也能打开。</p>
+<table>
+<thead>
+<tr>
+<th>参赛者</th>
+<th>运行环境</th>
+<th>产出文件</th>
+<th>体积</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>GPT-6.3-Astra</td>
+<td>Codex Desktop</td>
+<td><code>pelican.html</code></td>
+<td>10.1 KB（193 行）</td>
+</tr>
+<tr>
+<td>Gemini 4 Neon</td>
+<td>Antigravity</td>
+<td><code>index.html</code></td>
+<td>51.1 KB（1112 行）</td>
+</tr>
+<tr>
+<td>DeepSeek V4.1 Flash</td>
+<td>DeepSeek Harness</td>
+<td><code>pelican-bicycle.html</code></td>
+<td>16.7 KB（286 行）</td>
+</tr>
+</tbody></table>
+<p>三份成品的日期分别是 12 月 1 日、2 日、12 日，所以这更像同题作文的横向对照，不是同一时刻的严格跑分。模型名以各自的会话记录为准。</p>
+<h2 id="二、三份作品，直接看"><a href="#二、三份作品，直接看" class="headerlink" title="二、三份作品，直接看"></a>二、三份作品，直接看</h2><h3 id="GPT-6-3-Astra：10-KB-画出了最好的角色"><a href="#GPT-6-3-Astra：10-KB-画出了最好的角色" class="headerlink" title="GPT-6.3-Astra：10 KB 画出了最好的角色"></a>GPT-6.3-Astra：10 KB 画出了最好的角色</h3><div class="demo-embed">
+<iframe src="/demos/pelican-three-models/gpt-6-3-astra.html" title="GPT-6.3-Astra 的鹈鹕骑车动画" style="height:440px"></iframe>
+</div>
+<a class="demo-open" href="/demos/pelican-three-models/gpt-6-3-astra.html" target="_blank" rel="noopener">单独打开这一份 ↗</a>
+
+<p>优点：</p>
+<ul>
+<li>造型最完整。渔夫帽、被风吹起来的红围巾、眼白加高光，配粗描边贴纸风；薄荷绿天空压深海蓝线条，配色克制。</li>
+<li>动作全部逐帧算：车轮转角、曲柄两端踏板位置、膝盖折点、骑手随节奏的轻微摆动、围巾摆动，还有四秒一次的眨眼。</li>
+<li>五层视差（云 0.025、山 0.07、船 0.17、栏杆 1、路面 1），各层速度不同，运动感来自层间差速。</li>
+<li>体积控制到 193 行，画布还按窗口比例动态改 <code>viewBox</code>（800 × 视口宽高比，夹在 720 到 1200 之间），竖屏不会切掉主角。</li>
+<li>处理了 <code>prefers-reduced-motion</code>：系统开了减少动态效果时默认静止。</li>
+</ul>
+<p>缺点：</p>
+<ul>
+<li>没有标题，没有控件条，只能点画面或按空格、回车暂停。</li>
+<li>固定机位，镜头不跟不缩放，看久了会单调。</li>
+</ul>
+<h3 id="Gemini-4-Neon：唯一做了完整交互面板的一份"><a href="#Gemini-4-Neon：唯一做了完整交互面板的一份" class="headerlink" title="Gemini 4 Neon：唯一做了完整交互面板的一份"></a>Gemini 4 Neon：唯一做了完整交互面板的一份</h3><div class="demo-embed">
+<iframe src="/demos/pelican-three-models/gemini-4-neon.html" title="Gemini 4 Neon 的鹈鹕骑车动画" style="height:470px"></iframe>
+</div>
+<a class="demo-open" href="/demos/pelican-three-models/gemini-4-neon.html" target="_blank" rel="noopener">单独打开这一份 ↗</a>
+
+<p>优点：</p>
+<ul>
+<li>底部控件条给全了：暂停&#x2F;继续、叮铃铃、切换日落、0.4 到 2.6 倍的骑行速度滑杆，点画面也会按铃。</li>
+<li>日落是重设天空与海面渐变的色标，太阳同时落到海平面（从 780,108 移到 760,232），整套配色一起换，像换了时段。</li>
+<li>岛屿、海浪、景物、路面四组图层按 960 &#x2F; 480 &#x2F; 960 &#x2F; 240 的跨度程序化平铺，接缝处不跳。</li>
+<li>两段式腿部 IK，配牙盘、链条 <code>stroke-dashoffset</code>、车轮同步，蹬踏节奏跟着速度滑杆一起变。</li>
+</ul>
+<p>缺点：</p>
+<ul>
+<li>体积是另两份的三到五倍，1112 行里有大量坐标与图层硬编码。</li>
+<li>鹈鹕造型偏「拼装」：身体是一块白色色块加一片翅膀，喙做大了一号，腿细长，凑近看比例不自然。</li>
+<li>没有处理 <code>prefers-reduced-motion</code>。</li>
+</ul>
+<h3 id="DeepSeek-V4-1-Flash：声明式动画，观感最平"><a href="#DeepSeek-V4-1-Flash：声明式动画，观感最平" class="headerlink" title="DeepSeek V4.1 Flash：声明式动画，观感最平"></a>DeepSeek V4.1 Flash：声明式动画，观感最平</h3><div class="demo-embed">
+<iframe src="/demos/pelican-three-models/deepseek-v4-1-flash.html" title="DeepSeek V4.1 Flash 的鹈鹕骑车动画" style="height:460px"></iframe>
+</div>
+<a class="demo-open" href="/demos/pelican-three-models/deepseek-v4-1-flash.html" target="_blank" rel="noopener">单独打开这一份 ↗</a>
+
+<p>优点：</p>
+<ul>
+<li>混合方案分得清楚：背景交给 SMIL（太阳光芒 45 秒一圈、云 52&#x2F;70&#x2F;88 秒漂移、路面 3.6 秒循环），车轮和腿交给 JS。</li>
+<li>腿是真 IK：髋关节固定，两段骨骼（88 与 92）反解膝盖，脚跟着踏板走。</li>
+<li>海报式构图，标题和副标题直接写进 SVG，截图就能当封面。</li>
+</ul>
+<p>缺点：</p>
+<ul>
+<li>完全没有交互，不能暂停也不能调速。</li>
+<li>空间关系最弱：腿细、颜色接近车架，远看像两根斜线；红色横管从鸟身下方穿过，前后关系含混。</li>
+<li>明度层次少，草地和路面几乎同亮，整幅画偏平。</li>
+</ul>
+<h2 id="三、逐项对比"><a href="#三、逐项对比" class="headerlink" title="三、逐项对比"></a>三、逐项对比</h2><table>
+<thead>
+<tr>
+<th>维度</th>
+<th>GPT-6.3-Astra</th>
+<th>Gemini 4 Neon</th>
+<th>DeepSeek V4.1 Flash</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>动画驱动</td>
+<td>requestAnimationFrame</td>
+<td>requestAnimationFrame</td>
+<td>SMIL + requestAnimationFrame</td>
+</tr>
+<tr>
+<td>蹬踏实现</td>
+<td>角度解析式算膝盖折点</td>
+<td>两段式 IK</td>
+<td>两段式 IK</td>
+</tr>
+<tr>
+<td>图层视差</td>
+<td>5 层</td>
+<td>5 组程序化平铺</td>
+<td>3 层（云 &#x2F; 远景 &#x2F; 路面）</td>
+</tr>
+<tr>
+<td>交互</td>
+<td>点击、空格暂停</td>
+<td>暂停、铃声、日落、速度滑杆</td>
+<td>无</td>
+</tr>
+<tr>
+<td>响应式</td>
+<td>动态 viewBox</td>
+<td>卡片式 + 媒体查询</td>
+<td>固定 viewBox，卡片限宽</td>
+</tr>
+<tr>
+<td>无障碍</td>
+<td>支持减少动态效果</td>
+<td>无</td>
+<td>无</td>
+</tr>
+<tr>
+<td>体积</td>
+<td>10.1 KB</td>
+<td>51.1 KB</td>
+<td>16.7 KB</td>
+</tr>
+</tbody></table>
+<h2 id="四、差别出在哪"><a href="#四、差别出在哪" class="headerlink" title="四、差别出在哪"></a>四、差别出在哪</h2><p><strong>动作都对，讲究程度不同。</strong> 三份都做到「车轮转、踏板转、腿跟着走」，没有出现轮子和踏板各转各的。差别在物理是否自洽：Gemini 4 Neon 从踩踏角速度经齿轮比推出车轮转角，再用车轮转角累加前进距离，路面滚动速度因此由踩踏决定，踩快它就退快，注释里写的是「零打滑」。另两份把背景滚动速度和踩踏速度各自设成独立常量，两者之间没有换算关系，观感上仍然成立，只是调速时不会联动。GPT-6.3-Astra 胜在把所有相位绑在同一个时间变量上，193 行就能把动作说清楚。</p>
+<p><strong>交互是最拉开差距的部分。</strong> 只有 Gemini 4 Neon 想到「动画页也是页面」，补了控件条、速度滑杆和昼夜切换。代价是代码量翻五倍：控件本身不占多少行，真正膨胀的是为了支撑日落切换而拆出来的色标 id、图层分组和重绘逻辑。</p>
+<p><strong>体积效率是模型工程能力的直接体现。</strong> GPT-6.3-Astra 用 10 KB 拿到最好的画面，靠的是把重复元素做成 <code>&lt;defs&gt;</code> 里的 <code>&lt;use&gt;</code> 模板再按周期复制；Gemini 4 Neon 多花五倍体积换来功能更全，代价是岛屿、海浪、景物、路面四组图层在 JS 里逐个生成，同样的资源被写成了几百行坐标。DeepSeek V4.1 Flash 居中：SMIL 省掉逐帧循环，坐标仍然全写死。</p>
+<p><strong>造型决定第一印象。</strong> 三份的骨架都不差，观感差距主要来自角色：帽子和围巾两个小配件就让鹈鹕有了性格；DeepSeek V4.1 Flash 的鸟画得也对，但缺这两个记忆点，整体更像示意图。</p>
+<h2 id="五、评分明细"><a href="#五、评分明细" class="headerlink" title="五、评分明细"></a>五、评分明细</h2><p>四个维度各占 0.25，等权相加。</p>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>GPT-6.3-Astra</th>
+<th>Gemini 4 Neon</th>
+<th>DeepSeek V4.1 Flash</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>画面与角色</td>
+<td>0.24</td>
+<td>0.21</td>
+<td>0.15</td>
+</tr>
+<tr>
+<td>动作表现</td>
+<td>0.24</td>
+<td>0.22</td>
+<td>0.19</td>
+</tr>
+<tr>
+<td>交互与体验</td>
+<td>0.16</td>
+<td>0.25</td>
+<td>0.12</td>
+</tr>
+<tr>
+<td>工程与体积</td>
+<td>0.25</td>
+<td>0.18</td>
+<td>0.20</td>
+</tr>
+<tr>
+<td><strong>合计</strong></td>
+<td><strong>0.89</strong></td>
+<td><strong>0.86</strong></td>
+<td><strong>0.66</strong></td>
+</tr>
+</tbody></table>
+<p>画面与角色看造型、配色、构图；动作表现看蹬踏与车轮是否同步、有没有视差和次级动作；交互与体验看暂停、控件、响应式和无障碍；工程与体积看代码复用、依赖与文件大小的性价比。分数是我按上面这些证据给的，换一套权重结果会变，比如把交互权重提到一半，Gemini 4 Neon 就会反超。</p>
+<h2 id="六、自己复现"><a href="#六、自己复现" class="headerlink" title="六、自己复现"></a>六、自己复现</h2><p>三个文件都放在 <code>source/demos/pelican-three-models/</code> 下，本地构建后可以直接打开：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">cd</span> D:\my-blog</span><br><span class="line">npx hexo generate</span><br><span class="line">npx hexo server</span><br></pre></td></tr></table></figure>
+
+<p>提示词原文只有一行，想复测得原样投喂：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">创建一个 HTML，内容是 SVG，绘制一个鹈鹕骑自行车的 2D 动画。</span><br></pre></td></tr></table></figure>
+
+<p>同题对比最容易看出差距的地方，往往不在「能不能画出来」，而在画出来之后还愿不愿意补动作的相位、补一层控件、补一次复用。</p>
+</div>
+        
+          <div class="post-copyright">
+                  <div class="copyright-item">
+                      <span> 作者: JeremyWard</span>
+                  </div>
+                  <div class="copyright-item">
+                      <span> 链接: <a href="https://iwen-source.github.io/2026/12/13/2026-12-13-%E4%B8%89%E4%B8%AA%E6%A8%A1%E5%9E%8B%E7%94%BB%E9%B9%88%E9%B9%95%E9%AA%91%E8%BD%A6-SVG%E5%8A%A8%E7%94%BB%E6%A8%AA%E5%90%91%E5%AF%B9%E6%AF%94/">https://iwen-source.github.io/2026/12/13/2026-12-13-%E4%B8%89%E4%B8%AA%E6%A8%A1%E5%9E%8B%E7%94%BB%E9%B9%88%E9%B9%95%E9%AA%91%E8%BD%A6-SVG%E5%8A%A8%E7%94%BB%E6%A8%AA%E5%90%91%E5%AF%B9%E6%AF%94/</a></span>
+                  </div>
+                  <div class="copyright-item">
+                      <span> 声明: 本博客所有文章除特别声明外，均采用许可协议 <a target="_blank" rel="noopener" href="http://creativecommons.org/licenses/by-nc/4.0/">CC-BY-NC-4.0</a> 转载请注明出处！</span>
+                  </div>
+          </div>
+        
+  </div>
+
+    <div class="post_tags">
+      
+        <i class="fas fa-tag"></i> <a href="/tags/Codex/" class="tag">Codex</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/DeepSeek-Harness/" class="tag">DeepSeek Harness</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/AI-%E7%BC%96%E7%A8%8B/" class="tag">AI 编程</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/SVG/" class="tag">SVG</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/%E5%8A%A8%E7%94%BB/" class="tag">动画</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/%E6%A8%A1%E5%9E%8B%E5%AF%B9%E6%AF%94/" class="tag">模型对比</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/Gemini/" class="tag">Gemini</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/DeepSeek/" class="tag">DeepSeek</a>
+      
+    </div>
+    <div class="post-nav">
+      
+      
+        <div class="post-nav-next post-nav-item">
+            <a href="/2026/12/09/bluffhouse-devlog-unity-multiplayer-character-pipeline/" >BluffHouse 开发日志｜从 Unity 联机牌桌到 Steam 语音与 Blender 角色管线<i class="fa fa-chevron-right"></i></a>
+        </div>
+      
+    </div>
+      
+
+
+
+
+</article>
+
+
+    
+<a id="gotop" href="javascript:" title="返回顶部"><i class="fa fa-arrow-up"></i></a>
+    
+
+
+
+
+
+
+    
+<div id="bottom-outer">
+    <div id="bottom-inner">
+        © 2026 <i class="fa fa-heart" id="heart"></i> JeremyWard
+        <br>
+        Powered by 
+        <a target="_blank" rel="noopener" href="http://hexo.io">hexo</a> | Theme is <a target="_blank" rel="noopener" href="https://github.com/a2396837/hexo-theme-blank/">blank</a>
+        
+    </div>  
+  </div>
+  
+<script src="https://cdn.jsdelivr.net/npm/layui-src@2.5.5/dist/layui.min.js"></script>
+
+
+
+  
+    <script src="/js/script.js"></script>
+  
+    <script src="https://cdn.jsdelivr.net/npm/jquery@latest/dist/jquery.min.js"></script>
+  
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+  
+
+ 
+
+
+
+  <script>
+    window.lazyLoadOptions = {
+      elements_selector: 'img',
+      threshold: 0
+    }
+</script>
+<script src="https://cdn.jsdelivr.net/npm/vanilla-lazyload/dist/lazyload.iife.min.js"></script>   
+  
+
+
+  <script>
+    var images = $('img').not('.nav-logo img').not('.card img').not($('a>img')).not('.reward-content img')
+    images.each(function (i, o) {
+      var lazyloadSrc = $(o).attr('data-src') ? $(o).attr('data-src') : $(o).attr('src')
+      $(o).wrap(`<a href="${lazyloadSrc}" data-fancybox="group" data-caption="${$(o).attr('alt')}" class="fancybox"></a>`)
+    })
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.5.7/dist/jquery.fancybox.min.js"></script>
+  <script>
+        $().fancybox({
+      selector: '[data-fancybox]',
+      loop: true,
+      transitionEffect: 'slide',
+      protect: true,
+      buttons: ['slideShow', 'fullScreen', 'thumbs', 'close']
+    })
+  </script>   
+  
+
+
+
+
+
+
+
+
+
+
+  <script src="https://cdn.jsdelivr.net/npm/instant.page/instantpage.min.js" type="module" defer></script>
+  
+
+
+
+
+  
+<script src="https://cdn.jsdelivr.net/npm/clipboard@2.0.4/dist/clipboard.min.js"></script>
+<script>
+!function (e, t, a) {
+  var initCopyCode = function(){
+    var copyHtml = '';
+    copyHtml += '<button class="btn-copy" data-clipboard-snippet="">';
+    copyHtml += '  <i class="fa fa-clipboard"></i><span>复制</span>';
+    copyHtml += '</button>';
+    $(".highlight .code pre").before(copyHtml);
+    new ClipboardJS('.btn-copy', {
+      target: function(trigger) {
+        return trigger.nextElementSibling;
+      }
+    });
+  }
+  initCopyCode();
+}(window, document);
+</script>  
+  
+
+<script>
+  var btntop = $('#gotop');
+  btntop.on('click', function (e) {
+    e.preventDefault();
+    $('html, body').animate({ scrollTop: 0 }, '300');
+  });
+
+  var $table = $('.content table').not($('figure.highlight > table'))
+$table.each(function () {
+  $(this).wrap('<div class="table-wrap"></div>')
+})
+</script>
+
+
+
+  </body>
+</html>

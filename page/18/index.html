@@ -48,6 +48,8 @@
     
       <link rel="stylesheet" href="/css/about-projects.css">
     
+      <link rel="stylesheet" href="/css/post-demos.css">
+    
       <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free/css/all.min.css">
     
       <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@latest/dist/jquery.fancybox.min.css">
@@ -215,6 +217,60 @@
     
 
   <div id="recent-posts">
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
+            <a href="/2025/07/04/2025-07-04-%E6%95%B0%E6%8D%AE%E5%BA%93%E8%AE%BE%E8%AE%A1%EF%BD%9C20%E5%BC%A0%E8%A1%A8%E7%BB%93%E6%9E%84%E5%AE%9A%E7%A8%BF/">数据库设计｜20张表结构定稿</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2025.07.04"><i class="far fa-calendar-alt"></i> 2025.07.04</span>
+              </div>
+              <div class="post-meta-item updated">
+                <span title="更新于 2026.09.30"><i class="far fa-calendar-check"></i> 2026.09.30</span>
+              </div>
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E4%B8%87%E8%B1%A1%E6%99%BA%E6%9E%A2%E9%A1%B9%E7%9B%AE/">万象智枢项目</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">418 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+                  今天全天做数据库设计，共20张核心表：
+
+基础模块：User用户表、OperationLog操作日志表
+
+能源模块：EnergyDevice设备表、EnergyConsumptionRecord能耗记录表、DeviceMaintenanceRecord设备维护表
+
+环境模块：EnvironmentMonitorPoint监测点表、AirQualityRecord空气质量记录表
+
+金融模块：FinanceTransaction交易表、RiskAlertRule风控规则表
+
+医疗模块：Medi...
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2025/07/04/2025-07-04-%E6%95%B0%E6%8D%AE%E5%BA%93%E8%AE%BE%E8%AE%A1%EF%BD%9C20%E5%BC%A0%E8%A1%A8%E7%BB%93%E6%9E%84%E5%AE%9A%E7%A8%BF/">阅读全文 »</a></div>   
+        
+    </div>
     
       <div class="recent-post-item">
           <div class="post-title ">
@@ -693,59 +749,6 @@ OBS 录制 1080p60；游戏窗口 1280x720；
       <div class="post-footer">
         
         <div class="readmore"><a href="/2025/06/24/2025-06-24-%E7%A8%B3%E5%AE%9A%E6%80%A7%E6%B5%8B%E8%AF%95%EF%BD%9C24%E5%B0%8F%E6%97%B6%E9%95%BF%E8%B7%91/">阅读全文 »</a></div>   
-        
-    </div>
-    
-      <div class="recent-post-item">
-          <div class="post-title ">
-            <a href="/2025/06/23/2025-06-23-%E5%8E%8B%E5%8A%9B%E6%B5%8B%E8%AF%95%EF%BD%9C100%E8%BF%9E%E6%8E%A5%E4%B8%93%E9%A1%B9/">压力测试｜100连接专项</a>
-          </div>
-          <div class="post-meta">
-            
-            
-              <div class="post-meta-item date">
-                <span title="发表于 2025.06.23"><i class="far fa-calendar-alt"></i> 2025.06.23</span>
-              </div>
-              <div class="post-meta-item updated">
-                <span title="更新于 2026.09.22"><i class="far fa-calendar-check"></i> 2026.09.22</span>
-              </div>
-             
-            
-              <div class="post-meta-item categories">
-                
-                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E5%A4%9A%E4%BA%BA%E8%81%94%E6%9C%BA%E5%AF%B9%E6%88%98/">多人联机对战</a>
-                
-              </div>
-             
-            
-             <div class="post-meta-item wordcount">
-                
-                  <i class="fas fa-pencil-alt"></i> <span class="post-count">378 字</span>
-                   
-                
-                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
-                                       
-              </div>
-             
-        </div>
-          <div class="content">
-            
-                  今天做压力测试专项（NFR3：100 连接不崩），同时为竞赛演示的稳定性背书。
-测试方案：
-
-工具：tests/stress_client.c（并发连接 + 发送输入 + 接收状态）；
-场景1：100 连接同时建立；
-场景2：100 连接持续收发 10 分钟；
-场景3：100 连接模拟 4 个房间各 25 人对局（用假数据）。
-
-结果（服务器日志 + 监控）：
-123场景1: 100 连接建立成功, 耗时 0.8s, 无失败场景2: 10分钟 0 错误, 服务器 CPU 32%, 内存稳定...
-             
-          </div>
-        </div>
-      <div class="post-footer">
-        
-        <div class="readmore"><a href="/2025/06/23/2025-06-23-%E5%8E%8B%E5%8A%9B%E6%B5%8B%E8%AF%95%EF%BD%9C100%E8%BF%9E%E6%8E%A5%E4%B8%93%E9%A1%B9/">阅读全文 »</a></div>   
         
     </div>
     

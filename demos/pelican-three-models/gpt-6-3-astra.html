@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>鹈鹕的海滨骑行</title>
+<style>
+body{margin:0;background:#93deda;overflow:hidden}
+svg{display:block;width:100vw;height:100dvh;cursor:pointer;outline-offset:-5px}
+.ink{stroke:#19364a;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" tabindex="0" role="button" aria-label="鹈鹕在海边骑车，点击或按空格暂停或继续">
+<defs>
+  <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#77d5e1"/><stop offset="1" stop-color="#fff5ce"/></linearGradient>
+  <linearGradient id="sea" x2="0" y2="1"><stop stop-color="#35b8c4"/><stop offset="1" stop-color="#91e4ce"/></linearGradient>
+  <path id="cloud" fill="#fffdf0" d="M0 0q3-25 39-23c8-48 81-57 98-11q40-11 48 16q38-3 42 18Z"/>
+  <path id="gull" d="M0 0q18-6 29 9Q38-10 57-10" stroke="#42879a" stroke-width="4" stroke-linecap="round" fill="none"/>
+  <g id="air">
+    <use href="#cloud" transform="translate(45 295) scale(.9)"/>
+    <use href="#cloud" transform="translate(926 166) scale(1.1)"/>
+    <use href="#cloud" transform="translate(815 306) scale(.49)"/>
+    <use href="#gull" transform="translate(348 172) rotate(-8)"/>
+    <use href="#gull" transform="translate(299 211) scale(.59)"/>
+    <use href="#gull" transform="translate(1010 249) scale(.74)"/>
+  </g>
+  <g id="coast">
+    <path fill="#92c9c3" d="M0 350q89-85 179-26t186 20q93-44 189 13l113 32H0ZM826 389q131-27 209-77t165 38v39Z"/>
+    <path fill="#5baeb1" d="M0 362q93-52 181 6l119 21H0ZM947 389q99-55 149-37t104 10v27Z"/>
+    <g transform="translate(1074 351)">
+      <path fill="#fff6de" d="M-17 0l8-78H9L17 0Z"/><path fill="#f07554" d="M-14-25l2-20h24l2 20ZM-10-66l1-12H9l1 12Z"/>
+      <path fill="#36576b" d="M-15-77v-5h4v-19h22v19h4v5ZM-16-101l16-14 16 14Z"/><path fill="#ffdc74" d="M-6-96H6v13H-6Z"/>
+    </g>
+  </g>
+  <g id="boat">
+    <path fill="#fff9df" d="M-5-87L-46-9h41ZM2-74v65h33Z"/>
+    <path fill="#ee684c" d="M-5-89l-24 6 24 5ZM-51-3h95L30 10h-68Z"/>
+    <path stroke="#edfff2" stroke-width="4" d="M-47 12h109M-28 21H8"/>
+  </g>
+  <g id="water">
+    <use href="#boat" x="203" y="452"/><use href="#boat" transform="translate(971 417) scale(.52)"/>
+    <path stroke="#e0fff0" stroke-width="5" stroke-linecap="round" opacity=".8" d="M30 420h69m19 0h9M340 442h41m32-32h91m75 62h55m45-43h72m84 26h47m160 17h83m-121-56h45M88 504h93m45 26h78m501-24h102m65 24h42"/>
+  </g>
+  <g id="rail">
+    <path stroke="#508b93" stroke-width="11" d="M0 571H240M0 515H240"/>
+    <path stroke="#fff3ce" stroke-width="8" d="M0 567H240M0 511H240"/>
+    <rect x="31" y="490" width="23" height="139" rx="6" fill="#71999a"/>
+    <rect x="31" y="490" width="15" height="135" rx="5" fill="#ffefd0"/>
+    <path stroke="#448993" stroke-width="6" d="M31 534h23"/>
+    <path fill="#4cafa0" d="M0 626v-12l18 4-9-21q18 5 24 17l5-26 11 23 21-18-9 22 32-9-8 20Z"/>
+  </g>
+  <g id="road">
+    <path stroke="#fff1c5" stroke-width="12" d="M0 750h151"/>
+    <path stroke="#d79971" stroke-width="4" stroke-linecap="round" d="M32 660h33m11 0h5m76 51h44m-121 69h20"/>
+  </g>
+  <path id="spokes" stroke="#345467" stroke-width="3" d="M0-99V99M-99 0H99M-70-70L70 70M70-70L-70 70"/>
+  <g id="wheel">
+    <use href="#spokes"/><use href="#spokes" transform="rotate(22.5)"/>
+    <g fill="none"><circle r="104" stroke="#19364a" stroke-width="16"/><circle r="97" stroke="#fff1cf" stroke-width="6"/>
+      <path stroke="#618093" stroke-width="3" stroke-linecap="round" d="M-94-48A106 106 0 0 1-42-97M70 80A106 106 0 0 1 40 98"/></g>
+    <rect x="-5" y="-88" width="10" height="26" rx="5" fill="#ffb72f"/>
+  </g>
+  <g id="foot" class="ink">
+    <rect x="-29" y="-5" width="58" height="12" rx="5" fill="#517787"/>
+    <path d="M-19-26q-9 8-7 19h67q2-7-10-10l6-5q-7-6-23-3L-8-37Z" fill="#ffa934"/>
+  </g>
+  <path id="frame" d="M411 579L537 455 582 575 748 462 738 426 537 455M537 455L518 406M411 579L582 575M748 462L793 579"/>
+</defs>
+<rect width="1200" height="395" fill="url(#sky)"/>
+<circle cx="197" cy="165" r="98" fill="#fff6bd" opacity=".32"/><circle cx="197" cy="165" r="81" fill="#ffe58e"/>
+<g id="clouds" opacity=".85"></g><g id="hills"></g>
+<rect y="388" width="1200" height="250" fill="url(#sea)"/>
+<g id="boats"></g><g id="rails"></g>
+<path fill="#ffda9f" d="M0 622H1200V800H0Z"/>
+<path stroke="#fff4ce" stroke-width="14" d="M0 632H1200"/>
+<g id="marks"></g>
+<ellipse cx="602" cy="693" rx="330" ry="17" fill="#ad6348" opacity=".28"/>
+<g transform="translate(411 579)"><use id="rear" href="#wheel"/></g>
+<g transform="translate(793 579)"><use id="front" href="#wheel"/></g>
+<g class="ink" fill="none">
+  <g id="far"><path stroke-width="24"/><path stroke-width="13" stroke="#e98927"/><use href="#foot"/></g>
+  <path d="M411 566L582 547a28 28 0 1 1 0 56L411 592a13 13 0 0 1 0-26Z" stroke-width="4"/>
+  <use href="#frame" stroke-width="19"/><use href="#frame" stroke="#f34f3c" stroke-width="10"/>
+  <path stroke-width="15" d="M738 426l-15-46 33-6"/>
+  <path stroke="#acc9c9" d="M738 426l-15-46 33-6"/>
+  <path stroke-width="19" d="M736 377l26-4"/>
+  <path fill="#334f61" d="M468 402q-4-14 28-11l74 7q18 7 0 15l-71 6q-26 0-31-17Z"/>
+  <circle cx="411" cy="579" r="9" fill="white"/><circle cx="793" cy="579" r="9" fill="white"/>
+  <circle cx="582" cy="575" r="27" fill="#fffbdf"/><circle cx="582" cy="575" r="15" fill="#517787"/>
+  <path id="crank" stroke-width="12"/>
+  <g id="near"><path stroke-width="25"/><path stroke-width="14" stroke="#ffad31"/><use href="#foot"/></g>
+  <g id="rider">
+    <path fill="#28495b" d="M451 327l-95-28q-10 14 25 34-24 0-22 8 13 19 80 25Z"/>
+    <path fill="#fffdf0" d="M604 212C596 290 514 260 436 307L376 292Q376 317 410 336C426 405 554 425 613 382Q658 344 664 228Z"/>
+    <path fill="#d0e5e6" stroke="none" d="M414 335q71 62 165 22l32 23q-55 40-144 9-43-16-53-54Z"/>
+    <g id="head">
+      <path fill="#fffdf0" d="M593 246Q573 229 571 208L549 221Q543 199 566 180L543 184Q557 155 591 147C619 97 709 119 712 195L696 244Q667 275 644 276"/>
+      <path fill="#ff9f32" d="M675 209Q681 331 791 303Q849 289 910 230Z"/>
+      <path fill="#f47a29" stroke="none" d="M690 251Q745 328 868 261Q736 350 690 251Z"/>
+      <path fill="#ffda50" d="M680 219Q687 184 709 183L889 205Q932 210 917 242L902 230Q768 240 680 219Z"/>
+      <path stroke="#fff2a1" stroke-width="7" d="M716 198l114 12"/>
+      <circle cx="622" cy="222" r="13" fill="#ffc2a0" stroke="none"/>
+      <g transform="translate(657 184)"><g id="eye"><circle r="23" fill="white"/><ellipse cx="7" rx="10" ry="15" fill="#19364a" stroke="none"/><circle cx="10" cy="-6" r="4" fill="white" stroke="none"/></g></g>
+      <g transform="translate(621 129) rotate(-14)">
+        <path fill="#24495e" d="M-56 3Q-56-52-7-51Q34-51 43-6L80 1Q78 13 36 12Z"/>
+        <path fill="#ed5643" d="M-55-14H41L45 4H-56Z"/>
+        <circle cy="-52" r="7" fill="#ffba3f"/>
+      </g>
+    </g>
+    <g id="scarf">
+      <path fill="#d73737" d="M576 261Q503 303 439 251L397 256Q455 308 560 288Z"/>
+      <path fill="#f55142" d="M581 266C517 201 449 269 355 217L370 244 342 257C434 295 496 232 571 285Z"/>
+      <path stroke="#fff1ce" stroke-width="9" d="M403 240l-8 25m28-23-7 22"/>
+    </g>
+    <path fill="#f55142" d="M580 234Q614 260 661 257L656 289Q600 292 559 263Z"/>
+    <path fill="#fffdf0" d="M510 298C557 265 611 301 663 330L746 359Q772 375 744 387L609 376Q540 374 514 344"/>
+    <path fill="#cde3e6" stroke="none" d="M526 351q77 15 146 3l64 29-130-10q-56-3-80-22Z"/>
+    <path fill="#28495b" d="M671 334l75 25q26 16-2 28l-73-6q-16-9 10-14-26-14 4-15Z"/>
+    <path stroke="#9abdc8" stroke-width="4" d="M558 321q8 11 20 5m7 10q8 11 20 5"/>
+  </g>
+</g>
+</svg>
+<script>
+const byId = name => document.getElementById(name);
+const scene = document.querySelector('svg');
+const layers = [ ['clouds','air',.025,1200], ['hills','coast',.07,1200],
+  ['boats','water',.17,1200], ['rails','rail',1,240], ['marks','road',1,240] ];
+for (const [layer, shape, speed, period] of layers) {
+  for (let offset = 0; offset <= 1200; offset += period) {
+    const copy = document.createElementNS(scene.namespaceURI, 'use');
+    copy.setAttribute('href', '#' + shape);
+    copy.setAttribute('x', offset);
+    byId(layer).append(copy);
+  }
+}
+function resize() {
+  const width = Math.max(720, Math.min(1200, 800 * innerWidth / innerHeight));
+  scene.setAttribute('viewBox', `${600-width/2} 0 ${width} 800`);
+}
+resize();
+addEventListener('resize', resize);
+function pose(name, transform) {
+  byId(name).setAttribute('transform', transform);
+}
+function pedal(name, angle) {
+  const left = 582 + 43 * Math.cos(angle);
+  const top = 575 + 43 * Math.sin(angle);
+  const leg = byId(name);
+  const knee = 619 + 18 * Math.cos(angle) - 21 * Math.sin(angle);
+  const line = `M546 379L${knee} ${457 + 26 * Math.sin(angle)}L${left-12} ${top-24}`;
+  leg.children[0].setAttribute('d', line);
+  leg.children[1].setAttribute('d', line);
+  leg.children[2].setAttribute('transform', `translate(${left} ${top})`);
+  return `${left} ${top}`;
+}
+function draw(time) {
+  const angle = time * 4.6;
+  for (const [layer, shape, speed, period] of layers) {
+    pose(layer, `translate(${-angle * 112 * speed % period} 0)`);
+  }
+  for (const wheel of ['front','rear']) pose(wheel, `rotate(${angle * 180 / Math.PI})`);
+  byId('crank').setAttribute('d', `M${pedal('near',angle)}L${pedal('far',angle+Math.PI)}`);
+  pose('rider', `rotate(${.65*Math.sin(2*angle)} 740 375)`);
+  pose('head', `rotate(${1.6*Math.sin(angle)} 625 247)`);
+  pose('scarf', `rotate(${3*Math.sin(2*angle)} 571 263)`);
+  pose('eye', `scale(1 ${Math.min(1,.08+Math.abs(time%4-3)*12)})`);
+}
+let elapsed = 0;
+let previous = 0;
+let paused = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let animation;
+function animate(now) {
+  if (previous) elapsed += Math.min(50, now-previous)/1000;
+  previous = now;
+  draw(elapsed);
+  animation = requestAnimationFrame(animate);
+}
+function toggle() {
+  paused = !paused;
+  previous = 0;
+  if (paused) cancelAnimationFrame(animation);
+  else animation = requestAnimationFrame(animate);
+}
+scene.onclick = toggle;
+addEventListener('keydown', event => {
+  if (!event.repeat && ['Space','Enter'].includes(event.code)) {
+    event.preventDefault();
+    toggle();
+  }
+});
+draw(0);
+if (!paused) animation = requestAnimationFrame(animate);
+</script>
+</html>

@@ -1,0 +1,29 @@
+/* 文章内嵌演示（鹈鹕三模型对比） */
+.demo-embed {
+  margin: 18px 0 8px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(148, 163, 184, 0.32);
+  background: #0b1120;
+  box-shadow: 0 14px 30px rgba(15, 23, 42, 0.14);
+}
+.demo-embed iframe {
+  display: block;
+  width: 100%;
+  border: 0;
+  background: #0b1120;
+}
+.demo-open {
+  display: inline-block;
+  margin: 2px 0 30px;
+  font-size: 0.9em;
+  color: #475569;
+  text-decoration: none;
+  border-bottom: 1px dashed currentColor;
+}
+.demo-open:hover { color: #0f172a; }
+@media (max-width: 760px) {
+  .demo-embed iframe { height: 360px !important; }
+}
+[data-user-color-scheme="dark"] .demo-open { color: #94a3b8; }
+[data-user-color-scheme="dark"] .demo-open:hover { color: #e2e8f0; }

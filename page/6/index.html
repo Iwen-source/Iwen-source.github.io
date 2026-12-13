@@ -48,6 +48,8 @@
     
       <link rel="stylesheet" href="/css/about-projects.css">
     
+      <link rel="stylesheet" href="/css/post-demos.css">
+    
       <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free/css/all.min.css">
     
       <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@latest/dist/jquery.fancybox.min.css">
@@ -215,6 +217,56 @@
     
 
   <div id="recent-posts">
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
+            <a href="/2026/06/03/2026-06-03-%E9%A2%84%E7%BA%A6%E6%9C%8D%E5%8A%A1%EF%BD%9C%E6%8C%82%E5%8F%B7%E6%8E%A5%E5%8F%A3/">预约服务｜挂号接口实现</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2026.06.03"><i class="far fa-calendar-alt"></i> 2026.06.03</span>
+              </div>
+              <div class="post-meta-item updated">
+                <span title="更新于 2026.12.13"><i class="far fa-calendar-check"></i> 2026.12.13</span>
+              </div>
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E4%B8%9C%E8%BD%AF%E5%AE%9E%E4%B9%A0/">东软实习</a>
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E4%B8%9C%E8%BD%AF%E5%AE%9E%E4%B9%A0/Spring-Boot/">Spring Boot</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">609 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">3 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+                  挂号接口 POST /api/appointments 是整个预约服务最重的方法，负责：校验排班与余量 → 扣号源 → 插入 appointment → 写队列 → 返回挂号单号。
+
+源码：hospital-platform/backend/appointment-service/src/main/java/com/neusoft/service/AppointmentService.java（AppointmentService.java#L71-L160）
+
+1234567891011...
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2026/06/03/2026-06-03-%E9%A2%84%E7%BA%A6%E6%9C%8D%E5%8A%A1%EF%BD%9C%E6%8C%82%E5%8F%B7%E6%8E%A5%E5%8F%A3/">阅读全文 »</a></div>   
+        
+    </div>
     
       <div class="recent-post-item">
           <div class="post-title ">
@@ -646,53 +698,6 @@ users 的主键是雪花 ID，实体上标 @TableId(type = IdType.ASSIGN_ID)；s
       <div class="post-footer">
         
         <div class="readmore"><a href="/2026/05/25/2026-05-25-%E8%AE%A4%E8%AF%81%E6%9C%8D%E5%8A%A1%EF%BD%9C%E6%95%B0%E6%8D%AE%E5%BA%93%E8%AE%BE%E8%AE%A1/">阅读全文 »</a></div>   
-        
-    </div>
-    
-      <div class="recent-post-item">
-          <div class="post-title ">
-            <a href="/2026/05/24/2026-05-24-%E7%BD%91%E5%85%B3JWT%E5%85%A8%E5%B1%80%E9%89%B4%E6%9D%83/">网关 JWT 全局鉴权</a>
-          </div>
-          <div class="post-meta">
-            
-            
-              <div class="post-meta-item date">
-                <span title="发表于 2026.05.24"><i class="far fa-calendar-alt"></i> 2026.05.24</span>
-              </div>
-              <div class="post-meta-item updated">
-                <span title="更新于 2026.12.13"><i class="far fa-calendar-check"></i> 2026.12.13</span>
-              </div>
-             
-            
-              <div class="post-meta-item categories">
-                
-                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E4%B8%9C%E8%BD%AF%E5%AE%9E%E4%B9%A0/">东软实习</a>
-                
-              </div>
-             
-            
-             <div class="post-meta-item wordcount">
-                
-                  <i class="fas fa-pencil-alt"></i> <span class="post-count">515 字</span>
-                   
-                
-                  <i class="far fa-clock"></i> <span class="post-count">2 分钟</span>
-                                       
-              </div>
-             
-        </div>
-          <div class="content">
-            
-                  鉴权放在网关，下游服务只信任请求头，不再各自验签。
-过滤器逻辑：白名单放行 → 取 Authorization → 查 Redis 黑名单（登出后的 Token）→ 验签 → 把 userId / userType / realName 写进请求头传给下游。
-
-源码：hospital-platform/backend/gateway-service/src/main/java/com/neusoft/filter/AuthGlobalFilter.java（AuthGlobalFilter...
-             
-          </div>
-        </div>
-      <div class="post-footer">
-        
-        <div class="readmore"><a href="/2026/05/24/2026-05-24-%E7%BD%91%E5%85%B3JWT%E5%85%A8%E5%B1%80%E9%89%B4%E6%9D%83/">阅读全文 »</a></div>   
         
     </div>
     
