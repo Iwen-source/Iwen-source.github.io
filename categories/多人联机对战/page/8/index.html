@@ -296,38 +296,6 @@
 
 
 
-  <script>
-    window.lazyLoadOptions = {
-      elements_selector: 'img',
-      threshold: 0
-    }
-</script>
-<script src="https://cdn.jsdelivr.net/npm/vanilla-lazyload/dist/lazyload.iife.min.js"></script>   
-  <script>
-  // 兜底：lazyload 库（CDN）一旦没就绪，data-src 图片会一直停在占位图，这里在视口附近直接补上
-  (function () {
-    function near(el) {
-      var r = el.getBoundingClientRect()
-      var vh = window.innerHeight || 800
-      return r.top < vh * 2 && r.bottom > -vh
-    }
-    function fix() {
-      var list = document.querySelectorAll('img[data-src]')
-      for (var i = 0; i < list.length; i++) {
-        var el = list[i]
-        if (near(el)) { el.src = el.getAttribute('data-src'); el.removeAttribute('data-src') }
-      }
-    }
-    var timer = setInterval(function () {
-      fix()
-      if (!document.querySelector('img[data-src]')) clearInterval(timer)
-    }, 500)
-    window.addEventListener('load', fix)
-    window.addEventListener('scroll', fix, { passive: true })
-    fix()
-  })()
-  </script>
-  
 
 
   <script>

@@ -270,7 +270,7 @@
 
 <p>两条任务都在 Codex Desktop 里跑，模型 <code>gpt-6.3-astra</code>，推理档 xhigh，全局 AGENTS.md 生效。差别在第一条允许找素材，第二条明确禁止参考任何本地文件。</p>
 <h2 id="二、Lyra：潮汐观星师"><a href="#二、Lyra：潮汐观星师" class="headerlink" title="二、Lyra：潮汐观星师"></a>二、Lyra：潮汐观星师</h2><p>产物是一个带星图底座的二次元女性角色，白蓝渐变长发、星轨胸衣、孔雀蓝缎带拖尾、右手托着一架悬浮浑天仪。场景里的自定义属性写着她的设定：<code>绫星 / Lyra · 潮汐观星师</code>。</p>
-<p><img src= "/img/loading.gif" data-src="/demos/lyra/Lyra_Full.webp" alt="Lyra 全身渲染"></p>
+<p><img loading="lazy" decoding="async" src="/demos/lyra/Lyra_Full.webp" alt="Lyra 全身渲染"></p>
 <p><em><code>Lyra_Full.png</code>，1800×2400 渲染的原尺寸裁切，这里压成 1200 px 宽的 WebP。</em></p>
 <h3 id="场景里的实测数据"><a href="#场景里的实测数据" class="headerlink" title="场景里的实测数据"></a>场景里的实测数据</h3><table>
 <thead>
@@ -391,7 +391,7 @@
 <td align="right">53,960</td>
 </tr>
 </tbody></table>
-<p><img src= "/img/loading.gif" data-src="/demos/lyra/Lyra_Portrait.webp" alt="Lyra 半身"></p>
+<p><img loading="lazy" decoding="async" src="/demos/lyra/Lyra_Portrait.webp" alt="Lyra 半身"></p>
 <p><em>半身构图，能看清束带、金丝嵌边、腰链和衬裙的层次。</em></p>
 <h3 id="怎么搭出来的"><a href="#怎么搭出来的" class="headerlink" title="怎么搭出来的"></a>怎么搭出来的</h3><p>整段 1370 行的 Python 在一份空场景里现场生成：没有导入任何外部模型或贴图，几何体只有网格、曲线和球。曲线承担了发丝、缎带和星轨，球体做珍珠与星点。脸是一叠横截面放样出来的，鼻子由三个高斯函数叠加后再并进脸部曲面，所以侧脸有起伏，正面又不会顶出一个几何尖角。</p>
 <p>脚本里的函数名直接对应身体部位：<code>face</code>、<code>eye</code>、<code>hairstyle</code>、<code>headwear</code>、<code>dress</code>、<code>sleeve</code>、<code>ribbon</code>、<code>skirt</code>、<code>legs</code>、<code>celestial</code>、<code>stand</code>、<code>turntable</code>。配色从 <code>rgb()</code> 里查十六进制色值，再线性化到渲染空间；材质是程序化节点，所以 .blend 里没有一张图片贴图。</p>
@@ -561,38 +561,6 @@
 
 
 
-  <script>
-    window.lazyLoadOptions = {
-      elements_selector: 'img',
-      threshold: 0
-    }
-</script>
-<script src="https://cdn.jsdelivr.net/npm/vanilla-lazyload/dist/lazyload.iife.min.js"></script>   
-  <script>
-  // 兜底：lazyload 库（CDN）一旦没就绪，data-src 图片会一直停在占位图，这里在视口附近直接补上
-  (function () {
-    function near(el) {
-      var r = el.getBoundingClientRect()
-      var vh = window.innerHeight || 800
-      return r.top < vh * 2 && r.bottom > -vh
-    }
-    function fix() {
-      var list = document.querySelectorAll('img[data-src]')
-      for (var i = 0; i < list.length; i++) {
-        var el = list[i]
-        if (near(el)) { el.src = el.getAttribute('data-src'); el.removeAttribute('data-src') }
-      }
-    }
-    var timer = setInterval(function () {
-      fix()
-      if (!document.querySelector('img[data-src]')) clearInterval(timer)
-    }, 500)
-    window.addEventListener('load', fix)
-    window.addEventListener('scroll', fix, { passive: true })
-    fix()
-  })()
-  </script>
-  
 
 
   <script>
