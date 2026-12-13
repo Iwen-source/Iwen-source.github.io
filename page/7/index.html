@@ -819,7 +819,8 @@ ct-workbench：可以单独部署的影像工作站，Spring Boot + Vue 3 + Fast
   (function () {
     function near(el) {
       var r = el.getBoundingClientRect()
-      return r.top < (window.innerHeight || 800) * 1.5 && r.bottom > -200
+      var vh = window.innerHeight || 800
+      return r.top < vh * 2 && r.bottom > -vh
     }
     function fix() {
       var list = document.querySelectorAll('img[data-src]')

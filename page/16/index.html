@@ -808,7 +808,8 @@ DeviceMaintenanceRecord：设备ID、维护日期、类型、描述
   (function () {
     function near(el) {
       var r = el.getBoundingClientRect()
-      return r.top < (window.innerHeight || 800) * 1.5 && r.bottom > -200
+      var vh = window.innerHeight || 800
+      return r.top < vh * 2 && r.bottom > -vh
     }
     function fix() {
       var list = document.querySelectorAll('img[data-src]')
