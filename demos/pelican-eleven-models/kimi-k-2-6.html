@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>鹈鹕骑自行车</title>
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(to bottom, #87CEEB 0%, #E0F7FA 60%, #90EE90 60%, #228B22 100%);
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  svg {
+    width: 90vw;
+    height: 90vh;
+    max-width: 1000px;
+    max-height: 800px;
+  }
+</style>
+</head>
+<body>
+<svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- 轮子渐变 -->
+    <radialGradient id="wheelGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#333"/>
+      <stop offset="70%" stop-color="#111"/>
+      <stop offset="100%" stop-color="#555"/>
+    </radialGradient>
+    <!-- 鹈鹕身体渐变 -->
+    <linearGradient id="bodyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#E0E0E0"/>
+    </linearGradient>
+    <!-- 嘴渐变 -->
+    <linearGradient id="beakGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFD700"/>
+      <stop offset="100%" stop-color="#FFA500"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 地面线条 -->
+  <line x1="0" y1="480" x2="800" y2="480" stroke="#228B22" stroke-width="4"/>
+  <line x1="0" y1="484" x2="800" y2="484" stroke="#1E6F1E" stroke-width="2"/>
+
+  <!-- 阴影 -->
+  <ellipse cx="400" cy="495" rx="160" ry="12" fill="rgba(0,0,0,0.2)">
+    <animate attributeName="rx" values="160;162;158;160" dur="2s" repeatCount="indefinite"/>
+  </ellipse>
+
+  <!-- 自行车和鹈鹕整体组 -->
+  <g transform="translate(0, 10)">
+    <!-- 后轮 -->
+    <g transform="translate(280, 420)">
+      <circle r="50" fill="none" stroke="#333" stroke-width="6"/>
+      <circle r="45" fill="none" stroke="#DDD" stroke-width="2"/>
+      <g>
+        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="1s" repeatCount="indefinite"/>
+        <!-- 辐条 -->
+        <line x1="0" y1="-45" x2="0" y2="45" stroke="#888" stroke-width="2"/>
+        <line x1="-45" y1="0" x2="45" y2="0" stroke="#888" stroke-width="2"/>
+        <line x1="-32" y1="-32" x2="32" y2="32" stroke="#888" stroke-width="2"/>
+        <line x1="32" y1="-32" x2="-32" y2="32" stroke="#888" stroke-width="2"/>
+      </g>
+      <circle r="8" fill="#666"/>
+    </g>
+
+    <!-- 前轮 -->
+    <g transform="translate(520, 420)">
+      <circle r="50" fill="none" stroke="#333" stroke-width="6"/>
+      <circle r="45" fill="none" stroke="#DDD" stroke-width="2"/>
+      <g>
+        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="1s" repeatCount="indefinite"/>
+        <line x1="0" y1="-45" x2="0" y2="45" stroke="#888" stroke-width="2"/>
+        <line x1="-45" y1="0" x2="45" y2="0" stroke="#888" stroke-width="2"/>
+        <line x1="-32" y1="-32" x2="32" y2="32" stroke="#888" stroke-width="2"/>
+        <line x1="32" y1="-32" x2="-32" y2="32" stroke="#888" stroke-width="2"/>
+      </g>
+      <circle r="8" fill="#666"/>
+    </g>
+
+    <!-- 自行车车架 -->
+    <g stroke="#C0C0C0" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <!-- 主车架三角形 -->
+      <polyline points="280,420 380,350 520,420"/>
+      <line x1="380" y1="350" x2="420" y2="300"/>
+      <line x1="420" y1="300" x2="520" y2="420"/>
+      <!-- 前叉 -->
+      <line x1="520" y1="420" x2="420" y2="300" stroke="#A0A0A0" stroke-width="5"/>
+      <!-- 车座杆 -->
+      <line x1="380" y1="350" x2="360" y2="290" stroke="#A0A0A0" stroke-width="4"/>
+      <!-- 车把立 -->
+      <line x1="420" y1="300" x2="410" y2="260" stroke="#A0A0A0" stroke-width="4"/>
+      <!-- 车把横 -->
+      <line x1="390" y1="260" x2="430" y2="260" stroke="#A0A0A0" stroke-width="4"/>
+      <!-- 车座 -->
+      <path d="M 340,285 Q 350,275 370,290" stroke="#8B4513" stroke-width="8" fill="none"/>
+    </g>
+
+    <!-- 脚踏板 -->
+    <g transform="translate(380, 420)">
+      <g>
+        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="1s" repeatCount="indefinite"/>
+        <!-- 曲柄 -->
+        <line x1="0" y1="0" x2="0" y2="-20" stroke="#666" stroke-width="4"/>
+        <line x1="0" y1="0" x2="0" y2="20" stroke="#666" stroke-width="4"/>
+        <!-- 踏板 -->
+        <rect x="-10" y="-25" width="20" height="6" fill="#444" stroke="none"/>
+        <rect x="-10" y="19" width="20" height="6" fill="#444" stroke="none"/>
+      </g>
+    </g>
+
+    <!-- 链条 -->
+    <line x1="280" y1="420" x2="380" y2="420" stroke="#888" stroke-width="2" stroke-dasharray="4,2"/>
+
+    <!-- 鹈鹕 -->
+    <g>
+      <!-- 身体上下浮动动画 -->
+      <animateTransform attributeName="transform" type="translate" values="0,0; 0,-3; 0,0" dur="0.6s" repeatCount="indefinite"/>
+
+      <!-- 尾巴 -->
+      <path d="M 330,300 L 310,310 L 330,315 Z" fill="#FFFFFF" stroke="#CCC" stroke-width="1"/>
+
+      <!-- 腿和脚 (蹬踏动画) -->
+      <g>
+        <animateTransform attributeName="transform" type="rotate" values="0 350 330; -10 350 330; 0 350 330" dur="0.6s" repeatCount="indefinite"/>
+        <!-- 左腿 -->
+        <line x1="350" y1="330" x2="345" y2="370" stroke="#FF8C00" stroke-width="5" stroke-linecap="round"/>
+        <!-- 左脚 -->
+        <path d="M 345,370 L 335,380 L 355,380 Z" fill="#FF8C00"/>
+        <!-- 右腿 -->
+        <line x1="360" y1="330" x2="355" y2="370" stroke="#FF8C00" stroke-width="5" stroke-linecap="round"/>
+        <!-- 右脚 -->
+        <path d="M 355,370 L 345,380 L 365,380 Z" fill="#FF8C00"/>
+      </g>
+
+      <!-- 身体 -->
+      <ellipse cx="370" cy="300" rx="50" ry="35" fill="url(#bodyGrad)" stroke="#CCC" stroke-width="1"/>
+      
+      <!-- 脖子 -->
+      <path d="M 400,295 Q 430,250 450,220" fill="none" stroke="#FFFFFF" stroke-width="18" stroke-linecap="round"/>
+      <path d="M 400,295 Q 430,250 450,220" fill="none" stroke="#CCC" stroke-width="1" stroke-linecap="round"/>
+
+      <!-- 头部 -->
+      <circle cx="450" cy="220" r="18" fill="#FFFFFF" stroke="#CCC" stroke-width="1"/>
+
+      <!-- 眼睛 -->
+      <circle cx="456" cy="215" r="3" fill="#000"/>
+      <circle cx="457" cy="214" r="1" fill="#FFF"/>
+
+      <!-- 嘴 (长喙) -->
+      <path d="M 462,222 Q 510,230 530,235 L 520,242 Q 480,238 462,226 Z" fill="url(#beakGrad)" stroke="#CC9900" stroke-width="1"/>
+      <!-- 嘴下袋 -->
+      <path d="M 465,228 Q 490,235 515,240 Q 490,248 465,238 Z" fill="#FFE4B5" stroke="#CC9900" stroke-width="1"/>
+
+      <!-- 翅膀 -->
+      <path d="M 360,290 Q 340,270 320,300 Q 350,310 380,305 Z" fill="#F5F5F5" stroke="#CCC" stroke-width="1"/>
+
+      <!-- 鹈鹕爪子/手扶车把 -->
+      <line x1="410" y1="260" x2="430" y2="265" stroke="#FF8C00" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="410" cy="260" r="5" fill="#FF8C00"/>
+    </g>
+
+    <!-- 风线条 (表示速度感) -->
+    <g stroke="#FFF" stroke-width="2" opacity="0.6">
+      <line x1="200" y1="350" x2="260" y2="350" stroke-dasharray="20,10">
+        <animate attributeName="x1" from="200" to="600" dur="1.5s" repeatCount="indefinite"/>
+        <animate attributeName="x2" from="260" to="660" dur="1.5s" repeatCount="indefinite"/>
+      </line>
+      <line x1="150" y1="380" x2="210" y2="380" stroke-dasharray="15,8">
+        <animate attributeName="x1" from="150" to="550" dur="1.2s" repeatCount="indefinite"/>
+        <animate attributeName="x2" from="210" to="610" dur="1.2s" repeatCount="indefinite"/>
+      </line>
+      <line x1="250" y1="330" x2="300" y2="330" stroke-dasharray="25,12">
+        <animate attributeName="x1" from="250" to="650" dur="1.8s" repeatCount="indefinite"/>
+        <animate attributeName="x2" from="300" to="700" dur="1.8s" repeatCount="indefinite"/>
+      </line>
+    </g>
+  </g>
+
+  <!-- 云朵装饰 -->
+  <g fill="#FFF" opacity="0.9">
+    <g>
+      <animateTransform attributeName="transform" type="translate" from="-100,0" to="900,0" dur="20s" repeatCount="indefinite"/>
+      <ellipse cx="100" cy="80" rx="40" ry="25"/>
+      <ellipse cx="130" cy="70" rx="35" ry="30"/>
+      <ellipse cx="70" cy="85" rx="30" ry="20"/>
+    </g>
+    <g>
+      <animateTransform attributeName="transform" type="translate" from="-100,0" to="900,0" dur="25s" repeatCount="indefinite"/>
+      <ellipse cx="600" cy="120" rx="50" ry="30"/>
+      <ellipse cx="640" cy="105" rx="45" ry="35"/>
+      <ellipse cx="560" cy="130" rx="35" ry="25"/>
+    </g>
+  </g>
+</svg>
+</body>
+</html>

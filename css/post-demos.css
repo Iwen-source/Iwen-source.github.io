@@ -1,4 +1,4 @@
-/* 文章内嵌演示（鹈鹕三模型对比） */
+/* 文章内嵌演示 */
 .demo-embed {
   margin: 18px 0 8px;
   border-radius: 14px;
@@ -10,6 +10,8 @@
 .demo-embed iframe {
   display: block;
   width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
   border: 0;
   background: #0b1120;
 }
@@ -22,9 +24,6 @@
   border-bottom: 1px dashed currentColor;
 }
 .demo-open:hover { color: #0f172a; }
-@media (max-width: 760px) {
-  .demo-embed iframe { height: 360px !important; }
-}
 [data-user-color-scheme="dark"] .demo-open { color: #94a3b8; }
 [data-user-color-scheme="dark"] .demo-open:hover { color: #e2e8f0; }
 
@@ -97,3 +96,21 @@
   .demo-lazy-btn { height: 300px; }
 }
 [data-user-color-scheme="dark"] .demo-pair figcaption { color: #94a3b8; }
+
+/* 文章内表格：窄屏下压缩字号，六列评分表改为容器内横向滚动 */
+@media (max-width: 760px) {
+  .content .table-wrap { overflow-x: auto; }
+  .content .table-wrap table { font-size: 13px; }
+  .content .table-wrap th,
+  .content .table-wrap td { padding: 5px 6px; }
+  .content .table-wrap table:has(thead th:nth-child(6)) { white-space: nowrap; }
+}
+/* 窄屏目录：长标题换行，不再被裁掉 */
+@media (max-width: 760px) {
+  .toc .toc-link,
+  .toc .toc-text { white-space: normal; }
+}
+/* 窄屏长标题：行尾的链接图标会被挤到下一行，收起来 */
+@media (max-width: 760px) {
+  .content h3::after { display: none; }
+}

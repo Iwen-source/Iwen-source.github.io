@@ -24,7 +24,7 @@
 
   
 
-  <title>同一句提示词，三个模型画鹈鹕骑车：从 10 KB 到 52 KB 的 SVG 动画对比 | JeremyWard✨ | 个人博客</title>
+  <title>同一句提示词，11 个模型画鹈鹕骑车：从 8 KB 到 61 KB 的 SVG 动画横评 | JeremyWard✨ | 个人博客</title>
 
   
 
@@ -216,7 +216,7 @@
 
     
 <article id="post">
-  <div class="post-title">同一句提示词，三个模型画鹈鹕骑车：从 10 KB 到 52 KB 的 SVG 动画对比</div>
+  <div class="post-title">同一句提示词，11 个模型画鹈鹕骑车：从 8 KB 到 61 KB 的 SVG 动画横评</div>
   
 <div class="post-meta">
     
@@ -236,10 +236,10 @@
     
      <div class="post-meta-item wordcount">
         
-          <i class="fas fa-pencil-alt"></i> <span class="post-count">2k 字</span>
+          <i class="fas fa-pencil-alt"></i> <span class="post-count">4.6k 字</span>
            
         
-          <i class="far fa-clock"></i> <span class="post-count">7 分钟</span>
+          <i class="far fa-clock"></i> <span class="post-count">18 分钟</span>
                                
       </div>
      
@@ -250,204 +250,522 @@
   
     <div id="toc" class="toc">
           <h1>目录</h1>
-          <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E3%80%81%E6%B5%8B%E8%AF%95%E6%80%8E%E4%B9%88%E5%81%9A%E7%9A%84"><span class="toc-number">1.</span> <span class="toc-text">一、测试怎么做的</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C%E3%80%81%E4%B8%89%E4%BB%BD%E4%BD%9C%E5%93%81%EF%BC%8C%E7%9B%B4%E6%8E%A5%E7%9C%8B"><span class="toc-number">2.</span> <span class="toc-text">二、三份作品，直接看</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#GPT-6-3-Astra%EF%BC%9A10-KB-%E7%94%BB%E5%87%BA%E4%BA%86%E6%9C%80%E5%A5%BD%E7%9A%84%E8%A7%92%E8%89%B2"><span class="toc-number">2.1.</span> <span class="toc-text">GPT-6.3-Astra：10 KB 画出了最好的角色</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Gemini-4-Neon%EF%BC%9A%E5%94%AF%E4%B8%80%E5%81%9A%E4%BA%86%E5%AE%8C%E6%95%B4%E4%BA%A4%E4%BA%92%E9%9D%A2%E6%9D%BF%E7%9A%84%E4%B8%80%E4%BB%BD"><span class="toc-number">2.2.</span> <span class="toc-text">Gemini 4 Neon：唯一做了完整交互面板的一份</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#DeepSeek-V4-1-Flash%EF%BC%9A%E5%A3%B0%E6%98%8E%E5%BC%8F%E5%8A%A8%E7%94%BB%EF%BC%8C%E8%A7%82%E6%84%9F%E6%9C%80%E5%B9%B3"><span class="toc-number">2.3.</span> <span class="toc-text">DeepSeek V4.1 Flash：声明式动画，观感最平</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89%E3%80%81%E9%80%90%E9%A1%B9%E5%AF%B9%E6%AF%94"><span class="toc-number">3.</span> <span class="toc-text">三、逐项对比</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B%E3%80%81%E5%B7%AE%E5%88%AB%E5%87%BA%E5%9C%A8%E5%93%AA"><span class="toc-number">4.</span> <span class="toc-text">四、差别出在哪</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%94%E3%80%81%E8%AF%84%E5%88%86%E6%98%8E%E7%BB%86"><span class="toc-number">5.</span> <span class="toc-text">五、评分明细</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AD%E3%80%81%E8%87%AA%E5%B7%B1%E5%A4%8D%E7%8E%B0"><span class="toc-number">6.</span> <span class="toc-text">六、自己复现</span></a></li></ol>
+          <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E3%80%81%E6%B5%8B%E8%AF%95%E6%80%8E%E4%B9%88%E5%81%9A%E7%9A%84"><span class="toc-number">1.</span> <span class="toc-text">一、测试怎么做的</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C%E3%80%81%E4%B8%80%E7%9C%BC%E7%9C%8B%E5%85%A8"><span class="toc-number">2.</span> <span class="toc-text">二、一眼看全</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89%E3%80%81%E7%AC%AC%E4%B8%80%E6%A2%AF%E9%98%9F%EF%BC%9A0-86-%E4%BB%A5%E4%B8%8A"><span class="toc-number">3.</span> <span class="toc-text">三、第一梯队：0.86 以上</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#GPT-6-1-Sol%EF%BC%9A0-95%EF%BC%8C%E5%94%AF%E4%B8%80%E6%8C%89%E3%80%8C%E4%BD%9C%E5%93%81%E3%80%8D%E6%9D%A5%E5%81%9A%E7%9A%84%E4%B8%80%E4%BB%BD"><span class="toc-number">3.1.</span> <span class="toc-text">GPT-6.1-Sol：0.95，唯一按「作品」来做的一份</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Gemini-4-Carbon%EF%BC%9A0-89%EF%BC%8C%E6%8A%80%E6%9C%AF%E5%AF%86%E5%BA%A6%E6%9C%80%E9%AB%98%E7%9A%84%E4%B8%80%E4%BB%BD"><span class="toc-number">3.2.</span> <span class="toc-text">Gemini 4 Carbon：0.89，技术密度最高的一份</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#GPT-6-3-Astra%EF%BC%9A0-89%EF%BC%8C193-%E8%A1%8C%E6%8B%BF%E5%88%B0%E6%9C%80%E5%A5%BD%E7%9A%84%E8%A7%92%E8%89%B2"><span class="toc-number">3.3.</span> <span class="toc-text">GPT-6.3-Astra：0.89，193 行拿到最好的角色</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Gemini-4-Neon%EF%BC%9A0-86%EF%BC%8C%E5%94%AF%E4%B8%80%E5%81%9A%E4%BA%86%E5%AE%8C%E6%95%B4%E6%8E%A7%E5%88%B6%E5%8F%B0%E7%9A%84%E4%B8%80%E4%BB%BD"><span class="toc-number">3.4.</span> <span class="toc-text">Gemini 4 Neon：0.86，唯一做了完整控制台的一份</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B%E3%80%81%E7%AC%AC%E4%BA%8C%E6%A2%AF%E9%98%9F%EF%BC%9A0-70-%E5%88%B0-0-72"><span class="toc-number">4.</span> <span class="toc-text">四、第二梯队：0.70 到 0.72</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#Qwen3-8Max%EF%BC%9A0-72%EF%BC%8C%E5%8A%A8%E4%BD%9C%E5%AF%B9%E4%BA%86%EF%BC%8C%E8%8A%82%E5%A5%8F%E9%94%99%E4%BA%86"><span class="toc-number">4.1.</span> <span class="toc-text">Qwen3.8Max：0.72，动作对了，节奏错了</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#GLM-5-3%EF%BC%9A0-71%EF%BC%8C%E6%9C%80%E7%B4%A7%E5%87%91%E7%9A%84%E7%9C%9F-IK-%E6%96%B9%E6%A1%88"><span class="toc-number">4.2.</span> <span class="toc-text">GLM-5.3：0.71，最紧凑的真 IK 方案</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Kimi-k-3%EF%BC%9A0-71%EF%BC%8C%E6%B5%B7%E6%8A%A5%E6%84%9F%E6%9C%80%E5%BC%BA%E7%9A%84%E4%B8%80%E4%BB%BD"><span class="toc-number">4.3.</span> <span class="toc-text">Kimi-k-3：0.71，海报感最强的一份</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%94%E3%80%81%E7%AC%AC%E4%B8%89%E6%A2%AF%E9%98%9F%EF%BC%9A0-66-%E4%BB%A5%E4%B8%8B"><span class="toc-number">5.</span> <span class="toc-text">五、第三梯队：0.66 以下</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#DeepSeek-V4-1-Flash%EF%BC%9A0-66%EF%BC%8C%E5%A3%B0%E6%98%8E%E5%BC%8F%E5%8A%A8%E7%94%BB%EF%BC%8C%E8%A7%82%E6%84%9F%E6%9C%80%E5%B9%B3"><span class="toc-number">5.1.</span> <span class="toc-text">DeepSeek V4.1 Flash：0.66，声明式动画，观感最平</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%B1%86%E5%8C%85-2-1-Lite%EF%BC%9A0-61%EF%BC%8C%E9%BD%BF%E6%AF%94%E5%AF%B9%E4%BA%86%EF%BC%8C%E8%85%BF%E6%B2%A1%E5%8A%A8"><span class="toc-number">5.2.</span> <span class="toc-text">豆包 2.1 Lite：0.61，齿比对了，腿没动</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Kimi-K-2-6%EF%BC%9A0-55%EF%BC%8C%E5%85%A8%E5%9C%BA%E6%9C%80%E5%B0%8F%EF%BC%8C%E4%B9%9F%E6%9C%80%E7%9C%81%E4%BA%8B"><span class="toc-number">5.3.</span> <span class="toc-text">Kimi-K-2.6：0.55，全场最小，也最省事</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#MiniMax-M2-5%EF%BC%9A0-46%EF%BC%8C%E4%BB%A3%E7%A0%81%E6%9C%80%E5%B0%91%EF%BC%8C%E4%B8%9C%E8%A5%BF%E4%B9%9F%E6%9C%80%E5%B0%91"><span class="toc-number">5.4.</span> <span class="toc-text">MiniMax-M2.5：0.46，代码最少，东西也最少</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AD%E3%80%81%E5%B7%AE%E5%88%AB%E5%87%BA%E5%9C%A8%E5%93%AA"><span class="toc-number">6.</span> <span class="toc-text">六、差别出在哪</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%83%E3%80%81%E8%AF%84%E5%88%86%E6%98%8E%E7%BB%86"><span class="toc-number">7.</span> <span class="toc-text">七、评分明细</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AB%E3%80%81%E8%87%AA%E5%B7%B1%E5%A4%8D%E7%8E%B0"><span class="toc-number">8.</span> <span class="toc-text">八、自己复现</span></a></li></ol>
       </div>
     
   <div class="content">
-        <div><p>同一句提示词分别交给三个模型：<strong>「创建一个 HTML，内容是 SVG，绘制一个鹈鹕骑自行车的 2D 动画。」</strong> 三份产出都能直接在浏览器里播放，我把原始文件原样内嵌在下面三个框里，没有改一行代码。按 1 分制：GPT-6.3-Astra 0.89，Gemini 4 Neon 0.86，DeepSeek V4.1 Flash 0.66。</p>
+        <div><p>同一句提示词分别交给 11 个模型：<strong>「创建一个 HTML，内容是 SVG，绘制一个鹈鹕骑自行车的 2D 动画。」</strong> 没有参考图，没有追加要求，不限定体积，也不要求交互。11 份产出都是单文件 HTML，零外部依赖，断网能开。我把原始文件原样嵌在正文里，一行没改。</p>
+<p>按画面与角色、动作表现、交互与体验、工程与体积四个维度各 0.25 打分，最高 0.95，最低 0.46。分数只是我按下面列的证据给的，换一套权重，排名会动。</p>
 <span id="more"></span>
 
-<h2 id="一、测试怎么做的"><a href="#一、测试怎么做的" class="headerlink" title="一、测试怎么做的"></a>一、测试怎么做的</h2><p>提示词只有一句，没有追加要求：不给参考图，不限定体积，不要求交互。三个模型各输出一个单文件 HTML，内容全内联，零外部依赖，断网也能打开。</p>
-<p>原文如下，一字未改（2026-12-12 18:16 交给 Codex 里的 GPT-6.3-Astra，工作目录 <code>D:\Codex\2026-12-12\html-svg-2d</code>；从发提示词到文件落盘 5 分 37 秒；Gemini 4 Neon 与 DeepSeek V4.1 Flash 拿到的是同一句）：</p>
+<h2 id="一、测试怎么做的"><a href="#一、测试怎么做的" class="headerlink" title="一、测试怎么做的"></a>一、测试怎么做的</h2><p>提示词只有一句，原文如下，一字未改：</p>
 <figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">创建一个HTML，内容是SVG，绘制一个鹈鹕骑自行车的2D动画。</span><br></pre></td></tr></table></figure>
 
+<p>没有追加「要循环」「要能暂停」「注意齿比」之类的条件。模型愿意做多少，全看它自己把这句话理解到哪一层。</p>
 <table>
 <thead>
 <tr>
-<th>参赛者</th>
-<th>运行环境</th>
-<th>产出文件</th>
+<th>模型</th>
 <th>体积</th>
+<th>行数</th>
+<th>动画驱动</th>
+<th>交互</th>
 </tr>
 </thead>
 <tbody><tr>
+<td>GPT-6.1-Sol</td>
+<td>20.2 KB</td>
+<td>303</td>
+<td>JS 逐帧</td>
+<td>暂停 + 三档速度</td>
+</tr>
+<tr>
+<td>Gemini 4 Carbon</td>
+<td>61.2 KB</td>
+<td>1188</td>
+<td>JS 逐帧</td>
+<td>暂停 + 三档速度 + 车铃</td>
+</tr>
+<tr>
 <td>GPT-6.3-Astra</td>
-<td>Codex Desktop</td>
-<td><code>pelican.html</code></td>
-<td>10.1 KB（193 行）</td>
+<td>10.1 KB</td>
+<td>193</td>
+<td>JS 逐帧</td>
+<td>点击 &#x2F; 空格暂停</td>
 </tr>
 <tr>
 <td>Gemini 4 Neon</td>
-<td>Antigravity</td>
-<td><code>index.html</code></td>
-<td>51.1 KB（1112 行）</td>
+<td>51.1 KB</td>
+<td>1112</td>
+<td>JS 逐帧</td>
+<td>暂停 + 铃声 + 日落 + 滑杆</td>
+</tr>
+<tr>
+<td>Qwen3.8Max</td>
+<td>14.1 KB</td>
+<td>267</td>
+<td>JS 逐帧</td>
+<td>无</td>
+</tr>
+<tr>
+<td>GLM-5.3</td>
+<td>11.7 KB</td>
+<td>251</td>
+<td>JS + SMIL</td>
+<td>无</td>
+</tr>
+<tr>
+<td>Kimi-k-3</td>
+<td>14.5 KB</td>
+<td>312</td>
+<td>纯 SMIL</td>
+<td>无</td>
 </tr>
 <tr>
 <td>DeepSeek V4.1 Flash</td>
-<td>DeepSeek Harness</td>
-<td><code>pelican-bicycle.html</code></td>
-<td>16.7 KB（286 行）</td>
+<td>16.7 KB</td>
+<td>286</td>
+<td>SMIL + JS</td>
+<td>无</td>
+</tr>
+<tr>
+<td>豆包 2.1 Lite</td>
+<td>10.1 KB</td>
+<td>268</td>
+<td>纯 CSS</td>
+<td>无</td>
+</tr>
+<tr>
+<td>Kimi-K-2.6</td>
+<td>8.3 KB</td>
+<td>203</td>
+<td>纯 SMIL</td>
+<td>无</td>
+</tr>
+<tr>
+<td>MiniMax-M2.5</td>
+<td>8.9 KB</td>
+<td>138</td>
+<td>纯 CSS</td>
+<td>无</td>
 </tr>
 </tbody></table>
-<p>三份成品的文件时间分别是 12 月 1 日、2 日、12 日，最后一份就是 Astra 发布当天跑的，所以这更像同题作文的横向对照，不是同一时刻的严格跑分。</p>
-<h2 id="二、三份作品，直接看"><a href="#二、三份作品，直接看" class="headerlink" title="二、三份作品，直接看"></a>二、三份作品，直接看</h2><h3 id="GPT-6-3-Astra：10-KB-画出了最好的角色"><a href="#GPT-6-3-Astra：10-KB-画出了最好的角色" class="headerlink" title="GPT-6.3-Astra：10 KB 画出了最好的角色"></a>GPT-6.3-Astra：10 KB 画出了最好的角色</h3><div class="demo-embed">
-<iframe src="/demos/pelican-three-models/gpt-6-3-astra.html" title="GPT-6.3-Astra 的鹈鹕骑车动画" style="height:440px"></iframe>
+<p>文件名也不统一：四份叫 <code>index.html</code>，一份 <code>pelican.html</code>，六份 <code>pelican-bicycle.html</code>，完整清单放在文末。</p>
+<p>三份最早的产物时间跨度是 12 月 1 日到 12 日，其余八份集中在 12 月 13 日晚上 20:47 到 21:59，都落在同一个 Antigravity 工作区目录里。所以这更像一场同题作文，不是同一时刻的严格跑分。</p>
+<h2 id="二、一眼看全"><a href="#二、一眼看全" class="headerlink" title="二、一眼看全"></a>二、一眼看全</h2><p><img loading="lazy" decoding="async" src="/images/pelican-eleven-models.jpg" alt="11 份鹈鹕骑车动画的静态截图，按总分从高到低排列"></p>
+<p>截图统一在 1280 × 820 的窗口里抓，每张的构图区域不完全一样。下面按梯队逐份看，每份都内嵌了可交互的原文件。</p>
+<h2 id="三、第一梯队：0-86-以上"><a href="#三、第一梯队：0-86-以上" class="headerlink" title="三、第一梯队：0.86 以上"></a>三、第一梯队：0.86 以上</h2><h3 id="GPT-6-1-Sol：0-95，唯一按「作品」来做的一份"><a href="#GPT-6-1-Sol：0-95，唯一按「作品」来做的一份" class="headerlink" title="GPT-6.1-Sol：0.95，唯一按「作品」来做的一份"></a>GPT-6.1-Sol：0.95，唯一按「作品」来做的一份</h3><div class="demo-embed">
+<iframe src="/demos/pelican-eleven-models/gpt-6-1-sol.html" title="GPT-6.1-Sol 的鹈鹕骑车动画" style="aspect-ratio: 100 / 118" loading="lazy"></iframe>
 </div>
-<a class="demo-open" href="/demos/pelican-three-models/gpt-6-3-astra.html" target="_blank" rel="noopener">单独打开这一份 ↗</a>
+<a class="demo-open" href="/demos/pelican-eleven-models/gpt-6-1-sol.html" target="_blank" rel="noopener">单独打开这一份 ↗</a>
 
+<p>它没把自己当动画 demo，而是当一张会动的杂志跨页。页眉是「鹈鹕慢骑俱乐部 &#x2F; THE SLOW RIDE · 001」，主标题「今天，顺风。」，副标「踩着小小的快乐，去海边兜个风」，右侧一行竖排小字。米色纸感底、鼠尾草绿主色、橘红点缀，鹈鹕戴渔夫帽、系围巾，翅膀搭在车把上。</p>
 <p>优点：</p>
 <ul>
-<li>造型最完整。渔夫帽、被风吹起来的红围巾、眼白加高光，配粗描边贴纸风；薄荷绿天空压深海蓝线条，配色克制。</li>
-<li>动作全部逐帧算：车轮转角、曲柄两端踏板位置、膝盖折点、骑手随节奏的轻微摆动、围巾摆动，还有四秒一次的眨眼。</li>
-<li>五层视差（云 0.025、山 0.07、船 0.17、栏杆 1、路面 1），各层速度不同，运动感来自层间差速。</li>
-<li>体积控制到 193 行，画布还按窗口比例动态改 <code>viewBox</code>（800 × 视口宽高比，夹在 720 到 1200 之间），竖屏不会切掉主角。</li>
-<li>处理了 <code>prefers-reduced-motion</code>：系统开了减少动态效果时默认静止。</li>
+<li>动作全部从同一个时间变量推出来：曲柄 2.8 rad&#x2F;s，车轮按 0.78 的齿比跟转，路面位移直接用「曲柄角 × 0.78 × 轮半径」算。轮子转多快，地面就退多快，调速时三者一起变。</li>
+<li>腿是两骨 IK（大腿 68、小腿 70），脚踝贴着曲柄末端走；头、围巾、云、海鸥、波纹、远处地标、影子、风线都挂在同一根时间轴上，没有各转各的。</li>
+<li>交互最完整：暂停按钮的文案会在「歇一会儿 &#x2F; 继续兜风」之间切换，0.6 &#x2F; 1 &#x2F; 1.6 三档速度（按钮写着「慢慢 &#x2F; 刚好 &#x2F; 追风」），<code>aria-pressed</code>、<code>:focus-visible</code>、<code>prefers-reduced-motion</code> 下默认暂停、切走标签页回来重置，都写了。</li>
+<li>复用干净：车轮、云、草、海鸥都做成 <code>&lt;defs&gt;</code> 里的模板再用 <code>&lt;use&gt;</code> 复制，路面虚线用 <code>pattern</code> 平铺，303 行里没有成片的重复坐标。</li>
 </ul>
 <p>缺点：</p>
 <ul>
-<li>没有标题，没有控件条，只能点画面或按空格、回车暂停。</li>
-<li>固定机位，镜头不跟不缩放，看久了会单调。</li>
+<li>20.2 KB 里 CSS 占了大半，真正算动画的 JS 只有一百来行，体积效率一般。</li>
+<li>腿和车架同为橘红，远看两条腿容易糊进车架，脚踝的转折看不清。</li>
+<li>地标很稀疏，速度感主要靠轮子和路面，画面偏静。</li>
 </ul>
-<h3 id="Gemini-4-Neon：唯一做了完整交互面板的一份"><a href="#Gemini-4-Neon：唯一做了完整交互面板的一份" class="headerlink" title="Gemini 4 Neon：唯一做了完整交互面板的一份"></a>Gemini 4 Neon：唯一做了完整交互面板的一份</h3><div class="demo-embed">
-<iframe src="/demos/pelican-three-models/gemini-4-neon.html" title="Gemini 4 Neon 的鹈鹕骑车动画" style="height:470px"></iframe>
+<h3 id="Gemini-4-Carbon：0-89，技术密度最高的一份"><a href="#Gemini-4-Carbon：0-89，技术密度最高的一份" class="headerlink" title="Gemini 4 Carbon：0.89，技术密度最高的一份"></a>Gemini 4 Carbon：0.89，技术密度最高的一份</h3><div class="demo-embed">
+<iframe src="/demos/pelican-eleven-models/gemini-4-carbon.html" title="Gemini 4 Carbon 的鹈鹕骑车动画" style="aspect-ratio: 16 / 10" loading="lazy"></iframe>
 </div>
-<a class="demo-open" href="/demos/pelican-three-models/gemini-4-neon.html" target="_blank" rel="noopener">单独打开这一份 ↗</a>
+<a class="demo-open" href="/demos/pelican-eleven-models/gemini-4-carbon.html" target="_blank" rel="noopener">单独打开这一份 ↗</a>
+
+<p>一套完整海滨场景：灯塔、栈桥、帆船、栏杆、草丛、车筐里的鱼，全都动。它也是这批里唯一把翅膀也解算成 IK 的一份。</p>
+<p>优点：</p>
+<ul>
+<li>齿比 1.72 写死在常量里，曲柄 1.45 秒一圈、车轮 0.84 秒一圈；栏杆柱 120px 间距、前景草丛 160px 间距且跑 1.16 倍速、海浪 0.18、帆船 0.035、云 0.25，全部按行进距离取模，接缝不跳。</li>
+<li>腿是两骨解算（大腿小腿各 71），脚掌角度随曲柄微调；翅膀也是两骨解算（46 + 64），翼尖固定握在车把的两个握点上。</li>
+<li>次级动作最多：喉囊随踩踏下坠、3.6 秒眨一次眼、按铃时点头张嘴、车筐里的鱼跟着弹、身体上下起伏并轻微俯仰。</li>
+<li>交互完整：0.5 &#x2F; 1 &#x2F; 1.6 三档、暂停、按铃（WebAudio 双振荡器），点画面或按空格也能按铃。</li>
+</ul>
+<p>缺点：</p>
+<ul>
+<li>61.2 KB、1188 行，为了一套海滨场景把坐标全写死，体积是 Sol 的三倍。</li>
+<li>场景太满：灯塔、栈桥、帆船、栏杆、草丛、海鸥同时在动，主角反而不突出。</li>
+<li>没处理 <code>prefers-reduced-motion</code>，控件也没有 <code>aria-pressed</code> 之类的状态。</li>
+</ul>
+<h3 id="GPT-6-3-Astra：0-89，193-行拿到最好的角色"><a href="#GPT-6-3-Astra：0-89，193-行拿到最好的角色" class="headerlink" title="GPT-6.3-Astra：0.89，193 行拿到最好的角色"></a>GPT-6.3-Astra：0.89，193 行拿到最好的角色</h3><div class="demo-embed">
+<iframe src="/demos/pelican-eleven-models/gpt-6-3-astra.html" title="GPT-6.3-Astra 的鹈鹕骑车动画" style="aspect-ratio: 16 / 10" loading="lazy"></iframe>
+</div>
+<a class="demo-open" href="/demos/pelican-eleven-models/gpt-6-3-astra.html" target="_blank" rel="noopener">单独打开这一份 ↗</a>
+
+<p>体积只有 Carbon 的六分之一，画面完成度却是第一档，靠的是造型和层间差速。</p>
+<p>优点：</p>
+<ul>
+<li>造型最完整：渔夫帽、被风吹起的红围巾、眼白加高光，粗描边贴纸风；薄荷绿天空压深海蓝线条，配色克制。</li>
+<li>五层视差：云 0.025、山 0.07、船 0.17、栏杆 1、路面 1，速度各不同，运动感来自层与层的差速。</li>
+<li>画布按窗口比例改 <code>viewBox</code>（800 × 视口宽高比，夹在 720 到 1200 之间），竖屏不会切掉主角。</li>
+<li>支持 <code>prefers-reduced-motion</code>，开了减少动态效果时默认静止；点画面、空格或回车暂停。</li>
+</ul>
+<p>缺点：</p>
+<ul>
+<li>膝盖是角度解析式算出来的折点，不是 IK：脚的位置对得上踏板，膝盖的折向和脚踝角度是写死的，凑近看略僵。</li>
+<li>路面按「曲柄角 × 112 px」平移，约 515 px&#x2F;s，车轮 1.37 秒一圈，两者没有换算关系，靠视差掩盖。</li>
+<li>没有标题也没有控件条，交互只有暂停。</li>
+</ul>
+<h3 id="Gemini-4-Neon：0-86，唯一做了完整控制台的一份"><a href="#Gemini-4-Neon：0-86，唯一做了完整控制台的一份" class="headerlink" title="Gemini 4 Neon：0.86，唯一做了完整控制台的一份"></a>Gemini 4 Neon：0.86，唯一做了完整控制台的一份</h3><div class="demo-embed">
+<iframe src="/demos/pelican-eleven-models/gemini-4-neon.html" title="Gemini 4 Neon 的鹈鹕骑车动画" style="aspect-ratio: 4 / 3" loading="lazy"></iframe>
+</div>
+<a class="demo-open" href="/demos/pelican-eleven-models/gemini-4-neon.html" target="_blank" rel="noopener">单独打开这一份 ↗</a>
 
 <p>优点：</p>
 <ul>
-<li>底部控件条给全了：暂停&#x2F;继续、叮铃铃、切换日落、0.4 到 2.6 倍的骑行速度滑杆，点画面也会按铃。</li>
-<li>日落是重设天空与海面渐变的色标，太阳同时落到海平面（从 780,108 移到 760,232），整套配色一起换，像换了时段。</li>
+<li>底部控件条给全了：暂停 &#x2F; 继续、叮铃铃、切换日落、0.4 到 2.6 倍的骑行速度滑杆，点画面也会按铃。</li>
+<li>日落是重设天空与海面的渐变色标，太阳同时落到海平面，整套配色一起换。</li>
 <li>岛屿、海浪、景物、路面四组图层按 960 &#x2F; 480 &#x2F; 960 &#x2F; 240 的跨度程序化平铺，接缝处不跳。</li>
-<li>两段式腿部 IK，配牙盘、链条 <code>stroke-dashoffset</code>、车轮同步，蹬踏节奏跟着速度滑杆一起变。</li>
+<li>两段式腿部 IK，配牙盘、链条 <code>stroke-dashoffset</code> 和齿轮比，蹬踏节奏跟着滑杆一起变。</li>
 </ul>
 <p>缺点：</p>
 <ul>
-<li>体积是另两份的三到五倍，1112 行里有大量坐标与图层硬编码。</li>
-<li>鹈鹕造型偏「拼装」：身体是一块白色色块加一片翅膀，喙做大了一号，腿细长，凑近看比例不自然。</li>
+<li>51.1 KB、1112 行，大量坐标与图层硬编码，是 Astra 的五倍体积。</li>
+<li>鹈鹕造型偏「拼装」：身体是一块白色色块加一片翅膀，喙大了一号，腿细长，凑近看比例不自然。</li>
 <li>没有处理 <code>prefers-reduced-motion</code>。</li>
 </ul>
-<h3 id="DeepSeek-V4-1-Flash：声明式动画，观感最平"><a href="#DeepSeek-V4-1-Flash：声明式动画，观感最平" class="headerlink" title="DeepSeek V4.1 Flash：声明式动画，观感最平"></a>DeepSeek V4.1 Flash：声明式动画，观感最平</h3><div class="demo-embed">
-<iframe src="/demos/pelican-three-models/deepseek-v4-1-flash.html" title="DeepSeek V4.1 Flash 的鹈鹕骑车动画" style="height:460px"></iframe>
+<h2 id="四、第二梯队：0-70-到-0-72"><a href="#四、第二梯队：0-70-到-0-72" class="headerlink" title="四、第二梯队：0.70 到 0.72"></a>四、第二梯队：0.70 到 0.72</h2><h3 id="Qwen3-8Max：0-72，动作对了，节奏错了"><a href="#Qwen3-8Max：0-72，动作对了，节奏错了" class="headerlink" title="Qwen3.8Max：0.72，动作对了，节奏错了"></a>Qwen3.8Max：0.72，动作对了，节奏错了</h3><div class="demo-embed">
+<iframe src="/demos/pelican-eleven-models/qwen3-8-max.html" title="Qwen3.8Max 的鹈鹕骑车动画" style="aspect-ratio: 7 / 4" loading="lazy"></iframe>
 </div>
-<a class="demo-open" href="/demos/pelican-three-models/deepseek-v4-1-flash.html" target="_blank" rel="noopener">单独打开这一份 ↗</a>
+<a class="demo-open" href="/demos/pelican-eleven-models/qwen3-8-max.html" target="_blank" rel="noopener">单独打开这一份 ↗</a>
+
+<p>白卡片、标题、车筐里一条鱼，干净克制，动作该有的都有，但曲柄和地面各转各的。</p>
+<p>优点：</p>
+<ul>
+<li>两骨 IK（大腿小腿各 97），膝盖朝前，双脚贴着踏板，脚掌随曲柄摆动 ±7°。</li>
+<li>地面速度写死 300 px&#x2F;s，车轮转角直接由「已行进距离 ÷ 半径」算出来，轮子和地面严格联动。</li>
+<li>12 根辐条和太阳光芒都是 JS 循环生成的；身体随踩踏上下起伏、翅膀轻摆、鱼在筐里摆尾。</li>
+</ul>
+<p>缺点：</p>
+<ul>
+<li>曲柄固定 0.9 秒一圈，和地面速度脱钩：轮子 1.5 秒一圈，等于踩一圈轮子才转 0.6 圈，方向和真车相反。</li>
+<li>腿用浅灰描边，压在白色身体和浅色背景上几乎看不见。</li>
+<li>链条画成一条灰色虚线，是整套里最省事的一处。</li>
+</ul>
+<h3 id="GLM-5-3：0-71，最紧凑的真-IK-方案"><a href="#GLM-5-3：0-71，最紧凑的真-IK-方案" class="headerlink" title="GLM-5.3：0.71，最紧凑的真 IK 方案"></a>GLM-5.3：0.71，最紧凑的真 IK 方案</h3><div class="demo-embed">
+<iframe src="/demos/pelican-eleven-models/glm-5-3.html" title="GLM-5.3 的鹈鹕骑车动画" style="aspect-ratio: 16 / 9" loading="lazy"></iframe>
+</div>
+<a class="demo-open" href="/demos/pelican-eleven-models/glm-5-3.html" target="_blank" rel="noopener">单独打开这一份 ↗</a>
+
+<p>11.7 KB 把该有的都塞进去了：两条腿都在踏板上，路面和车轮的速度是对得上的。</p>
+<p>优点：</p>
+<ul>
+<li>双腿两骨 IK（85 + 85），膝盖交点取朝前的那一个，远侧腿加 π 相位，两只脚都在踏板上。</li>
+<li>路面虚线 1.08 秒走 350px，约 324 px&#x2F;s；车轮周长 389.6px、1.2 秒一圈，324.7 px&#x2F;s，两者严丝合缝。</li>
+<li>云带、树带、路面三层视差；头盔、红围巾、喙里的小鱼都是加分项；辐条由 JS 生成，代码没有冗余。</li>
+</ul>
+<p>缺点：</p>
+<ul>
+<li>曲柄 0.9 秒一圈、车轮 1.2 秒一圈，等效齿比 1.33，偏小；两者是两套独立的定时器。</li>
+<li>背景是平涂色块，空间层次只靠一条地平线和树带撑着。</li>
+<li>没有交互，也不支持减少动态效果。</li>
+</ul>
+<h3 id="Kimi-k-3：0-71，海报感最强的一份"><a href="#Kimi-k-3：0-71，海报感最强的一份" class="headerlink" title="Kimi-k-3：0.71，海报感最强的一份"></a>Kimi-k-3：0.71，海报感最强的一份</h3><div class="demo-embed">
+<iframe src="/demos/pelican-eleven-models/kimi-k-3.html" title="Kimi-k-3 的鹈鹕骑车动画" style="aspect-ratio: 6 / 5" loading="lazy"></iframe>
+</div>
+<a class="demo-open" href="/demos/pelican-eleven-models/kimi-k-3.html" target="_blank" rel="noopener">单独打开这一份 ↗</a>
+
+<p>深色页面配标题和底部说明，红头盔、红围巾、翅膀搭在车把上，构图干净，截图就是一张海报。它也是纯 SMIL 里完成度最高的一份。</p>
+<p>优点：</p>
+<ul>
+<li>车轮 1 秒一圈（半径 70，轮缘 440 px&#x2F;s），路面虚线 0.25 秒走 110px，正好也是 440 px&#x2F;s，两者严格相等。</li>
+<li>链条 <code>stroke-dashoffset</code> 流动、后轮扬尘、速度线，云 40 秒、远山 18 秒、近丘 9 秒三层视差。</li>
+<li>全部纯 SMIL，没有一行 JS，312 行里大半是坐标。</li>
+</ul>
+<p>缺点：</p>
+<ul>
+<li>腿是单段直线：用 17 个采样点的值列表让脚沿圆周走，髋固定，腿长在 128 到 163px 之间伸缩，没有膝盖。</li>
+<li>身体是一块白色椭圆直接压在车架上，看不出坐姿和重心，车座几乎被盖住。</li>
+<li>没有交互，也不支持减少动态效果。</li>
+</ul>
+<h2 id="五、第三梯队：0-66-以下"><a href="#五、第三梯队：0-66-以下" class="headerlink" title="五、第三梯队：0.66 以下"></a>五、第三梯队：0.66 以下</h2><h3 id="DeepSeek-V4-1-Flash：0-66，声明式动画，观感最平"><a href="#DeepSeek-V4-1-Flash：0-66，声明式动画，观感最平" class="headerlink" title="DeepSeek V4.1 Flash：0.66，声明式动画，观感最平"></a>DeepSeek V4.1 Flash：0.66，声明式动画，观感最平</h3><div class="demo-embed">
+<iframe src="/demos/pelican-eleven-models/deepseek-v4-1-flash.html" title="DeepSeek V4.1 Flash 的鹈鹕骑车动画" style="aspect-ratio: 20 / 13" loading="lazy"></iframe>
+</div>
+<a class="demo-open" href="/demos/pelican-eleven-models/deepseek-v4-1-flash.html" target="_blank" rel="noopener">单独打开这一份 ↗</a>
 
 <p>优点：</p>
 <ul>
-<li>混合方案分得清楚：背景交给 SMIL（太阳光芒 45 秒一圈、云 52&#x2F;70&#x2F;88 秒漂移、路面 3.6 秒循环），车轮和腿交给 JS。</li>
-<li>腿是真 IK：髋关节固定，两段骨骼（88 与 92）反解膝盖，脚跟着踏板走。</li>
-<li>海报式构图，标题和副标题直接写进 SVG，截图就能当封面。</li>
+<li>分工明确：背景交给 SMIL（太阳光芒 45 秒一圈、云 52 &#x2F; 70 &#x2F; 88 秒漂移、路面 3.6 秒循环），车轮和腿交给 JS。</li>
+<li>腿是真 IK：髋固定，两段骨骼 88 与 92 反解膝盖，脚跟着踏板。</li>
+<li>车轮半径 75、1.6 秒一圈，轮缘 294 px&#x2F;s；路面虚线 0.2667 秒走 78.5px，也是 294 px&#x2F;s，数值对得上，只是代码里没有联动。</li>
+<li>海报式构图，标题和副标题直接写进 SVG，截图能当封面。</li>
 </ul>
 <p>缺点：</p>
 <ul>
 <li>完全没有交互，不能暂停也不能调速。</li>
-<li>空间关系最弱：腿细、颜色接近车架，远看像两根斜线；红色横管从鸟身下方穿过，前后关系含混。</li>
-<li>明度层次少，草地和路面几乎同亮，整幅画偏平。</li>
+<li>腿细、颜色接近车架，远看像两根斜线；红色横管从鸟身下方穿过，前后关系含混。</li>
+<li>草地和路面明度接近，整幅画偏平。</li>
 </ul>
-<h2 id="三、逐项对比"><a href="#三、逐项对比" class="headerlink" title="三、逐项对比"></a>三、逐项对比</h2><table>
-<thead>
-<tr>
-<th>维度</th>
-<th>GPT-6.3-Astra</th>
-<th>Gemini 4 Neon</th>
-<th>DeepSeek V4.1 Flash</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>动画驱动</td>
-<td>requestAnimationFrame</td>
-<td>requestAnimationFrame</td>
-<td>SMIL + requestAnimationFrame</td>
-</tr>
-<tr>
-<td>蹬踏实现</td>
-<td>角度解析式算膝盖折点</td>
-<td>两段式 IK</td>
-<td>两段式 IK</td>
-</tr>
-<tr>
-<td>图层视差</td>
-<td>5 层</td>
-<td>5 组程序化平铺</td>
-<td>3 层（云 &#x2F; 远景 &#x2F; 路面）</td>
-</tr>
-<tr>
-<td>交互</td>
-<td>点击、空格暂停</td>
-<td>暂停、铃声、日落、速度滑杆</td>
-<td>无</td>
-</tr>
-<tr>
-<td>响应式</td>
-<td>动态 viewBox</td>
-<td>卡片式 + 媒体查询</td>
-<td>固定 viewBox，卡片限宽</td>
-</tr>
-<tr>
-<td>无障碍</td>
-<td>支持减少动态效果</td>
-<td>无</td>
-<td>无</td>
-</tr>
-<tr>
-<td>体积</td>
-<td>10.1 KB</td>
-<td>51.1 KB</td>
-<td>16.7 KB</td>
-</tr>
-</tbody></table>
-<h2 id="四、差别出在哪"><a href="#四、差别出在哪" class="headerlink" title="四、差别出在哪"></a>四、差别出在哪</h2><p><strong>动作都对，讲究程度不同。</strong> 三份都做到「车轮转、踏板转、腿跟着走」，没有出现轮子和踏板各转各的。差别在物理是否自洽：Gemini 4 Neon 从踩踏角速度经齿轮比推出车轮转角，再用车轮转角累加前进距离，路面滚动速度因此由踩踏决定，踩快它就退快，注释里写的是「零打滑」。另两份把背景滚动速度和踩踏速度各自设成独立常量，两者之间没有换算关系，观感上仍然成立，只是调速时不会联动。GPT-6.3-Astra 胜在把所有相位绑在同一个时间变量上，193 行就能把动作说清楚。</p>
-<p><strong>交互是最拉开差距的部分。</strong> 只有 Gemini 4 Neon 想到「动画页也是页面」，补了控件条、速度滑杆和昼夜切换。代价是代码量翻五倍：控件本身不占多少行，真正膨胀的是为了支撑日落切换而拆出来的色标 id、图层分组和重绘逻辑。</p>
-<p><strong>体积效率是模型工程能力的直接体现。</strong> GPT-6.3-Astra 用 10 KB 拿到最好的画面，靠的是把重复元素做成 <code>&lt;defs&gt;</code> 里的 <code>&lt;use&gt;</code> 模板再按周期复制；Gemini 4 Neon 多花五倍体积换来功能更全，代价是岛屿、海浪、景物、路面四组图层在 JS 里逐个生成，同样的资源被写成了几百行坐标。DeepSeek V4.1 Flash 居中：SMIL 省掉逐帧循环，坐标仍然全写死。</p>
-<p><strong>造型决定第一印象。</strong> 三份的骨架都不差，观感差距主要来自角色：帽子和围巾两个小配件就让鹈鹕有了性格；DeepSeek V4.1 Flash 的鸟画得也对，但缺这两个记忆点，整体更像示意图。</p>
-<h2 id="五、评分明细"><a href="#五、评分明细" class="headerlink" title="五、评分明细"></a>五、评分明细</h2><p>四个维度各占 0.25，等权相加。</p>
+<h3 id="豆包-2-1-Lite：0-61，齿比对了，腿没动"><a href="#豆包-2-1-Lite：0-61，齿比对了，腿没动" class="headerlink" title="豆包 2.1 Lite：0.61，齿比对了，腿没动"></a>豆包 2.1 Lite：0.61，齿比对了，腿没动</h3><div class="demo-embed">
+<iframe src="/demos/pelican-eleven-models/doubao-2-1-lite.html" title="豆包 2.1 Lite 的鹈鹕骑车动画" style="aspect-ratio: 18 / 13" loading="lazy"></iframe>
+</div>
+<a class="demo-open" href="/demos/pelican-eleven-models/doubao-2-1-lite.html" target="_blank" rel="noopener">单独打开这一份 ↗</a>
+
+<p>优点：</p>
+<ul>
+<li>纯 CSS，10.1 KB、268 行；轮 1.6 秒一圈、曲柄 0.8 秒一圈，2:1 的齿比是这批里最接近真实自行车的。</li>
+<li>翅膀扇动、头点、喉囊缩放、尾巴摆，几个次级动作都有。</li>
+<li>深色页面配圆角舞台，绿色车架和浅蓝天空的配色舒服。</li>
+</ul>
+<p>缺点：</p>
+<ul>
+<li>两条腿是静态直线，从头到尾没动过，踏板自己转，脚和踏板没有关系。</li>
+<li>草地条纹 0.9 秒走 120px（133 px&#x2F;s），轮缘 2π × 60 ÷ 1.6 约 236 px&#x2F;s，地面明显慢半拍。</li>
+<li>整车 0.8 秒上下颠 6px，像一直在碎石路上抖；头和身体只靠边缘相接，没有脖子。</li>
+</ul>
+<h3 id="Kimi-K-2-6：0-55，全场最小，也最省事"><a href="#Kimi-K-2-6：0-55，全场最小，也最省事" class="headerlink" title="Kimi-K-2.6：0.55，全场最小，也最省事"></a>Kimi-K-2.6：0.55，全场最小，也最省事</h3><div class="demo-embed">
+<iframe src="/demos/pelican-eleven-models/kimi-k-2-6.html" title="Kimi-K-2.6 的鹈鹕骑车动画" style="aspect-ratio: 4 / 3" loading="lazy"></iframe>
+</div>
+<a class="demo-open" href="/demos/pelican-eleven-models/kimi-k-2-6.html" target="_blank" rel="noopener">单独打开这一份 ↗</a>
+
+<p>优点：</p>
+<ul>
+<li>纯 SMIL，203 行，没有 JS；云和风线两组视差，轮子 1 秒一圈。</li>
+<li>8.3 KB，体积只有 Carbon 的七分之一，能跑起来。</li>
+</ul>
+<p>缺点：</p>
+<ul>
+<li>腿只绕髋部摆 ±10°，脚离踏板始终差一截，蹬踏是假的。</li>
+<li>链条是静态虚线；背景用 CSS 渐变色带，60% 处一道硬边，和 SVG 的地面线对不上。</li>
+<li>每只轮子只有 4 根辐条，画面最空；没有标题，没有交互。</li>
+</ul>
+<h3 id="MiniMax-M2-5：0-46，代码最少，东西也最少"><a href="#MiniMax-M2-5：0-46，代码最少，东西也最少" class="headerlink" title="MiniMax-M2.5：0.46，代码最少，东西也最少"></a>MiniMax-M2.5：0.46，代码最少，东西也最少</h3><div class="demo-embed">
+<iframe src="/demos/pelican-eleven-models/minimax-m2-5.html" title="MiniMax-M2.5 的鹈鹕骑车动画" style="aspect-ratio: 4 / 3" loading="lazy"></iframe>
+</div>
+<a class="demo-open" href="/demos/pelican-eleven-models/minimax-m2-5.html" target="_blank" rel="noopener">单独打开这一份 ↗</a>
+
+<p>优点：</p>
+<ul>
+<li>纯 CSS，138 行，是全场最短的一份；鹈鹕的喙和身体比例还算像鸟。</li>
+</ul>
+<p>缺点：</p>
+<ul>
+<li>没有曲柄和踏板，腿只是绕髋部摆 ±30° 的短棍，蹬踏是假的。</li>
+<li>整车 3 秒内在 30px 范围里来回平移，像原地抖；地面虚线完全不动。</li>
+<li>舞台写死 800 × 500，窗口一小就被裁；云从 -100 平移到 900，走完一轮会跳。</li>
+</ul>
+<h2 id="六、差别出在哪"><a href="#六、差别出在哪" class="headerlink" title="六、差别出在哪"></a>六、差别出在哪</h2><p><strong>膝盖是第一道分水岭。</strong> 六份真做了两骨 IK：GPT-6.1-Sol、Gemini 4 Carbon、Gemini 4 Neon、DeepSeek V4.1 Flash、GLM-5.3、Qwen3.8Max。Astra 用角度解析式算膝盖折点，结果对得上，但不是通用解算。剩下四份没有膝盖：Kimi-k-3 用值列表让一条直线腿伸缩（长度变化约 27%），Kimi-K-2.6 和 MiniMax 只让腿绕髋部摆一个角度，豆包连摆都不摆。观感差别很直接：有 IK 的，脚踩着踏板走、膝盖跟着屈伸；没有的，脚在踏板附近飘，或者干脆钉在原地。</p>
+<p><strong>齿比和地面是第二道。</strong> 能同时说清「踩多快、轮多快、地多快」的只有三份：Sol、Carbon、Neon。其余的要么曲柄和车轮各用一套定时器，要么路面速度是单独写的常量。下面这张表按代码里的常量算，不是目测。</p>
 <table>
 <thead>
 <tr>
-<th>维度</th>
-<th>GPT-6.3-Astra</th>
-<th>Gemini 4 Neon</th>
-<th>DeepSeek V4.1 Flash</th>
+<th>模型</th>
+<th>轮 &#x2F; 曲柄</th>
+<th>地面滚动</th>
+<th>说明</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>画面与角色</td>
-<td>0.24</td>
-<td>0.21</td>
-<td>0.15</td>
+<td>GPT-6.1-Sol</td>
+<td>0.78</td>
+<td>由车轮换算</td>
+<td>自洽，齿比偏低</td>
 </tr>
 <tr>
-<td>动作表现</td>
-<td>0.24</td>
-<td>0.22</td>
-<td>0.19</td>
+<td>Gemini 4 Carbon</td>
+<td>1.72</td>
+<td>由车轮换算</td>
+<td>自洽</td>
 </tr>
 <tr>
-<td>交互与体验</td>
-<td>0.16</td>
-<td>0.25</td>
-<td>0.12</td>
+<td>Gemini 4 Neon</td>
+<td>有换算</td>
+<td>由踩踏推出</td>
+<td>自洽</td>
 </tr>
 <tr>
-<td>工程与体积</td>
-<td>0.25</td>
-<td>0.18</td>
-<td>0.20</td>
+<td>GPT-6.3-Astra</td>
+<td>无换算</td>
+<td>独立常量 515 px&#x2F;s</td>
+<td>轮与地面各转各的</td>
 </tr>
 <tr>
-<td><strong>合计</strong></td>
-<td><strong>0.89</strong></td>
-<td><strong>0.86</strong></td>
-<td><strong>0.66</strong></td>
+<td>Qwen3.8Max</td>
+<td>0.60</td>
+<td>300 px&#x2F;s，联动</td>
+<td>曲柄与地面脱钩</td>
+</tr>
+<tr>
+<td>GLM-5.3</td>
+<td>1.33</td>
+<td>324 px&#x2F;s，对齐</td>
+<td>曲柄与车轮脱钩</td>
+</tr>
+<tr>
+<td>Kimi-k-3</td>
+<td>1.11</td>
+<td>440 px&#x2F;s，对齐</td>
+<td>曲柄略快于车轮</td>
+</tr>
+<tr>
+<td>DeepSeek V4.1 Flash</td>
+<td>1.00</td>
+<td>294 px&#x2F;s，等于轮缘</td>
+<td>代码里未联动</td>
+</tr>
+<tr>
+<td>豆包 2.1 Lite</td>
+<td>2.00</td>
+<td>133，轮缘 236 px&#x2F;s</td>
+<td>地面慢半拍</td>
+</tr>
+<tr>
+<td>Kimi-K-2.6</td>
+<td>1.00</td>
+<td>静止</td>
+<td>没有滚动</td>
+</tr>
+<tr>
+<td>MiniMax-M2.5</td>
+<td>无曲柄</td>
+<td>静止</td>
+<td>蹬踏靠摆腿</td>
 </tr>
 </tbody></table>
-<p>画面与角色看造型、配色、构图；动作表现看蹬踏与车轮是否同步、有没有视差和次级动作；交互与体验看暂停、控件、响应式和无障碍；工程与体积看代码复用、依赖与文件大小的性价比。分数是我按上面这些证据给的，换一套权重结果会变，比如把交互权重提到一半，Gemini 4 Neon 就会反超。</p>
-<h2 id="六、自己复现"><a href="#六、自己复现" class="headerlink" title="六、自己复现"></a>六、自己复现</h2><p>三个文件都放在 <code>source/demos/pelican-three-models/</code> 下，本地构建后可以直接打开：</p>
+<p>齿比 0.78 和 0.60 都是「踩一圈、轮子转不到一圈」，真车上只在极陡的爬坡档才会出现。Sol 至少把轮子和地面绑在了一起，画面上不露馅；Qwen 的曲柄和地面是两套时钟，慢速时还能看，一旦盯着踏板就会发现它和车轮的速度对不上。</p>
+<p><strong>交互只有四份做了。</strong> Sol 给了暂停加三档速度，Carbon 多了车铃，Neon 多了日落和滑杆，Astra 只有点击 &#x2F; 空格暂停。剩下七份都是「打开就播，关掉就停」。交互本身不占多少行，但它逼着作者把时间轴、状态和 UI 分开，代码结构会跟着变整齐，这也是为什么前四份的代码读起来更像一个项目而不是一段脚本。</p>
+<p><strong>体积效率和画面质量不成正比。</strong> 8.3 KB 的 Kimi-K-2.6 和 61.2 KB 的 Carbon 差了七倍，画面差距远没有七倍。真正决定观感的是三件事：角色有没有记忆点（帽子、围巾、车筐里的鱼）、动作有没有相位（脚是不是真的在蹬）、背景有没有层次（视差和地标）。这三件事都跟代码量没有直接关系，Astra 用 193 行就做到了两件半。</p>
+<p><strong>无障碍只有两份。</strong> Astra 和 Sol 处理了 <code>prefers-reduced-motion</code>，Sol 还补了 <code>aria-pressed</code> 和焦点样式。其余九份在系统开启「减少动态效果」后照样全速播放。这不是这次测试的硬性要求，但它是「有没有把页面当产品」的一个信号。</p>
+<h2 id="七、评分明细"><a href="#七、评分明细" class="headerlink" title="七、评分明细"></a>七、评分明细</h2><p>四个维度各占 0.25，等权相加。</p>
+<table>
+<thead>
+<tr>
+<th>模型</th>
+<th>画面与角色</th>
+<th>动作表现</th>
+<th>交互与体验</th>
+<th>工程与体积</th>
+<th>合计</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>GPT-6.1-Sol</td>
+<td>0.25</td>
+<td>0.24</td>
+<td>0.25</td>
+<td>0.21</td>
+<td><strong>0.95</strong></td>
+</tr>
+<tr>
+<td>Gemini 4 Carbon</td>
+<td>0.23</td>
+<td>0.25</td>
+<td>0.24</td>
+<td>0.17</td>
+<td><strong>0.89</strong></td>
+</tr>
+<tr>
+<td>GPT-6.3-Astra</td>
+<td>0.24</td>
+<td>0.24</td>
+<td>0.16</td>
+<td>0.25</td>
+<td><strong>0.89</strong></td>
+</tr>
+<tr>
+<td>Gemini 4 Neon</td>
+<td>0.21</td>
+<td>0.22</td>
+<td>0.25</td>
+<td>0.18</td>
+<td><strong>0.86</strong></td>
+</tr>
+<tr>
+<td>Qwen3.8Max</td>
+<td>0.19</td>
+<td>0.22</td>
+<td>0.10</td>
+<td>0.21</td>
+<td><strong>0.72</strong></td>
+</tr>
+<tr>
+<td>GLM-5.3</td>
+<td>0.18</td>
+<td>0.21</td>
+<td>0.10</td>
+<td>0.22</td>
+<td><strong>0.71</strong></td>
+</tr>
+<tr>
+<td>Kimi-k-3</td>
+<td>0.22</td>
+<td>0.18</td>
+<td>0.10</td>
+<td>0.21</td>
+<td><strong>0.71</strong></td>
+</tr>
+<tr>
+<td>DeepSeek V4.1 Flash</td>
+<td>0.15</td>
+<td>0.19</td>
+<td>0.12</td>
+<td>0.20</td>
+<td><strong>0.66</strong></td>
+</tr>
+<tr>
+<td>豆包 2.1 Lite</td>
+<td>0.16</td>
+<td>0.15</td>
+<td>0.10</td>
+<td>0.20</td>
+<td><strong>0.61</strong></td>
+</tr>
+<tr>
+<td>Kimi-K-2.6</td>
+<td>0.13</td>
+<td>0.12</td>
+<td>0.10</td>
+<td>0.20</td>
+<td><strong>0.55</strong></td>
+</tr>
+<tr>
+<td>MiniMax-M2.5</td>
+<td>0.10</td>
+<td>0.08</td>
+<td>0.10</td>
+<td>0.18</td>
+<td><strong>0.46</strong></td>
+</tr>
+</tbody></table>
+<p>画面与角色看造型、配色、构图；动作表现看蹬踏与车轮是否同步、有没有视差和次级动作；交互与体验看暂停、控件、响应式和无障碍；工程与体积看代码复用、依赖与文件大小的性价比。交互分的落差主要来自「有没有做」：做了控件的四份都在 0.16 以上，没做的七份一律 0.10 到 0.12。</p>
+<h2 id="八、自己复现"><a href="#八、自己复现" class="headerlink" title="八、自己复现"></a>八、自己复现</h2><p>11 个文件都放在 <code>source/demos/pelican-eleven-models/</code> 下，本地构建后可以直接打开：</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">cd</span> D:\my-blog</span><br><span class="line">npx hexo generate</span><br><span class="line">npx hexo server</span><br></pre></td></tr></table></figure>
 
 <p>提示词原文只有一行（见第一节），想复测得原样投喂：</p>
 <figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">创建一个HTML，内容是SVG，绘制一个鹈鹕骑自行车的2D动画。</span><br></pre></td></tr></table></figure>
 
-<p>同题对比最容易看出差距的地方，往往不在「能不能画出来」，而在画出来之后还愿不愿意补动作的相位、补一层控件、补一次复用。</p>
+<p>同一句提示词，11 份产出从 8 KB 到 61 KB，差距不在能不能画出来，而在画出来之后还愿不愿意补动作的相位、补一层控件、补一次无障碍。</p>
+<script>
+(function () {
+  function fit(f) {
+    try {
+      var d = f.contentDocument;
+      if (!d || !d.documentElement) return;
+      var h = Math.max(d.documentElement.scrollHeight, d.body ? d.body.scrollHeight : 0);
+      if (h > 160 && Math.abs(h - f.clientHeight) > 4) f.style.height = h + 'px';
+    } catch (e) {}
+  }
+  function frames() { return document.querySelectorAll('.demo-embed iframe'); }
+  function start() {
+    frames().forEach(function (f) {
+      f.addEventListener('load', function () { fit(f); setTimeout(function () { fit(f); }, 500); });
+      fit(f);
+    });
+    if (window.ResizeObserver) {
+      var ro = new ResizeObserver(function () { frames().forEach(function (f) { if (f.clientWidth) fit(f); }); });
+      document.querySelectorAll('.demo-embed').forEach(function (e) { ro.observe(e); });
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
+})();
+</script>
+
 </div>
         
           <div class="post-copyright">
@@ -481,6 +799,16 @@
         <i class="fas fa-tag"></i> <a href="/tags/Gemini/" class="tag">Gemini</a>
       
         <i class="fas fa-tag"></i> <a href="/tags/DeepSeek/" class="tag">DeepSeek</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/Kimi/" class="tag">Kimi</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/GLM/" class="tag">GLM</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/Qwen/" class="tag">Qwen</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/MiniMax/" class="tag">MiniMax</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/%E8%B1%86%E5%8C%85/" class="tag">豆包</a>
       
     </div>
     <div class="post-nav">
