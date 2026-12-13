@@ -628,4 +628,3 @@ article.md-text.content :is(.md-table-scroll, .highlight > table, pre):focus-vis
     transition: none;
   }
 }
-

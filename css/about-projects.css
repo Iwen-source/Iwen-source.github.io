@@ -1,0 +1,33 @@
+/* 关于页「项目经历」：逐条分块，让相邻项目不再连成一片 */
+.post-wrap.page .content .about-projects ~ h3 {
+  margin: 2.6em 0 1em;
+  padding-top: 1.6em;
+  border-top: 1px dashed #d8dfe7;
+  color: #16202c;
+  font-size: 1.08em;
+  font-weight: 700;
+  line-height: 1.6;
+  letter-spacing: .01em;
+}
+
+.post-wrap.page .content .about-projects ~ h3:first-of-type {
+  margin-top: 2em;
+}
+
+/* 标题下的首段（项目概述）靠近标题，段间保持常规节奏 */
+.post-wrap.page .content .about-projects ~ h3 + p {
+  margin-top: .55em;
+}
+
+@media (max-width: 640px) {
+  .post-wrap.page .content .about-projects ~ h3 {
+    margin-top: 2.1em;
+    padding-top: 1.25em;
+    font-size: 1.04em;
+  }
+}
+
+[data-user-color-scheme="dark"] .post-wrap.page .content .about-projects ~ h3 {
+  border-top-color: #33414f;
+  color: #e6edf3;
+}
