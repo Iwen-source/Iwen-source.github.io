@@ -428,7 +428,7 @@ document.querySelectorAll('.demo-lazy').forEach(function (box) {
 <h2 id="十、这次真正卡住的地方"><a href="#十、这次真正卡住的地方" class="headerlink" title="十、这次真正卡住的地方"></a>十、这次真正卡住的地方</h2><p><strong>低机位的踏步看不出台阶。</strong> 这个问题骗过了第一版的所有正面渲染，是我从下往上拍了一张才暴露的。原因是踏步立面垂直、没有任何凹进，光打上去是一片均匀的亮面。修法是给每级踏步加突沿，在中间插入御路浮雕把两侧踏步分开，靠阴影把层次做出来。</p>
 <p><strong>匾额的金字。</strong> 早期版本用放大的方块拼字，远看是金疙瘩。改成按字形轮廓建面、单独给金属材质、并且把匾额略微向外倾，才能在任何角度读到”太和殿”三个字。</p>
 <p><strong>材质噪点。</strong> 青砖地面第一版全是细密噪点，近看像砂纸。程序化材质里把高频噪声压掉，改成低频色差加局部裂缝与磨损，才有砖的感觉。</p>
-<p><strong>42.7MB 的单文件。</strong> 好处是零依赖、可以直接当附件发给别人；代价是首屏要等十几秒，而且手机上内存吃紧。这个页在桌面浏览器没问题，手机建议用下面那个 26.4MB 的展示版。</p>
+<p><strong>42.7MB 的单文件。</strong> 好处是零依赖、可以直接当附件发给别人；代价是首屏要等十几秒，手机上内存吃紧。桌面浏览器打开最稳，手机建议直接看上面两段视频。</p>
 <p><strong>GitHub Pages 的单文件上限。</strong> 单个文件超过 100MB 会被拒，两段原始视频（83MB、123MB）都传不上去，所以文章里的视频是重新编码过的 1080p 版本。</p>
 <h2 id="十一、怎么复现"><a href="#十一、怎么复现" class="headerlink" title="十一、怎么复现"></a>十一、怎么复现</h2><p>工程在 <code>D:\Codex\2026-12-13\3d</code>，主文件 <code>outputs\故宫·同行.blend</code>（109MB），用 Blender 5.3 打开。实时页是 <code>outputs\紫禁四时·同行.html</code>，浏览器直接打开即可，不需要起服务器。</p>
 <p>重新出图用 <code>work\</code> 下的渲染脚本；实时页的源码在 <code>work\</code> 里按模块拆开：<code>viewer.js</code> 是渲染主循环，<code>atmosphere.js</code> 管天空与光照，<code>weather.js</code> 接 Open-Meteo，<code>explore.js</code> 是角色控制，<code>staff.js</code> 是宫人路线，<code>grove.js</code> 是树，<code>sound.js</code> 是环境音。改完用 esbuild 重新打包，再内联回单文件。</p>
