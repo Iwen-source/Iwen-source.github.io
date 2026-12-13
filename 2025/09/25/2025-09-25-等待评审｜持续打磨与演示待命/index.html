@@ -1,0 +1,435 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+  <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  
+    <link rel="icon" href="/img/avatar.png">
+  
+  
+      <meta name="author" content="JeremyWard">
+  
+  
+      <meta name="subtitle" content="AI Agent · FED工程师 · 全栈开发工程师 · 软件工程">
+  
+  
+      <meta name="description" content="记录AI Agent、大模型应用、后端开发、项目实战，作为个人技术作品集，展示实习、课程项目与竞赛经历">
+  
+  
+      <meta name="keywords" content=",AI Agent,大模型应用,全栈开发,后端开发,软件工程,Python,PyTorch,Spring Cloud,Vue3,LangChain,FastAPI,C/C++,Linux,RAG,项目作品集">
+  
+  
+
+  
+
+  <title>等待评审｜持续打磨与演示待命 | JeremyWard</title>
+
+  
+
+  
+
+  
+
+  <link rel="stylesheet" href="/css/style.css" >
+  <link rel="stylesheet" href="/css/partial/dark.css" >
+
+  
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin="">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;700&amp;display=swap"  media="print" onload="this.media='all'">
+  
+  
+  
+
+  
+    
+      <link rel="stylesheet" href="/css/partial/highlight/atom-one-light.css">
+    
+      <link rel="stylesheet" href="/css/about-projects.css">
+    
+      <link rel="stylesheet" href="/css/post-demos.css">
+    
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free/css/all.min.css">
+    
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@latest/dist/jquery.fancybox.min.css">
+    
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/a2396837/CDN@latest/css/iconfont.css">
+    
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css">
+    
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.5.7/dist/jquery.fancybox.min.css">
+    
+  
+
+  
+    <script src="/js/todark.js"></script>
+    
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+  <body>
+    
+<div class="nav index" style="height: 60px;">
+    <div class="title animated fadeInDown">
+        <div class="layui-container">
+                <div class="nav-title"><a href="/" title="JeremyWard">JeremyWard</a></div>
+            <div class="nav-list">
+                <button type="button" aria-label="站点导航" aria-controls="site-navigation" aria-expanded="false"><span></span><span></span><span></span></button>
+                <ul class="layui-nav" id="site-navigation" lay-filter="">
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/search/ ">
+                            <i class=" fas fa-search-plus " style="color: rgb(3 169 244);"></i>
+                            <span class="layui-nav-item-name">搜索</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/ ">
+                            <i class=" fab fa-fort-awesome " style="color: rgb(255 107 107);"></i>
+                            <span class="layui-nav-item-name">首页</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/archives/ ">
+                            <i class=" fas fa-archive " style="color: rgb(10 189 227);"></i>
+                            <span class="layui-nav-item-name">时间线</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/tags/ ">
+                            <i class=" fas fa-hashtag " style="color: rgb(254 202 87);"></i>
+                            <span class="layui-nav-item-name">标签</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/categories/ ">
+                            <i class=" far fa-folder-open " style="color: rgb(29 209 161);"></i>
+                            <span class="layui-nav-item-name">分类</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/about/ ">
+                            <i class=" fab fa-grav " style="color: rgb(154 106 247);"></i>
+                            <span class="layui-nav-item-name">关于</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/guestbook/ ">
+                            <i class=" fab fa-telegram " style="color: hsl(205deg 100% 50%);"></i>
+                            <span class="layui-nav-item-name">留言</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/link/ ">
+                            <i class=" fab fa-weixin " style="color: hsl(152deg 73% 45%);"></i>
+                            <span class="layui-nav-item-name">友链</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/shuoshuo/ ">
+                            <i class=" fas fa-coffee " style="color:#31c7c1;"></i>
+                            <span class="layui-nav-item-name">说说</span>
+                        </a>
+                    </li>
+                    
+                    
+                        <li class="layui-nav-item" id="btn-toggle-dark">🌙</li>
+                    
+                    <span class="layui-nav-bar" style="left: 342px; top: 78px; width: 0px; opacity: 0;"></span>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+    
+<header class="header">
+        
+            <div class="logo">
+                    <a href="/"><img src="/img/avatar.png" alt="JeremyWard"></a>
+            </div>
+         
+     
+
+            <div class="motto">
+                <span>AI Agent · FED工程师 · 全栈开发工程师 · 软件工程</span>
+            </div>
+    
+    
+            <div class="social">
+                
+                        <a class="social-icon" href="https://github.com/Iwen-source" target="_blank" rel="noopener" aria-label="GitHub" style="color:#1898ed">
+                            <i class="fab fa-github" aria-hidden="true"></i>
+                          </a>
+                 
+                        <a class="social-icon" href="mailto:dod98017@gmail.com" target="_blank" rel="noopener" aria-label="Email" style="color:#dc2685">
+                            <i class="far fa-envelope" aria-hidden="true"></i>
+                          </a>
+                 
+            </div>
+     
+</header>
+
+    
+<article id="post">
+  <div class="post-title">等待评审｜持续打磨与演示待命</div>
+  
+<div class="post-meta">
+    
+    
+      <div class="post-meta-item date">
+        <span title="发表于 2025.09.25"><i class="far fa-calendar-alt"></i> 2025.09.25</span>
+      </div>
+      <div class="post-meta-item updated">
+        <span title="更新于 2026.12.13"><i class="far fa-calendar-check"></i> 2026.12.13</span>
+      </div>
+     
+    
+      <div class="post-meta-item categories">
+        
+          <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E5%A4%9A%E4%BA%BA%E8%81%94%E6%9C%BA%E5%AF%B9%E6%88%98/">多人联机对战</a>
+        
+      </div>
+     
+    
+     <div class="post-meta-item wordcount">
+        
+          <i class="fas fa-pencil-alt"></i> <span class="post-count">384 字</span>
+           
+        
+          <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
+                               
+      </div>
+     
+</div>
+
+
+  
+  
+  <div class="content">
+        <div><p>竞赛提交后进入评审等待期。这段时间不闲着：持续打磨 + 保持演示待命。</p>
+<p><strong>打磨方向</strong>（评审可能线上看演示，要保证”随手就能跑”）：</p>
+<ol>
+<li><strong>README 完善</strong>：加”快速开始”（3 条命令跑起来）+ 常见问题（防火墙、端口占用、虚拟机网络）；</li>
+<li><strong>构建产物预编译</strong>：把服务器&#x2F;客户端二进制编译好放进 release 包（评审解压即用，不用装依赖）：<ul>
+<li>动态链接检查：<code>ldd ./bin/server</code> 确认依赖完整（SDL2 等）；</li>
+<li>静态链接尝试：<code>-static</code> 编译（SDL2 静态库需要额外配置，记录在文档）；</li>
+</ul>
+</li>
+<li><strong>演示稳定性</strong>：再跑 3 轮完整演示彩排，确认无偶发问题；</li>
+<li><strong>远程演示预案</strong>：如果评审要求线上演示 → 准备好内网穿透（花生壳&#x2F;cpolar）或录屏演示视频兜底。</li>
+</ol>
+<p><strong>团队状态</strong>：项目进入”维护模式”，成员回归课程，我作为 PM 负责答疑和演示待命。</p>
+<p><strong>经验沉淀</strong>：把竞赛全程的踩坑记录整理成 docs&#x2F;postmortem.md（备赛后复盘用）。</p>
+<p>等待期不闲着——工程交付后”能不能随时跑起来”是最后的印象分。</p>
+<p><strong>核心实现</strong></p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">// 版本收尾：v1.0 定版清单</span></span><br><span class="line"><span class="comment">/*</span></span><br><span class="line"><span class="comment"> * 发布检查：</span></span><br><span class="line"><span class="comment"> * [x] 4 人同时在线对战</span></span><br><span class="line"><span class="comment"> * [x] 平均延迟 &lt; 30ms</span></span><br><span class="line"><span class="comment"> * [x] 24h 稳定性测试无崩溃</span></span><br><span class="line"><span class="comment"> * [x] 压测无内存泄漏（valgrind 全绿）</span></span><br><span class="line"><span class="comment"> * [x] 文档：架构图/协议说明/启动指南</span></span><br><span class="line"><span class="comment"> */</span></span><br><span class="line"><span class="comment">// 启动：./server 9999  客户端：./client 192.168.1.10 9999</span></span><br></pre></td></tr></table></figure>
+</div>
+        
+          <div class="post-copyright">
+                  <div class="copyright-item">
+                      <span> 作者: JeremyWard</span>
+                  </div>
+                  <div class="copyright-item">
+                      <span> 链接: <a href="https://iwen-source.github.io/2025/09/25/2025-09-25-%E7%AD%89%E5%BE%85%E8%AF%84%E5%AE%A1%EF%BD%9C%E6%8C%81%E7%BB%AD%E6%89%93%E7%A3%A8%E4%B8%8E%E6%BC%94%E7%A4%BA%E5%BE%85%E5%91%BD/">https://iwen-source.github.io/2025/09/25/2025-09-25-%E7%AD%89%E5%BE%85%E8%AF%84%E5%AE%A1%EF%BD%9C%E6%8C%81%E7%BB%AD%E6%89%93%E7%A3%A8%E4%B8%8E%E6%BC%94%E7%A4%BA%E5%BE%85%E5%91%BD/</a></span>
+                  </div>
+                  <div class="copyright-item">
+                      <span> 声明: 本博客所有文章除特别声明外，均采用许可协议 <a target="_blank" rel="noopener" href="http://creativecommons.org/licenses/by-nc/4.0/">CC-BY-NC-4.0</a> 转载请注明出处！</span>
+                  </div>
+          </div>
+        
+  </div>
+
+    <div class="post_tags">
+      
+        <i class="fas fa-tag"></i> <a href="/tags/%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97/" class="tag">开发日志</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/Linux/" class="tag">Linux</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/%E5%A4%9A%E4%BA%BA%E8%81%94%E6%9C%BA%E5%AF%B9%E6%88%98/" class="tag">多人联机对战</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/C/" class="tag">C</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/Socket/" class="tag">Socket</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/TCP-IP/" class="tag">TCP/IP</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/%E5%A4%9A%E7%BA%BF%E7%A8%8B/" class="tag">多线程</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/%E7%BD%91%E7%BB%9C%E7%BC%96%E7%A8%8B/" class="tag">网络编程</a>
+      
+    </div>
+    <div class="post-nav">
+      
+        <div class="post-nav-prev post-nav-item">
+            <a href="/2025/10/03/2025-10-03-%E5%8D%95%E5%85%83%E6%B5%8B%E8%AF%95%EF%BD%9C%E7%8E%AF%E5%A2%83%E6%9C%8D%E5%8A%A1/" >单元测试｜环境服务<i class="fa fa-chevron-left"></i></a>
+        </div>
+      
+      
+        <div class="post-nav-next post-nav-item">
+            <a href="/2025/09/17/2025-09-17-%E5%8D%95%E5%85%83%E6%B5%8B%E8%AF%95%EF%BD%9C%E8%83%BD%E6%BA%90%E6%9C%8D%E5%8A%A1/" >单元测试｜能源服务<i class="fa fa-chevron-right"></i></a>
+        </div>
+      
+    </div>
+      
+
+
+
+
+</article>
+
+
+    
+<a id="gotop" href="javascript:" title="返回顶部"><i class="fa fa-arrow-up"></i></a>
+    
+
+
+
+
+
+
+    
+<div id="bottom-outer">
+    <div id="bottom-inner">
+        © 2026 <i class="fa fa-heart" id="heart"></i> JeremyWard
+        <br>
+        Powered by 
+        <a target="_blank" rel="noopener" href="http://hexo.io">hexo</a> | Theme is <a target="_blank" rel="noopener" href="https://github.com/a2396837/hexo-theme-blank/">blank</a>
+        
+    </div>  
+  </div>
+  
+<script src="https://cdn.jsdelivr.net/npm/layui-src@2.5.5/dist/layui.min.js"></script>
+
+
+
+  
+    <script src="/js/script.js"></script>
+  
+    <script src="https://cdn.jsdelivr.net/npm/jquery@latest/dist/jquery.min.js"></script>
+  
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+  
+
+ 
+
+
+
+
+
+  <script>
+    var images = $('img').not('.nav-logo img').not('.card img').not($('a>img')).not('.reward-content img')
+    images.each(function (i, o) {
+      var lazyloadSrc = $(o).attr('data-src') ? $(o).attr('data-src') : $(o).attr('src')
+      $(o).wrap(`<a href="${lazyloadSrc}" data-fancybox="group" data-caption="${$(o).attr('alt')}" class="fancybox"></a>`)
+    })
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.5.7/dist/jquery.fancybox.min.js"></script>
+  <script>
+        $().fancybox({
+      selector: '[data-fancybox]',
+      loop: true,
+      transitionEffect: 'slide',
+      protect: true,
+      buttons: ['slideShow', 'fullScreen', 'thumbs', 'close']
+    })
+  </script>   
+  
+
+
+
+
+
+
+
+
+
+
+  <script src="https://cdn.jsdelivr.net/npm/instant.page/instantpage.min.js" type="module" defer></script>
+  
+
+
+
+
+  
+<script src="https://cdn.jsdelivr.net/npm/clipboard@2.0.4/dist/clipboard.min.js"></script>
+<script>
+!function (e, t, a) {
+  var initCopyCode = function(){
+    var copyHtml = '';
+    copyHtml += '<button class="btn-copy" data-clipboard-snippet="">';
+    copyHtml += '  <i class="fa fa-clipboard"></i><span>复制</span>';
+    copyHtml += '</button>';
+    $(".highlight .code pre").before(copyHtml);
+    new ClipboardJS('.btn-copy', {
+      target: function(trigger) {
+        return trigger.nextElementSibling;
+      }
+    });
+  }
+  initCopyCode();
+}(window, document);
+</script>  
+  
+
+<script>
+  var btntop = $('#gotop');
+  btntop.on('click', function (e) {
+    e.preventDefault();
+    $('html, body').animate({ scrollTop: 0 }, '300');
+  });
+
+  var $table = $('.content table').not($('figure.highlight > table'))
+$table.each(function () {
+  $(this).wrap('<div class="table-wrap"></div>')
+})
+</script>
+
+
+
+  </body>
+</html>

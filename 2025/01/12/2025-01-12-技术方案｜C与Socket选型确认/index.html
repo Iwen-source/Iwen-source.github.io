@@ -1,0 +1,479 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+  <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  
+    <link rel="icon" href="/img/avatar.png">
+  
+  
+      <meta name="author" content="JeremyWard">
+  
+  
+      <meta name="subtitle" content="AI Agent · FED工程师 · 全栈开发工程师 · 软件工程">
+  
+  
+      <meta name="description" content="记录AI Agent、大模型应用、后端开发、项目实战，作为个人技术作品集，展示实习、课程项目与竞赛经历">
+  
+  
+      <meta name="keywords" content=",AI Agent,大模型应用,全栈开发,后端开发,软件工程,Python,PyTorch,Spring Cloud,Vue3,LangChain,FastAPI,C/C++,Linux,RAG,项目作品集">
+  
+  
+
+  
+
+  <title>技术方案｜C与Socket选型确认 | JeremyWard</title>
+
+  
+
+  
+
+  
+
+  <link rel="stylesheet" href="/css/style.css" >
+  <link rel="stylesheet" href="/css/partial/dark.css" >
+
+  
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin="">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;700&amp;display=swap"  media="print" onload="this.media='all'">
+  
+  
+  
+
+  
+    
+      <link rel="stylesheet" href="/css/partial/highlight/atom-one-light.css">
+    
+      <link rel="stylesheet" href="/css/about-projects.css">
+    
+      <link rel="stylesheet" href="/css/post-demos.css">
+    
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free/css/all.min.css">
+    
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@latest/dist/jquery.fancybox.min.css">
+    
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/a2396837/CDN@latest/css/iconfont.css">
+    
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css">
+    
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.5.7/dist/jquery.fancybox.min.css">
+    
+  
+
+  
+    <script src="/js/todark.js"></script>
+    
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+  <body>
+    
+<div class="nav index" style="height: 60px;">
+    <div class="title animated fadeInDown">
+        <div class="layui-container">
+                <div class="nav-title"><a href="/" title="JeremyWard">JeremyWard</a></div>
+            <div class="nav-list">
+                <button type="button" aria-label="站点导航" aria-controls="site-navigation" aria-expanded="false"><span></span><span></span><span></span></button>
+                <ul class="layui-nav" id="site-navigation" lay-filter="">
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/search/ ">
+                            <i class=" fas fa-search-plus " style="color: rgb(3 169 244);"></i>
+                            <span class="layui-nav-item-name">搜索</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/ ">
+                            <i class=" fab fa-fort-awesome " style="color: rgb(255 107 107);"></i>
+                            <span class="layui-nav-item-name">首页</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/archives/ ">
+                            <i class=" fas fa-archive " style="color: rgb(10 189 227);"></i>
+                            <span class="layui-nav-item-name">时间线</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/tags/ ">
+                            <i class=" fas fa-hashtag " style="color: rgb(254 202 87);"></i>
+                            <span class="layui-nav-item-name">标签</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/categories/ ">
+                            <i class=" far fa-folder-open " style="color: rgb(29 209 161);"></i>
+                            <span class="layui-nav-item-name">分类</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/about/ ">
+                            <i class=" fab fa-grav " style="color: rgb(154 106 247);"></i>
+                            <span class="layui-nav-item-name">关于</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/guestbook/ ">
+                            <i class=" fab fa-telegram " style="color: hsl(205deg 100% 50%);"></i>
+                            <span class="layui-nav-item-name">留言</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/link/ ">
+                            <i class=" fab fa-weixin " style="color: hsl(152deg 73% 45%);"></i>
+                            <span class="layui-nav-item-name">友链</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/shuoshuo/ ">
+                            <i class=" fas fa-coffee " style="color:#31c7c1;"></i>
+                            <span class="layui-nav-item-name">说说</span>
+                        </a>
+                    </li>
+                    
+                    
+                        <li class="layui-nav-item" id="btn-toggle-dark">🌙</li>
+                    
+                    <span class="layui-nav-bar" style="left: 342px; top: 78px; width: 0px; opacity: 0;"></span>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+    
+<header class="header">
+        
+            <div class="logo">
+                    <a href="/"><img src="/img/avatar.png" alt="JeremyWard"></a>
+            </div>
+         
+     
+
+            <div class="motto">
+                <span>AI Agent · FED工程师 · 全栈开发工程师 · 软件工程</span>
+            </div>
+    
+    
+            <div class="social">
+                
+                        <a class="social-icon" href="https://github.com/Iwen-source" target="_blank" rel="noopener" aria-label="GitHub" style="color:#1898ed">
+                            <i class="fab fa-github" aria-hidden="true"></i>
+                          </a>
+                 
+                        <a class="social-icon" href="mailto:dod98017@gmail.com" target="_blank" rel="noopener" aria-label="Email" style="color:#dc2685">
+                            <i class="far fa-envelope" aria-hidden="true"></i>
+                          </a>
+                 
+            </div>
+     
+</header>
+
+    
+<article id="post">
+  <div class="post-title">技术方案｜C与Socket选型确认</div>
+  
+<div class="post-meta">
+    
+    
+      <div class="post-meta-item date">
+        <span title="发表于 2025.01.12"><i class="far fa-calendar-alt"></i> 2025.01.12</span>
+      </div>
+      <div class="post-meta-item updated">
+        <span title="更新于 2026.12.13"><i class="far fa-calendar-check"></i> 2026.12.13</span>
+      </div>
+     
+    
+      <div class="post-meta-item categories">
+        
+          <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E5%A4%9A%E4%BA%BA%E8%81%94%E6%9C%BA%E5%AF%B9%E6%88%98/">多人联机对战</a>
+        
+      </div>
+     
+    
+     <div class="post-meta-item wordcount">
+        
+          <i class="fas fa-pencil-alt"></i> <span class="post-count">541 字</span>
+           
+        
+          <i class="far fa-clock"></i> <span class="post-count">2 分钟</span>
+                               
+      </div>
+     
+</div>
+
+
+  
+  
+  <div class="content">
+        <div><p>今天确认技术方案细节，把每个技术点定死，避免开发中途摇摆。</p>
+<p><strong>技术栈定稿</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>方案</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>语言</td>
+<td>C（C11）</td>
+</tr>
+<tr>
+<td>网络</td>
+<td>BSD Socket，TCP&#x2F;IP</td>
+</tr>
+<tr>
+<td>并发</td>
+<td>pthread 多线程（每连接一线程 + 主线程）</td>
+</tr>
+<tr>
+<td>渲染</td>
+<td>SDL2（客户端画面）</td>
+</tr>
+<tr>
+<td>构建</td>
+<td>Makefile（服务器&#x2F;客户端分离）</td>
+</tr>
+<tr>
+<td>版本控制</td>
+<td>Git + GitHub</td>
+</tr>
+<tr>
+<td>调试</td>
+<td>GDB、strace、tcpdump</td>
+</tr>
+</tbody></table>
+<p><strong>服务器&#x2F;客户端分工</strong>：</p>
+<ul>
+<li><strong>服务器</strong>（纯逻辑，无渲染）：接受连接、管理房间、权威计算游戏状态、广播状态、处理输入；</li>
+<li><strong>客户端</strong>：连接服务器、采集输入、发送指令、接收状态、渲染画面、播放音效。</li>
+</ul>
+<p><strong>通信消息类型</strong>（先定大框架，细协议明天设计）：</p>
+<ul>
+<li><code>JOIN</code> 加入房间；</li>
+<li><code>INPUT</code> 客户端输入（方向+射击）；</li>
+<li><code>STATE</code> 服务器广播的游戏状态；</li>
+<li><code>EVENT</code> 事件（击中、死亡、开局、结算）。</li>
+</ul>
+<p><strong>风险预案</strong>：</p>
+<ul>
+<li>服务器单点故障 → 设计时服务器状态可完整序列化（为后续快照&#x2F;恢复留口）；</li>
+<li>粘包&#x2F;半包 → 协议定长头 + 长度字段；</li>
+<li>线程竞争 → 共享数据统一加锁（后面细做）。</li>
+</ul>
+<p>方案通过团队评审。明天开始搭环境 + 写第一个 Socket 程序。</p>
+<p><strong>核心实现</strong></p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">// 服务器：socket → bind → listen → accept</span></span><br><span class="line"><span class="type">int</span> listen_fd = socket(AF_INET, SOCK_STREAM, <span class="number">0</span>);</span><br><span class="line"><span class="type">int</span> opt = <span class="number">1</span>;</span><br><span class="line">setsockopt(listen_fd, SOL_SOCKET, SO_REUSEADDR, &amp;opt, <span class="keyword">sizeof</span> opt);</span><br><span class="line"></span><br><span class="line"><span class="class"><span class="keyword">struct</span> <span class="title">sockaddr_in</span> <span class="title">addr</span>;</span></span><br><span class="line">addr.sin_family = AF_INET;</span><br><span class="line">addr.sin_addr.s_addr = INADDR_ANY;      <span class="comment">// 监听所有网卡</span></span><br><span class="line">addr.sin_port = htons(PORT);            <span class="comment">// 网络字节序</span></span><br><span class="line">bind(listen_fd, (<span class="keyword">struct</span> sockaddr*)&amp;addr, <span class="keyword">sizeof</span> addr);</span><br><span class="line">listen(listen_fd, <span class="number">8</span>);</span><br><span class="line"></span><br><span class="line"><span class="comment">// 客户端：socket → connect</span></span><br><span class="line"><span class="type">int</span> fd = socket(AF_INET, SOCK_STREAM, <span class="number">0</span>);</span><br><span class="line"><span class="class"><span class="keyword">struct</span> <span class="title">sockaddr_in</span> <span class="title">srv</span> =</span> &#123;<span class="number">0</span>&#125;;</span><br><span class="line">srv.sin_family = AF_INET;</span><br><span class="line">srv.sin_port = htons(PORT);</span><br><span class="line">inet_pton(AF_INET, <span class="string">&quot;192.168.1.10&quot;</span>, &amp;srv.sin_addr);</span><br><span class="line">connect(fd, (<span class="keyword">struct</span> sockaddr*)&amp;srv, <span class="keyword">sizeof</span> srv);</span><br></pre></td></tr></table></figure>
+
+<p><strong>踩坑与解决</strong><br><strong>端口被占用</strong>：服务器重启后 bind 失败（TIME_WAIT 残留）。解决：SO_REUSEADDR 允许立即复用。<strong>字节序错误</strong>：端口写 8080 结果连的是别的端口。解决：htons&#x2F;ntohs 统一转网络字节序。<strong>客户端连不上</strong>：服务器防火墙没放行端口，connect 超时。解决：本地先 127.0.0.1 验证，再开防火墙端口。<strong>bind 0.0.0.0 vs 127.0.0.1</strong>：绑 127.0.0.1 只有本机能连，局域网连不上。解决：绑 INADDR_ANY。</p>
+</div>
+        
+          <div class="post-copyright">
+                  <div class="copyright-item">
+                      <span> 作者: JeremyWard</span>
+                  </div>
+                  <div class="copyright-item">
+                      <span> 链接: <a href="https://iwen-source.github.io/2025/01/12/2025-01-12-%E6%8A%80%E6%9C%AF%E6%96%B9%E6%A1%88%EF%BD%9CC%E4%B8%8ESocket%E9%80%89%E5%9E%8B%E7%A1%AE%E8%AE%A4/">https://iwen-source.github.io/2025/01/12/2025-01-12-%E6%8A%80%E6%9C%AF%E6%96%B9%E6%A1%88%EF%BD%9CC%E4%B8%8ESocket%E9%80%89%E5%9E%8B%E7%A1%AE%E8%AE%A4/</a></span>
+                  </div>
+                  <div class="copyright-item">
+                      <span> 声明: 本博客所有文章除特别声明外，均采用许可协议 <a target="_blank" rel="noopener" href="http://creativecommons.org/licenses/by-nc/4.0/">CC-BY-NC-4.0</a> 转载请注明出处！</span>
+                  </div>
+          </div>
+        
+  </div>
+
+    <div class="post_tags">
+      
+        <i class="fas fa-tag"></i> <a href="/tags/%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97/" class="tag">开发日志</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/Linux/" class="tag">Linux</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/%E5%A4%9A%E4%BA%BA%E8%81%94%E6%9C%BA%E5%AF%B9%E6%88%98/" class="tag">多人联机对战</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/C/" class="tag">C</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/Socket/" class="tag">Socket</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/TCP-IP/" class="tag">TCP/IP</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/%E5%A4%9A%E7%BA%BF%E7%A8%8B/" class="tag">多线程</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/%E7%BD%91%E7%BB%9C%E7%BC%96%E7%A8%8B/" class="tag">网络编程</a>
+      
+    </div>
+    <div class="post-nav">
+      
+        <div class="post-nav-prev post-nav-item">
+            <a href="/2025/01/14/2025-01-14-%E5%9B%A2%E9%98%9F%E5%88%86%E5%B7%A5%EF%BD%9C%E9%A1%B9%E7%9B%AE%E7%BB%8F%E7%90%86%E8%A7%86%E8%A7%92%E7%9A%84%E8%81%8C%E8%B4%A3%E7%9F%A9%E9%98%B5/" >团队分工｜项目经理视角的职责矩阵<i class="fa fa-chevron-left"></i></a>
+        </div>
+      
+      
+        <div class="post-nav-next post-nav-item">
+            <a href="/2025/01/10/2025-01-10-%E9%9C%80%E6%B1%82%E5%88%86%E6%9E%90%EF%BD%9C%E5%AF%B9%E6%88%98%E7%8E%A9%E6%B3%95%E5%AE%9A%E4%B9%89/" >需求分析｜对战玩法定义<i class="fa fa-chevron-right"></i></a>
+        </div>
+      
+    </div>
+      
+
+
+
+
+</article>
+
+
+    
+<a id="gotop" href="javascript:" title="返回顶部"><i class="fa fa-arrow-up"></i></a>
+    
+
+
+
+
+
+
+    
+<div id="bottom-outer">
+    <div id="bottom-inner">
+        © 2026 <i class="fa fa-heart" id="heart"></i> JeremyWard
+        <br>
+        Powered by 
+        <a target="_blank" rel="noopener" href="http://hexo.io">hexo</a> | Theme is <a target="_blank" rel="noopener" href="https://github.com/a2396837/hexo-theme-blank/">blank</a>
+        
+    </div>  
+  </div>
+  
+<script src="https://cdn.jsdelivr.net/npm/layui-src@2.5.5/dist/layui.min.js"></script>
+
+
+
+  
+    <script src="/js/script.js"></script>
+  
+    <script src="https://cdn.jsdelivr.net/npm/jquery@latest/dist/jquery.min.js"></script>
+  
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+  
+
+ 
+
+
+
+
+
+  <script>
+    var images = $('img').not('.nav-logo img').not('.card img').not($('a>img')).not('.reward-content img')
+    images.each(function (i, o) {
+      var lazyloadSrc = $(o).attr('data-src') ? $(o).attr('data-src') : $(o).attr('src')
+      $(o).wrap(`<a href="${lazyloadSrc}" data-fancybox="group" data-caption="${$(o).attr('alt')}" class="fancybox"></a>`)
+    })
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.5.7/dist/jquery.fancybox.min.js"></script>
+  <script>
+        $().fancybox({
+      selector: '[data-fancybox]',
+      loop: true,
+      transitionEffect: 'slide',
+      protect: true,
+      buttons: ['slideShow', 'fullScreen', 'thumbs', 'close']
+    })
+  </script>   
+  
+
+
+
+
+
+
+
+
+
+
+  <script src="https://cdn.jsdelivr.net/npm/instant.page/instantpage.min.js" type="module" defer></script>
+  
+
+
+
+
+  
+<script src="https://cdn.jsdelivr.net/npm/clipboard@2.0.4/dist/clipboard.min.js"></script>
+<script>
+!function (e, t, a) {
+  var initCopyCode = function(){
+    var copyHtml = '';
+    copyHtml += '<button class="btn-copy" data-clipboard-snippet="">';
+    copyHtml += '  <i class="fa fa-clipboard"></i><span>复制</span>';
+    copyHtml += '</button>';
+    $(".highlight .code pre").before(copyHtml);
+    new ClipboardJS('.btn-copy', {
+      target: function(trigger) {
+        return trigger.nextElementSibling;
+      }
+    });
+  }
+  initCopyCode();
+}(window, document);
+</script>  
+  
+
+<script>
+  var btntop = $('#gotop');
+  btntop.on('click', function (e) {
+    e.preventDefault();
+    $('html, body').animate({ scrollTop: 0 }, '300');
+  });
+
+  var $table = $('.content table').not($('figure.highlight > table'))
+$table.each(function () {
+  $(this).wrap('<div class="table-wrap"></div>')
+})
+</script>
+
+
+
+  </body>
+</html>
