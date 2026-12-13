@@ -220,6 +220,57 @@
     
       <div class="recent-post-item">
           <div class="post-title ">
+            <a href="/2026/07/14/2026-07-14-Bug%E4%BF%AE%E5%A4%8D%EF%BD%9C%E8%81%94%E8%B0%83%E9%97%AE%E9%A2%98/">Bug 修复｜联调中的真实问题</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2026.07.14"><i class="far fa-calendar-alt"></i> 2026.07.14</span>
+              </div>
+              <div class="post-meta-item updated">
+                <span title="更新于 2026.12.13"><i class="far fa-calendar-check"></i> 2026.12.13</span>
+              </div>
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E4%B8%9C%E8%BD%AF%E5%AE%9E%E4%B9%A0/">东软实习</a>
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E4%B8%9C%E8%BD%AF%E5%AE%9E%E4%B9%A0/%E8%B0%83%E8%AF%95/">调试</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">706 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">3 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+                  联调阶段修了不少问题，挑三个有代表性的。
+1. NIfTI 方向错乱前端看到的图像上下颠倒。根因是 SimpleITK 读出来的方向矩阵和前端假设的 RAS 不一致，而且部分文件头缺失方向信息。
+
+源码：ct-workbench/python-service/src/ct_rebuild_service/imaging.py（imaging.py#L131-L135）
+
+12345def orient_nifti_canonical(img: sitk.Image) -&gt; sitk....
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2026/07/14/2026-07-14-Bug%E4%BF%AE%E5%A4%8D%EF%BD%9C%E8%81%94%E8%B0%83%E9%97%AE%E9%A2%98/">阅读全文 »</a></div>   
+        
+    </div>
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
             <a href="/2026/07/13/2026-07-13-Docker%20Compose%E7%BC%96%E6%8E%92/">部署｜Docker Compose 编排</a>
           </div>
           <div class="post-meta">
@@ -667,56 +718,6 @@ Ollama 的 /v1/chat/completions 兼容 OpenAI，但 max_...
       <div class="post-footer">
         
         <div class="readmore"><a href="/2026/07/05/2026-07-05-%E5%8C%BB%E9%99%A2%E5%89%8D%E7%AB%AF%EF%BD%9C%E7%AE%A1%E7%90%86%E5%91%98%E9%A1%B5%E9%9D%A2/">阅读全文 »</a></div>   
-        
-    </div>
-    
-      <div class="recent-post-item">
-          <div class="post-title ">
-            <a href="/2026/07/04/2026-07-04-%E5%8C%BB%E9%99%A2%E5%89%8D%E7%AB%AF%EF%BD%9C%E8%8D%AF%E6%88%BF%E9%A1%B5%E9%9D%A2/">医院前端｜药房与发药</a>
-          </div>
-          <div class="post-meta">
-            
-            
-              <div class="post-meta-item date">
-                <span title="发表于 2026.07.04"><i class="far fa-calendar-alt"></i> 2026.07.04</span>
-              </div>
-              <div class="post-meta-item updated">
-                <span title="更新于 2026.12.13"><i class="far fa-calendar-check"></i> 2026.12.13</span>
-              </div>
-             
-            
-              <div class="post-meta-item categories">
-                
-                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E4%B8%9C%E8%BD%AF%E5%AE%9E%E4%B9%A0/">东软实习</a>
-                
-                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E4%B8%9C%E8%BD%AF%E5%AE%9E%E4%B9%A0/%E8%8D%AF%E6%88%BF/">药房</a>
-                
-              </div>
-             
-            
-             <div class="post-meta-item wordcount">
-                
-                  <i class="fas fa-pencil-alt"></i> <span class="post-count">710 字</span>
-                   
-                
-                  <i class="far fa-clock"></i> <span class="post-count">3 分钟</span>
-                                       
-              </div>
-             
-        </div>
-          <div class="content">
-            
-                  药房端只有两个动作：看“待发药”列表、点发药。界面刻意做得很轻——药房窗口的电脑配置低，减少渲染负担。
-
-源码：hospital-platform/frontend/src/views/admin/Dispense.vue（Dispense.vue#L1-L80）
-
-12345678910111213141516171819202122232425262728293031323334353637383940414243444546474849505152535455565758596061...
-             
-          </div>
-        </div>
-      <div class="post-footer">
-        
-        <div class="readmore"><a href="/2026/07/04/2026-07-04-%E5%8C%BB%E9%99%A2%E5%89%8D%E7%AB%AF%EF%BD%9C%E8%8D%AF%E6%88%BF%E9%A1%B5%E9%9D%A2/">阅读全文 »</a></div>   
         
     </div>
     

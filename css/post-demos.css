@@ -27,3 +27,17 @@
 }
 [data-user-color-scheme="dark"] .demo-open { color: #94a3b8; }
 [data-user-color-scheme="dark"] .demo-open:hover { color: #e2e8f0; }
+
+/* 文章内嵌视频（Lyra 角色与宣传片） */
+.demo-embed video {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #000;
+}
+.demo-embed.is-portrait {
+  max-width: 420px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.demo-embed.is-wide { background: #05070c; }

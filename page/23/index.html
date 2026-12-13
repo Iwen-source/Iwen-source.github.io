@@ -220,6 +220,58 @@
     
       <div class="recent-post-item">
           <div class="post-title ">
+            <a href="/2025/04/14/2025-04-14-%E7%8E%AF%E5%A2%83%E5%87%86%E5%A4%87%EF%BD%9CLinux%E6%9C%8D%E5%8A%A1%E5%99%A8%E4%B8%8E%E5%BC%80%E5%8F%91%E6%9C%BA/">环境准备｜Linux服务器与开发机</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2025.04.14"><i class="far fa-calendar-alt"></i> 2025.04.14</span>
+              </div>
+              <div class="post-meta-item updated">
+                <span title="更新于 2026.09.23"><i class="far fa-calendar-check"></i> 2026.09.23</span>
+              </div>
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E5%A4%9A%E4%BA%BA%E8%81%94%E6%9C%BA%E5%AF%B9%E6%88%98/">多人联机对战</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">429 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+                  今天搭建开发环境。服务器开发需要一台 Linux 机器做”服务器”，另备一台做联调。
+环境清单：
+
+开发机：Ubuntu 22.04（gcc 11.4）；
+服务器（模拟）：同网段另一台机器（竞赛时用一台笔记本充当服务器 + 一台路由器组局域网）；
+工具：make、gdb、valgrind、tcpdump（抓包调试）、iperf3（网络带宽基准）。
+
+验证网络环境：两台机器 ping 通，iperf3 测局域网带宽和延迟（本机环境延迟 &lt;1ms，带宽 900Mbps+，条件良好）。
+建...
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2025/04/14/2025-04-14-%E7%8E%AF%E5%A2%83%E5%87%86%E5%A4%87%EF%BD%9CLinux%E6%9C%8D%E5%8A%A1%E5%99%A8%E4%B8%8E%E5%BC%80%E5%8F%91%E6%9C%BA/">阅读全文 »</a></div>   
+        
+    </div>
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
             <a href="/2025/04/11/2025-04-11-%E5%BC%80%E5%8F%91%E8%A7%84%E8%8C%83%EF%BD%9C%E4%BB%A3%E7%A0%81%E4%B8%8EGit%E7%BA%A6%E5%AE%9A/">开发规范｜代码与Git约定</a>
           </div>
           <div class="post-meta">
@@ -754,57 +806,6 @@ GDB、strace、tcpdump
       <div class="post-footer">
         
         <div class="readmore"><a href="/2025/04/01/2025-04-01-%E9%A1%B9%E7%9B%AE%E5%90%AF%E5%8A%A8%EF%BD%9C%E5%A4%9A%E4%BA%BA%E8%81%94%E6%9C%BA%E5%AF%B9%E6%88%98%E7%AB%8B%E9%A1%B9/">阅读全文 »</a></div>   
-        
-    </div>
-    
-      <div class="recent-post-item">
-          <div class="post-title ">
-            <a href="/2025/01/07/2025-01-07-%E9%A1%B9%E7%9B%AE%E5%A4%8D%E7%9B%98%E6%80%BB%E7%BB%93%EF%BD%9C%E7%BB%8F%E9%AA%8C%E4%B8%8E%E6%95%99%E8%AE%AD/">项目复盘总结｜经验与教训</a>
-          </div>
-          <div class="post-meta">
-            
-            
-              <div class="post-meta-item date">
-                <span title="发表于 2025.01.07"><i class="far fa-calendar-alt"></i> 2025.01.07</span>
-              </div>
-              <div class="post-meta-item updated">
-                <span title="更新于 2026.09.23"><i class="far fa-calendar-check"></i> 2026.09.23</span>
-              </div>
-             
-            
-              <div class="post-meta-item categories">
-                
-                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/2D%E6%A8%AA%E7%89%88%E9%97%AF%E5%85%B3%E6%B8%B8%E6%88%8F/">2D横版闯关游戏</a>
-                
-              </div>
-             
-            
-             <div class="post-meta-item wordcount">
-                
-                  <i class="fas fa-pencil-alt"></i> <span class="post-count">657 字</span>
-                   
-                
-                  <i class="far fa-clock"></i> <span class="post-count">2 分钟</span>
-                                       
-              </div>
-             
-        </div>
-          <div class="content">
-            
-                  验收结束，今天做项目复盘。作为团队负责人，把整个项目的经验教训沉淀下来。
-做得好的：
-
-接口先行：架构期先定 Entity&#x2F;Scene&#x2F;Input&#x2F;Resource 接口，成员并行开发几乎没互相阻塞；
-数据驱动调优：手感、难度、性能全部有数据支撑（帧耗时、死亡热区、perf 采样），不靠拍脑袋；
-回归防线：ctest 24 用例 + 自动测试模式，后期改动不慌；
-风险前置：暑期协作、性能、内存风险 6 月就识别并定了对策；
-节奏管理：4 个迭代每个都有可运行版...
-             
-          </div>
-        </div>
-      <div class="post-footer">
-        
-        <div class="readmore"><a href="/2025/01/07/2025-01-07-%E9%A1%B9%E7%9B%AE%E5%A4%8D%E7%9B%98%E6%80%BB%E7%BB%93%EF%BD%9C%E7%BB%8F%E9%AA%8C%E4%B8%8E%E6%95%99%E8%AE%AD/">阅读全文 »</a></div>   
         
     </div>
     

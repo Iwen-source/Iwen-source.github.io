@@ -220,6 +220,56 @@
     
       <div class="recent-post-item">
           <div class="post-title ">
+            <a href="/2026/06/24/2026-06-24-Python%E6%9C%8D%E5%8A%A1%EF%BD%9C%E7%9B%B4%E6%96%B9%E5%9B%BE%E4%B8%8E%E7%AA%97%E5%AE%BD%E7%AA%97%E4%BD%8D/">Python 服务｜直方图与窗宽窗位</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2026.06.24"><i class="far fa-calendar-alt"></i> 2026.06.24</span>
+              </div>
+              <div class="post-meta-item updated">
+                <span title="更新于 2026.12.13"><i class="far fa-calendar-check"></i> 2026.12.13</span>
+              </div>
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E4%B8%9C%E8%BD%AF%E5%AE%9E%E4%B9%A0/">东软实习</a>
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E4%B8%9C%E8%BD%AF%E5%AE%9E%E4%B9%A0/%E5%8C%BB%E5%AD%A6%E5%BD%B1%E5%83%8F/">医学影像</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">219 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+                  窗宽窗位（WW&#x2F;WL）是 CT 显示的核心：HU 值范围 -10243071，直接线性映射到 0255 会糊成一片。
+1234def apply_window(slice_2d, ww, wl):    low = wl - ww / 2    high = wl + ww / 2    return np.clip(slice_2d, low, high)
+
+
+源码：ct-workbench/python-service/src/ct_rebuild_service/main....
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2026/06/24/2026-06-24-Python%E6%9C%8D%E5%8A%A1%EF%BD%9C%E7%9B%B4%E6%96%B9%E5%9B%BE%E4%B8%8E%E7%AA%97%E5%AE%BD%E7%AA%97%E4%BD%8D/">阅读全文 »</a></div>   
+        
+    </div>
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
             <a href="/2026/06/23/2026-06-23-Python%E6%9C%8D%E5%8A%A1%EF%BD%9C2D%E5%88%87%E7%89%87/">Python 服务｜2D 切片渲染</a>
           </div>
           <div class="post-meta">
@@ -665,53 +715,6 @@ python-service：NIfTI&#x2F;DICOM 读取、切片渲染、直方图、3D、伪�
       <div class="post-footer">
         
         <div class="readmore"><a href="/2026/06/15/2026-06-15-CT%E6%9C%8D%E5%8A%A1%EF%BD%9C%E6%9E%B6%E6%9E%84%E8%AE%BE%E8%AE%A1/">阅读全文 »</a></div>   
-        
-    </div>
-    
-      <div class="recent-post-item">
-          <div class="post-title ">
-            <a href="/2026/06/14/2026-06-14-%E4%B8%B4%E5%BA%8A%E6%9C%8D%E5%8A%A1%EF%BD%9C%E6%B5%8B%E8%AF%95%E8%81%94%E8%B0%83/">临床服务｜联调与验收</a>
-          </div>
-          <div class="post-meta">
-            
-            
-              <div class="post-meta-item date">
-                <span title="发表于 2026.06.14"><i class="far fa-calendar-alt"></i> 2026.06.14</span>
-              </div>
-              <div class="post-meta-item updated">
-                <span title="更新于 2026.12.13"><i class="far fa-calendar-check"></i> 2026.12.13</span>
-              </div>
-             
-            
-              <div class="post-meta-item categories">
-                
-                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E4%B8%9C%E8%BD%AF%E5%AE%9E%E4%B9%A0/">东软实习</a>
-                
-                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E4%B8%9C%E8%BD%AF%E5%AE%9E%E4%B9%A0/%E6%B5%8B%E8%AF%95/">测试</a>
-                
-              </div>
-             
-            
-             <div class="post-meta-item wordcount">
-                
-                  <i class="fas fa-pencil-alt"></i> <span class="post-count">217 字</span>
-                   
-                
-                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
-                                       
-              </div>
-             
-        </div>
-          <div class="content">
-            
-                  临床链路验收走完整流程：建病历 → 开处方 → 开检查 → 发药 → 出报告。
-12345678910# 建病历curl -X POST http://localhost:8098/api/clinical/records -H &quot;Authorization: Bearer $TOKEN&quot; \  -H &quot;Content-Type: application/json&quot; -d &#x27;&#123;&quot;appointmentId&quot;:1...
-             
-          </div>
-        </div>
-      <div class="post-footer">
-        
-        <div class="readmore"><a href="/2026/06/14/2026-06-14-%E4%B8%B4%E5%BA%8A%E6%9C%8D%E5%8A%A1%EF%BD%9C%E6%B5%8B%E8%AF%95%E8%81%94%E8%B0%83/">阅读全文 »</a></div>   
         
     </div>
     

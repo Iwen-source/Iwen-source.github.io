@@ -220,6 +220,60 @@
     
       <div class="recent-post-item">
           <div class="post-title ">
+            <a href="/2024/09/06/2024-09-06-%E5%8A%A0%E8%BD%BD%E4%BC%98%E5%8C%96%EF%BD%9C%E5%90%AF%E5%8A%A8%E4%B8%8E%E5%9C%BA%E6%99%AF%E5%88%87%E6%8D%A2%E6%8F%90%E9%80%9F/">加载优化｜启动与场景切换提速</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2024.09.06"><i class="far fa-calendar-alt"></i> 2024.09.06</span>
+              </div>
+              <div class="post-meta-item updated">
+                <span title="更新于 2026.09.23"><i class="far fa-calendar-check"></i> 2026.09.23</span>
+              </div>
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/2D%E6%A8%AA%E7%89%88%E9%97%AF%E5%85%B3%E6%B8%B8%E6%88%8F/">2D横版闯关游戏</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">446 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+                  今天优化加载速度，目标是启动 &lt;1.5s、场景切换 &lt;0.5s。
+现状测量：
+
+启动到主菜单：2.3s（含 SDL 初始化 0.8s + 资源预载 1.2s）；
+场景切换：0.4s（已达标，因为做了分片加载）。
+
+优化启动：
+
+延迟加载：主菜单只需要标题字体 + 菜单贴图 + BGM，其他资源（游戏贴图&#x2F;音效&#x2F;地图）全部延迟到进关卡时加载。启动只加载”必用”资源：
+
+1234// 启动预载清单（小）preloadList = &#123;&quot;ui/t...
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2024/09/06/2024-09-06-%E5%8A%A0%E8%BD%BD%E4%BC%98%E5%8C%96%EF%BD%9C%E5%90%AF%E5%8A%A8%E4%B8%8E%E5%9C%BA%E6%99%AF%E5%88%87%E6%8D%A2%E6%8F%90%E9%80%9F/">阅读全文 »</a></div>   
+        
+    </div>
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
             <a href="/2024/09/05/2024-09-05-%E7%94%BB%E9%9D%A2%E8%A1%A8%E7%8E%B0%E5%A2%9E%E5%BC%BA%EF%BD%9C%E7%B2%92%E5%AD%90%E4%B8%8E%E5%B1%8F%E5%B9%95%E9%9C%87%E5%8A%A8/">画面表现增强｜粒子与屏幕震动</a>
           </div>
           <div class="post-meta">
@@ -769,55 +823,6 @@ Mix_Resume 调用时机提前到恢复前一帧
       <div class="post-footer">
         
         <div class="readmore"><a href="/2024/08/21/2024-08-21-%E7%A8%B3%E5%AE%9A%E6%80%A7%E6%B5%8B%E8%AF%95%EF%BD%9C%E9%95%BF%E6%97%B6%E9%97%B4%E8%BF%90%E8%A1%8C%E9%AA%8C%E8%AF%81/">阅读全文 »</a></div>   
-        
-    </div>
-    
-      <div class="recent-post-item">
-          <div class="post-title ">
-            <a href="/2024/08/20/2024-08-20-%E5%9B%9E%E5%BD%92%E6%B5%8B%E8%AF%95%EF%BD%9C%E7%A2%B0%E6%92%9E%E6%A8%A1%E5%9D%97%E4%BF%AE%E5%A4%8D%E9%AA%8C%E8%AF%81/">回归测试｜碰撞模块修复验证</a>
-          </div>
-          <div class="post-meta">
-            
-            
-              <div class="post-meta-item date">
-                <span title="发表于 2024.08.20"><i class="far fa-calendar-alt"></i> 2024.08.20</span>
-              </div>
-              <div class="post-meta-item updated">
-                <span title="更新于 2026.09.22"><i class="far fa-calendar-check"></i> 2026.09.22</span>
-              </div>
-             
-            
-              <div class="post-meta-item categories">
-                
-                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/2D%E6%A8%AA%E7%89%88%E9%97%AF%E5%85%B3%E6%B8%B8%E6%88%8F/">2D横版闯关游戏</a>
-                
-              </div>
-             
-            
-             <div class="post-meta-item wordcount">
-                
-                  <i class="fas fa-pencil-alt"></i> <span class="post-count">378 字</span>
-                   
-                
-                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
-                                       
-              </div>
-             
-        </div>
-          <div class="content">
-            
-                  昨天联调发现 2 个待复现的问题，今天复现并修复，同时补回归测试。
-问题1：角色卡墙（玩家贴着墙快速连续跳跃时，偶发卡进墙里）
-排查：X轴碰撞响应后没有立即再次检测 Y 轴位移是否进入墙体。复现步骤：贴墙 → 起跳 → 转向 → 落地。
-根因：resolveAxisX 只处理了 X 方向，但 m_vel.y 还在下落，下一帧 Y 轴检测时角色已有一半嵌进墙。
-修复：碰撞响应后增加二次校正——Y 轴碰撞后重新检查 X 方向重叠，若重叠则推出：
-12345678void resolveColl...
-             
-          </div>
-        </div>
-      <div class="post-footer">
-        
-        <div class="readmore"><a href="/2024/08/20/2024-08-20-%E5%9B%9E%E5%BD%92%E6%B5%8B%E8%AF%95%EF%BD%9C%E7%A2%B0%E6%92%9E%E6%A8%A1%E5%9D%97%E4%BF%AE%E5%A4%8D%E9%AA%8C%E8%AF%81/">阅读全文 »</a></div>   
         
     </div>
     

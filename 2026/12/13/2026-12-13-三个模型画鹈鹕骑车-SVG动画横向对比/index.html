@@ -238,7 +238,7 @@
     
      <div class="post-meta-item wordcount">
         
-          <i class="fas fa-pencil-alt"></i> <span class="post-count">1.9k 字</span>
+          <i class="fas fa-pencil-alt"></i> <span class="post-count">2k 字</span>
            
         
           <i class="far fa-clock"></i> <span class="post-count">7 分钟</span>
@@ -260,6 +260,9 @@
 <span id="more"></span>
 
 <h2 id="一、测试怎么做的"><a href="#一、测试怎么做的" class="headerlink" title="一、测试怎么做的"></a>一、测试怎么做的</h2><p>提示词只有一句，没有追加要求：不给参考图，不限定体积，不要求交互。三个模型各输出一个单文件 HTML，内容全内联，零外部依赖，断网也能打开。</p>
+<p>原文如下，一字未改（2026-12-12 交给 Codex 里的 GPT-6.3-Astra，工作目录 <code>D:\Codex\2026-12-12\html-svg-2d</code>；Gemini 4 Neon 与 DeepSeek V4.1 Flash 拿到的是同一句）：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">创建一个HTML，内容是SVG，绘制一个鹈鹕骑自行车的2D动画。</span><br></pre></td></tr></table></figure>
+
 <table>
 <thead>
 <tr>
@@ -443,8 +446,8 @@
 <h2 id="六、自己复现"><a href="#六、自己复现" class="headerlink" title="六、自己复现"></a>六、自己复现</h2><p>三个文件都放在 <code>source/demos/pelican-three-models/</code> 下，本地构建后可以直接打开：</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">cd</span> D:\my-blog</span><br><span class="line">npx hexo generate</span><br><span class="line">npx hexo server</span><br></pre></td></tr></table></figure>
 
-<p>提示词原文只有一行，想复测得原样投喂：</p>
-<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">创建一个 HTML，内容是 SVG，绘制一个鹈鹕骑自行车的 2D 动画。</span><br></pre></td></tr></table></figure>
+<p>提示词原文只有一行（见第一节），想复测得原样投喂：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">创建一个HTML，内容是SVG，绘制一个鹈鹕骑自行车的2D动画。</span><br></pre></td></tr></table></figure>
 
 <p>同题对比最容易看出差距的地方，往往不在「能不能画出来」，而在画出来之后还愿不愿意补动作的相位、补一层控件、补一次复用。</p>
 </div>
@@ -483,6 +486,10 @@
       
     </div>
     <div class="post-nav">
+      
+        <div class="post-nav-prev post-nav-item">
+            <a href="/2026/12/13/2026-12-13-%E4%B8%80%E5%8F%A5%E8%AF%9D%E9%80%A0%E4%B8%80%E4%B8%AA%E8%A7%92%E8%89%B2-Lyra%E5%BB%BA%E6%A8%A1%E4%B8%8E30%E7%A7%92%E5%AE%A3%E4%BC%A0%E7%89%87/" >一句提示词造一个角色：6.3 在 Blender 里做 Lyra，又自己剪了 30 秒宣传片<i class="fa fa-chevron-left"></i></a>
+        </div>
       
       
         <div class="post-nav-next post-nav-item">

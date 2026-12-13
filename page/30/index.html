@@ -220,6 +220,51 @@
     
       <div class="recent-post-item">
           <div class="post-title ">
+            <a href="/2024/06/25/2024-06-25-%E6%B8%B2%E6%9F%93%E5%99%A8%E5%88%9D%E5%A7%8B%E5%8C%96%EF%BD%9CSDL_Renderer%E5%B0%81%E8%A3%85/">渲染器初始化｜SDL_Renderer封装</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2024.06.25"><i class="far fa-calendar-alt"></i> 2024.06.25</span>
+              </div>
+              <div class="post-meta-item updated">
+                <span title="更新于 2026.09.23"><i class="far fa-calendar-check"></i> 2026.09.23</span>
+              </div>
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/2D%E6%A8%AA%E7%89%88%E9%97%AF%E5%85%B3%E6%B8%B8%E6%88%8F/">2D横版闯关游戏</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">319 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+                  窗口有了，今天把渲染器封装成引擎的一个模块，方便所有渲染代码复用。新建 Renderer 类：
+1234567891011class Renderer &#123;public:    bool init(SDL_Window* win);    void clear(const SDL_Color&amp; c);    void drawTexture(SDL_Texture* tex, const SDL_Rect* src, const SDL_Rect* dst);    voi...
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2024/06/25/2024-06-25-%E6%B8%B2%E6%9F%93%E5%99%A8%E5%88%9D%E5%A7%8B%E5%8C%96%EF%BD%9CSDL_Renderer%E5%B0%81%E8%A3%85/">阅读全文 »</a></div>   
+        
+    </div>
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
             <a href="/2024/06/24/2024-06-24-Git%E4%BB%93%E5%BA%93%E5%88%9D%E5%A7%8B%E5%8C%96%E4%B8%8E%E5%88%86%E6%94%AF%E7%AD%96%E7%95%A5/">Git仓库初始化与分支策略</a>
           </div>
           <div class="post-meta">
@@ -661,53 +706,6 @@ sudo apt update &amp;&amp; sudo apt upgrade
       <div class="post-footer">
         
         <div class="readmore"><a href="/2024/06/12/2024-06-12-%E7%8E%AF%E5%A2%83%E8%B0%83%E7%A0%94%EF%BD%9CLinux%E6%B8%B8%E6%88%8F%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E9%93%BE/">阅读全文 »</a></div>   
-        
-    </div>
-    
-      <div class="recent-post-item">
-          <div class="post-title ">
-            <a href="/2024/06/11/2024-06-11-%E5%8E%9F%E5%9E%8B%E8%AE%BE%E8%AE%A1%EF%BD%9C%E6%B8%B8%E6%88%8F%E6%B5%81%E7%A8%8B%E4%B8%8E%E7%95%8C%E9%9D%A2%E8%8D%89%E5%9B%BE/">原型设计｜游戏流程与界面草图</a>
-          </div>
-          <div class="post-meta">
-            
-            
-              <div class="post-meta-item date">
-                <span title="发表于 2024.06.11"><i class="far fa-calendar-alt"></i> 2024.06.11</span>
-              </div>
-              <div class="post-meta-item updated">
-                <span title="更新于 2026.09.23"><i class="far fa-calendar-check"></i> 2026.09.23</span>
-              </div>
-             
-            
-              <div class="post-meta-item categories">
-                
-                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/2D%E6%A8%AA%E7%89%88%E9%97%AF%E5%85%B3%E6%B8%B8%E6%88%8F/">2D横版闯关游戏</a>
-                
-              </div>
-             
-            
-             <div class="post-meta-item wordcount">
-                
-                  <i class="fas fa-pencil-alt"></i> <span class="post-count">406 字</span>
-                   
-                
-                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
-                                       
-              </div>
-             
-        </div>
-          <div class="content">
-            
-                  今天做原型设计，不写代码，先把流程画清楚。用 draw.io 画了游戏状态流转图：
-启动 → 主菜单 → 选关 → 游戏中 →（暂停&#x2F;死亡&#x2F;过关）→ 结算 → 返回菜单
-每个状态定义清楚进入条件和退出条件。比如”游戏中”状态可以暂停进入”暂停”状态，死亡后进入”重生”逻辑或”结算”状态。
-界面草图也用画板画了：主菜单（开始游戏&#x2F;选关&#x2F;设置&#x2F;退出）、HUD 布局（左上生命、右上金币、顶部计时）、暂停菜单（继续&#x2F;重开&#x2F;回到菜...
-             
-          </div>
-        </div>
-      <div class="post-footer">
-        
-        <div class="readmore"><a href="/2024/06/11/2024-06-11-%E5%8E%9F%E5%9E%8B%E8%AE%BE%E8%AE%A1%EF%BD%9C%E6%B8%B8%E6%88%8F%E6%B5%81%E7%A8%8B%E4%B8%8E%E7%95%8C%E9%9D%A2%E8%8D%89%E5%9B%BE/">阅读全文 »</a></div>   
         
     </div>
     

@@ -1,0 +1,645 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+  <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  
+    <link rel="icon" href="/img/avatar.png">
+  
+  
+      <meta name="author" content="JeremyWard">
+  
+  
+      <meta name="subtitle" content="AI Agent · FED工程师 · 全栈开发工程师 · 软件工程">
+  
+  
+      <meta name="description" content="记录AI Agent、大模型应用、后端开发、项目实战，作为个人技术作品集，展示实习、课程项目与竞赛经历">
+  
+  
+      <meta name="keywords" content=",AI Agent,大模型应用,全栈开发,后端开发,软件工程,Python,PyTorch,Spring Cloud,Vue3,LangChain,FastAPI,C/C++,Linux,RAG,项目作品集">
+  
+  
+
+  
+
+  <title>一句提示词造一个角色：6.3 在 Blender 里做 Lyra，又自己剪了 30 秒宣传片 | JeremyWard</title>
+
+  
+
+  
+
+  
+
+  <link rel="stylesheet" href="/css/style.css" >
+  <link rel="stylesheet" href="/css/partial/dark.css" >
+
+  
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin="">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;700&amp;display=swap"  media="print" onload="this.media='all'">
+  
+  
+  
+
+  
+    
+      <link rel="stylesheet" href="/css/partial/highlight/atom-one-light.css">
+    
+      <link rel="stylesheet" href="/css/about-projects.css">
+    
+      <link rel="stylesheet" href="/css/post-demos.css">
+    
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free/css/all.min.css">
+    
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@latest/dist/jquery.fancybox.min.css">
+    
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/a2396837/CDN@latest/css/iconfont.css">
+    
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css">
+    
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.5.7/dist/jquery.fancybox.min.css">
+    
+  
+
+  
+    <script src="/js/todark.js"></script>
+    
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+  <body>
+    
+<div class="nav index" style="height: 60px;">
+    <div class="title animated fadeInDown">
+        <div class="layui-container">
+                <div class="nav-title"><a href="/" title="JeremyWard">JeremyWard</a></div>
+            <div class="nav-list">
+                <button type="button" aria-label="站点导航" aria-controls="site-navigation" aria-expanded="false"><span></span><span></span><span></span></button>
+                <ul class="layui-nav" id="site-navigation" lay-filter="">
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/search/ ">
+                            <i class=" fas fa-search-plus " style="color: rgb(3 169 244);"></i>
+                            <span class="layui-nav-item-name">搜索</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/ ">
+                            <i class=" fab fa-fort-awesome " style="color: rgb(255 107 107);"></i>
+                            <span class="layui-nav-item-name">首页</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/archives/ ">
+                            <i class=" fas fa-archive " style="color: rgb(10 189 227);"></i>
+                            <span class="layui-nav-item-name">时间线</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/tags/ ">
+                            <i class=" fas fa-hashtag " style="color: rgb(254 202 87);"></i>
+                            <span class="layui-nav-item-name">标签</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/categories/ ">
+                            <i class=" far fa-folder-open " style="color: rgb(29 209 161);"></i>
+                            <span class="layui-nav-item-name">分类</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/about/ ">
+                            <i class=" fab fa-grav " style="color: rgb(154 106 247);"></i>
+                            <span class="layui-nav-item-name">关于</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/guestbook/ ">
+                            <i class=" fab fa-telegram " style="color: hsl(205deg 100% 50%);"></i>
+                            <span class="layui-nav-item-name">留言</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/link/ ">
+                            <i class=" fab fa-weixin " style="color: hsl(152deg 73% 45%);"></i>
+                            <span class="layui-nav-item-name">友链</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/shuoshuo/ ">
+                            <i class=" fas fa-coffee " style="color:#31c7c1;"></i>
+                            <span class="layui-nav-item-name">说说</span>
+                        </a>
+                    </li>
+                    
+                    
+                        <li class="layui-nav-item" id="btn-toggle-dark">🌙</li>
+                    
+                    <span class="layui-nav-bar" style="left: 342px; top: 78px; width: 0px; opacity: 0;"></span>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+    
+<header class="header">
+        
+            <div class="logo">
+                    <a href="/"><img src="/img/avatar.png" alt="JeremyWard"></a>
+            </div>
+         
+     
+
+            <div class="motto">
+                <span>AI Agent · FED工程师 · 全栈开发工程师 · 软件工程</span>
+            </div>
+    
+    
+            <div class="social">
+                
+                        <a class="social-icon" href="https://github.com/Iwen-source" target="_blank" rel="noopener" aria-label="GitHub" style="color:#1898ed">
+                            <i class="fab fa-github" aria-hidden="true"></i>
+                          </a>
+                 
+                        <a class="social-icon" href="mailto:dod98017@gmail.com" target="_blank" rel="noopener" aria-label="Email" style="color:#dc2685">
+                            <i class="far fa-envelope" aria-hidden="true"></i>
+                          </a>
+                 
+            </div>
+     
+</header>
+
+    
+<article id="post">
+  <div class="post-title">一句提示词造一个角色：6.3 在 Blender 里做 Lyra，又自己剪了 30 秒宣传片</div>
+  
+<div class="post-meta">
+    
+    
+      <div class="post-meta-item date">
+        <span title="发表于 2026.12.13"><i class="far fa-calendar-alt"></i> 2026.12.13</span>
+      </div>
+      <div class="post-meta-item updated">
+        <span title="更新于 2026.12.13"><i class="far fa-calendar-check"></i> 2026.12.13</span>
+      </div>
+     
+    
+      <div class="post-meta-item categories">
+        
+          <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/AI-%E5%AE%9E%E8%B7%B5/">AI 实践</a>
+        
+      </div>
+     
+    
+     <div class="post-meta-item wordcount">
+        
+          <i class="fas fa-pencil-alt"></i> <span class="post-count">2.4k 字</span>
+           
+        
+          <i class="far fa-clock"></i> <span class="post-count">9 分钟</span>
+                               
+      </div>
+     
+</div>
+
+
+  
+  
+    <div id="toc" class="toc">
+          <h1>目录</h1>
+          <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E3%80%81%E4%B8%A4%E6%9D%A1%E6%8F%90%E7%A4%BA%E8%AF%8D"><span class="toc-number">1.</span> <span class="toc-text">一、两条提示词</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C%E3%80%81Lyra%EF%BC%9A%E6%BD%AE%E6%B1%90%E8%A7%82%E6%98%9F%E5%B8%88"><span class="toc-number">2.</span> <span class="toc-text">二、Lyra：潮汐观星师</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%9C%BA%E6%99%AF%E9%87%8C%E7%9A%84%E5%AE%9E%E6%B5%8B%E6%95%B0%E6%8D%AE"><span class="toc-number">2.1.</span> <span class="toc-text">场景里的实测数据</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#12-%E4%B8%AA%E9%83%A8%E4%BB%B6%E6%8C%89%E8%A7%A3%E5%89%96%E9%A1%BA%E5%BA%8F%E7%BC%96%E5%8F%B7"><span class="toc-number">2.2.</span> <span class="toc-text">12 个部件按解剖顺序编号</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%80%8E%E4%B9%88%E6%90%AD%E5%87%BA%E6%9D%A5%E7%9A%84"><span class="toc-number">2.3.</span> <span class="toc-text">怎么搭出来的</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%87%AA%E6%A3%80%E6%8A%A5%E5%91%8A"><span class="toc-number">2.4.</span> <span class="toc-text">自检报告</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89%E3%80%81%E8%BD%AC%E5%8F%B0%E4%B8%8E%E5%8D%8A%E8%BA%AB%E4%B8%A4%E6%AE%B5-6-%E7%A7%92%E8%A7%86%E9%A2%91"><span class="toc-number">3.</span> <span class="toc-text">三、转台与半身两段 6 秒视频</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B%E3%80%8130-8-%E7%A7%92%E5%AE%A3%E4%BC%A0%E7%89%87"><span class="toc-number">4.</span> <span class="toc-text">四、30.8 秒宣传片</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%B8%80%E4%B8%AA-47-KB-%E7%9A%84%E6%96%87%E4%BB%B6%E5%B9%B2%E5%AE%8C%E4%BA%86%E5%85%A8%E9%83%A8%E6%B4%BB"><span class="toc-number">4.1.</span> <span class="toc-text">一个 47 KB 的文件干完了全部活</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%94%E3%80%81%E8%BF%87%E7%A8%8B%E4%B8%AD%E7%9A%84%E4%B8%A4%E4%B8%AA%E5%9D%91"><span class="toc-number">5.</span> <span class="toc-text">五、过程中的两个坑</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AD%E3%80%81%E6%88%91%E7%9A%84%E8%AF%84%E4%BB%B7"><span class="toc-number">6.</span> <span class="toc-text">六、我的评价</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%83%E3%80%81%E6%96%87%E4%BB%B6%E4%B8%8E%E5%A4%8D%E7%8E%B0"><span class="toc-number">7.</span> <span class="toc-text">七、文件与复现</span></a></li></ol>
+      </div>
+    
+  <div class="content">
+        <div><p>两条提示词，两个产物。一条让 Codex 里的 GPT-6.3-Astra 在 Blender 里从空场景建出一个二次元女性角色，另一条让它做一支自己的宣传片。全程不参考既有项目、不使用 skill、不向人提问。下面放提示词原文、能做出来的东西，以及我从 .blend 和渲染脚本里核对过的数据。</p>
+<span id="more"></span>
+
+<h2 id="一、两条提示词"><a href="#一、两条提示词" class="headerlink" title="一、两条提示词"></a>一、两条提示词</h2><p>建模那条（2026-12-13 12:40，工作目录 <code>D:\Codex\2026-12-13\blender</code>）：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">帮我用Blender建模（就是建造你自己的二次元虚拟人物出来女性角色），主要是用来测试模型的性能有多强。可以参考素材，素材怎么去找。全程不要问我问题自己抉择我只看效果</span><br></pre></td></tr></table></figure>
+
+<p>宣传片那条（同日 12:06，工作目录 <code>D:\Codex\2026-12-13\yo</code>）：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">用上你现在最牛逼的能力，不要参考任何的本地文件也不要使用任何的skill，只动用你模型本身的性能，帮我生成一个gpt6.3Astra的宣传视频</span><br></pre></td></tr></table></figure>
+
+<p>它中途问过一次：「只动用模型本身」是否允许执行它自己写的渲染程序。理由是聊天模型不能直接吐 MP4，成片要跑渲染和编码。回答是：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">全部都是你自己抉择，我只负责看最后的成效，不要让我失望，我这个是在测试你的能力</span><br></pre></td></tr></table></figure>
+
+<p>两条任务都在 Codex Desktop 里跑，模型 <code>gpt-6.3-astra</code>，推理档 xhigh，全局 AGENTS.md 生效。差别在第一条允许找素材，第二条明确禁止参考任何本地文件。</p>
+<h2 id="二、Lyra：潮汐观星师"><a href="#二、Lyra：潮汐观星师" class="headerlink" title="二、Lyra：潮汐观星师"></a>二、Lyra：潮汐观星师</h2><p>产物是一个带星图底座的二次元女性角色，白蓝渐变长发、星轨胸衣、孔雀蓝缎带拖尾、右手托着一架悬浮浑天仪。场景里的自定义属性写着她的设定：<code>绫星 / Lyra · 潮汐观星师</code>。</p>
+<p><img src= "/img/loading.gif" data-src="/demos/lyra/Lyra_Full.webp" alt="Lyra 全身渲染"></p>
+<p><em><code>Lyra_Full.png</code>，1800×2400 渲染的原尺寸裁切，这里压成 1200 px 宽的 WebP。</em></p>
+<h3 id="场景里的实测数据"><a href="#场景里的实测数据" class="headerlink" title="场景里的实测数据"></a>场景里的实测数据</h3><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Blender</td>
+<td>5.3.0（build <code>02f0899d78e3</code>，2026-11-10）</td>
+</tr>
+<tr>
+<td>引擎</td>
+<td>Cycles，64 采样</td>
+</tr>
+<tr>
+<td>画幅</td>
+<td>1800×2400，100%</td>
+</tr>
+<tr>
+<td>时间轴</td>
+<td>第 1–144 帧，24 fps，第 1 帧正面</td>
+</tr>
+<tr>
+<td>对象</td>
+<td>1777 个：1160 网格、553 曲线、52 空物体、7 灯光、5 相机</td>
+</tr>
+<tr>
+<td>集合</td>
+<td>15 个：00 转台控制、01–12 部件、90 摄影棚、91 影棚背景</td>
+</tr>
+<tr>
+<td>材质</td>
+<td>41</td>
+</tr>
+<tr>
+<td>生成脚本</td>
+<td><code>lyra.py</code>，1370 行</td>
+</tr>
+<tr>
+<td>几何量</td>
+<td>767,468 三角形；修改器求值后 1,176,000 顶点</td>
+</tr>
+<tr>
+<td>自带体检</td>
+<td><code>audit.json</code>：0 错误、2 警告</td>
+</tr>
+</tbody></table>
+<p>这些数字是打开 <code>Lyra.blend</code> 现场数的，不是我照脚本猜的。</p>
+<h3 id="12-个部件按解剖顺序编号"><a href="#12-个部件按解剖顺序编号" class="headerlink" title="12 个部件按解剖顺序编号"></a>12 个部件按解剖顺序编号</h3><p>脚本把角色拆成 12 个集合，编号就是建模顺序，从脸开始往下走：</p>
+<table>
+<thead>
+<tr>
+<th>编号</th>
+<th>部件</th>
+<th align="right">求值后顶点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>01</td>
+<td>绫星 · 面容</td>
+<td align="right">86,060</td>
+</tr>
+<tr>
+<td>02</td>
+<td>霜色刘海与侧发</td>
+<td align="right">80,284</td>
+</tr>
+<tr>
+<td>03</td>
+<td>长发 · 潮汐</td>
+<td align="right">102,616</td>
+</tr>
+<tr>
+<td>04</td>
+<td>望月 · 发饰与耳坠</td>
+<td align="right">23,804</td>
+</tr>
+<tr>
+<td>05</td>
+<td>肩颈与项饰</td>
+<td align="right">27,776</td>
+</tr>
+<tr>
+<td>06</td>
+<td>礼服 · 星轨胸衣</td>
+<td align="right">120,052</td>
+</tr>
+<tr>
+<td>07</td>
+<td>手臂与泡袖</td>
+<td align="right">149,624</td>
+</tr>
+<tr>
+<td>08</td>
+<td>百褶裙 · 星图</td>
+<td align="right">197,016</td>
+</tr>
+<tr>
+<td>09</td>
+<td>星云拖尾与腰饰</td>
+<td align="right">135,216</td>
+</tr>
+<tr>
+<td>10</td>
+<td>长袜与月靴</td>
+<td align="right">176,656</td>
+</tr>
+<tr>
+<td>11</td>
+<td>悬浮浑天仪</td>
+<td align="right">22,936</td>
+</tr>
+<tr>
+<td>12</td>
+<td>天文台 · 星图底座</td>
+<td align="right">53,960</td>
+</tr>
+</tbody></table>
+<p><img src= "/img/loading.gif" data-src="/demos/lyra/Lyra_Portrait.webp" alt="Lyra 半身"></p>
+<p><em>半身构图，能看清束带、金丝嵌边、腰链和衬裙的层次。</em></p>
+<h3 id="怎么搭出来的"><a href="#怎么搭出来的" class="headerlink" title="怎么搭出来的"></a>怎么搭出来的</h3><p>整段 1370 行的 Python 在一份空场景里现场生成：没有导入任何外部模型或贴图，几何体只有网格、曲线和球。曲线承担了发丝、缎带和星轨，球体做珍珠与星点。脸是一叠横截面放样出来的，鼻子由三个高斯函数叠加后再并进脸部曲面，所以侧脸有起伏，正面又不会顶出一个几何尖角。</p>
+<p>脚本里的函数名直接对应身体部位：<code>face</code>、<code>eye</code>、<code>hairstyle</code>、<code>headwear</code>、<code>dress</code>、<code>sleeve</code>、<code>ribbon</code>、<code>skirt</code>、<code>legs</code>、<code>celestial</code>、<code>stand</code>、<code>turntable</code>。配色从 <code>rgb()</code> 里查十六进制色值，再线性化到渲染空间；材质是程序化节点，所以 .blend 里没有一张图片贴图。</p>
+<p>随机种子固定为 477，同一份脚本重跑应当得到同一个角色，这一点比成品好看更值钱。</p>
+<h3 id="自检报告"><a href="#自检报告" class="headerlink" title="自检报告"></a>自检报告</h3><p>脚本最后自带 <code>verify</code> 和 <code>audit</code>，把 801 个网格对象逐个查了边界、非流形边、重复顶点、法线朝向，输出到 <code>audit.json</code>。结果是 0 个错误，两条警告：</p>
+<ul>
+<li><code>夜海 · 大拖尾</code> 有一个没用上的材质槽 <code>孔雀蓝 · 衬里</code>，导出到部分引擎会多一次 draw call。</li>
+<li>三角形总数 767,468 超过 30 万阈值，所以 z-fighting 与悬浮检查被跳过。</li>
+</ul>
+<p>第二条是我最想看到的东西：它知道自己的模型太重，也知道重到某个程度后那两项检查没有意义，于是如实写进报告，没有假装查过。</p>
+<h2 id="三、转台与半身两段-6-秒视频"><a href="#三、转台与半身两段-6-秒视频" class="headerlink" title="三、转台与半身两段 6 秒视频"></a>三、转台与半身两段 6 秒视频</h2><p>144 帧 24 fps 的转台，第 1 帧正面，一圈 6 秒；另有一段用 02 半身相机拍的半身镜头。</p>
+<div class="demo-embed is-portrait">
+<video controls preload="metadata" poster="/demos/lyra/poster-360.jpg" src="/demos/lyra/lyra-360.mp4"></video>
+</div>
+
+<p><em>360° 转台，原始文件 900×1200、6.0 秒、7.8 Mb&#x2F;s，这里压成 720×960、1.0 MB。</em></p>
+<div class="demo-embed is-portrait">
+<video controls preload="metadata" poster="/demos/lyra/poster-closeup.jpg" src="/demos/lyra/lyra-closeup.mp4"></video>
+</div>
+
+<p><em>02 半身相机，同样 6 秒。这份才是对的，上一版用错相机的故事见第五节。</em></p>
+<p>想自己转着看，可以直接下载场景文件（7.0 MB，Blender 5.3 打开）：<a href="/demos/lyra/Lyra.blend">Lyra.blend</a>。文件里的自定义说明写着「空格播放 360° 转台，第 1 帧为正面，F12 渲染」。</p>
+<h2 id="四、30-8-秒宣传片"><a href="#四、30-8-秒宣传片" class="headerlink" title="四、30.8 秒宣传片"></a>四、30.8 秒宣传片</h2><div class="demo-embed is-wide">
+<video controls preload="metadata" poster="/demos/astra/poster.jpg" src="/demos/astra/astra-promo-720p.mp4"></video>
+</div>
+
+<p><em>原片 1080p，这里压成 720p、7.0 MB；4K 母版 303 MB 留在本地。</em></p>
+<p>片长 30.8 秒，30 fps，一条 AAC 48 kHz 立体声音轨。结构是四段：标题卡「让一束光，开成一朵花」，光在星云里拉出丝状气流，气流收拢成花瓣，花心亮起后定格。</p>
+<table>
+<thead>
+<tr>
+<th>规格</th>
+<th>1080p 版</th>
+<th>4K 母版</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>分辨率</td>
+<td>1920×1080</td>
+<td>3840×2160</td>
+</tr>
+<tr>
+<td>码率</td>
+<td>15,132 kb&#x2F;s</td>
+<td>82,214 kb&#x2F;s</td>
+</tr>
+<tr>
+<td>帧率</td>
+<td>30 fps</td>
+<td>30 fps</td>
+</tr>
+<tr>
+<td>时长</td>
+<td>30.80 s</td>
+<td>30.80 s</td>
+</tr>
+<tr>
+<td>音轨</td>
+<td>AAC 48 kHz 立体声 304 kb&#x2F;s</td>
+<td>同</td>
+</tr>
+<tr>
+<td>体积</td>
+<td>55.6 MiB</td>
+<td>303 MiB</td>
+</tr>
+</tbody></table>
+<h3 id="一个-47-KB-的文件干完了全部活"><a href="#一个-47-KB-的文件干完了全部活" class="headerlink" title="一个 47 KB 的文件干完了全部活"></a>一个 47 KB 的文件干完了全部活</h3><p>画面、声音和封装出自同一份 <code>astra.py</code>，1083 行、47,341 字节。它做了三件事。</p>
+<p>第一件是渲染。文件里内嵌一段 CUDA C 源码，运行时用 NVRTC 编译（<code>--gpu-architecture=sm_120</code>、<code>--use_fast_math</code>），拿到 cubin 后用 <code>cuModuleLoadData</code> 载入，再逐帧调用 kernel 算像素。星野、丝状气流、花瓣的形状与高光都在这段 kernel 里算出来，没有引入任何图片或视频素材。</p>
+<p>第二件是声音。配乐用 numpy 按采样率合成，写成 <code>astra.wav</code>，没有采样库，也没有外部音源。</p>
+<p>第三件是封装。先出 4K 母版（<code>-c:v copy</code> 加 H.264 metadata 标记 bt709），再用 lanczos 降到 1080p，crf 16、maxrate 19M、preset medium，音频 320 kb&#x2F;s。两版都加了 <code>+faststart</code>，网页里点开就能播。</p>
+<h2 id="五、过程中的两个坑"><a href="#五、过程中的两个坑" class="headerlink" title="五、过程中的两个坑"></a>五、过程中的两个坑</h2><p>第一版成片用错了相机。场景里有 5 台相机：01 全身、02 半身、03 面容、04 背面、05 侧面。渲染时拿的是 02 半身，人物下半身整段裁在画外，144 帧只能全部重来。</p>
+<p>重渲之前，它派了一个只读子代理单独核算四边余量：按 900×1200、帧 1–144 逐帧投影 1,256 个几何对象，用相机投影矩阵算四边最小距离，再用 <code>world_to_camera_view</code> 交叉验证，误差小于 0.001 px。结论是全片无裁切，最小余量 23.61 px 出现在第 24 帧底部（黄铜镶嵌边），左右各 48.40 px，上方 114.42 px。子代理明确写了「未验证后期光晕、视频二次裁剪及实际重渲染成片」，把边界划清楚了。</p>
+<h2 id="六、我的评价"><a href="#六、我的评价" class="headerlink" title="六、我的评价"></a>六、我的评价</h2><p>值得肯定的地方有三处。结构上，12 个部件按解剖顺序编号，任何一个局部要改都能定位到集合；工程上，一个种子加一份脚本就能重跑出同一个角色，交付物可复现；验收上，<code>audit.json</code> 把「查了什么、跳过什么、为什么跳过」写清楚了。</p>
+<p>不足也明显。76.7 万三角形对实时引擎偏重，要做成游戏资产得先减面；材质全是程序化节点，导出 glTF 会掉细节；动画只有转台，没有骨骼绑定、没有表情、没有手指动作，本质上是一尊会旋转的雕像。</p>
+<p>把它和上一篇的鹈鹕 SVG 放在一起看，两条路线的差别很清楚：那句 SVG 提示词考的是「一次成型、单文件、可播放」，这里考的是「可编辑的三维资产 + 一条能出片的渲染管线」。前者拼画面与交互，后者拼工程与自检。</p>
+<h2 id="七、文件与复现"><a href="#七、文件与复现" class="headerlink" title="七、文件与复现"></a>七、文件与复现</h2><p>原始产物留在本机：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">D:\Codex\2026-12-13\blender\outputs\Lyra.blend            7.0 MB</span><br><span class="line">D:\Codex\2026-12-13\blender\outputs\Lyra_Full.png         2100×2800</span><br><span class="line">D:\Codex\2026-12-13\blender\outputs\Lyra_Portrait.png     2560×2116</span><br><span class="line">D:\Codex\2026-12-13\blender\outputs\Lyra_360.mp4            900×1200 / 6.0 s</span><br><span class="line">D:\Codex\2026-12-13\blender\work\Lyra_Closeup.mp4         900×1200 / 6.0 s</span><br><span class="line">D:\Codex\2026-12-13\blender\work\lyra.py                  1370 行建模脚本</span><br><span class="line">D:\Codex\2026-12-13\yo\outputs\GPT-6.3-Astra-1080p.mp4     1920×1080 / 55.6 MiB</span><br><span class="line">D:\Codex\2026-12-13\yo\outputs\GPT-6.3-Astra-4K.mp4        3840×2160 / 303 MiB</span><br><span class="line">D:\Codex\2026-12-13\yo\work\astra.py                      1083 行渲染脚本</span><br></pre></td></tr></table></figure>
+
+<p>重跑建模脚本：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="string">&quot;D:\Blender\blender.exe&quot;</span> --background --python <span class="string">&quot;D:\Codex\2026-12-13\blender\work\lyra.py&quot;</span></span><br></pre></td></tr></table></figure>
+
+<p>重出宣传片（分三步，先渲染、再配乐、最后封装）：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">python astra.py render</span><br><span class="line">python astra.py sound</span><br><span class="line">python astra.py mux</span><br></pre></td></tr></table></figure>
+
+<p>需要说明的是，这条片子有一半功劳在机器上：CUDA kernel 编译、4K 渲染和 30.8 秒的编码都吃掉不少显存与时间。提示词只写了「用上你最牛逼的能力」，它自己选了这条路。</p>
+</div>
+        
+          <div class="post-copyright">
+                  <div class="copyright-item">
+                      <span> 作者: JeremyWard</span>
+                  </div>
+                  <div class="copyright-item">
+                      <span> 链接: <a href="https://iwen-source.github.io/2026/12/13/2026-12-13-%E4%B8%80%E5%8F%A5%E8%AF%9D%E9%80%A0%E4%B8%80%E4%B8%AA%E8%A7%92%E8%89%B2-Lyra%E5%BB%BA%E6%A8%A1%E4%B8%8E30%E7%A7%92%E5%AE%A3%E4%BC%A0%E7%89%87/">https://iwen-source.github.io/2026/12/13/2026-12-13-%E4%B8%80%E5%8F%A5%E8%AF%9D%E9%80%A0%E4%B8%80%E4%B8%AA%E8%A7%92%E8%89%B2-Lyra%E5%BB%BA%E6%A8%A1%E4%B8%8E30%E7%A7%92%E5%AE%A3%E4%BC%A0%E7%89%87/</a></span>
+                  </div>
+                  <div class="copyright-item">
+                      <span> 声明: 本博客所有文章除特别声明外，均采用许可协议 <a target="_blank" rel="noopener" href="http://creativecommons.org/licenses/by-nc/4.0/">CC-BY-NC-4.0</a> 转载请注明出处！</span>
+                  </div>
+          </div>
+        
+  </div>
+
+    <div class="post_tags">
+      
+        <i class="fas fa-tag"></i> <a href="/tags/Codex/" class="tag">Codex</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/Blender/" class="tag">Blender</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/3D-%E5%BB%BA%E6%A8%A1/" class="tag">3D 建模</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/%E8%A7%86%E9%A2%91%E7%94%9F%E6%88%90/" class="tag">视频生成</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/GPT-6-3-Astra/" class="tag">GPT-6.3-Astra</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/%E6%8F%90%E7%A4%BA%E8%AF%8D/" class="tag">提示词</a>
+      
+    </div>
+    <div class="post-nav">
+      
+      
+        <div class="post-nav-next post-nav-item">
+            <a href="/2026/12/13/2026-12-13-%E4%B8%89%E4%B8%AA%E6%A8%A1%E5%9E%8B%E7%94%BB%E9%B9%88%E9%B9%95%E9%AA%91%E8%BD%A6-SVG%E5%8A%A8%E7%94%BB%E6%A8%AA%E5%90%91%E5%AF%B9%E6%AF%94/" >同一句提示词，三个模型画鹈鹕骑车：从 10 KB 到 52 KB 的 SVG 动画对比<i class="fa fa-chevron-right"></i></a>
+        </div>
+      
+    </div>
+      
+
+
+
+
+</article>
+
+
+    
+<a id="gotop" href="javascript:" title="返回顶部"><i class="fa fa-arrow-up"></i></a>
+    
+
+
+
+
+
+
+    
+<div id="bottom-outer">
+    <div id="bottom-inner">
+        © 2026 <i class="fa fa-heart" id="heart"></i> JeremyWard
+        <br>
+        Powered by 
+        <a target="_blank" rel="noopener" href="http://hexo.io">hexo</a> | Theme is <a target="_blank" rel="noopener" href="https://github.com/a2396837/hexo-theme-blank/">blank</a>
+        
+    </div>  
+  </div>
+  
+<script src="https://cdn.jsdelivr.net/npm/layui-src@2.5.5/dist/layui.min.js"></script>
+
+
+
+  
+    <script src="/js/script.js"></script>
+  
+    <script src="https://cdn.jsdelivr.net/npm/jquery@latest/dist/jquery.min.js"></script>
+  
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+  
+
+ 
+
+
+
+  <script>
+    window.lazyLoadOptions = {
+      elements_selector: 'img',
+      threshold: 0
+    }
+</script>
+<script src="https://cdn.jsdelivr.net/npm/vanilla-lazyload/dist/lazyload.iife.min.js"></script>   
+  
+
+
+  <script>
+    var images = $('img').not('.nav-logo img').not('.card img').not($('a>img')).not('.reward-content img')
+    images.each(function (i, o) {
+      var lazyloadSrc = $(o).attr('data-src') ? $(o).attr('data-src') : $(o).attr('src')
+      $(o).wrap(`<a href="${lazyloadSrc}" data-fancybox="group" data-caption="${$(o).attr('alt')}" class="fancybox"></a>`)
+    })
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.5.7/dist/jquery.fancybox.min.js"></script>
+  <script>
+        $().fancybox({
+      selector: '[data-fancybox]',
+      loop: true,
+      transitionEffect: 'slide',
+      protect: true,
+      buttons: ['slideShow', 'fullScreen', 'thumbs', 'close']
+    })
+  </script>   
+  
+
+
+
+
+
+
+
+
+
+
+  <script src="https://cdn.jsdelivr.net/npm/instant.page/instantpage.min.js" type="module" defer></script>
+  
+
+
+
+
+  
+<script src="https://cdn.jsdelivr.net/npm/clipboard@2.0.4/dist/clipboard.min.js"></script>
+<script>
+!function (e, t, a) {
+  var initCopyCode = function(){
+    var copyHtml = '';
+    copyHtml += '<button class="btn-copy" data-clipboard-snippet="">';
+    copyHtml += '  <i class="fa fa-clipboard"></i><span>复制</span>';
+    copyHtml += '</button>';
+    $(".highlight .code pre").before(copyHtml);
+    new ClipboardJS('.btn-copy', {
+      target: function(trigger) {
+        return trigger.nextElementSibling;
+      }
+    });
+  }
+  initCopyCode();
+}(window, document);
+</script>  
+  
+
+<script>
+  var btntop = $('#gotop');
+  btntop.on('click', function (e) {
+    e.preventDefault();
+    $('html, body').animate({ scrollTop: 0 }, '300');
+  });
+
+  var $table = $('.content table').not($('figure.highlight > table'))
+$table.each(function () {
+  $(this).wrap('<div class="table-wrap"></div>')
+})
+</script>
+
+
+
+  </body>
+</html>
