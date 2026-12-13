@@ -24,7 +24,7 @@
 
   
 
-  <title>JeremyWard</title>
+  <title>JeremyWard✨ | 个人博客</title>
 
   
 
@@ -72,7 +72,7 @@
 <div class="nav index" style="height: 60px;">
     <div class="title animated fadeInDown">
         <div class="layui-container">
-                <div class="nav-title"><a href="/" title="JeremyWard">JeremyWard</a></div>
+                <div class="nav-title"><a href="/" title="JeremyWard✨ | 个人博客">JeremyWard✨ | 个人博客</a></div>
             <div class="nav-list">
                 <button type="button" aria-label="站点导航" aria-controls="site-navigation" aria-expanded="false"><span></span><span></span><span></span></button>
                 <ul class="layui-nav" id="site-navigation" lay-filter="">
@@ -190,7 +190,7 @@
 <header class="header">
         
             <div class="logo">
-                    <a href="/"><img src="/img/avatar.png" alt="JeremyWard"></a>
+                    <a href="/"><img src="/img/avatar.png" alt="JeremyWard✨ | 个人博客"></a>
             </div>
          
      
@@ -214,21 +214,513 @@
      
 </header>
 
-    <article class="post-wrap page home-search">
-  <h1 class="pagetitle home-search-title">翻<span class="lens">🔍</span>卷</h1>
-  <section class="content">
     
-<div id="site_search">
-    <div class="form-group">
-     <input type="search" id="local-search-input" name="q" aria-label="搜索" placeholder="搜索" class="st-search-input st-default-search-input form-control" data-index="/search-index.json"/>
-     <button type="button" class="search-btn btn" aria-label="搜索"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="M15.5 15.5 21 21"></path></svg></button>
-    </div>  
-   <div id="local-search-result" aria-live="polite"></div>
-   </div>
+
+  <div id="recent-posts">
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
+            <a href="/2024/08/24/2024-08-24-%E5%9B%9E%E5%BD%92%E6%B5%8B%E8%AF%95%EF%BD%9C%E7%A2%B0%E6%92%9E%E6%A8%A1%E5%9D%97%E4%BF%AE%E5%A4%8D%E9%AA%8C%E8%AF%81/">回归测试｜碰撞模块修复验证</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2024.08.24"><i class="far fa-calendar-alt"></i> 2024.08.24</span>
+              </div>
+              <div class="post-meta-item updated">
+                <span title="更新于 2026.12.13"><i class="far fa-calendar-check"></i> 2026.12.13</span>
+              </div>
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/2D%E6%A8%AA%E7%89%88%E9%97%AF%E5%85%B3%E6%B8%B8%E6%88%8F/">2D横版闯关游戏</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">378 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+                  昨天联调发现 2 个待复现的问题，今天复现并修复，同时补回归测试。
+问题1：角色卡墙（玩家贴着墙快速连续跳跃时，偶发卡进墙里）
+排查：X轴碰撞响应后没有立即再次检测 Y 轴位移是否进入墙体。复现步骤：贴墙 → 起跳 → 转向 → 落地。
+根因：resolveAxisX 只处理了 X 方向，但 m_vel.y 还在下落，下一帧 Y 轴检测时角色已有一半嵌进墙。
+修复：碰撞响应后增加二次校正——Y 轴碰撞后重新检查 X 方向重叠，若重叠则推出：
+12345678void resolveColl...
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2024/08/24/2024-08-24-%E5%9B%9E%E5%BD%92%E6%B5%8B%E8%AF%95%EF%BD%9C%E7%A2%B0%E6%92%9E%E6%A8%A1%E5%9D%97%E4%BF%AE%E5%A4%8D%E9%AA%8C%E8%AF%81/">阅读全文 »</a></div>   
+        
+    </div>
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
+            <a href="/2024/08/23/2024-08-23-%E5%8D%95%E5%85%83%E6%B5%8B%E8%AF%95%EF%BD%9C%E9%80%BB%E8%BE%91%E6%A8%A1%E5%9D%97%E6%B5%8B%E8%AF%95%E6%A1%86%E6%9E%B6/">单元测试｜逻辑模块测试框架</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2024.08.23"><i class="far fa-calendar-alt"></i> 2024.08.23</span>
+              </div>
+              <div class="post-meta-item updated">
+                <span title="更新于 2026.12.13"><i class="far fa-calendar-check"></i> 2026.12.13</span>
+              </div>
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/2D%E6%A8%AA%E7%89%88%E9%97%AF%E5%85%B3%E6%B8%B8%E6%88%8F/">2D横版闯关游戏</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">447 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+                  今天搭建单元测试框架，让核心逻辑可回归验证。选了轻量测试框架 Catch2（单头文件版，适合小项目）。
+123456789101112131415161718// tests/test_physics.cpp#define CATCH_CONFIG_MAIN#include &lt;catch2/catch.hpp&gt;#include &quot;physics/Physics.h&quot;TEST_CASE(&quot;重力加速度累加&quot;, &quot;[physics]&...
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2024/08/23/2024-08-23-%E5%8D%95%E5%85%83%E6%B5%8B%E8%AF%95%EF%BD%9C%E9%80%BB%E8%BE%91%E6%A8%A1%E5%9D%97%E6%B5%8B%E8%AF%95%E6%A1%86%E6%9E%B6/">阅读全文 »</a></div>   
+        
+    </div>
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
+            <a href="/2024/08/21/2024-08-21-%E5%86%85%E5%AD%98%E6%B3%84%E6%BC%8F%E6%8E%92%E6%9F%A5%EF%BD%9CValgrind%E5%85%A8%E9%9D%A2%E6%A3%80%E6%B5%8B/">内存泄漏排查｜Valgrind全面检测</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2024.08.21"><i class="far fa-calendar-alt"></i> 2024.08.21</span>
+              </div>
+              <div class="post-meta-item updated">
+                <span title="更新于 2026.12.13"><i class="far fa-calendar-check"></i> 2026.12.13</span>
+              </div>
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/2D%E6%A8%AA%E7%89%88%E9%97%AF%E5%85%B3%E6%B8%B8%E6%88%8F/">2D横版闯关游戏</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">346 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+                  今天用 Valgrind 全面排查内存泄漏，这是验收硬指标（泄漏率 &lt;0.5%）的关键一步。
+1valgrind --leak-check=full --show-leak-kinds=definite ./game
+
+跑一局完整游戏（进关卡 → 打敌人 → 过关 → 结算 → 退出），分析报告。
+发现的问题：
+
+纹理泄漏：切换场景时 ResourceManager 的纹理没有释放 → 每次切关 definitely lost 增加。修复：Scene::exit() 时调用 Reso...
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2024/08/21/2024-08-21-%E5%86%85%E5%AD%98%E6%B3%84%E6%BC%8F%E6%8E%92%E6%9F%A5%EF%BD%9CValgrind%E5%85%A8%E9%9D%A2%E6%A3%80%E6%B5%8B/">阅读全文 »</a></div>   
+        
+    </div>
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
+            <a href="/2024/08/20/2024-08-20-%E6%80%A7%E8%83%BD%E5%88%86%E6%9E%90%EF%BD%9C%E5%B8%A7%E7%8E%87%E7%93%B6%E9%A2%88%E5%AE%9A%E4%BD%8D/">性能分析｜帧率瓶颈定位</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2024.08.20"><i class="far fa-calendar-alt"></i> 2024.08.20</span>
+              </div>
+              <div class="post-meta-item updated">
+                <span title="更新于 2026.12.13"><i class="far fa-calendar-check"></i> 2026.12.13</span>
+              </div>
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/2D%E6%A8%AA%E7%89%88%E9%97%AF%E5%85%B3%E6%B8%B8%E6%88%8F/">2D横版闯关游戏</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">457 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+                  今天做性能分析，用工具定位掉帧瓶颈。目标：60FPS 稳定。
+分析工具：Linux 下用 perf 采样 + 自写帧耗时统计。
+12perf record -g ./game    # 采样函数调用栈perf report              # 查看热点
+
+帧耗时统计（内置）：
+123// 每帧记录 事件处理/逻辑更新/渲染 三段时间static float s_eventMs, s_updateMs, s_renderMs;// 每 60 帧输出一次平均值
+
+跑第二关（移动平台多...
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2024/08/20/2024-08-20-%E6%80%A7%E8%83%BD%E5%88%86%E6%9E%90%EF%BD%9C%E5%B8%A7%E7%8E%87%E7%93%B6%E9%A2%88%E5%AE%9A%E4%BD%8D/">阅读全文 »</a></div>   
+        
+    </div>
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
+            <a href="/2024/08/18/2024-08-18-%E6%A8%A1%E5%9D%97%E8%81%94%E8%B0%83%EF%BD%9C%E6%B8%B2%E6%9F%93%E9%80%BB%E8%BE%91%E8%BE%93%E5%85%A5%E5%85%A8%E9%93%BE%E8%B7%AF/">模块联调｜渲染逻辑输入全链路</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2024.08.18"><i class="far fa-calendar-alt"></i> 2024.08.18</span>
+              </div>
+              <div class="post-meta-item updated">
+                <span title="更新于 2026.12.13"><i class="far fa-calendar-check"></i> 2026.12.13</span>
+              </div>
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/2D%E6%A8%AA%E7%89%88%E9%97%AF%E5%85%B3%E6%B8%B8%E6%88%8F/">2D横版闯关游戏</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">451 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+                  六关打通后，今天做一次全链路联调：输入 → 逻辑 → 渲染 三个模块在真实游戏流程中协同工作。
+联调重点：
+
+暂停恢复：游戏中途 Esc 暂停 → 调音量 → 恢复，确认逻辑冻结&#x2F;恢复正确、输入不被吞；
+关卡切换：通关 → 结算 → 下一关，确认场景数据传递（金币&#x2F;生命跨关保留）、资源加载不卡顿；
+死亡重生：各种死法（摔死&#x2F;被撞&#x2F;尖刺）→ 检查点重生，确认状态完全重置（速度清零、动画复位、无敌帧生效）；
+窗口事件：最小化 → 恢复，确认主循环不崩、d...
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2024/08/18/2024-08-18-%E6%A8%A1%E5%9D%97%E8%81%94%E8%B0%83%EF%BD%9C%E6%B8%B2%E6%9F%93%E9%80%BB%E8%BE%91%E8%BE%93%E5%85%A5%E5%85%A8%E9%93%BE%E8%B7%AF/">阅读全文 »</a></div>   
+        
+    </div>
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
+            <a href="/2024/08/17/2024-08-17-%E7%BB%93%E7%AE%97%E8%AF%84%E5%88%86%EF%BD%9C%E8%BF%87%E5%85%B3%E7%BB%9F%E8%AE%A1%E4%B8%8E%E6%98%9F%E7%BA%A7/">结算评分｜过关统计与星级</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2024.08.17"><i class="far fa-calendar-alt"></i> 2024.08.17</span>
+              </div>
+              <div class="post-meta-item updated">
+                <span title="更新于 2026.12.13"><i class="far fa-calendar-check"></i> 2026.12.13</span>
+              </div>
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/2D%E6%A8%AA%E7%89%88%E9%97%AF%E5%85%B3%E6%B8%B8%E6%88%8F/">2D横版闯关游戏</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">377 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+                  今天做关卡结算系统：过关后统计表现并评星级。
+统计维度（三个，各1星）：
+
+时间星：用时 ≤ 关卡标准时间（每关不同，第一关90秒）；
+金币星：收集金币 ≥ 总数 80%；
+无伤星：本关未受任何伤害。
+
+12345678910111213struct LevelStats &#123;    float clearTime;    int coinsCollected, coinsTotal;    int deaths;    bool tookDamage;    int stars(...
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2024/08/17/2024-08-17-%E7%BB%93%E7%AE%97%E8%AF%84%E5%88%86%EF%BD%9C%E8%BF%87%E5%85%B3%E7%BB%9F%E8%AE%A1%E4%B8%8E%E6%98%9F%E7%BA%A7/">阅读全文 »</a></div>   
+        
+    </div>
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
+            <a href="/2024/08/15/2024-08-15-UI%E7%B3%BB%E7%BB%9F%EF%BD%9CHUD%E8%8F%9C%E5%8D%95%E4%B8%8E%E7%8A%B6%E6%80%81%E6%A0%8F/">UI系统｜HUD菜单与状态栏</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2024.08.15"><i class="far fa-calendar-alt"></i> 2024.08.15</span>
+              </div>
+              <div class="post-meta-item updated">
+                <span title="更新于 2026.12.13"><i class="far fa-calendar-check"></i> 2026.12.13</span>
+              </div>
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/2D%E6%A8%AA%E7%89%88%E9%97%AF%E5%85%B3%E6%B8%B8%E6%88%8F/">2D横版闯关游戏</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">449 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+                  今天集中开发 UI 系统：HUD（游戏内）、菜单、暂停界面。之前 UI 是零散的，今天统一成组件框架。
+123456789101112131415161718192021class UIElement &#123;public:    virtual void update(float dt) &#123;&#125;    virtual void render(Renderer&amp; ren) = 0;    void setPosition(const Vec2&amp; p);...
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2024/08/15/2024-08-15-UI%E7%B3%BB%E7%BB%9F%EF%BD%9CHUD%E8%8F%9C%E5%8D%95%E4%B8%8E%E7%8A%B6%E6%80%81%E6%A0%8F/">阅读全文 »</a></div>   
+        
+    </div>
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
+            <a href="/2024/08/14/2024-08-14-%E5%AD%98%E6%A1%A3%E4%B8%8E%E6%A3%80%E6%9F%A5%E7%82%B9%EF%BD%9C%E8%BF%9B%E5%BA%A6%E6%8C%81%E4%B9%85%E5%8C%96/">存档与检查点｜进度持久化</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2024.08.14"><i class="far fa-calendar-alt"></i> 2024.08.14</span>
+              </div>
+              <div class="post-meta-item updated">
+                <span title="更新于 2026.12.13"><i class="far fa-calendar-check"></i> 2026.12.13</span>
+              </div>
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/2D%E6%A8%AA%E7%89%88%E9%97%AF%E5%85%B3%E6%B8%B8%E6%88%8F/">2D横版闯关游戏</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">479 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">2 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+                  今天完善存档系统，实现进度持久化。
+存档内容（JSON）：
+12345678910&#123;  &quot;version&quot;: 1,  &quot;player&quot;: &#123; &quot;coins&quot;: 128, &quot;hp&quot;: 3 &#125;,  &quot;levels&quot;: [    &#123; &quot;id&quot;: 1, &quot;unlocked&quot;: true,  &quot;cleared&q...
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2024/08/14/2024-08-14-%E5%AD%98%E6%A1%A3%E4%B8%8E%E6%A3%80%E6%9F%A5%E7%82%B9%EF%BD%9C%E8%BF%9B%E5%BA%A6%E6%8C%81%E4%B9%85%E5%8C%96/">阅读全文 »</a></div>   
+        
+    </div>
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
+            <a href="/2024/08/12/2024-08-12-%E7%AC%AC%E5%85%AD%E5%85%B3%EF%BD%9C%E6%9C%80%E7%BB%88%E5%85%B3%E5%8D%A1%E4%B8%B2%E8%81%94/">第六关｜最终关卡串联</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2024.08.12"><i class="far fa-calendar-alt"></i> 2024.08.12</span>
+              </div>
+              <div class="post-meta-item updated">
+                <span title="更新于 2026.12.13"><i class="far fa-calendar-check"></i> 2026.12.13</span>
+              </div>
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/2D%E6%A8%AA%E7%89%88%E9%97%AF%E5%85%B3%E6%B8%B8%E6%88%8F/">2D横版闯关游戏</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">530 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+                  今天做第六关（最终关）”云端王座”，把前五关的机制全部串联起来。
+关卡设计：一段长流程关卡（120格），按段落组织：
+
+第1段（平台跳跃）：移动平台 + 浮空岛，复习第二关；
+第2段（战斗）：巡逻怪 + 追击怪混合编队，复习第三关；
+第3段（解谜）：连续 3 个压力机关-门联动，复习第四关；
+第4段（最终 Boss）：终极 Boss——黑暗骑士（比石头巨人多一个”召唤小怪”技能）。
+
+终极 Boss 新增技能：召唤 2 只巡逻怪助战（阶段2后触发），逼玩家处理”清小怪 + 躲 Boss”的...
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2024/08/12/2024-08-12-%E7%AC%AC%E5%85%AD%E5%85%B3%EF%BD%9C%E6%9C%80%E7%BB%88%E5%85%B3%E5%8D%A1%E4%B8%B2%E8%81%94/">阅读全文 »</a></div>   
+        
+    </div>
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
+            <a href="/2024/08/11/2024-08-11-%E7%AC%AC%E4%BA%94%E5%85%B3%EF%BD%9CBoss%E6%88%98%E8%AE%BE%E8%AE%A1/">第五关｜Boss战设计</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2024.08.11"><i class="far fa-calendar-alt"></i> 2024.08.11</span>
+              </div>
+              <div class="post-meta-item updated">
+                <span title="更新于 2026.12.13"><i class="far fa-calendar-check"></i> 2026.12.13</span>
+              </div>
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/2D%E6%A8%AA%E7%89%88%E9%97%AF%E5%85%B3%E6%B8%B8%E6%88%8F/">2D横版闯关游戏</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">479 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+                  今天设计第五关的 Boss 战——石头巨人。Boss 战是横版游戏的高潮，必须设计得有记忆点。
+Boss 状态机：
+1enum class BossState &#123; IDLE, TELEGRAPH, SLAM, CHARGE, STUNNED, DEAD &#125;;
+
+三阶段血量设计（Boss 共 15 血）：
+
+阶段1（15~10血）：重锤砸地（起手前有 1 秒预警帧——手臂上举发光）、挥拳；
+阶段2（9~5血）：新增冲锋技能（无敌不可打断，撞墙眩晕 2 秒）；
+阶段3（4~...
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2024/08/11/2024-08-11-%E7%AC%AC%E4%BA%94%E5%85%B3%EF%BD%9CBoss%E6%88%98%E8%AE%BE%E8%AE%A1/">阅读全文 »</a></div>   
+        
+    </div>
+    
+  </div>
 
 
-  </section>
-</article>
+
+<nav class="paginator">
+      
+            <a class="prev" href="/page/25/">< 上一页</a>
+            
+            
+            <a class="next" href="/page/27/">下一页 ></a>
+            
+</nav>
 
     
 <a id="gotop" href="javascript:" title="返回顶部"><i class="fa fa-arrow-up"></i></a>

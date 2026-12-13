@@ -24,7 +24,7 @@
 
   
 
-  <title>JeremyWard</title>
+  <title>JeremyWard✨ | 个人博客</title>
 
   
 
@@ -72,7 +72,7 @@
 <div class="nav index" style="height: 60px;">
     <div class="title animated fadeInDown">
         <div class="layui-container">
-                <div class="nav-title"><a href="/" title="JeremyWard">JeremyWard</a></div>
+                <div class="nav-title"><a href="/" title="JeremyWard✨ | 个人博客">JeremyWard✨ | 个人博客</a></div>
             <div class="nav-list">
                 <button type="button" aria-label="站点导航" aria-controls="site-navigation" aria-expanded="false"><span></span><span></span><span></span></button>
                 <ul class="layui-nav" id="site-navigation" lay-filter="">
@@ -190,7 +190,7 @@
 <header class="header">
         
             <div class="logo">
-                    <a href="/"><img src="/img/avatar.png" alt="JeremyWard"></a>
+                    <a href="/"><img src="/img/avatar.png" alt="JeremyWard✨ | 个人博客"></a>
             </div>
          
      
@@ -214,21 +214,505 @@
      
 </header>
 
-    <article class="post-wrap page home-search">
-  <h1 class="pagetitle home-search-title">翻<span class="lens">🔍</span>卷</h1>
-  <section class="content">
     
-<div id="site_search">
-    <div class="form-group">
-     <input type="search" id="local-search-input" name="q" aria-label="搜索" placeholder="搜索" class="st-search-input st-default-search-input form-control" data-index="/search-index.json"/>
-     <button type="button" class="search-btn btn" aria-label="搜索"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="M15.5 15.5 21 21"></path></svg></button>
-    </div>  
-   <div id="local-search-result" aria-live="polite"></div>
-   </div>
+
+  <div id="recent-posts">
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
+            <a href="/2025/02/19/2025-02-19-%E6%9C%8D%E5%8A%A1%E5%99%A8%E4%B8%BB%E6%A1%86%E6%9E%B6%EF%BD%9C%E4%BA%8B%E4%BB%B6%E5%BE%AA%E7%8E%AF%E4%B8%8E%E7%BA%BF%E7%A8%8B%E6%A8%A1%E5%9E%8B/">服务器主框架｜事件循环与线程模型</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2025.02.19"><i class="far fa-calendar-alt"></i> 2025.02.19</span>
+              </div>
+              <div class="post-meta-item updated">
+                <span title="更新于 2026.12.13"><i class="far fa-calendar-check"></i> 2026.12.13</span>
+              </div>
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E5%A4%9A%E4%BA%BA%E8%81%94%E6%9C%BA%E5%AF%B9%E6%88%98/">多人联机对战</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">468 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+                  今天搭服务器主框架，把线程模型和模块结构定下来。
+服务器线程布局：
+12345主线程（main） ├── 网络线程：accept 循环（接受新连接） ├── 逻辑线程：游戏状态 tick（50Hz） ├── 广播线程：向所有客户端发状态（20Hz） └── 客户端线程 × N：每个连接一个（收消息 → 入队）
+
+共享数据结构（线程间通信核心）：
+12345678910typedef struct &#123;    int fd;    int player_id;    int in_r...
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2025/02/19/2025-02-19-%E6%9C%8D%E5%8A%A1%E5%99%A8%E4%B8%BB%E6%A1%86%E6%9E%B6%EF%BD%9C%E4%BA%8B%E4%BB%B6%E5%BE%AA%E7%8E%AF%E4%B8%8E%E7%BA%BF%E7%A8%8B%E6%A8%A1%E5%9E%8B/">阅读全文 »</a></div>   
+        
+    </div>
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
+            <a href="/2025/02/17/2025-02-17-%E7%BD%91%E7%BB%9C%E5%B1%82%E6%8A%BD%E8%B1%A1%EF%BD%9C%E6%9C%8D%E5%8A%A1%E5%99%A8%E5%AE%A2%E6%88%B7%E7%AB%AF%E5%85%B1%E7%94%A8%E5%B0%81%E8%A3%85/">网络层抽象｜服务器客户端共用封装</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2025.02.17"><i class="far fa-calendar-alt"></i> 2025.02.17</span>
+              </div>
+              <div class="post-meta-item updated">
+                <span title="更新于 2026.12.13"><i class="far fa-calendar-check"></i> 2026.12.13</span>
+              </div>
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E5%A4%9A%E4%BA%BA%E8%81%94%E6%9C%BA%E5%AF%B9%E6%88%98/">多人联机对战</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">466 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+                  今天把网络层抽象成公共模块，服务器和客户端共用同一套收发封装，减少重复代码。
+src/common/net.h 接口：
+123456789101112131415/* 连接 */int  net_connect(const char *ip, int port);        // 客户端用int  net_listen(int port);                          // 服务器用int  net_accept(int listen_fd);          ...
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2025/02/17/2025-02-17-%E7%BD%91%E7%BB%9C%E5%B1%82%E6%8A%BD%E8%B1%A1%EF%BD%9C%E6%9C%8D%E5%8A%A1%E5%99%A8%E5%AE%A2%E6%88%B7%E7%AB%AF%E5%85%B1%E7%94%A8%E5%B0%81%E8%A3%85/">阅读全文 »</a></div>   
+        
+    </div>
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
+            <a href="/2025/02/14/2025-02-14-%E5%B1%80%E5%9F%9F%E7%BD%91%E7%8E%AF%E5%A2%83%E6%B5%8B%E8%AF%95%EF%BD%9C%E5%8F%8C%E6%9C%BA%E8%81%94%E8%B0%83/">局域网环境测试｜双机联调</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2025.02.14"><i class="far fa-calendar-alt"></i> 2025.02.14</span>
+              </div>
+              <div class="post-meta-item updated">
+                <span title="更新于 2026.12.13"><i class="far fa-calendar-check"></i> 2026.12.13</span>
+              </div>
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E5%A4%9A%E4%BA%BA%E8%81%94%E6%9C%BA%E5%AF%B9%E6%88%98/">多人联机对战</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">340 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+                  今天做第一次真实局域网双机联调：两台笔记本通过路由器组网，跑通”多客户端连接 + 收发消息”。
+测试场景：
+
+机器A：Ubuntu 服务器（IP 192.168.1.10，端口 9527）；
+机器B：Windows + 虚拟机 Ubuntu 客户端（IP 192.168.1.20）；
+再加一个本机回环客户端凑 3 个连接。
+
+步骤与结果：
+
+服务器打印本机 IP（192.168.1.10）✓；
+客户端 ./client 192.168.1.10 9527 连接成功 ✓；
+3 个客户端同时连...
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2025/02/14/2025-02-14-%E5%B1%80%E5%9F%9F%E7%BD%91%E7%8E%AF%E5%A2%83%E6%B5%8B%E8%AF%95%EF%BD%9C%E5%8F%8C%E6%9C%BA%E8%81%94%E8%B0%83/">阅读全文 »</a></div>   
+        
+    </div>
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
+            <a href="/2025/02/12/2025-02-12-%E9%94%99%E8%AF%AF%E5%A4%84%E7%90%86%E4%B8%8E%E6%97%A5%E5%BF%97%EF%BD%9C%E6%9C%8D%E5%8A%A1%E5%99%A8%E5%81%A5%E5%A3%AE%E6%80%A7%E5%9F%BA%E7%A1%80/">错误处理与日志｜服务器健壮性基础</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2025.02.12"><i class="far fa-calendar-alt"></i> 2025.02.12</span>
+              </div>
+              <div class="post-meta-item updated">
+                <span title="更新于 2026.12.13"><i class="far fa-calendar-check"></i> 2026.12.13</span>
+              </div>
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E5%A4%9A%E4%BA%BA%E8%81%94%E6%9C%BA%E5%AF%B9%E6%88%98/">多人联机对战</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">340 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+                  今天强化服务器的错误处理与日志体系——网络服务器最容易”静默死掉”，日志是唯一破案手段。
+日志系统（src/common/log.c）：
+12345678typedef enum &#123; LOG_DEBUG, LOG_INFO, LOG_WARN, LOG_ERROR &#125; LogLevel;void log_write(LogLevel lv, const char *fmt, ...) &#123;    // 时间戳 + 级别 + 线程号 + 消息    // 例: [...
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2025/02/12/2025-02-12-%E9%94%99%E8%AF%AF%E5%A4%84%E7%90%86%E4%B8%8E%E6%97%A5%E5%BF%97%EF%BD%9C%E6%9C%8D%E5%8A%A1%E5%99%A8%E5%81%A5%E5%A3%AE%E6%80%A7%E5%9F%BA%E7%A1%80/">阅读全文 »</a></div>   
+        
+    </div>
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
+            <a href="/2025/02/10/2025-02-10-%E5%AD%97%E8%8A%82%E5%BA%8F%EF%BD%9C%E5%A4%A7%E5%B0%8F%E7%AB%AF%E4%B8%8E%E5%BA%8F%E5%88%97%E5%8C%96%E5%9F%BA%E7%A1%80/">字节序｜大小端与序列化基础</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2025.02.10"><i class="far fa-calendar-alt"></i> 2025.02.10</span>
+              </div>
+              <div class="post-meta-item updated">
+                <span title="更新于 2026.12.13"><i class="far fa-calendar-check"></i> 2026.12.13</span>
+              </div>
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E5%A4%9A%E4%BA%BA%E8%81%94%E6%9C%BA%E5%AF%B9%E6%88%98/">多人联机对战</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">321 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+                  今天处理网络字节序问题，这是跨机器通信的必修课。
+问题：x86 是小端（低字节在前），网络协议规定用大端（网络字节序）。直接 memcpy 结构体发送会出问题——不同架构机器收到后数据错乱。
+处理原则：协议中所有多字节字段显式转网络字节序：
+123456// 发送端：主机序 → 网络序uint16_t hton16 = htons(value);memcpy(buf + off, &amp;hton16, 2);// 接收端：网络序 → 主机序uint16_t value = ntohs(...
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2025/02/10/2025-02-10-%E5%AD%97%E8%8A%82%E5%BA%8F%EF%BD%9C%E5%A4%A7%E5%B0%8F%E7%AB%AF%E4%B8%8E%E5%BA%8F%E5%88%97%E5%8C%96%E5%9F%BA%E7%A1%80/">阅读全文 »</a></div>   
+        
+    </div>
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
+            <a href="/2025/02/08/2025-02-08-%E7%B2%98%E5%8C%85%E4%B8%8E%E5%8D%8A%E5%8C%85%EF%BD%9CTCP%E5%AD%97%E8%8A%82%E6%B5%81%E8%BE%B9%E7%95%8C%E5%A4%84%E7%90%86/">粘包与半包｜TCP字节流边界处理</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2025.02.08"><i class="far fa-calendar-alt"></i> 2025.02.08</span>
+              </div>
+              <div class="post-meta-item updated">
+                <span title="更新于 2026.12.13"><i class="far fa-calendar-check"></i> 2026.12.13</span>
+              </div>
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E5%A4%9A%E4%BA%BA%E8%81%94%E6%9C%BA%E5%AF%B9%E6%88%98/">多人联机对战</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">369 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+                  今天解决 TCP 编程的第一个大坑：粘包&#x2F;半包。TCP 是字节流，没有消息边界——发送方两次 send 可能被一次 recv 收到（粘包），一次大 send 可能被拆成多次 recv（半包）。
+协议设计（今天定稿，写入 protocol.h）：
+1234567/* 消息头：固定 8 字节 */typedef struct &#123;    uint16_t magic;    // 魔数 0x4A54 (&quot;JT&quot;)    uint16_t type;    ...
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2025/02/08/2025-02-08-%E7%B2%98%E5%8C%85%E4%B8%8E%E5%8D%8A%E5%8C%85%EF%BD%9CTCP%E5%AD%97%E8%8A%82%E6%B5%81%E8%BE%B9%E7%95%8C%E5%A4%84%E7%90%86/">阅读全文 »</a></div>   
+        
+    </div>
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
+            <a href="/2025/02/05/2025-02-05-%E5%9B%9E%E6%98%BE%E6%9C%8D%E5%8A%A1%E5%99%A8%EF%BD%9C%E9%A6%96%E4%B8%AA%E5%8F%AF%E8%BF%90%E8%A1%8C%E7%BD%91%E7%BB%9C%E7%A8%8B%E5%BA%8F/">回显服务器｜首个可运行网络程序</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2025.02.05"><i class="far fa-calendar-alt"></i> 2025.02.05</span>
+              </div>
+              <div class="post-meta-item updated">
+                <span title="更新于 2026.12.13"><i class="far fa-calendar-check"></i> 2026.12.13</span>
+              </div>
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E5%A4%9A%E4%BA%BA%E8%81%94%E6%9C%BA%E5%AF%B9%E6%88%98/">多人联机对战</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">404 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+                  迭代1里程碑：今天完成首个可运行的回显服务器（echo server），客户端发什么回什么。
+服务器（src/server/echo_server.c）：
+123456789101112void *handle_client(void *arg) &#123;    int fd = (int)(long)arg;    char buf[4096];    while (1) &#123;        ssize_t n = recv_all(fd, buf, sizeof(buf),...
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2025/02/05/2025-02-05-%E5%9B%9E%E6%98%BE%E6%9C%8D%E5%8A%A1%E5%99%A8%EF%BD%9C%E9%A6%96%E4%B8%AA%E5%8F%AF%E8%BF%90%E8%A1%8C%E7%BD%91%E7%BB%9C%E7%A8%8B%E5%BA%8F/">阅读全文 »</a></div>   
+        
+    </div>
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
+            <a href="/2025/02/03/2025-02-03-%E5%9C%B0%E5%9D%80%E4%B8%8E%E7%AB%AF%E5%8F%A3%E7%AE%A1%E7%90%86%EF%BD%9C%E9%85%8D%E7%BD%AE%E5%8C%96%E8%AE%BE%E8%AE%A1/">地址与端口管理｜配置化设计</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2025.02.03"><i class="far fa-calendar-alt"></i> 2025.02.03</span>
+              </div>
+              <div class="post-meta-item updated">
+                <span title="更新于 2026.12.13"><i class="far fa-calendar-check"></i> 2026.12.13</span>
+              </div>
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E5%A4%9A%E4%BA%BA%E8%81%94%E6%9C%BA%E5%AF%B9%E6%88%98/">多人联机对战</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">419 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+                  今天做服务器地址与端口管理，支持配置化，方便不同环境部署。
+需求：
+
+服务器端口可配置（默认 9527）；
+客户端连接地址可配置（IP + 端口）；
+支持命令行参数 + 配置文件两种方式。
+
+服务器：
+1234567891011121314typedef struct &#123;    int port;    int max_players;    int tick_hz;       // 逻辑帧率    int broadcast_hz;  // 状态广播频率    const c...
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2025/02/03/2025-02-03-%E5%9C%B0%E5%9D%80%E4%B8%8E%E7%AB%AF%E5%8F%A3%E7%AE%A1%E7%90%86%EF%BD%9C%E9%85%8D%E7%BD%AE%E5%8C%96%E8%AE%BE%E8%AE%A1/">阅读全文 »</a></div>   
+        
+    </div>
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
+            <a href="/2025/02/01/2025-02-01-%E9%98%BB%E5%A1%9E%E4%B8%8E%E9%9D%9E%E9%98%BB%E5%A1%9E%EF%BD%9CIO%E6%A8%A1%E5%BC%8F%E9%80%89%E5%9E%8B/">阻塞与非阻塞｜IO模式选型</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2025.02.01"><i class="far fa-calendar-alt"></i> 2025.02.01</span>
+              </div>
+              <div class="post-meta-item updated">
+                <span title="更新于 2026.12.13"><i class="far fa-calendar-check"></i> 2026.12.13</span>
+              </div>
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E5%A4%9A%E4%BA%BA%E8%81%94%E6%9C%BA%E5%AF%B9%E6%88%98/">多人联机对战</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">509 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+                  今天研究阻塞&#x2F;非阻塞 IO，为服务器的并发模型选型。
+阻塞模式（默认）：recv 没数据时线程挂起等待。特点：简单，但一个线程只能服务一个连接（阻塞在 recv 上）。
+非阻塞模式：recv 立即返回，无数据返回 -1 + EAGAIN。特点：需要配合 select&#x2F;poll&#x2F;epoll 轮询。
+我们的方案（多人小规模）：每连接一线程（阻塞模式）+ 主线程 accept。理由：
+
+4 人对战，连接数极少（&lt;10），线程开销可忽略；
+阻塞模式代码直观、易调...
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2025/02/01/2025-02-01-%E9%98%BB%E5%A1%9E%E4%B8%8E%E9%9D%9E%E9%98%BB%E5%A1%9E%EF%BD%9CIO%E6%A8%A1%E5%BC%8F%E9%80%89%E5%9E%8B/">阅读全文 »</a></div>   
+        
+    </div>
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
+            <a href="/2025/01/30/2025-01-30-Socket%E5%9F%BA%E7%A1%80%EF%BD%9CTCP%E8%BF%9E%E6%8E%A5%E5%BB%BA%E7%AB%8B%E4%B8%8E%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F/">Socket基础｜TCP连接建立与生命周期</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2025.01.30"><i class="far fa-calendar-alt"></i> 2025.01.30</span>
+              </div>
+              <div class="post-meta-item updated">
+                <span title="更新于 2026.12.13"><i class="far fa-calendar-check"></i> 2026.12.13</span>
+              </div>
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E5%A4%9A%E4%BA%BA%E8%81%94%E6%9C%BA%E5%AF%B9%E6%88%98/">多人联机对战</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">432 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+                  今天复习并落地 Socket 基础：TCP 连接的建立、使用、关闭全生命周期。
+服务器端流程：
+123456789101112131415// 1. 创建套接字int fd = socket(AF_INET, SOCK_STREAM, 0);// 2. 设置地址复用（重要：TIME_WAIT 状态下能立即重启）int opt = 1;setsockopt(fd, SOL_SOCKET, SO_REUSEADDR, &amp;opt, sizeof(opt));// 3. 绑定地址struc...
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2025/01/30/2025-01-30-Socket%E5%9F%BA%E7%A1%80%EF%BD%9CTCP%E8%BF%9E%E6%8E%A5%E5%BB%BA%E7%AB%8B%E4%B8%8E%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F/">阅读全文 »</a></div>   
+        
+    </div>
+    
+  </div>
 
 
-  </section>
-</article>
+
+<nav class="paginator">
+      
+            <a class="prev" href="/page/21/">< 上一页</a>
+            
+            
+            <a class="next" href="/page/23/">下一页 ></a>
+            
+</nav>
 
     
 <a id="gotop" href="javascript:" title="返回顶部"><i class="fa fa-arrow-up"></i></a>

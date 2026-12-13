@@ -24,7 +24,7 @@
 
   
 
-  <title>JeremyWard</title>
+  <title>JeremyWard✨ | 个人博客</title>
 
   
 
@@ -72,7 +72,7 @@
 <div class="nav index" style="height: 60px;">
     <div class="title animated fadeInDown">
         <div class="layui-container">
-                <div class="nav-title"><a href="/" title="JeremyWard">JeremyWard</a></div>
+                <div class="nav-title"><a href="/" title="JeremyWard✨ | 个人博客">JeremyWard✨ | 个人博客</a></div>
             <div class="nav-list">
                 <button type="button" aria-label="站点导航" aria-controls="site-navigation" aria-expanded="false"><span></span><span></span><span></span></button>
                 <ul class="layui-nav" id="site-navigation" lay-filter="">
@@ -190,7 +190,7 @@
 <header class="header">
         
             <div class="logo">
-                    <a href="/"><img src="/img/avatar.png" alt="JeremyWard"></a>
+                    <a href="/"><img src="/img/avatar.png" alt="JeremyWard✨ | 个人博客"></a>
             </div>
          
      
@@ -214,21 +214,525 @@
      
 </header>
 
-    <article class="post-wrap page home-search">
-  <h1 class="pagetitle home-search-title">翻<span class="lens">🔍</span>卷</h1>
-  <section class="content">
     
-<div id="site_search">
-    <div class="form-group">
-     <input type="search" id="local-search-input" name="q" aria-label="搜索" placeholder="搜索" class="st-search-input st-default-search-input form-control" data-index="/search-index.json"/>
-     <button type="button" class="search-btn btn" aria-label="搜索"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="M15.5 15.5 21 21"></path></svg></button>
-    </div>  
-   <div id="local-search-result" aria-live="polite"></div>
-   </div>
+
+  <div id="recent-posts">
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
+            <a href="/2026/07/14/2026-07-14-Bug%E4%BF%AE%E5%A4%8D%EF%BD%9C%E8%81%94%E8%B0%83%E9%97%AE%E9%A2%98/">Bug 修复｜联调中的真实问题</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2026.07.14"><i class="far fa-calendar-alt"></i> 2026.07.14</span>
+              </div>
+              <div class="post-meta-item updated">
+                <span title="更新于 2026.12.13"><i class="far fa-calendar-check"></i> 2026.12.13</span>
+              </div>
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E4%B8%9C%E8%BD%AF%E5%AE%9E%E4%B9%A0/">东软实习</a>
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E4%B8%9C%E8%BD%AF%E5%AE%9E%E4%B9%A0/%E8%B0%83%E8%AF%95/">调试</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">706 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">3 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+                  联调阶段修了不少问题，挑三个有代表性的。
+1. NIfTI 方向错乱前端看到的图像上下颠倒。根因是 SimpleITK 读出来的方向矩阵和前端假设的 RAS 不一致，而且部分文件头缺失方向信息。
+
+源码：ct-workbench/python-service/src/ct_rebuild_service/imaging.py（imaging.py#L131-L135）
+
+12345def orient_nifti_canonical(img: sitk.Image) -&gt; sitk....
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2026/07/14/2026-07-14-Bug%E4%BF%AE%E5%A4%8D%EF%BD%9C%E8%81%94%E8%B0%83%E9%97%AE%E9%A2%98/">阅读全文 »</a></div>   
+        
+    </div>
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
+            <a href="/2026/07/13/2026-07-13-Docker%20Compose%E7%BC%96%E6%8E%92/">部署｜Docker Compose 编排</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2026.07.13"><i class="far fa-calendar-alt"></i> 2026.07.13</span>
+              </div>
+              <div class="post-meta-item updated">
+                <span title="更新于 2026.12.13"><i class="far fa-calendar-check"></i> 2026.12.13</span>
+              </div>
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E4%B8%9C%E8%BD%AF%E5%AE%9E%E4%B9%A0/">东软实习</a>
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E4%B8%9C%E8%BD%AF%E5%AE%9E%E4%B9%A0/Docker/">Docker</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">317 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+                  本地开发用 Docker Compose 起依赖（PostgreSQL、Redis、Nacos），Java 服务仍在本机跑，方便调试。
+
+源码：hospital-platform/backend/docker-compose.yml（docker-compose.yml#L1-L60）
+
+123456789101112131415161718192021222324252627282930313233343536373839404142434445464748495051525354555...
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2026/07/13/2026-07-13-Docker%20Compose%E7%BC%96%E6%8E%92/">阅读全文 »</a></div>   
+        
+    </div>
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
+            <a href="/2026/07/12/2026-07-12-%E8%81%94%E8%B0%83%EF%BD%9C%E5%89%8D%E5%90%8E%E7%AB%AF%E6%89%93%E9%80%9A/">联调｜前后端打通</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2026.07.12"><i class="far fa-calendar-alt"></i> 2026.07.12</span>
+              </div>
+              <div class="post-meta-item updated">
+                <span title="更新于 2026.12.13"><i class="far fa-calendar-check"></i> 2026.12.13</span>
+              </div>
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E4%B8%9C%E8%BD%AF%E5%AE%9E%E4%B9%A0/">东软实习</a>
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E4%B8%9C%E8%BD%AF%E5%AE%9E%E4%B9%A0/%E8%81%94%E8%B0%83/">联调</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">741 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">3 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+                  前后端联调的统一约定：前端只认 /api 前缀，开发期由 Vite 代理，生产由 Nginx 反代到网关。
+
+源码：scripts/start.ps1（start.ps1#L1-L46）
+
+12345678910111213141516171819202122232425262728293031323334353637383940414243444546&lt;#  Cloud Hospital + CT Workbench / 一键启动（Windows PowerShell）  用法： ...
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2026/07/12/2026-07-12-%E8%81%94%E8%B0%83%EF%BD%9C%E5%89%8D%E5%90%8E%E7%AB%AF%E6%89%93%E9%80%9A/">阅读全文 »</a></div>   
+        
+    </div>
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
+            <a href="/2026/07/11/2026-07-11-AI%E9%9B%86%E6%88%90%EF%BD%9C%E8%AF%8A%E6%96%AD%E6%8A%A5%E5%91%8A%E7%94%9F%E6%88%90/">AI 集成｜诊断报告生成</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2026.07.11"><i class="far fa-calendar-alt"></i> 2026.07.11</span>
+              </div>
+              <div class="post-meta-item updated">
+                <span title="更新于 2026.12.13"><i class="far fa-calendar-check"></i> 2026.12.13</span>
+              </div>
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E4%B8%9C%E8%BD%AF%E5%AE%9E%E4%B9%A0/">东软实习</a>
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E4%B8%9C%E8%BD%AF%E5%AE%9E%E4%B9%A0/%E6%8A%A5%E5%91%8A/">报告</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">976 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">4 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+                  报告生成不是“让模型自由发挥”，而是“给定结构化输入，产出固定结构”。
+
+源码：hospital-platform/backend/ct-service/src/main/java/com/bababoyi/ctrebuild/ai/AiService.java（AiService.java#L187-L260）
+
+1234567891011121314151617181920212223242526272829303132333435363738394041424344454647484...
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2026/07/11/2026-07-11-AI%E9%9B%86%E6%88%90%EF%BD%9C%E8%AF%8A%E6%96%AD%E6%8A%A5%E5%91%8A%E7%94%9F%E6%88%90/">阅读全文 »</a></div>   
+        
+    </div>
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
+            <a href="/2026/07/10/2026-07-10-AI%E9%9B%86%E6%88%90%EF%BD%9C%E6%9C%AC%E5%9C%B0%E6%A8%A1%E5%9E%8B%E9%83%A8%E7%BD%B2/">AI 集成｜本地模型部署</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2026.07.10"><i class="far fa-calendar-alt"></i> 2026.07.10</span>
+              </div>
+              <div class="post-meta-item updated">
+                <span title="更新于 2026.12.13"><i class="far fa-calendar-check"></i> 2026.12.13</span>
+              </div>
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E4%B8%9C%E8%BD%AF%E5%AE%9E%E4%B9%A0/">东软实习</a>
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E4%B8%9C%E8%BD%AF%E5%AE%9E%E4%B9%A0/%E9%83%A8%E7%BD%B2/">部署</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">148 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+                  本地大模型用 Ollama 部署，流程只有三步：
+123ollama pull qwen2.5:7bollama servecurl http://localhost:11434/v1/models
+
+然后在 CT 工作台的“AI 服务配置”里填 base_url=http://127.0.0.1:11434/v1、model=qwen2.5:7b，用途选“影像分析 + 报告生成”。
+踩过的坑：
+
+Ollama 的 /v1/chat/completions 兼容 OpenAI，但 max_...
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2026/07/10/2026-07-10-AI%E9%9B%86%E6%88%90%EF%BD%9C%E6%9C%AC%E5%9C%B0%E6%A8%A1%E5%9E%8B%E9%83%A8%E7%BD%B2/">阅读全文 »</a></div>   
+        
+    </div>
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
+            <a href="/2026/07/09/2026-07-09-AI%E9%9B%86%E6%88%90%EF%BD%9C%E6%9C%AC%E5%9C%B0%E5%A4%A7%E6%A8%A1%E5%9E%8B/">AI 集成｜本地大模型接入</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2026.07.09"><i class="far fa-calendar-alt"></i> 2026.07.09</span>
+              </div>
+              <div class="post-meta-item updated">
+                <span title="更新于 2026.12.13"><i class="far fa-calendar-check"></i> 2026.12.13</span>
+              </div>
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E4%B8%9C%E8%BD%AF%E5%AE%9E%E4%B9%A0/">东软实习</a>
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E4%B8%9C%E8%BD%AF%E5%AE%9E%E4%B9%A0/AI/">AI</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">556 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">3 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+                  AI 不绑定具体厂商，统一走 OpenAI 兼容协议：base_url + api_key + model。本地部署时只需要把 base_url 指向本地服务（如 Ollama 的 /v1）。
+
+源码：hospital-platform/backend/ct-service/src/main/java/com/bababoyi/ctrebuild/ai/OpenAiCompatibleClient.java（OpenAiCompatibleClient.java#L1-L80）
+
+1234...
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2026/07/09/2026-07-09-AI%E9%9B%86%E6%88%90%EF%BD%9C%E6%9C%AC%E5%9C%B0%E5%A4%A7%E6%A8%A1%E5%9E%8B/">阅读全文 »</a></div>   
+        
+    </div>
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
+            <a href="/2026/07/08/2026-07-08-CT%E5%89%8D%E7%AB%AF%EF%BD%9C3D%E9%A2%84%E8%A7%88/">CT 前端｜3D 预览</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2026.07.08"><i class="far fa-calendar-alt"></i> 2026.07.08</span>
+              </div>
+              <div class="post-meta-item updated">
+                <span title="更新于 2026.12.13"><i class="far fa-calendar-check"></i> 2026.12.13</span>
+              </div>
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E4%B8%9C%E8%BD%AF%E5%AE%9E%E4%B9%A0/">东软实习</a>
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E4%B8%9C%E8%BD%AF%E5%AE%9E%E4%B9%A0/3D/">3D</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">598 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">3 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+                  3D 预览没有在前端做体渲染，而是调用 Python 的静态图&#x2F;Plotly 页面，前端用 iframe&#x2F;图片展示。原因很实在：浏览器 WebGL 体渲染对显卡有要求，医院很多终端是集显。
+
+源码：hospital-platform/frontend/src/features/ct/components/ToolsWorkspace.vue（ToolsWorkspace.vue#L1-L80）
+
+1234567891011121314151617181920212223...
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2026/07/08/2026-07-08-CT%E5%89%8D%E7%AB%AF%EF%BD%9C3D%E9%A2%84%E8%A7%88/">阅读全文 »</a></div>   
+        
+    </div>
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
+            <a href="/2026/07/07/2026-07-07-CT%E5%89%8D%E7%AB%AF%EF%BD%9C%E5%88%87%E7%89%87%E6%9F%A5%E7%9C%8B/">CT 前端｜切片查看</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2026.07.07"><i class="far fa-calendar-alt"></i> 2026.07.07</span>
+              </div>
+              <div class="post-meta-item updated">
+                <span title="更新于 2026.12.13"><i class="far fa-calendar-check"></i> 2026.12.13</span>
+              </div>
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E4%B8%9C%E8%BD%AF%E5%AE%9E%E4%B9%A0/">东软实习</a>
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E4%B8%9C%E8%BD%AF%E5%AE%9E%E4%B9%A0/Canvas/">Canvas</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">454 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">2 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+                  切片加载走“预取 + 缓存”：当前层前后各 3 层提前请求，滚轮切换时先显示缓存，未命中再请求。
+
+源码：hospital-platform/frontend/src/features/ct/components/ImageViewport.vue（ImageViewport.vue#L80-L160）
+
+123456789101112131415161718192021222324252627282930313233343536373839404142434445464748495051...
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2026/07/07/2026-07-07-CT%E5%89%8D%E7%AB%AF%EF%BD%9C%E5%88%87%E7%89%87%E6%9F%A5%E7%9C%8B/">阅读全文 »</a></div>   
+        
+    </div>
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
+            <a href="/2026/07/06/2026-07-06-CT%E5%89%8D%E7%AB%AF%EF%BD%9C%E5%B7%A5%E4%BD%9C%E5%8F%B0%E5%B8%83%E5%B1%80/">CT 前端｜工作台布局</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2026.07.06"><i class="far fa-calendar-alt"></i> 2026.07.06</span>
+              </div>
+              <div class="post-meta-item updated">
+                <span title="更新于 2026.12.13"><i class="far fa-calendar-check"></i> 2026.12.13</span>
+              </div>
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E4%B8%9C%E8%BD%AF%E5%AE%9E%E4%B9%A0/">东软实习</a>
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E4%B8%9C%E8%BD%AF%E5%AE%9E%E4%B9%A0/CT/">CT</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">906 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">5 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+                  CT 工作台的布局是“三栏 + 底部面板”：左侧患者&#x2F;检查列表，中间图像视口，右侧 AI 与病历面板，底部是序列缩略图。
+
+源码：hospital-platform/frontend/src/features/ct/App.vue（App.vue#L1-L60）
+
+1234567891011121314151617181920212223242526272829303132333435363738394041424344454647484950515253545556575859...
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2026/07/06/2026-07-06-CT%E5%89%8D%E7%AB%AF%EF%BD%9C%E5%B7%A5%E4%BD%9C%E5%8F%B0%E5%B8%83%E5%B1%80/">阅读全文 »</a></div>   
+        
+    </div>
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
+            <a href="/2026/07/05/2026-07-05-%E5%8C%BB%E9%99%A2%E5%89%8D%E7%AB%AF%EF%BD%9C%E7%AE%A1%E7%90%86%E5%91%98%E9%A1%B5%E9%9D%A2/">医院前端｜管理员页面</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2026.07.05"><i class="far fa-calendar-alt"></i> 2026.07.05</span>
+              </div>
+              <div class="post-meta-item updated">
+                <span title="更新于 2026.12.13"><i class="far fa-calendar-check"></i> 2026.12.13</span>
+              </div>
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E4%B8%9C%E8%BD%AF%E5%AE%9E%E4%B9%A0/">东软实习</a>
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E4%B8%9C%E8%BD%AF%E5%AE%9E%E4%B9%A0/%E5%90%8E%E5%8F%B0%E7%AE%A1%E7%90%86/">后台管理</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">2k 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">11 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+                  管理员页面是“配置 + 运营”两块：医生&#x2F;科室&#x2F;排班&#x2F;药品&#x2F;检查项目管理，以及费用查询、AI 服务配置。
+
+源码：hospital-platform/frontend/src/views/admin/ScheduleManage.vue（ScheduleManage.vue#L1-L90）
+
+12345678910111213141516171819202122232425262728293031323334353637383940414243444...
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2026/07/05/2026-07-05-%E5%8C%BB%E9%99%A2%E5%89%8D%E7%AB%AF%EF%BD%9C%E7%AE%A1%E7%90%86%E5%91%98%E9%A1%B5%E9%9D%A2/">阅读全文 »</a></div>   
+        
+    </div>
+    
+  </div>
 
 
-  </section>
-</article>
+
+<nav class="paginator">
+      
+            <a class="prev" href="/">< 上一页</a>
+            
+            
+            <a class="next" href="/page/3/">下一页 ></a>
+            
+</nav>
 
     
 <a id="gotop" href="javascript:" title="返回顶部"><i class="fa fa-arrow-up"></i></a>

@@ -24,7 +24,7 @@
 
   
 
-  <title>JeremyWard</title>
+  <title>JeremyWard✨ | 个人博客</title>
 
   
 
@@ -72,7 +72,7 @@
 <div class="nav index" style="height: 60px;">
     <div class="title animated fadeInDown">
         <div class="layui-container">
-                <div class="nav-title"><a href="/" title="JeremyWard">JeremyWard</a></div>
+                <div class="nav-title"><a href="/" title="JeremyWard✨ | 个人博客">JeremyWard✨ | 个人博客</a></div>
             <div class="nav-list">
                 <button type="button" aria-label="站点导航" aria-controls="site-navigation" aria-expanded="false"><span></span><span></span><span></span></button>
                 <ul class="layui-nav" id="site-navigation" lay-filter="">
@@ -190,7 +190,7 @@
 <header class="header">
         
             <div class="logo">
-                    <a href="/"><img src="/img/avatar.png" alt="JeremyWard"></a>
+                    <a href="/"><img src="/img/avatar.png" alt="JeremyWard✨ | 个人博客"></a>
             </div>
          
      
@@ -214,21 +214,630 @@
      
 </header>
 
-    <article class="post-wrap page home-search">
-  <h1 class="pagetitle home-search-title">翻<span class="lens">🔍</span>卷</h1>
-  <section class="content">
     
-<div id="site_search">
-    <div class="form-group">
-     <input type="search" id="local-search-input" name="q" aria-label="搜索" placeholder="搜索" class="st-search-input st-default-search-input form-control" data-index="/search-index.json"/>
-     <button type="button" class="search-btn btn" aria-label="搜索"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="M15.5 15.5 21 21"></path></svg></button>
-    </div>  
-   <div id="local-search-result" aria-live="polite"></div>
-   </div>
+
+  <div id="recent-posts">
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
+            <a href="/2024/10/07/2024-10-07-%E5%8A%A0%E8%BD%BD%E4%BC%98%E5%8C%96%EF%BD%9C%E5%90%AF%E5%8A%A8%E4%B8%8E%E5%9C%BA%E6%99%AF%E5%88%87%E6%8D%A2%E6%8F%90%E9%80%9F/">加载优化｜启动与场景切换提速</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2024.10.07"><i class="far fa-calendar-alt"></i> 2024.10.07</span>
+              </div>
+              <div class="post-meta-item updated">
+                <span title="更新于 2026.12.13"><i class="far fa-calendar-check"></i> 2026.12.13</span>
+              </div>
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/2D%E6%A8%AA%E7%89%88%E9%97%AF%E5%85%B3%E6%B8%B8%E6%88%8F/">2D横版闯关游戏</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">446 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+                  今天优化加载速度，目标是启动 &lt;1.5s、场景切换 &lt;0.5s。
+现状测量：
+
+启动到主菜单：2.3s（含 SDL 初始化 0.8s + 资源预载 1.2s）；
+场景切换：0.4s（已达标，因为做了分片加载）。
+
+优化启动：
+
+延迟加载：主菜单只需要标题字体 + 菜单贴图 + BGM，其他资源（游戏贴图&#x2F;音效&#x2F;地图）全部延迟到进关卡时加载。启动只加载”必用”资源：
+
+1234// 启动预载清单（小）preloadList = &#123;&quot;ui/t...
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2024/10/07/2024-10-07-%E5%8A%A0%E8%BD%BD%E4%BC%98%E5%8C%96%EF%BD%9C%E5%90%AF%E5%8A%A8%E4%B8%8E%E5%9C%BA%E6%99%AF%E5%88%87%E6%8D%A2%E6%8F%90%E9%80%9F/">阅读全文 »</a></div>   
+        
+    </div>
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
+            <a href="/2024/09/25/2024-09-25-%E7%94%BB%E9%9D%A2%E8%A1%A8%E7%8E%B0%E5%A2%9E%E5%BC%BA%EF%BD%9C%E7%B2%92%E5%AD%90%E4%B8%8E%E5%B1%8F%E5%B9%95%E9%9C%87%E5%8A%A8/">画面表现增强｜粒子与屏幕震动</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2024.09.25"><i class="far fa-calendar-alt"></i> 2024.09.25</span>
+              </div>
+              <div class="post-meta-item updated">
+                <span title="更新于 2026.12.13"><i class="far fa-calendar-check"></i> 2026.12.13</span>
+              </div>
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/2D%E6%A8%AA%E7%89%88%E9%97%AF%E5%85%B3%E6%B8%B8%E6%88%8F/">2D横版闯关游戏</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">424 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+                  今天做画面表现增强，提升”高级感”：粒子系统 + 屏幕震动。
+粒子系统：
+1234567891011121314151617struct Particle &#123;    Vec2 pos, vel;    float life, maxLife;    float size;    SDL_Color color;    bool active;&#125;;class ParticleSystem &#123;public:    void emit(const ParticleE...
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2024/09/25/2024-09-25-%E7%94%BB%E9%9D%A2%E8%A1%A8%E7%8E%B0%E5%A2%9E%E5%BC%BA%EF%BD%9C%E7%B2%92%E5%AD%90%E4%B8%8E%E5%B1%8F%E5%B9%95%E9%9C%87%E5%8A%A8/">阅读全文 »</a></div>   
+        
+    </div>
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
+            <a href="/2024/09/14/2024-09-14-%E6%93%8D%E4%BD%9C%E6%89%8B%E6%84%9F%E8%B0%83%E4%BC%98%EF%BD%9C%E8%B7%B3%E8%B7%83%E4%B8%8E%E7%A2%B0%E6%92%9E%E7%BB%86%E8%8A%82/">操作手感调优｜跳跃与碰撞细节</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2024.09.14"><i class="far fa-calendar-alt"></i> 2024.09.14</span>
+              </div>
+              <div class="post-meta-item updated">
+                <span title="更新于 2026.12.13"><i class="far fa-calendar-check"></i> 2026.12.13</span>
+              </div>
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/2D%E6%A8%AA%E7%89%88%E9%97%AF%E5%85%B3%E6%B8%B8%E6%88%8F/">2D横版闯关游戏</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">456 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+                  今天专注调操作手感——横版游戏”好玩不好玩”80% 看这里。列出全部手感参数，逐项精调：
+跳跃手感参数表（当前值 → 调整值）：
 
 
-  </section>
-</article>
+
+参数
+原值
+新值
+效果
+
+
+
+跳跃初速
+-750
+-820
+跳得更高，空中更久
+
+
+重力
+2200
+2350
+下落更快，节奏紧
+
+
+松键衰减
+0.40
+0.35
+小跳更可控
+
+
+跳跃缓冲
+0.10s
+0.12s
+连跳更跟手
+
+
+土狼时间
+无
+0.08s
+离开平台边缘后仍可跳
+
+
+土狼时间（Coyote Time）：今天新加的手感技术——玩家从平台边缘走出的...
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2024/09/14/2024-09-14-%E6%93%8D%E4%BD%9C%E6%89%8B%E6%84%9F%E8%B0%83%E4%BC%98%EF%BD%9C%E8%B7%B3%E8%B7%83%E4%B8%8E%E7%A2%B0%E6%92%9E%E7%BB%86%E8%8A%82/">阅读全文 »</a></div>   
+        
+    </div>
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
+            <a href="/2024/09/03/2024-09-03-%E5%85%B3%E5%8D%A1%E9%9A%BE%E5%BA%A6%E5%B9%B3%E8%A1%A1%EF%BD%9C%E6%95%B0%E6%8D%AE%E5%8C%96%E8%B0%83%E4%BC%98/">关卡难度平衡｜数据化调优</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2024.09.03"><i class="far fa-calendar-alt"></i> 2024.09.03</span>
+              </div>
+              <div class="post-meta-item updated">
+                <span title="更新于 2026.12.13"><i class="far fa-calendar-check"></i> 2026.12.13</span>
+              </div>
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/2D%E6%A8%AA%E7%89%88%E9%97%AF%E5%85%B3%E6%B8%B8%E6%88%8F/">2D横版闯关游戏</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">508 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+                  今天做关卡难度平衡，用数据驱动的方式调优（不靠感觉）。
+收集数据：给游戏加调试统计——每关记录：通关时间、死亡次数、死亡位置、金币获取率。成员每人玩 3 遍，导出数据。
+分析结果（以第三关为例）：
+12345死亡位置热区：- 尖刺区 A（2处）: 死亡 14 次 ← 过难- 追击怪群:       死亡 9 次  ← 略难- 平台跳跃区 B:   死亡 4 次  ← 正常- 前 1/4 教学段:  死亡 2 次  ← 正常
+
+调整策略：
+
+尖刺区 A：间距从 3 格改 4 格（留出反应时间...
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2024/09/03/2024-09-03-%E5%85%B3%E5%8D%A1%E9%9A%BE%E5%BA%A6%E5%B9%B3%E8%A1%A1%EF%BD%9C%E6%95%B0%E6%8D%AE%E5%8C%96%E8%B0%83%E4%BC%98/">阅读全文 »</a></div>   
+        
+    </div>
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
+            <a href="/2024/09/02/2024-09-02-%E5%BC%80%E5%AD%A6%E6%94%B6%E5%B0%BE%EF%BD%9C%E9%A1%B9%E7%9B%AE%E9%98%B6%E6%AE%B5%E6%80%A7%E6%80%BB%E7%BB%93/">开学收尾｜项目阶段性总结</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2024.09.02"><i class="far fa-calendar-alt"></i> 2024.09.02</span>
+              </div>
+              <div class="post-meta-item updated">
+                <span title="更新于 2026.12.13"><i class="far fa-calendar-check"></i> 2026.12.13</span>
+              </div>
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/2D%E6%A8%AA%E7%89%88%E9%97%AF%E5%85%B3%E6%B8%B8%E6%88%8F/">2D横版闯关游戏</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">494 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+                  开学了，项目进入第三阶段（迭代4）。今天开了一次全体会，做阶段性总结和后续安排。
+已完成（8月底前）：
+
+完整游戏闭环：主菜单 → 6关 → 结算 → 通关；
+性能达标：60FPS 稳定、内存泄漏率 0.0009%；
+稳定性达标：12小时长跑无崩溃；
+单元测试 17 个用例全绿。
+
+开学后的时间安排（关键：成员要上课，开发时间被压缩）：
+
+周中：个人碎片时间处理文档、修 bug；
+周末：集中联调、试玩、优化；
+课程设计验收在 2025.01，还有 4 个月，节奏从容。
+
+待办清单（排优先级...
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2024/09/02/2024-09-02-%E5%BC%80%E5%AD%A6%E6%94%B6%E5%B0%BE%EF%BD%9C%E9%A1%B9%E7%9B%AE%E9%98%B6%E6%AE%B5%E6%80%A7%E6%80%BB%E7%BB%93/">阅读全文 »</a></div>   
+        
+    </div>
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
+            <a href="/2024/08/31/2024-08-31-%E6%80%A7%E8%83%BD%E8%AF%84%E5%AE%A1%EF%BD%9C%E4%BC%98%E5%8C%96%E6%88%90%E6%9E%9C%E6%80%BB%E7%BB%93/">性能评审｜优化成果总结</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2024.08.31"><i class="far fa-calendar-alt"></i> 2024.08.31</span>
+              </div>
+              <div class="post-meta-item updated">
+                <span title="更新于 2026.12.13"><i class="far fa-calendar-check"></i> 2026.12.13</span>
+              </div>
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/2D%E6%A8%AA%E7%89%88%E9%97%AF%E5%85%B3%E6%B8%B8%E6%88%8F/">2D横版闯关游戏</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">513 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+                  今天做性能专项评审，把两周的性能工作做个总结，也请成员交叉验证。
+优化成果汇总：
+
+
+
+指标
+优化前
+优化后
+提升
+
+
+
+渲染耗时&#x2F;帧
+13.5ms
+5.8ms
+57%↓
+
+
+平均帧率
+52
+60
++15%
+
+
+最低帧率
+38
+57
++50%
+
+
+瓦片绘制调用
+~120次&#x2F;帧
+~20次&#x2F;帧
+83%↓
+
+
+内存泄漏率
+0.5%(估)
+0.0009%
+达标
+
+
+关卡加载时间
+1.2s
+0.4s
+67%↓
+
+
+经验沉淀（写进 docs&#x2F;performanc...
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2024/08/31/2024-08-31-%E6%80%A7%E8%83%BD%E8%AF%84%E5%AE%A1%EF%BD%9C%E4%BC%98%E5%8C%96%E6%88%90%E6%9E%9C%E6%80%BB%E7%BB%93/">阅读全文 »</a></div>   
+        
+    </div>
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
+            <a href="/2024/08/30/2024-08-30-%E5%86%85%E5%AD%98%E4%BC%98%E5%8C%96%EF%BD%9C%E6%B3%84%E6%BC%8F%E7%8E%87%E4%BD%8E%E4%BA%8E0.5%25%E9%AA%8C%E8%AF%81/">内存优化｜泄漏率低于0.5%验证</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2024.08.30"><i class="far fa-calendar-alt"></i> 2024.08.30</span>
+              </div>
+              <div class="post-meta-item updated">
+                <span title="更新于 2026.12.13"><i class="far fa-calendar-check"></i> 2026.12.13</span>
+              </div>
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/2D%E6%A8%AA%E7%89%88%E9%97%AF%E5%85%B3%E6%B8%B8%E6%88%8F/">2D横版闯关游戏</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">506 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+                  今天做内存专项优化，验证泄漏率指标。验收标准：内存泄漏率 &lt; 0.5%（以分配总量计）。
+测量方法：Valgrind massif 工具做堆内存分析 + 自定义计数：
+1234// 重载 new/delete 计数分配次数与字节static std::atomic&lt;size_t&gt; g_allocs, g_frees;void* operator new(size_t n) &#123; g_allocs++; return malloc(n); &#125;void op...
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2024/08/30/2024-08-30-%E5%86%85%E5%AD%98%E4%BC%98%E5%8C%96%EF%BD%9C%E6%B3%84%E6%BC%8F%E7%8E%87%E4%BD%8E%E4%BA%8E0.5%25%E9%AA%8C%E8%AF%81/">阅读全文 »</a></div>   
+        
+    </div>
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
+            <a href="/2024/08/29/2024-08-29-%E5%B8%A7%E7%8E%87%E4%BC%98%E5%8C%96%EF%BD%9C60FPS%E7%A8%B3%E5%AE%9A%E8%BE%BE%E6%88%90/">帧率优化｜60FPS稳定达成</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2024.08.29"><i class="far fa-calendar-alt"></i> 2024.08.29</span>
+              </div>
+              <div class="post-meta-item updated">
+                <span title="更新于 2026.12.13"><i class="far fa-calendar-check"></i> 2026.12.13</span>
+              </div>
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/2D%E6%A8%AA%E7%89%88%E9%97%AF%E5%85%B3%E6%B8%B8%E6%88%8F/">2D横版闯关游戏</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">477 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+                  今天实施昨天定的渲染优化方案，目标：低配机器也稳定 60FPS。
+方案1：静态层烘焙（RenderTarget）
+把不变的画面（瓦片地图 + 视差背景）预先画到一张纹理上，每帧只需一次 SDL_RenderCopy：
+123456// 关卡加载时烘焙一次SDL_Texture* bg = SDL_CreateTexture(ren, SDL_PIXELFORMAT_RGBA8888,    SDL_TEXTUREACCESS_TARGET, viewW, viewH);SDL_SetRen...
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2024/08/29/2024-08-29-%E5%B8%A7%E7%8E%87%E4%BC%98%E5%8C%96%EF%BD%9C60FPS%E7%A8%B3%E5%AE%9A%E8%BE%BE%E6%88%90/">阅读全文 »</a></div>   
+        
+    </div>
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
+            <a href="/2024/08/27/2024-08-27-Bug%E9%9B%86%E4%B8%AD%E4%BF%AE%E5%A4%8D%EF%BD%9C%E8%81%94%E8%B0%83%E9%97%AE%E9%A2%98%E6%B8%85%E5%8D%95%E6%B8%85%E9%9B%B6/">Bug集中修复｜联调问题清单清零</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2024.08.27"><i class="far fa-calendar-alt"></i> 2024.08.27</span>
+              </div>
+              <div class="post-meta-item updated">
+                <span title="更新于 2026.12.13"><i class="far fa-calendar-check"></i> 2026.12.13</span>
+              </div>
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/2D%E6%A8%AA%E7%89%88%E9%97%AF%E5%85%B3%E6%B8%B8%E6%88%8F/">2D横版闯关游戏</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">462 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+                  今天把累积的 Bug 清单集中清一遍。联调和试玩以来 GitHub Issues 里挂了 9 个问题，今天全部处理：
+
+
+
+#
+问题
+严重度
+处理
+
+
+
+1
+二段跳偶尔失效
+高
+跳跃缓冲时间窗口与二段跳冲突，重置跳跃次数时机修正
+
+
+2
+暂停后 BGM 不恢复
+中
+Mix_Resume 调用时机提前到恢复前一帧
+
+
+3
+结算界面星星动画卡顿
+低
+动画用固定帧率计时，改为 deltaTime
+
+
+4
+选关界面第6关按钮偏移
+低
+布局计算错误，改为按容器自动排列
+
+
+5
+金币音效重叠嘈杂
+中
+...
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2024/08/27/2024-08-27-Bug%E9%9B%86%E4%B8%AD%E4%BF%AE%E5%A4%8D%EF%BD%9C%E8%81%94%E8%B0%83%E9%97%AE%E9%A2%98%E6%B8%85%E5%8D%95%E6%B8%85%E9%9B%B6/">阅读全文 »</a></div>   
+        
+    </div>
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
+            <a href="/2024/08/26/2024-08-26-%E7%A8%B3%E5%AE%9A%E6%80%A7%E6%B5%8B%E8%AF%95%EF%BD%9C%E9%95%BF%E6%97%B6%E9%97%B4%E8%BF%90%E8%A1%8C%E9%AA%8C%E8%AF%81/">稳定性测试｜长时间运行验证</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2024.08.26"><i class="far fa-calendar-alt"></i> 2024.08.26</span>
+              </div>
+              <div class="post-meta-item updated">
+                <span title="更新于 2026.12.13"><i class="far fa-calendar-check"></i> 2026.12.13</span>
+              </div>
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/2D%E6%A8%AA%E7%89%88%E9%97%AF%E5%85%B3%E6%B8%B8%E6%88%8F/">2D横版闯关游戏</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">334 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+                  今天做长时间运行稳定性测试——游戏挂机跑一整晚，验证不崩溃、内存不涨、帧率不掉。
+测试方案：写一个自动化测试模式（环境变量 AUTO_TEST=1 启动），自动循环：进第一关 → 模拟键盘输入（程序自动按键）→ 死亡&#x2F;过关 → 重开。相当于机器人自动玩。
+12345678// AutoTest: 每 5 秒随机按 左右/跳/攻击if (getenv(&quot;AUTO_TEST&quot;)) &#123;    m_autoTimer -= dt;    if (m_auto...
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2024/08/26/2024-08-26-%E7%A8%B3%E5%AE%9A%E6%80%A7%E6%B5%8B%E8%AF%95%EF%BD%9C%E9%95%BF%E6%97%B6%E9%97%B4%E8%BF%90%E8%A1%8C%E9%AA%8C%E8%AF%81/">阅读全文 »</a></div>   
+        
+    </div>
+    
+  </div>
+
+
+
+<nav class="paginator">
+      
+            <a class="prev" href="/page/24/">< 上一页</a>
+            
+            
+            <a class="next" href="/page/26/">下一页 ></a>
+            
+</nav>
 
     
 <a id="gotop" href="javascript:" title="返回顶部"><i class="fa fa-arrow-up"></i></a>

@@ -24,7 +24,7 @@
 
   
 
-  <title>JeremyWard</title>
+  <title>JeremyWard✨ | 个人博客</title>
 
   
 
@@ -72,7 +72,7 @@
 <div class="nav index" style="height: 60px;">
     <div class="title animated fadeInDown">
         <div class="layui-container">
-                <div class="nav-title"><a href="/" title="JeremyWard">JeremyWard</a></div>
+                <div class="nav-title"><a href="/" title="JeremyWard✨ | 个人博客">JeremyWard✨ | 个人博客</a></div>
             <div class="nav-list">
                 <button type="button" aria-label="站点导航" aria-controls="site-navigation" aria-expanded="false"><span></span><span></span><span></span></button>
                 <ul class="layui-nav" id="site-navigation" lay-filter="">
@@ -190,7 +190,7 @@
 <header class="header">
         
             <div class="logo">
-                    <a href="/"><img src="/img/avatar.png" alt="JeremyWard"></a>
+                    <a href="/"><img src="/img/avatar.png" alt="JeremyWard✨ | 个人博客"></a>
             </div>
          
      
@@ -214,21 +214,513 @@
      
 </header>
 
-    <article class="post-wrap page home-search">
-  <h1 class="pagetitle home-search-title">翻<span class="lens">🔍</span>卷</h1>
-  <section class="content">
     
-<div id="site_search">
-    <div class="form-group">
-     <input type="search" id="local-search-input" name="q" aria-label="搜索" placeholder="搜索" class="st-search-input st-default-search-input form-control" data-index="/search-index.json"/>
-     <button type="button" class="search-btn btn" aria-label="搜索"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="M15.5 15.5 21 21"></path></svg></button>
-    </div>  
-   <div id="local-search-result" aria-live="polite"></div>
-   </div>
+
+  <div id="recent-posts">
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
+            <a href="/2024/06/26/2024-06-26-%E6%B8%B2%E6%9F%93%E5%99%A8%E5%88%9D%E5%A7%8B%E5%8C%96%EF%BD%9CSDL_Renderer%E5%B0%81%E8%A3%85/">渲染器初始化｜SDL_Renderer封装</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2024.06.26"><i class="far fa-calendar-alt"></i> 2024.06.26</span>
+              </div>
+              <div class="post-meta-item updated">
+                <span title="更新于 2026.12.13"><i class="far fa-calendar-check"></i> 2026.12.13</span>
+              </div>
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/2D%E6%A8%AA%E7%89%88%E9%97%AF%E5%85%B3%E6%B8%B8%E6%88%8F/">2D横版闯关游戏</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">319 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+                  窗口有了，今天把渲染器封装成引擎的一个模块，方便所有渲染代码复用。新建 Renderer 类：
+1234567891011class Renderer &#123;public:    bool init(SDL_Window* win);    void clear(const SDL_Color&amp; c);    void drawTexture(SDL_Texture* tex, const SDL_Rect* src, const SDL_Rect* dst);    voi...
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2024/06/26/2024-06-26-%E6%B8%B2%E6%9F%93%E5%99%A8%E5%88%9D%E5%A7%8B%E5%8C%96%EF%BD%9CSDL_Renderer%E5%B0%81%E8%A3%85/">阅读全文 »</a></div>   
+        
+    </div>
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
+            <a href="/2024/06/25/2024-06-25-Git%E4%BB%93%E5%BA%93%E5%88%9D%E5%A7%8B%E5%8C%96%E4%B8%8E%E5%88%86%E6%94%AF%E7%AD%96%E7%95%A5/">Git仓库初始化与分支策略</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2024.06.25"><i class="far fa-calendar-alt"></i> 2024.06.25</span>
+              </div>
+              <div class="post-meta-item updated">
+                <span title="更新于 2026.12.13"><i class="far fa-calendar-check"></i> 2026.12.13</span>
+              </div>
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/2D%E6%A8%AA%E7%89%88%E9%97%AF%E5%85%B3%E6%B8%B8%E6%88%8F/">2D横版闯关游戏</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">317 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+                  今天把 Git 工作流正式跑起来。之前两天大家各自在本地写，今天统一初始化仓库并推到 GitHub 私有仓库。
+分支策略定成：
+
+main：始终可运行的稳定版本；
+develop：日常开发集成分支；
+feature/*：功能分支，命名如 feature/player-control、feature/enemy-ai；
+fix/*：Bug 修复分支。
+
+流程：从 develop 拉 feature 分支 → 开发 → 提 Pull Request → 至少1人 Review → 合并回 de...
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2024/06/25/2024-06-25-Git%E4%BB%93%E5%BA%93%E5%88%9D%E5%A7%8B%E5%8C%96%E4%B8%8E%E5%88%86%E6%94%AF%E7%AD%96%E7%95%A5/">阅读全文 »</a></div>   
+        
+    </div>
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
+            <a href="/2024/06/23/2024-06-23-%E7%AC%AC%E4%B8%80%E4%B8%AASDL%E7%AA%97%E5%8F%A3%EF%BD%9C%E6%9C%80%E5%B0%8F%E5%8F%AF%E8%BF%90%E8%A1%8C%E9%97%AD%E7%8E%AF/">第一个SDL窗口｜最小可运行闭环</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2024.06.23"><i class="far fa-calendar-alt"></i> 2024.06.23</span>
+              </div>
+              <div class="post-meta-item updated">
+                <span title="更新于 2026.12.13"><i class="far fa-calendar-check"></i> 2026.12.13</span>
+              </div>
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/2D%E6%A8%AA%E7%89%88%E9%97%AF%E5%85%B3%E6%B8%B8%E6%88%8F/">2D横版闯关游戏</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">268 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+                  今天打通了第一个里程碑：一个能显示、能关闭、不崩溃的 SDL 窗口。核心代码：
+123456789101112131415161718SDL_Init(SDL_INIT_VIDEO);SDL_Window* win = SDL_CreateWindow(&quot;2D Game&quot;, SDL_WINDOWPOS_CENTERED,    SDL_WINDOWPOS_CENTERED, 1280, 720, SDL_WINDOW_SHOWN);SDL_Renderer* ren =...
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2024/06/23/2024-06-23-%E7%AC%AC%E4%B8%80%E4%B8%AASDL%E7%AA%97%E5%8F%A3%EF%BD%9C%E6%9C%80%E5%B0%8F%E5%8F%AF%E8%BF%90%E8%A1%8C%E9%97%AD%E7%8E%AF/">阅读全文 »</a></div>   
+        
+    </div>
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
+            <a href="/2024/06/22/2024-06-22-CMake%E5%B7%A5%E7%A8%8B%E6%90%AD%E5%BB%BA%EF%BD%9C%E7%9B%AE%E5%BD%95%E7%BB%93%E6%9E%84%E8%AE%BE%E8%AE%A1/">CMake工程搭建｜目录结构设计</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2024.06.22"><i class="far fa-calendar-alt"></i> 2024.06.22</span>
+              </div>
+              <div class="post-meta-item updated">
+                <span title="更新于 2026.12.13"><i class="far fa-calendar-check"></i> 2026.12.13</span>
+              </div>
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/2D%E6%A8%AA%E7%89%88%E9%97%AF%E5%85%B3%E6%B8%B8%E6%88%8F/">2D横版闯关游戏</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">295 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+                  今天把工程从 Makefile 升级为 CMake。虽然 Makefile 够用，但 CMake 跨平台能力更强、IDE 支持好，后面课程设计演示换机器也方便。
+项目目录结构：
+12345678910111213game/├── CMakeLists.txt├── src/│   ├── core/      # 主循环、引擎核心│   ├── entities/  # 实体（玩家/敌人/道具）│   ├── scenes/    # 场景与状态│   ├── render/    # 渲...
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2024/06/22/2024-06-22-CMake%E5%B7%A5%E7%A8%8B%E6%90%AD%E5%BB%BA%EF%BD%9C%E7%9B%AE%E5%BD%95%E7%BB%93%E6%9E%84%E8%AE%BE%E8%AE%A1/">阅读全文 »</a></div>   
+        
+    </div>
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
+            <a href="/2024/06/20/2024-06-20-SDL2%E5%AE%89%E8%A3%85%E4%B8%8E%E9%AA%8C%E8%AF%81%EF%BD%9C%E4%BE%9D%E8%B5%96%E5%8F%AF%E7%94%A8%E6%80%A7%E7%A1%AE%E8%AE%A4/">SDL2安装与验证｜依赖可用性确认</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2024.06.20"><i class="far fa-calendar-alt"></i> 2024.06.20</span>
+              </div>
+              <div class="post-meta-item updated">
+                <span title="更新于 2026.12.13"><i class="far fa-calendar-check"></i> 2026.12.13</span>
+              </div>
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/2D%E6%A8%AA%E7%89%88%E9%97%AF%E5%85%B3%E6%B8%B8%E6%88%8F/">2D横版闯关游戏</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">359 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+                  今天验证 SDL2 全家桶是否都可用。写了一个小测试程序，分别验证：
+
+SDL2 核心：窗口创建、渲染器创建、画一个蓝色矩形；
+SDL2_image：加载 PNG 纹理（IMG_LoadTexture）并绘制；
+SDL2_ttf：加载中文字体渲染”你好世界”（验证中文字体路径，系统装了 Noto Sans CJK）；
+SDL2_mixer：Mix_OpenAudio 打开音频设备、播放一段 wav。
+
+测试结果：除了 SDL_ttf 需要指定完整字体路径外，全部通过。TTF_OpenFon...
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2024/06/20/2024-06-20-SDL2%E5%AE%89%E8%A3%85%E4%B8%8E%E9%AA%8C%E8%AF%81%EF%BD%9C%E4%BE%9D%E8%B5%96%E5%8F%AF%E7%94%A8%E6%80%A7%E7%A1%AE%E8%AE%A4/">阅读全文 »</a></div>   
+        
+    </div>
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
+            <a href="/2024/06/19/2024-06-19-%E7%BC%96%E8%AF%91%E9%93%BE%E9%85%8D%E7%BD%AE%EF%BD%9Cg++%E4%B8%8EMake/">编译链配置｜g++与Make</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2024.06.19"><i class="far fa-calendar-alt"></i> 2024.06.19</span>
+              </div>
+              <div class="post-meta-item updated">
+                <span title="更新于 2026.12.13"><i class="far fa-calendar-check"></i> 2026.12.13</span>
+              </div>
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/2D%E6%A8%AA%E7%89%88%E9%97%AF%E5%85%B3%E6%B8%B8%E6%88%8F/">2D横版闯关游戏</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">171 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+                  今天配置编译链。先验证 g++ 编译一个 SDL 小程序，确认编译参数正确：
+1g++ -std=c++17 -o test main.cpp $(pkg-config --cflags --libs sdl2)
+
+用 pkg-config --cflags --libs sdl2 自动带入头文件路径 -I/usr/include/SDL2 和链接库 -lSDL2，避免手写路径出错。
+编译命令太长、容易敲错，我把常用命令封装成 Makefile：
+12345678910111213CXX ...
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2024/06/19/2024-06-19-%E7%BC%96%E8%AF%91%E9%93%BE%E9%85%8D%E7%BD%AE%EF%BD%9Cg++%E4%B8%8EMake/">阅读全文 »</a></div>   
+        
+    </div>
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
+            <a href="/2024/06/17/2024-06-17-%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA%EF%BD%9CUbuntu%E5%BC%80%E5%8F%91%E6%9C%BA%E5%87%86%E5%A4%87/">环境搭建｜Ubuntu开发机准备</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2024.06.17"><i class="far fa-calendar-alt"></i> 2024.06.17</span>
+              </div>
+              <div class="post-meta-item updated">
+                <span title="更新于 2026.12.13"><i class="far fa-calendar-check"></i> 2026.12.13</span>
+              </div>
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/2D%E6%A8%AA%E7%89%88%E9%97%AF%E5%85%B3%E6%B8%B8%E6%88%8F/">2D横版闯关游戏</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">274 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+                  迭代1正式开工。今天先搭环境。我用自己的笔记本装了 Ubuntu 22.04 双系统，另外两台开发机是虚拟机。
+按照手册执行安装：
+
+sudo apt update &amp;&amp; sudo apt upgrade
+安装基础工具：build-essential git cmake pkg-config
+安装 SDL 全家桶：libsdl2-dev libsdl2-image-dev libsdl2-mixer-dev libsdl2-ttf-dev
+
+安装完验证 pkg-config...
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2024/06/17/2024-06-17-%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA%EF%BD%9CUbuntu%E5%BC%80%E5%8F%91%E6%9C%BA%E5%87%86%E5%A4%87/">阅读全文 »</a></div>   
+        
+    </div>
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
+            <a href="/2024/06/16/2024-06-16-%E7%BC%96%E7%A0%81%E8%A7%84%E8%8C%83%EF%BD%9C%E5%91%BD%E5%90%8D%E4%B8%8E%E4%BB%A3%E7%A0%81%E9%A3%8E%E6%A0%BC%E7%BB%9F%E4%B8%80/">编码规范｜命名与代码风格统一</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2024.06.16"><i class="far fa-calendar-alt"></i> 2024.06.16</span>
+              </div>
+              <div class="post-meta-item updated">
+                <span title="更新于 2026.12.13"><i class="far fa-calendar-check"></i> 2026.12.13</span>
+              </div>
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/2D%E6%A8%AA%E7%89%88%E9%97%AF%E5%85%B3%E6%B8%B8%E6%88%8F/">2D横版闯关游戏</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">428 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+                  多人协作最怕风格混乱，今天把编码规范定下来并写进文档：
+
+命名：类名大驼峰（PlayerController）、函数小驼峰（updatePosition）、成员变量 m_ 前缀（m_velocity）、常量全大写（MAX_SPEED）；
+头文件：统一 #pragma once，包含顺序：标准库 → SDL → 项目内部；
+代码风格：4空格缩进、花括号另起一行（Allman 风格）、单行不超过100字符；
+注释：公共接口必须写注释说明参数与返回值，实现处写清”为什么”；
+提交规范：git c...
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2024/06/16/2024-06-16-%E7%BC%96%E7%A0%81%E8%A7%84%E8%8C%83%EF%BD%9C%E5%91%BD%E5%90%8D%E4%B8%8E%E4%BB%A3%E7%A0%81%E9%A3%8E%E6%A0%BC%E7%BB%9F%E4%B8%80/">阅读全文 »</a></div>   
+        
+    </div>
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
+            <a href="/2024/06/14/2024-06-14-%E9%A3%8E%E9%99%A9%E8%AF%86%E5%88%AB%EF%BD%9C%E8%BF%9B%E5%BA%A6%E6%8A%80%E6%9C%AF%E5%8D%8F%E4%BD%9C%E9%A3%8E%E9%99%A9/">风险识别｜进度技术协作风险</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2024.06.14"><i class="far fa-calendar-alt"></i> 2024.06.14</span>
+              </div>
+              <div class="post-meta-item updated">
+                <span title="更新于 2026.12.13"><i class="far fa-calendar-check"></i> 2026.12.13</span>
+              </div>
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/2D%E6%A8%AA%E7%89%88%E9%97%AF%E5%85%B3%E6%B8%B8%E6%88%8F/">2D横版闯关游戏</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">290 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+                  今天开了一次风险识别会，把项目可能踩的坑都摆到桌面上：
+
+进度风险：暑期大家时间不统一，可能有人掉队 → 对策：接口先冻结，模块间通过 mock 联调，谁迟到不影响别人；
+技术风险：SDL2 在 Linux 上的显示&#x2F;输入问题、中文渲染（SDL_ttf 需要中文字体）→ 提前验证可行性，字体资源提前准备；
+协作风险：Git 合并冲突 → 约定模块级分支隔离，尽量不同人不同文件；
+性能风险：瓦片地图全量绘制导致掉帧 → 预研”视口裁剪”（只绘制屏幕内瓦片）。
+
+每个风险都指定了负责...
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2024/06/14/2024-06-14-%E9%A3%8E%E9%99%A9%E8%AF%86%E5%88%AB%EF%BD%9C%E8%BF%9B%E5%BA%A6%E6%8A%80%E6%9C%AF%E5%8D%8F%E4%BD%9C%E9%A3%8E%E9%99%A9/">阅读全文 »</a></div>   
+        
+    </div>
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
+            <a href="/2024/06/13/2024-06-13-%E7%8E%AF%E5%A2%83%E8%B0%83%E7%A0%94%EF%BD%9CLinux%E6%B8%B8%E6%88%8F%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E9%93%BE/">环境调研｜Linux游戏开发工具链</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2024.06.13"><i class="far fa-calendar-alt"></i> 2024.06.13</span>
+              </div>
+              <div class="post-meta-item updated">
+                <span title="更新于 2026.12.13"><i class="far fa-calendar-check"></i> 2026.12.13</span>
+              </div>
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/2D%E6%A8%AA%E7%89%88%E9%97%AF%E5%85%B3%E6%B8%B8%E6%88%8F/">2D横版闯关游戏</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">418 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+                  今天做环境调研，确认 Linux 下游戏开发需要的整套工具链。调研结论：
+
+系统：Ubuntu 22.04 LTS，统一大家开发环境版本；
+编译器：g++ 11.4（支持 C++17）；
+构建：CMake 3.22 + Make，统一用 CMake 生成构建文件；
+依赖：SDL2、SDL2_image、SDL2_mixer、SDL2_ttf，通过 apt 安装；
+调试：GDB（断点调试）、Valgrind（内存泄漏检测）、perf（性能分析）；
+版本控制：Git + GitHub 私有仓库...
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2024/06/13/2024-06-13-%E7%8E%AF%E5%A2%83%E8%B0%83%E7%A0%94%EF%BD%9CLinux%E6%B8%B8%E6%88%8F%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7%E9%93%BE/">阅读全文 »</a></div>   
+        
+    </div>
+    
+  </div>
 
 
-  </section>
-</article>
+
+<nav class="paginator">
+      
+            <a class="prev" href="/page/29/">< 上一页</a>
+            
+            
+            <a class="next" href="/page/31/">下一页 ></a>
+            
+</nav>
 
     
 <a id="gotop" href="javascript:" title="返回顶部"><i class="fa fa-arrow-up"></i></a>
