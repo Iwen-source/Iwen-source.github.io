@@ -266,7 +266,7 @@
 <hr>
 <h2 id="📬-联系方式"><a href="#📬-联系方式" class="headerlink" title="📬 联系方式"></a>📬 联系方式</h2><ul>
 <li><strong>GitHub</strong>：<a target="_blank" rel="noopener" href="https://github.com/Iwen-source">Iwen-source</a></li>
-<li><strong>邮箱</strong>：<a href="mailto:&#100;&#111;&#x64;&#57;&#56;&#x30;&#x31;&#x37;&#x40;&#103;&#109;&#97;&#105;&#108;&#x2e;&#x63;&#x6f;&#x6d;">dod98017@gmail.com</a></li>
+<li><strong>邮箱</strong>：<a href="mailto:&#100;&#111;&#100;&#x39;&#56;&#48;&#49;&#55;&#64;&#103;&#x6d;&#97;&#105;&#x6c;&#x2e;&#99;&#x6f;&#109;">dod98017@gmail.com</a></li>
 </ul>
 <blockquote>
 <p>本站记录我的开发日志、项目实践与学习笔记。欢迎交流！</p>
@@ -329,6 +329,26 @@
     }
 </script>
 <script src="https://cdn.jsdelivr.net/npm/vanilla-lazyload/dist/lazyload.iife.min.js"></script>   
+  <script>
+  // 兜底：lazyload 库（CDN）一旦没就绪，data-src 图片会一直停在占位图，这里在视口附近直接补上
+  (function () {
+    function near(el) {
+      var r = el.getBoundingClientRect()
+      return r.top < (window.innerHeight || 800) * 1.5 && r.bottom > -200
+    }
+    function fix() {
+      var list = document.querySelectorAll('img[data-src]')
+      for (var i = 0; i < list.length; i++) {
+        var el = list[i]
+        if (near(el)) { el.src = el.getAttribute('data-src'); el.removeAttribute('data-src') }
+      }
+    }
+    window.addEventListener('load', fix)
+    window.addEventListener('scroll', fix, { passive: true })
+    window.addEventListener('resize', fix)
+    fix()
+  })()
+  </script>
   
 
 
