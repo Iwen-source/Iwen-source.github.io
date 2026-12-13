@@ -220,6 +220,54 @@
     
       <div class="recent-post-item">
           <div class="post-title ">
+            <a href="/2025/02/21/2025-02-21-%E5%A4%9A%E7%BA%BF%E7%A8%8B%E6%A8%A1%E5%9E%8B%EF%BD%9C%E5%B9%B6%E5%8F%91%E5%AE%89%E5%85%A8%E4%B8%8E%E4%BA%92%E6%96%A5%E9%94%81/">多线程模型｜并发安全与互斥锁</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2025.02.21"><i class="far fa-calendar-alt"></i> 2025.02.21</span>
+              </div>
+              
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E5%A4%9A%E4%BA%BA%E8%81%94%E6%9C%BA%E5%AF%B9%E6%88%98/">多人联机对战</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">355 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+                  今天专注多线程并发安全，这是服务器稳定性（NFR3）的根基。
+共享数据清单（哪些要锁）：
+123456/* 全局客户端表：所有线程都可能访问 */static ClientConn *g_clients[MAX_PLAYERS];static pthread_mutex_t g_clients_lock;/* 房间状态：逻辑线程独占（不锁，靠线程隔离保证） */static GameState g_game;
+
+锁策略（原则：锁粒度小、持有时间短）：
+
+客户端表：增删查都加 g_clien...
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2025/02/21/2025-02-21-%E5%A4%9A%E7%BA%BF%E7%A8%8B%E6%A8%A1%E5%9E%8B%EF%BD%9C%E5%B9%B6%E5%8F%91%E5%AE%89%E5%85%A8%E4%B8%8E%E4%BA%92%E6%96%A5%E9%94%81/">阅读全文 »</a></div>   
+        
+    </div>
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
             <a href="/2025/02/19/2025-02-19-%E6%9C%8D%E5%8A%A1%E5%99%A8%E4%B8%BB%E6%A1%86%E6%9E%B6%EF%BD%9C%E4%BA%8B%E4%BB%B6%E5%BE%AA%E7%8E%AF%E4%B8%8E%E7%BA%BF%E7%A8%8B%E6%A8%A1%E5%9E%8B/">服务器主框架｜事件循环与线程模型</a>
           </div>
           <div class="post-meta">
@@ -634,50 +682,6 @@ src/common/net.h 接口：
       <div class="post-footer">
         
         <div class="readmore"><a href="/2025/02/01/2025-02-01-%E9%98%BB%E5%A1%9E%E4%B8%8E%E9%9D%9E%E9%98%BB%E5%A1%9E%EF%BD%9CIO%E6%A8%A1%E5%BC%8F%E9%80%89%E5%9E%8B/">阅读全文 »</a></div>   
-        
-    </div>
-    
-      <div class="recent-post-item">
-          <div class="post-title ">
-            <a href="/2025/01/30/2025-01-30-Socket%E5%9F%BA%E7%A1%80%EF%BD%9CTCP%E8%BF%9E%E6%8E%A5%E5%BB%BA%E7%AB%8B%E4%B8%8E%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F/">Socket基础｜TCP连接建立与生命周期</a>
-          </div>
-          <div class="post-meta">
-            
-            
-              <div class="post-meta-item date">
-                <span title="发表于 2025.01.30"><i class="far fa-calendar-alt"></i> 2025.01.30</span>
-              </div>
-              
-             
-            
-              <div class="post-meta-item categories">
-                
-                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E5%A4%9A%E4%BA%BA%E8%81%94%E6%9C%BA%E5%AF%B9%E6%88%98/">多人联机对战</a>
-                
-              </div>
-             
-            
-             <div class="post-meta-item wordcount">
-                
-                  <i class="fas fa-pencil-alt"></i> <span class="post-count">432 字</span>
-                   
-                
-                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
-                                       
-              </div>
-             
-        </div>
-          <div class="content">
-            
-                  今天复习并落地 Socket 基础：TCP 连接的建立、使用、关闭全生命周期。
-服务器端流程：
-123456789101112131415// 1. 创建套接字int fd = socket(AF_INET, SOCK_STREAM, 0);// 2. 设置地址复用（重要：TIME_WAIT 状态下能立即重启）int opt = 1;setsockopt(fd, SOL_SOCKET, SO_REUSEADDR, &amp;opt, sizeof(opt));// 3. 绑定地址struc...
-             
-          </div>
-        </div>
-      <div class="post-footer">
-        
-        <div class="readmore"><a href="/2025/01/30/2025-01-30-Socket%E5%9F%BA%E7%A1%80%EF%BD%9CTCP%E8%BF%9E%E6%8E%A5%E5%BB%BA%E7%AB%8B%E4%B8%8E%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F/">阅读全文 »</a></div>   
         
     </div>
     

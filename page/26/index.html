@@ -220,6 +220,50 @@
     
       <div class="recent-post-item">
           <div class="post-title ">
+            <a href="/2024/08/26/2024-08-26-%E7%A8%B3%E5%AE%9A%E6%80%A7%E6%B5%8B%E8%AF%95%EF%BD%9C%E9%95%BF%E6%97%B6%E9%97%B4%E8%BF%90%E8%A1%8C%E9%AA%8C%E8%AF%81/">稳定性测试｜长时间运行验证</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2024.08.26"><i class="far fa-calendar-alt"></i> 2024.08.26</span>
+              </div>
+              
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/2D%E6%A8%AA%E7%89%88%E9%97%AF%E5%85%B3%E6%B8%B8%E6%88%8F/">2D横版闯关游戏</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">334 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+                  今天做长时间运行稳定性测试——游戏挂机跑一整晚，验证不崩溃、内存不涨、帧率不掉。
+测试方案：写一个自动化测试模式（环境变量 AUTO_TEST=1 启动），自动循环：进第一关 → 模拟键盘输入（程序自动按键）→ 死亡&#x2F;过关 → 重开。相当于机器人自动玩。
+12345678// AutoTest: 每 5 秒随机按 左右/跳/攻击if (getenv(&quot;AUTO_TEST&quot;)) &#123;    m_autoTimer -= dt;    if (m_auto...
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2024/08/26/2024-08-26-%E7%A8%B3%E5%AE%9A%E6%80%A7%E6%B5%8B%E8%AF%95%EF%BD%9C%E9%95%BF%E6%97%B6%E9%97%B4%E8%BF%90%E8%A1%8C%E9%AA%8C%E8%AF%81/">阅读全文 »</a></div>   
+        
+    </div>
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
             <a href="/2024/08/24/2024-08-24-%E5%9B%9E%E5%BD%92%E6%B5%8B%E8%AF%95%EF%BD%9C%E7%A2%B0%E6%92%9E%E6%A8%A1%E5%9D%97%E4%BF%AE%E5%A4%8D%E9%AA%8C%E8%AF%81/">回归测试｜碰撞模块修复验证</a>
           </div>
           <div class="post-meta">
@@ -636,56 +680,6 @@
       <div class="post-footer">
         
         <div class="readmore"><a href="/2024/08/12/2024-08-12-%E7%AC%AC%E5%85%AD%E5%85%B3%EF%BD%9C%E6%9C%80%E7%BB%88%E5%85%B3%E5%8D%A1%E4%B8%B2%E8%81%94/">阅读全文 »</a></div>   
-        
-    </div>
-    
-      <div class="recent-post-item">
-          <div class="post-title ">
-            <a href="/2024/08/11/2024-08-11-%E7%AC%AC%E4%BA%94%E5%85%B3%EF%BD%9CBoss%E6%88%98%E8%AE%BE%E8%AE%A1/">第五关｜Boss战设计</a>
-          </div>
-          <div class="post-meta">
-            
-            
-              <div class="post-meta-item date">
-                <span title="发表于 2024.08.11"><i class="far fa-calendar-alt"></i> 2024.08.11</span>
-              </div>
-              
-             
-            
-              <div class="post-meta-item categories">
-                
-                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/2D%E6%A8%AA%E7%89%88%E9%97%AF%E5%85%B3%E6%B8%B8%E6%88%8F/">2D横版闯关游戏</a>
-                
-              </div>
-             
-            
-             <div class="post-meta-item wordcount">
-                
-                  <i class="fas fa-pencil-alt"></i> <span class="post-count">479 字</span>
-                   
-                
-                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
-                                       
-              </div>
-             
-        </div>
-          <div class="content">
-            
-                  今天设计第五关的 Boss 战——石头巨人。Boss 战是横版游戏的高潮，必须设计得有记忆点。
-Boss 状态机：
-1enum class BossState &#123; IDLE, TELEGRAPH, SLAM, CHARGE, STUNNED, DEAD &#125;;
-
-三阶段血量设计（Boss 共 15 血）：
-
-阶段1（15~10血）：重锤砸地（起手前有 1 秒预警帧——手臂上举发光）、挥拳；
-阶段2（9~5血）：新增冲锋技能（无敌不可打断，撞墙眩晕 2 秒）；
-阶段3（4~...
-             
-          </div>
-        </div>
-      <div class="post-footer">
-        
-        <div class="readmore"><a href="/2024/08/11/2024-08-11-%E7%AC%AC%E4%BA%94%E5%85%B3%EF%BD%9CBoss%E6%88%98%E8%AE%BE%E8%AE%A1/">阅读全文 »</a></div>   
         
     </div>
     

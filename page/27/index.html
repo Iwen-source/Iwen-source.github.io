@@ -220,6 +220,56 @@
     
       <div class="recent-post-item">
           <div class="post-title ">
+            <a href="/2024/08/11/2024-08-11-%E7%AC%AC%E4%BA%94%E5%85%B3%EF%BD%9CBoss%E6%88%98%E8%AE%BE%E8%AE%A1/">第五关｜Boss战设计</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2024.08.11"><i class="far fa-calendar-alt"></i> 2024.08.11</span>
+              </div>
+              
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/2D%E6%A8%AA%E7%89%88%E9%97%AF%E5%85%B3%E6%B8%B8%E6%88%8F/">2D横版闯关游戏</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">479 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+                  今天设计第五关的 Boss 战——石头巨人。Boss 战是横版游戏的高潮，必须设计得有记忆点。
+Boss 状态机：
+1enum class BossState &#123; IDLE, TELEGRAPH, SLAM, CHARGE, STUNNED, DEAD &#125;;
+
+三阶段血量设计（Boss 共 15 血）：
+
+阶段1（15~10血）：重锤砸地（起手前有 1 秒预警帧——手臂上举发光）、挥拳；
+阶段2（9~5血）：新增冲锋技能（无敌不可打断，撞墙眩晕 2 秒）；
+阶段3（4~...
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2024/08/11/2024-08-11-%E7%AC%AC%E4%BA%94%E5%85%B3%EF%BD%9CBoss%E6%88%98%E8%AE%BE%E8%AE%A1/">阅读全文 »</a></div>   
+        
+    </div>
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
             <a href="/2024/08/09/2024-08-09-%E7%AC%AC%E5%9B%9B%E5%85%B3%EF%BD%9C%E6%9C%BA%E5%85%B3%E9%99%B7%E9%98%B1%E4%B8%8E%E8%A7%A3%E8%B0%9C%E8%A6%81%E7%B4%A0/">第四关｜机关陷阱与解谜要素</a>
           </div>
           <div class="post-meta">
@@ -629,50 +679,6 @@ BGM 循环播放：
       <div class="post-footer">
         
         <div class="readmore"><a href="/2024/07/29/2024-07-29-%E6%95%8C%E4%BA%BA%E5%9F%BA%E7%A1%80%EF%BD%9C%E5%B7%A1%E9%80%BBAI%E7%8A%B6%E6%80%81%E6%9C%BA/">阅读全文 »</a></div>   
-        
-    </div>
-    
-      <div class="recent-post-item">
-          <div class="post-title ">
-            <a href="/2024/07/27/2024-07-27-%E8%A7%86%E5%B7%AE%E8%83%8C%E6%99%AF%EF%BD%9C%E5%A4%9A%E5%B1%82%E6%BB%9A%E5%8A%A8%E6%95%88%E6%9E%9C/">视差背景｜多层滚动效果</a>
-          </div>
-          <div class="post-meta">
-            
-            
-              <div class="post-meta-item date">
-                <span title="发表于 2024.07.27"><i class="far fa-calendar-alt"></i> 2024.07.27</span>
-              </div>
-              
-             
-            
-              <div class="post-meta-item categories">
-                
-                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/2D%E6%A8%AA%E7%89%88%E9%97%AF%E5%85%B3%E6%B8%B8%E6%88%8F/">2D横版闯关游戏</a>
-                
-              </div>
-             
-            
-             <div class="post-meta-item wordcount">
-                
-                  <i class="fas fa-pencil-alt"></i> <span class="post-count">410 字</span>
-                   
-                
-                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
-                                       
-              </div>
-             
-        </div>
-          <div class="content">
-            
-                  今天实现视差滚动背景，让画面有纵深感。
-原理：不同层背景以不同速度跟随镜头滚动，远层慢、近层快。
-12345678910111213struct ParallaxLayer &#123;    SDL_Texture* tex;    float factor;      // 0.2 = 20% 镜头速度    float yOffset;     // 垂直位置&#125;;class ParallaxBackground &#123;public:    void addLayer(...
-             
-          </div>
-        </div>
-      <div class="post-footer">
-        
-        <div class="readmore"><a href="/2024/07/27/2024-07-27-%E8%A7%86%E5%B7%AE%E8%83%8C%E6%99%AF%EF%BD%9C%E5%A4%9A%E5%B1%82%E6%BB%9A%E5%8A%A8%E6%95%88%E6%9E%9C/">阅读全文 »</a></div>   
         
     </div>
     

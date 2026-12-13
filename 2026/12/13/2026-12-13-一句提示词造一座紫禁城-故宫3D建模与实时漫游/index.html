@@ -1,0 +1,596 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+  <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  
+    <link rel="icon" href="/img/avatar.png">
+  
+  
+      <meta name="author" content="JeremyWard">
+  
+  
+      <meta name="subtitle" content="AI Agent · FED工程师 · 全栈开发工程师 · 软件工程">
+  
+  
+      <meta name="description" content="记录AI Agent、大模型应用、后端开发、项目实战，作为个人技术作品集，展示实习、课程项目与竞赛经历">
+  
+  
+      <meta name="keywords" content=",AI Agent,大模型应用,全栈开发,后端开发,软件工程,Python,PyTorch,Spring Cloud,Vue3,LangChain,FastAPI,C/C++,Linux,RAG,项目作品集">
+  
+  
+
+  
+
+  <title>一句提示词造一座紫禁城：2866 个构件的故宫、四季天气与能跑图的第一人称漫游 | JeremyWard✨ | 个人博客</title>
+
+  
+
+  
+
+  
+
+  <link rel="stylesheet" href="/css/style.css" >
+  <link rel="stylesheet" href="/css/partial/dark.css" >
+
+  
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin="">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;700&amp;display=swap"  media="print" onload="this.media='all'">
+  
+  
+  
+
+  
+    
+      <link rel="stylesheet" href="/css/partial/highlight/atom-one-light.css">
+    
+      <link rel="stylesheet" href="/css/about-projects.css">
+    
+      <link rel="stylesheet" href="/css/post-demos.css">
+    
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free/css/all.min.css">
+    
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@latest/dist/jquery.fancybox.min.css">
+    
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/a2396837/CDN@latest/css/iconfont.css">
+    
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css">
+    
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.5.7/dist/jquery.fancybox.min.css">
+    
+  
+
+  
+    <script src="/js/todark.js"></script>
+    
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+  <body>
+    
+<div class="nav index" style="height: 60px;">
+    <div class="title animated fadeInDown">
+        <div class="layui-container">
+                <div class="nav-title"><a href="/" title="JeremyWard✨ | 个人博客">JeremyWard✨ | 个人博客</a></div>
+            <div class="nav-list">
+                <button type="button" aria-label="站点导航" aria-controls="site-navigation" aria-expanded="false"><span></span><span></span><span></span></button>
+                <ul class="layui-nav" id="site-navigation" lay-filter="">
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/search/ ">
+                            <i class=" fas fa-search-plus " style="color: rgb(3 169 244);"></i>
+                            <span class="layui-nav-item-name">搜索</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/ ">
+                            <i class=" fab fa-fort-awesome " style="color: rgb(255 107 107);"></i>
+                            <span class="layui-nav-item-name">首页</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/archives/ ">
+                            <i class=" fas fa-archive " style="color: rgb(10 189 227);"></i>
+                            <span class="layui-nav-item-name">时间线</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/tags/ ">
+                            <i class=" fas fa-hashtag " style="color: rgb(254 202 87);"></i>
+                            <span class="layui-nav-item-name">标签</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/categories/ ">
+                            <i class=" far fa-folder-open " style="color: rgb(29 209 161);"></i>
+                            <span class="layui-nav-item-name">分类</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/about/ ">
+                            <i class=" fab fa-grav " style="color: rgb(154 106 247);"></i>
+                            <span class="layui-nav-item-name">关于</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/guestbook/ ">
+                            <i class=" fab fa-telegram " style="color: hsl(205deg 100% 50%);"></i>
+                            <span class="layui-nav-item-name">留言</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/link/ ">
+                            <i class=" fab fa-weixin " style="color: hsl(152deg 73% 45%);"></i>
+                            <span class="layui-nav-item-name">友链</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/shuoshuo/ ">
+                            <i class=" fas fa-coffee " style="color:#31c7c1;"></i>
+                            <span class="layui-nav-item-name">说说</span>
+                        </a>
+                    </li>
+                    
+                    
+                        <li class="layui-nav-item" id="btn-toggle-dark">🌙</li>
+                    
+                    <span class="layui-nav-bar" style="left: 342px; top: 78px; width: 0px; opacity: 0;"></span>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+    
+<header class="header">
+        
+            <div class="logo">
+                    <a href="/"><img src="/img/avatar.png" alt="JeremyWard✨ | 个人博客"></a>
+            </div>
+         
+     
+
+            <div class="motto">
+                <span>AI Agent · FED工程师 · 全栈开发工程师 · 软件工程</span>
+            </div>
+    
+    
+            <div class="social">
+                
+                        <a class="social-icon" href="https://github.com/Iwen-source" target="_blank" rel="noopener" aria-label="GitHub" style="color:#1898ed">
+                            <i class="fab fa-github" aria-hidden="true"></i>
+                          </a>
+                 
+                        <a class="social-icon" href="mailto:dod98017@gmail.com" target="_blank" rel="noopener" aria-label="Email" style="color:#dc2685">
+                            <i class="far fa-envelope" aria-hidden="true"></i>
+                          </a>
+                 
+            </div>
+     
+</header>
+
+    
+<article id="post">
+  <div class="post-title">一句提示词造一座紫禁城：2866 个构件的故宫、四季天气与能跑图的第一人称漫游</div>
+  
+<div class="post-meta">
+    
+    
+      <div class="post-meta-item date">
+        <span title="发表于 2026.12.13"><i class="far fa-calendar-alt"></i> 2026.12.13</span>
+      </div>
+      
+     
+    
+      <div class="post-meta-item categories">
+        
+          <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/AI-%E5%AE%9E%E8%B7%B5/">AI 实践</a>
+        
+      </div>
+     
+    
+     <div class="post-meta-item wordcount">
+        
+          <i class="fas fa-pencil-alt"></i> <span class="post-count">3k 字</span>
+           
+        
+          <i class="far fa-clock"></i> <span class="post-count">10 分钟</span>
+                               
+      </div>
+     
+</div>
+
+
+  
+  
+    <div id="toc" class="toc">
+          <h1>目录</h1>
+          <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E3%80%81%E6%88%91%E7%BB%99%E7%9A%84%E6%8F%90%E7%A4%BA%E8%AF%8D"><span class="toc-number">1.</span> <span class="toc-text">一、我给的提示词</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C%E3%80%81%E5%89%8D%E4%B8%A4%E7%89%88%E9%83%BD%E8%A2%AB%E6%88%91%E5%90%A6%E4%BA%86"><span class="toc-number">2.</span> <span class="toc-text">二、前两版都被我否了</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89%E3%80%81%E6%9C%80%E5%90%8E%E4%BA%A4%E5%87%BA%E6%9D%A5%E7%9A%84%E4%B8%9C%E8%A5%BF"><span class="toc-number">3.</span> <span class="toc-text">三、最后交出来的东西</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B%E3%80%81%E5%9B%9B%E4%B8%AA%E5%AD%A3%E8%8A%82%E4%B8%8E%E4%B8%80%E5%A4%A9%E7%9A%84%E5%85%89"><span class="toc-number">4.</span> <span class="toc-text">四、四个季节与一天的光</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%94%E3%80%81%E9%9B%A8%E3%80%81%E9%9B%AA%E3%80%81%E5%AE%9E%E5%86%B5%E5%A4%A9%E6%B0%94"><span class="toc-number">5.</span> <span class="toc-text">五、雨、雪、实况天气</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AD%E3%80%81%E8%83%BD%E5%9C%A8%E9%87%8C%E9%9D%A2%E8%B7%91%E7%9A%84%E6%95%85%E5%AE%AB"><span class="toc-number">6.</span> <span class="toc-text">六、能在里面跑的故宫</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%83%E3%80%81%E4%B8%A4%E6%AE%B5%E8%A7%86%E9%A2%91"><span class="toc-number">7.</span> <span class="toc-text">七、两段视频</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AB%E3%80%81%E7%9B%B4%E6%8E%A5%E8%BF%9B%E5%9C%BA%E6%99%AF%E8%B5%B0%E4%B8%80%E5%9C%88"><span class="toc-number">8.</span> <span class="toc-text">八、直接进场景走一圈</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B9%9D%E3%80%81%E7%AC%AC%E4%B8%80%E7%89%88%E5%92%8C%E5%AE%9A%E7%A8%BF%E5%B7%AE%E5%9C%A8%E5%93%AA"><span class="toc-number">9.</span> <span class="toc-text">九、第一版和定稿差在哪</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8D%81%E3%80%81%E8%BF%99%E6%AC%A1%E7%9C%9F%E6%AD%A3%E5%8D%A1%E4%BD%8F%E7%9A%84%E5%9C%B0%E6%96%B9"><span class="toc-number">10.</span> <span class="toc-text">十、这次真正卡住的地方</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8D%81%E4%B8%80%E3%80%81%E6%80%8E%E4%B9%88%E5%A4%8D%E7%8E%B0"><span class="toc-number">11.</span> <span class="toc-text">十一、怎么复现</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8D%81%E4%BA%8C%E3%80%81%E6%88%91%E7%9A%84%E8%AF%84%E4%BB%B7"><span class="toc-number">12.</span> <span class="toc-text">十二、我的评价</span></a></li></ol>
+      </div>
+    
+  <div class="content">
+        <div><p>三小时，一条提示词起手，两次被我自己推翻重做，最后交出来的是这样一套东西：一座 2866 个构件、686 万三角面的故宫，四季与昼夜在 2880 帧里轮转，天气接的是北京实时数据，角色可以直接在广场上跑，整个实时端压成一个 42.7MB 的 HTML 文件，双击就能开。下面放成品、提示词原文、我从 .blend 和统计文件里核对过的数字，以及这次真正卡住的地方。</p>
+<span id="more"></span>
+
+<p><img loading="lazy" decoding="async" src="/demos/gugong/01-tahe-sunset.webp" alt="太和夕照"></p>
+<p><em>Blender 渲染，3200×1800 出图。太和殿正面偏右三分之四视角，汉白玉三台、栏板雕花、金琉璃瓦都在光里。</em></p>
+<h2 id="一、我给的提示词"><a href="#一、我给的提示词" class="headerlink" title="一、我给的提示词"></a>一、我给的提示词</h2><p>第一条（2026-12-13 15:38，工作目录 <code>D:\Codex\2026-12-13\3d</code>）：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">故宫-超精细3D建模!实况天气+四季&amp;昼夜轮替+自定义交互!独显实时渲染。</span><br><span class="line">使用Blender制作，可以参考网上别人的作品。</span><br><span class="line">全程不要询问我，按照你的想法来，我在看最后的结果。这个是用来测试你的模型能力的，你不要让我失望，不要让我回头去订阅了opus5.5,希望你比opus5.5更让我震撼！期待你的表现！</span><br></pre></td></tr></table></figure>
+
+<p>注意这句话里埋了四件事：超精细建模、实况天气、四季与昼夜轮替、可交互的实时渲染。四件事分别属于建模、数据接入、动画系统、图形运行时，一条提示词把四个不同工种的活压给了同一个会话。</p>
+<h2 id="二、前两版都被我否了"><a href="#二、前两版都被我否了" class="headerlink" title="二、前两版都被我否了"></a>二、前两版都被我否了</h2><p>第一版一小时后交出来，我看完直接否掉：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">这个建模并不符合我的要求。我要求的是写实感强一点，而且这个建模就是要做的类似于一个3D的游戏一样，</span><br><span class="line">让我可以以之前建立的那个模型的角色（&quot;D:\Codex\2026-12-13\blender\outputs\Lyra.blend&quot;）在地图上跑，</span><br><span class="line">我自己去跑。这个地图得很大，是整个故宫的地图。然后我要看得见故宫的每一个细节，比如下雨天，</span><br><span class="line">雨水降落在地上看到的倒影，甚至是每一个树的落叶都得展示在里面。然后这个故宫里面必须还得有人在走，</span><br><span class="line">但是不要人山人海的那种感觉，就类似于古代皇宫工作的人。</span><br><span class="line">你也不要重新去设定，就在原有的基础上改。</span><br></pre></td></tr></table></figure>
+
+<p>这里的关键不是”再精细一点”，而是需求本身换了形态：从”一段好看的展示动画”变成”一个能操控角色、持续运行的场景”。展示动画可以只做镜头里能看到的部分，游戏场景必须每个角度都站得住，因为玩家会自己走过去看。</p>
+<p>第二版改完，我又否了一次（17:37）：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">这个3d建模存在很大的问题。所有的核心 &quot;D:\Codex\2026-12-13\3d\outputs\故宫·同行.blend&quot; 都围绕这一个去做，</span><br><span class="line">现在这个建模的效果其实很差……目前的这个建模惨目忍睹</span><br></pre></td></tr></table></figure>
+
+<p>这次它没再解释，直接把主力文件钉死在 <code>故宫·同行.blend</code> 上，把建筑整体重修了一遍。17:40 之后我开始给它发我自己渲染的截图当验收单，比如这张：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">我已渲染草稿，work/draftfront.png 和 draftentry.png 看得出匾额的金字糊成金疙瘩，请优先修正并验证。</span><br></pre></td></tr></table></figure>
+
+<h2 id="三、最后交出来的东西"><a href="#三、最后交出来的东西" class="headerlink" title="三、最后交出来的东西"></a>三、最后交出来的东西</h2><p>三个渲染之外的产物：</p>
+<table>
+<thead>
+<tr>
+<th>产物</th>
+<th>尺寸</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>故宫.blend</code></td>
+<td>25 MB</td>
+<td>纯场景，无角色</td>
+</tr>
+<tr>
+<td><code>故宫·同行.blend</code></td>
+<td>109 MB</td>
+<td>加入 Lyra、宫人、天气与四季系统的完整工程</td>
+</tr>
+<tr>
+<td><code>紫禁四时.html</code></td>
+<td>26.4 MB</td>
+<td>单文件 WebGL 展示页</td>
+</tr>
+<tr>
+<td><code>紫禁四时·同行.html</code></td>
+<td>42.7 MB</td>
+<td>可操控角色的漫游版，模型与运行库全部内嵌</td>
+</tr>
+<tr>
+<td><code>紫禁四时_漫游.mp4</code></td>
+<td>30 s &#x2F; 1080p</td>
+<td>五机位剪辑的漫游片</td>
+</tr>
+<tr>
+<td><code>紫禁四时·实机跑图.mp4</code></td>
+<td>30 s &#x2F; 1080p</td>
+<td>实机录制，含雨雪与昼夜</td>
+</tr>
+</tbody></table>
+<p>工程侧的数字，我从 <code>work/counts.json</code> 与 <code>work/qa.json</code> 里逐条加出来的：</p>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>数值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>场景对象</td>
+<td>2866</td>
+</tr>
+<tr>
+<td>三角面合计</td>
+<td>6,864,169</td>
+</tr>
+<tr>
+<td>最大单体</td>
+<td>太和殿 · 下檐 127,344 三角</td>
+</tr>
+<tr>
+<td>质检条目</td>
+<td>217 项，0 错误，0 浮空，0 穿模</td>
+</tr>
+<tr>
+<td>质检告警</td>
+<td>556 条，均为”超过单件三角面上限跳过检查”与”最低点不在 z&#x3D;0”</td>
+</tr>
+<tr>
+<td>集合 &#x2F; 机位</td>
+<td>8 个主题集合 &#x2F; 5 台摄影机</td>
+</tr>
+<tr>
+<td>时间轴</td>
+<td>1–2880 帧，24fps，四季各 720 帧</td>
+</tr>
+</tbody></table>
+<p><img loading="lazy" decoding="async" src="/demos/gugong/02-three-halls.webp" alt="三殿凌云"></p>
+<p><em>高机位俯视外朝。太和殿、中和殿、保和殿一条中轴排开，两侧廊庑与值房连成片，金瓦一直铺到画面边缘。</em></p>
+<p><img loading="lazy" decoding="async" src="/demos/gugong/03-golden-steps.webp" alt="金阶鹤影"></p>
+<p><em>檐下近景。匾额、斗拱彩画、铜鹤铜龟、日晷、栏板雕花都在。这一张是我判断”写实感够不够”的依据。</em></p>
+<h2 id="四、四个季节与一天的光"><a href="#四、四个季节与一天的光" class="headerlink" title="四、四个季节与一天的光"></a>四、四个季节与一天的光</h2><p>时间轴按季切成四段：第 1、721、1441、2161 帧分别进入秋、冬、春、夏，每段 720 帧。这不是四段各自独立的动画，而是一条连续时间轴上的四组光照与材质参数，所以从秋天推到冬天时，屋檐上的雪是逐渐积起来的，不是切镜头。</p>
+<p><img loading="lazy" decoding="async" src="/demos/gugong/07-throne-hall.webp" alt="殿内宝座"></p>
+<p><em>太和殿内。盘龙金柱、宝座、红毯，室内光比室外低两档，靠窗一侧有明显的暖色反光。</em></p>
+<p><img loading="lazy" decoding="async" src="/demos/gugong/08-snow-court.webp" alt="雪后广场"></p>
+<p><em>雪后的太和殿广场。积雪压在栏杆和瓦垄上，地面反照率高，整幅画面偏冷。</em></p>
+<p><img loading="lazy" decoding="async" src="/demos/gugong/09-sunset-run.webp" alt="黄昏跑图"></p>
+<p><em>黄昏，Lyra 在广场上跑。天空是粉紫的渐变，屋脊被最后一层侧光扫亮。</em></p>
+<h2 id="五、雨、雪、实况天气"><a href="#五、雨、雪、实况天气" class="headerlink" title="五、雨、雪、实况天气"></a>五、雨、雪、实况天气</h2><p>实时页里的天气有两套来源。默认按季节与时间自动走，”北京实况”这一档会去拉 Open-Meteo 的当前数据：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">https://api.open-meteo.com/v1/forecast?latitude=39.9163&amp;longitude=116.3972</span><br><span class="line">  &amp;current=temperature_2m,wind_speed_10m,wind_direction_10m,cloud_cover,weather_code</span><br></pre></td></tr></table></figure>
+
+<p>坐标就是紫禁城。拉回来的温度、风速风向、云量、天气码直接驱动场景：云量决定天空的浑浊程度，风速风向改变雨丝倾角，天气码决定下雨还是下雪。整个页面只有这一个网络请求，断网也能跑，只是天气停在默认季节。</p>
+<p><img loading="lazy" decoding="async" src="/demos/gugong/05-lyra-bridge.webp" alt="雨夜金水桥"></p>
+<p><em>雨夜的金水桥。Lyra 站在桥前，地面积水把桥身和太和门倒过来，雨滴打出的涟漪一圈圈散开。</em></p>
+<p><img loading="lazy" decoding="async" src="/demos/gugong/06-rain-bridge.webp" alt="雨中金水桥"></p>
+<p><em>同一场景的实机截图。水面的倒影是按屏幕空间反射算的，所以人物走近时倒影会跟着动。</em></p>
+<h2 id="六、能在里面跑的故宫"><a href="#六、能在里面跑的故宫" class="headerlink" title="六、能在里面跑的故宫"></a>六、能在里面跑的故宫</h2><p>这是第二次返工之后才成立的部分。角色是之前那个项目里的 Lyra，模型直接读 <code>Lyra.blend</code>，没有重做。控制是第三人称跟随：鼠标转视角，WASD 走跑，Shift 加速，镜头默认在肩后。</p>
+<p><img loading="lazy" decoding="async" src="/demos/gugong/04-hall-angle.webp" alt="太和殿侧影"></p>
+<p><em>侧逆光下的太和殿。这个角度是用来检查屋檐出挑与柱子间距的，早期版本这里是塌的。</em></p>
+<p>宫人 59 位，沿固定路线在广场、廊庑、宫门之间往返，走到端点转身再走回来。数量是刻意压的：人一多，画面立刻变成集市，不是皇宫。</p>
+<h2 id="七、两段视频"><a href="#七、两段视频" class="headerlink" title="七、两段视频"></a>七、两段视频</h2><p>漫游片，五台摄影机切换，从午门一路推到三大殿：</p>
+<div class="demo-embed is-wide">
+  <video controls preload="metadata" poster="/demos/gugong/poster-roam.jpg" src="/demos/gugong/roam-1080.mp4"></video>
+</div>
+
+<p><em>30 秒，1920×1080，24fps。原片 83MB，这里压到 13MB。</em></p>
+<p>实机跑图，直接录的浏览器画面，雨天与雪天各一段：</p>
+<div class="demo-embed is-wide">
+  <video controls preload="metadata" poster="/demos/gugong/poster-play.jpg" src="/demos/gugong/play-1080.mp4"></video>
+</div>
+
+<p><em>30 秒，1920×1080，24fps。原片 123MB，这里压到 18MB。</em></p>
+<h2 id="八、直接进场景走一圈"><a href="#八、直接进场景走一圈" class="headerlink" title="八、直接进场景走一圈"></a>八、直接进场景走一圈</h2><p>下面这个页面就是 <code>紫禁四时·同行.html</code> 原件，42.7MB，模型、贴图、three.js 运行库全在里面，没有外部依赖。点一下加载，第一次要等十几秒。</p>
+<div class="demo-embed demo-lazy" data-src="/demos/gugong/tongxing.html" data-title="紫禁四时·同行" data-height="620px">
+  <button class="demo-lazy-btn" type="button" style="background-image:url(/demos/gugong/05-lyra-bridge.webp)"><span>点击加载 42.7MB 实时场景</span></button>
+</div>
+<p class="demo-open"><a href="/demos/gugong/tongxing.html" target="_blank" rel="noopener">在新标签页打开</a></p>
+
+<p>操作：点击画面锁定鼠标，WASD 移动，Shift 加速，空格跳，鼠标转视角，Esc 退出锁定。右侧面板可以切季节、切昼夜、切雨雪，也可以打开”北京实况”。</p>
+<script>
+document.querySelectorAll('.demo-lazy').forEach(function (box) {
+  var btn = box.querySelector('.demo-lazy-btn');
+  if (!btn) return;
+  btn.addEventListener('click', function () {
+    var f = document.createElement('iframe');
+    f.src = box.getAttribute('data-src');
+    f.title = box.getAttribute('data-title') || '实时演示';
+    f.loading = 'eager';
+    f.allow = 'fullscreen';
+    f.style.height = box.getAttribute('data-height') || '560px';
+    f.style.width = '100%';
+    f.style.border = '0';
+    f.style.display = 'block';
+    box.innerHTML = '';
+    box.appendChild(f);
+  });
+});
+</script>
+
+<h2 id="九、第一版和定稿差在哪"><a href="#九、第一版和定稿差在哪" class="headerlink" title="九、第一版和定稿差在哪"></a>九、第一版和定稿差在哪</h2><p>同一机位、同一角色、同一位置，前后两次渲染：</p>
+<div class="demo-pair">
+  <figure>
+    <img loading="lazy" decoding="async" src="/demos/gugong/10-first-draft.webp" alt="第一版渲染">
+    <figcaption>第一版：匾额糊成金疙瘩，台阶是一整块斜面，斗拱只有轮廓</figcaption>
+  </figure>
+  <figure>
+    <img loading="lazy" decoding="async" src="/demos/gugong/11-final-master.webp" alt="定稿渲染">
+    <figcaption>定稿：匾额可辨字，斗拱彩画分层，御路浮雕与两侧踏步分开</figcaption>
+  </figure>
+</div>
+
+<p>差距不在”面数多少”，在几个具体的结构判断：匾额的金字必须单独成网格并给到足够的字面法线方向，不能用一张贴图顶上；踏步的立面必须有阴角，否则低机位拍过去就是一整块灰面；斗拱要有前后层次，平的一层彩画永远像贴纸。</p>
+<h2 id="十、这次真正卡住的地方"><a href="#十、这次真正卡住的地方" class="headerlink" title="十、这次真正卡住的地方"></a>十、这次真正卡住的地方</h2><p><strong>低机位的踏步看不出台阶。</strong> 这个问题骗过了第一版的所有正面渲染，是我从下往上拍了一张才暴露的。原因是踏步立面垂直、没有任何凹进，光打上去是一片均匀的亮面。修法是给每级踏步加突沿，在中间插入御路浮雕把两侧踏步分开，靠阴影把层次做出来。</p>
+<p><strong>匾额的金字。</strong> 早期版本用放大的方块拼字，远看是金疙瘩。改成按字形轮廓建面、单独给金属材质、并且把匾额略微向外倾，才能在任何角度读到”太和殿”三个字。</p>
+<p><strong>材质噪点。</strong> 青砖地面第一版全是细密噪点，近看像砂纸。程序化材质里把高频噪声压掉，改成低频色差加局部裂缝与磨损，才有砖的感觉。</p>
+<p><strong>42.7MB 的单文件。</strong> 好处是零依赖、可以直接当附件发给别人；代价是首屏要等十几秒，而且手机上内存吃紧。这个页在桌面浏览器没问题，手机建议用下面那个 26.4MB 的展示版。</p>
+<p><strong>GitHub Pages 的单文件上限。</strong> 单个文件超过 100MB 会被拒，两段原始视频（83MB、123MB）都传不上去，所以文章里的视频是重新编码过的 1080p 版本。</p>
+<h2 id="十一、怎么复现"><a href="#十一、怎么复现" class="headerlink" title="十一、怎么复现"></a>十一、怎么复现</h2><p>工程在 <code>D:\Codex\2026-12-13\3d</code>，主文件 <code>outputs\故宫·同行.blend</code>（109MB），用 Blender 5.3 打开。实时页是 <code>outputs\紫禁四时·同行.html</code>，浏览器直接打开即可，不需要起服务器。</p>
+<p>重新出图用 <code>work\</code> 下的渲染脚本；实时页的源码在 <code>work\</code> 里按模块拆开：<code>viewer.js</code> 是渲染主循环，<code>atmosphere.js</code> 管天空与光照，<code>weather.js</code> 接 Open-Meteo，<code>explore.js</code> 是角色控制，<code>staff.js</code> 是宫人路线，<code>grove.js</code> 是树，<code>sound.js</code> 是环境音。改完用 esbuild 重新打包，再内联回单文件。</p>
+<p>天气数据来自 <a target="_blank" rel="noopener" href="https://open-meteo.com/">Open-Meteo</a>，CC BY 4.0。</p>
+<h2 id="十二、我的评价"><a href="#十二、我的评价" class="headerlink" title="十二、我的评价"></a>十二、我的评价</h2><p>建筑是艺术重建，不是测绘。斗拱层数、开间数、彩画纹样都按公开资料与视觉判断做，能骗过眼睛，但经不起拿尺子量。这一点它自己在手册里也写明了。</p>
+<p>真正超出我预期的是”实时”这一层：42.7MB 的单文件里塞进了一座城、四季、雨雪、59 个会走的人和一套第三人称控制，打开就能跑，这在三年前需要一支团队做半年。真正低于预期的是第一版——它把”超精细”理解成了”多加面数”，而不是”每个角度都站得住”，这也是我两次推翻它的原因。</p>
+<p>一句话总结：模型能把它自己想象的东西造成可交互的世界，但它判断不了什么叫”看起来对”。那部分还得人盯着，一张一张截图地盯。</p>
+</div>
+        
+          <div class="post-copyright">
+                  <div class="copyright-item">
+                      <span> 作者: JeremyWard</span>
+                  </div>
+                  <div class="copyright-item">
+                      <span> 链接: <a href="https://iwen-source.github.io/2026/12/13/2026-12-13-%E4%B8%80%E5%8F%A5%E6%8F%90%E7%A4%BA%E8%AF%8D%E9%80%A0%E4%B8%80%E5%BA%A7%E7%B4%AB%E7%A6%81%E5%9F%8E-%E6%95%85%E5%AE%AB3D%E5%BB%BA%E6%A8%A1%E4%B8%8E%E5%AE%9E%E6%97%B6%E6%BC%AB%E6%B8%B8/">https://iwen-source.github.io/2026/12/13/2026-12-13-%E4%B8%80%E5%8F%A5%E6%8F%90%E7%A4%BA%E8%AF%8D%E9%80%A0%E4%B8%80%E5%BA%A7%E7%B4%AB%E7%A6%81%E5%9F%8E-%E6%95%85%E5%AE%AB3D%E5%BB%BA%E6%A8%A1%E4%B8%8E%E5%AE%9E%E6%97%B6%E6%BC%AB%E6%B8%B8/</a></span>
+                  </div>
+                  <div class="copyright-item">
+                      <span> 声明: 本博客所有文章除特别声明外，均采用许可协议 <a target="_blank" rel="noopener" href="http://creativecommons.org/licenses/by-nc/4.0/">CC-BY-NC-4.0</a> 转载请注明出处！</span>
+                  </div>
+          </div>
+        
+  </div>
+
+    <div class="post_tags">
+      
+        <i class="fas fa-tag"></i> <a href="/tags/Codex/" class="tag">Codex</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/Blender/" class="tag">Blender</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/3D-%E5%BB%BA%E6%A8%A1/" class="tag">3D 建模</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/GPT-6-3-Astra/" class="tag">GPT-6.3-Astra</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/%E6%8F%90%E7%A4%BA%E8%AF%8D/" class="tag">提示词</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/Three-js/" class="tag">Three.js</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/%E5%AE%9E%E6%97%B6%E6%B8%B2%E6%9F%93/" class="tag">实时渲染</a>
+      
+    </div>
+    <div class="post-nav">
+      
+      
+        <div class="post-nav-next post-nav-item">
+            <a href="/2026/12/09/bluffhouse-devlog-unity-multiplayer-character-pipeline/" >BluffHouse 开发日志｜从 Unity 联机牌桌到 Steam 语音与 Blender 角色管线<i class="fa fa-chevron-right"></i></a>
+        </div>
+      
+    </div>
+      
+
+
+
+
+</article>
+
+
+    
+<a id="gotop" href="javascript:" title="返回顶部"><i class="fa fa-arrow-up"></i></a>
+    
+
+
+
+
+
+
+    <div id="bottom-outer">
+    <div id="bottom-inner">
+        © 2026 <i class="fa fa-heart" id="heart"></i> JeremyWard
+        <br>
+        由 <a target="_blank" rel="noopener" href="http://hexo.io">Hexo</a> 装订 · Theme 御猫手作 · Bug 已归档
+        
+    </div>  
+  </div>
+  
+<script src="https://cdn.jsdelivr.net/npm/layui-src@2.5.5/dist/layui.min.js"></script>
+
+
+
+  
+    <script src="/js/script.js"></script>
+  
+    <script src="https://cdn.jsdelivr.net/npm/jquery@latest/dist/jquery.min.js"></script>
+  
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+  
+
+ 
+
+
+
+
+
+  <script>
+    var images = $('img').not('.nav-logo img').not('.card img').not($('a>img')).not('.reward-content img')
+    images.each(function (i, o) {
+      var lazyloadSrc = $(o).attr('data-src') ? $(o).attr('data-src') : $(o).attr('src')
+      $(o).wrap(`<a href="${lazyloadSrc}" data-fancybox="group" data-caption="${$(o).attr('alt')}" class="fancybox"></a>`)
+    })
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.5.7/dist/jquery.fancybox.min.js"></script>
+  <script>
+        $().fancybox({
+      selector: '[data-fancybox]',
+      loop: true,
+      transitionEffect: 'slide',
+      protect: true,
+      buttons: ['slideShow', 'fullScreen', 'thumbs', 'close']
+    })
+  </script>   
+  
+
+
+
+
+
+
+
+
+
+
+  <script src="https://cdn.jsdelivr.net/npm/instant.page/instantpage.min.js" type="module" defer></script>
+  
+
+
+  <script src="/js/firework.js"></script>
+  
+
+
+  
+<script src="https://cdn.jsdelivr.net/npm/clipboard@2.0.4/dist/clipboard.min.js"></script>
+<script>
+!function (e, t, a) {
+  var initCopyCode = function(){
+    var copyHtml = '';
+    copyHtml += '<button class="btn-copy" data-clipboard-snippet="">';
+    copyHtml += '  <i class="fa fa-clipboard"></i><span>复制</span>';
+    copyHtml += '</button>';
+    $(".highlight .code pre").before(copyHtml);
+    new ClipboardJS('.btn-copy', {
+      target: function(trigger) {
+        return trigger.nextElementSibling;
+      }
+    });
+  }
+  initCopyCode();
+}(window, document);
+</script>  
+  
+
+<script>
+  var btntop = $('#gotop');
+  btntop.on('click', function (e) {
+    e.preventDefault();
+    $('html, body').animate({ scrollTop: 0 }, '300');
+  });
+
+  var $table = $('.content table').not($('figure.highlight > table'))
+$table.each(function () {
+  $(this).wrap('<div class="table-wrap"></div>')
+})
+</script>
+
+
+  </body>
+</html>
