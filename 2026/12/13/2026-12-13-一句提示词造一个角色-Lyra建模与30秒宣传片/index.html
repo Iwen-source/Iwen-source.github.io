@@ -222,7 +222,7 @@
     
     
       <div class="post-meta-item date">
-        <span title="发表于 2026.10.15"><i class="far fa-calendar-alt"></i> 2026.10.15</span>
+        <span title="发表于 2026.12.13"><i class="far fa-calendar-alt"></i> 2026.12.13</span>
       </div>
       
      
@@ -257,10 +257,10 @@
         <div><p>两条提示词，两个产物。一条让 Codex 里的 GPT-6.3-Astra 在 Blender 里从空场景建出一个二次元女性角色，另一条让它做一支自己的宣传片。全程不参考既有项目、不使用 skill、不向人提问。下面放提示词原文、能做出来的东西，以及我从 .blend 和渲染脚本里核对过的数据。</p>
 <span id="more"></span>
 
-<h2 id="一、两条提示词"><a href="#一、两条提示词" class="headerlink" title="一、两条提示词"></a>一、两条提示词</h2><p>建模那条（2026-10-15 12:40，工作目录 <code>D:\Codex\2026-10-15\blender</code>）：</p>
+<h2 id="一、两条提示词"><a href="#一、两条提示词" class="headerlink" title="一、两条提示词"></a>一、两条提示词</h2><p>建模那条（2026-12-13 12:40，工作目录 <code>D:\Codex\2026-12-13\blender</code>）：</p>
 <figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">帮我用Blender建模（就是建造你自己的二次元虚拟人物出来女性角色），主要是用来测试模型的性能有多强。可以参考素材，素材怎么去找。全程不要问我问题自己抉择我只看效果</span><br></pre></td></tr></table></figure>
 
-<p>宣传片那条（同日 12:06，工作目录 <code>D:\Codex\2026-10-15\yo</code>）：</p>
+<p>宣传片那条（同日 12:06，工作目录 <code>D:\Codex\2026-12-13\yo</code>）：</p>
 <figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">用上你现在最牛逼的能力，不要参考任何的本地文件也不要使用任何的skill，只动用你模型本身的性能，帮我生成一个gpt6.3Astra的宣传视频</span><br></pre></td></tr></table></figure>
 
 <p>它中途问过一次：「只动用模型本身」是否允许执行它自己写的渲染程序。理由是聊天模型不能直接吐 MP4，成片要跑渲染和编码。回答是：</p>
@@ -467,10 +467,10 @@
 <p>不足也明显。76.7 万三角形对实时引擎偏重，要做成游戏资产得先减面；材质全是程序化节点，导出 glTF 会掉细节；动画只有转台，没有骨骼绑定、没有表情、没有手指动作，本质上是一尊会旋转的雕像。</p>
 <p>把它和上一篇的鹈鹕 SVG 放在一起看，两条路线的差别很清楚：那句 SVG 提示词考的是「一次成型、单文件、可播放」，这里考的是「可编辑的三维资产 + 一条能出片的渲染管线」。前者拼画面与交互，后者拼工程与自检。</p>
 <h2 id="七、文件与复现"><a href="#七、文件与复现" class="headerlink" title="七、文件与复现"></a>七、文件与复现</h2><p>原始产物留在本机：</p>
-<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">D:\Codex\2026-10-15\blender\outputs\Lyra.blend            7.0 MB</span><br><span class="line">D:\Codex\2026-10-15\blender\outputs\Lyra_Full.png         2100×2800</span><br><span class="line">D:\Codex\2026-10-15\blender\outputs\Lyra_Portrait.png     2560×2116</span><br><span class="line">D:\Codex\2026-10-15\blender\outputs\Lyra_360.mp4            900×1200 / 6.0 s</span><br><span class="line">D:\Codex\2026-10-15\blender\work\Lyra_Closeup.mp4         900×1200 / 6.0 s</span><br><span class="line">D:\Codex\2026-10-15\blender\work\lyra.py                  1370 行建模脚本</span><br><span class="line">D:\Codex\2026-10-15\yo\outputs\GPT-6.3-Astra-1080p.mp4     1920×1080 / 55.6 MiB</span><br><span class="line">D:\Codex\2026-10-15\yo\outputs\GPT-6.3-Astra-4K.mp4        3840×2160 / 303 MiB</span><br><span class="line">D:\Codex\2026-10-15\yo\work\astra.py                      1083 行渲染脚本</span><br></pre></td></tr></table></figure>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">D:\Codex\2026-12-13\blender\outputs\Lyra.blend            7.0 MB</span><br><span class="line">D:\Codex\2026-12-13\blender\outputs\Lyra_Full.png         2100×2800</span><br><span class="line">D:\Codex\2026-12-13\blender\outputs\Lyra_Portrait.png     2560×2116</span><br><span class="line">D:\Codex\2026-12-13\blender\outputs\Lyra_360.mp4            900×1200 / 6.0 s</span><br><span class="line">D:\Codex\2026-12-13\blender\work\Lyra_Closeup.mp4         900×1200 / 6.0 s</span><br><span class="line">D:\Codex\2026-12-13\blender\work\lyra.py                  1370 行建模脚本</span><br><span class="line">D:\Codex\2026-12-13\yo\outputs\GPT-6.3-Astra-1080p.mp4     1920×1080 / 55.6 MiB</span><br><span class="line">D:\Codex\2026-12-13\yo\outputs\GPT-6.3-Astra-4K.mp4        3840×2160 / 303 MiB</span><br><span class="line">D:\Codex\2026-12-13\yo\work\astra.py                      1083 行渲染脚本</span><br></pre></td></tr></table></figure>
 
 <p>重跑建模脚本：</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="string">&quot;D:\Blender\blender.exe&quot;</span> --background --python <span class="string">&quot;D:\Codex\2026-10-15\blender\work\lyra.py&quot;</span></span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="string">&quot;D:\Blender\blender.exe&quot;</span> --background --python <span class="string">&quot;D:\Codex\2026-12-13\blender\work\lyra.py&quot;</span></span><br></pre></td></tr></table></figure>
 
 <p>重出宣传片（分三步，先渲染、再配乐、最后封装）：</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">python astra.py render</span><br><span class="line">python astra.py sound</span><br><span class="line">python astra.py mux</span><br></pre></td></tr></table></figure>
@@ -483,7 +483,7 @@
                       <span> 作者: JeremyWard</span>
                   </div>
                   <div class="copyright-item">
-                      <span> 链接: <a href="https://iwen-source.github.io/2026/10/15/2026-10-15-%E4%B8%80%E5%8F%A5%E6%8F%90%E7%A4%BA%E8%AF%8D%E9%80%A0%E4%B8%80%E4%B8%AA%E8%A7%92%E8%89%B2-Lyra%E5%BB%BA%E6%A8%A1%E4%B8%8E30%E7%A7%92%E5%AE%A3%E4%BC%A0%E7%89%87/">https://iwen-source.github.io/2026/10/15/2026-10-15-%E4%B8%80%E5%8F%A5%E6%8F%90%E7%A4%BA%E8%AF%8D%E9%80%A0%E4%B8%80%E4%B8%AA%E8%A7%92%E8%89%B2-Lyra%E5%BB%BA%E6%A8%A1%E4%B8%8E30%E7%A7%92%E5%AE%A3%E4%BC%A0%E7%89%87/</a></span>
+                      <span> 链接: <a href="https://iwen-source.github.io/2026/12/13/2026-12-13-%E4%B8%80%E5%8F%A5%E6%8F%90%E7%A4%BA%E8%AF%8D%E9%80%A0%E4%B8%80%E4%B8%AA%E8%A7%92%E8%89%B2-Lyra%E5%BB%BA%E6%A8%A1%E4%B8%8E30%E7%A7%92%E5%AE%A3%E4%BC%A0%E7%89%87/">https://iwen-source.github.io/2026/12/13/2026-12-13-%E4%B8%80%E5%8F%A5%E6%8F%90%E7%A4%BA%E8%AF%8D%E9%80%A0%E4%B8%80%E4%B8%AA%E8%A7%92%E8%89%B2-Lyra%E5%BB%BA%E6%A8%A1%E4%B8%8E30%E7%A7%92%E5%AE%A3%E4%BC%A0%E7%89%87/</a></span>
                   </div>
                   <div class="copyright-item">
                       <span> 声明: 本博客所有文章除特别声明外，均采用许可协议 <a target="_blank" rel="noopener" href="http://creativecommons.org/licenses/by-nc/4.0/">CC-BY-NC-4.0</a> 转载请注明出处！</span>
@@ -510,12 +510,12 @@
     <div class="post-nav">
       
         <div class="post-nav-prev post-nav-item">
-            <a href="/2026/11/30/2026-11-30-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9CDSH%E4%BB%A3%E7%90%86%E8%A1%8C%E4%B8%BA%E5%88%86%E6%9E%90%E5%B8%88-%E4%BB%8E%E4%BC%9A%E8%AF%9D%E6%97%A5%E5%BF%97%E5%88%B0%E5%B8%A6%E9%94%9A%E7%82%B9%E7%9A%84%E8%AF%8A%E6%96%AD%E6%8A%A5%E5%91%8A/" >开发日志｜DSH 代理行为分析师：把 Agent 会话日志变成带锚点的诊断报告（v0.2.0 → v0.3.6）<i class="fa fa-chevron-left"></i></a>
+            <a href="/2026/12/13/2026-12-13-%E4%B8%80%E5%8F%A5%E6%8F%90%E7%A4%BA%E8%AF%8D%E9%80%A0%E4%B8%80%E5%BA%A7%E7%B4%AB%E7%A6%81%E5%9F%8E-%E6%95%85%E5%AE%AB3D%E5%BB%BA%E6%A8%A1%E4%B8%8E%E5%AE%9E%E6%97%B6%E6%BC%AB%E6%B8%B8/" >一句提示词造一座紫禁城：2866 个构件的故宫、四季天气与能跑图的第一人称漫游<i class="fa fa-chevron-left"></i></a>
         </div>
       
       
         <div class="post-nav-next post-nav-item">
-            <a href="/2026/09/30/2026-09-30-%E4%B8%87%E8%B1%A1%E6%99%BA%E6%9E%A2%EF%BD%9C%E5%85%A8%E6%A0%88%E6%8E%92%E9%9A%9C%E4%B8%8E%E8%B1%86%E8%8A%BD%E6%99%BA%E8%83%BD%E5%8A%A9%E6%89%8B/" >万象智枢｜一次真实的全栈排障：从环境崩溃到自研「豆芽」智能助手<i class="fa fa-chevron-right"></i></a>
+            <a href="/2026/12/13/2026-12-13-%E4%B8%89%E4%B8%AA%E6%A8%A1%E5%9E%8B%E7%94%BB%E9%B9%88%E9%B9%95%E9%AA%91%E8%BD%A6-SVG%E5%8A%A8%E7%94%BB%E6%A8%AA%E5%90%91%E5%AF%B9%E6%AF%94/" >同一句提示词，三个模型画鹈鹕骑车：从 10 KB 到 52 KB 的 SVG 动画对比<i class="fa fa-chevron-right"></i></a>
         </div>
       
     </div>
