@@ -266,7 +266,7 @@
 <hr>
 <h2 id="📬-联系方式"><a href="#📬-联系方式" class="headerlink" title="📬 联系方式"></a>📬 联系方式</h2><ul>
 <li><strong>GitHub</strong>：<a target="_blank" rel="noopener" href="https://github.com/Iwen-source">Iwen-source</a></li>
-<li><strong>邮箱</strong>：<a href="mailto:&#100;&#111;&#x64;&#57;&#56;&#48;&#49;&#x37;&#64;&#103;&#x6d;&#x61;&#x69;&#x6c;&#46;&#x63;&#111;&#x6d;">dod98017@gmail.com</a></li>
+<li><strong>邮箱</strong>：<a href="mailto:&#100;&#111;&#x64;&#x39;&#x38;&#48;&#49;&#x37;&#64;&#x67;&#109;&#x61;&#x69;&#108;&#46;&#x63;&#x6f;&#x6d;">dod98017@gmail.com</a></li>
 </ul>
 <blockquote>
 <p>本站记录我的开发日志、项目实践与学习笔记。欢迎交流！</p>
@@ -344,9 +344,12 @@
         if (near(el)) { el.src = el.getAttribute('data-src'); el.removeAttribute('data-src') }
       }
     }
+    var timer = setInterval(function () {
+      fix()
+      if (!document.querySelector('img[data-src]')) clearInterval(timer)
+    }, 500)
     window.addEventListener('load', fix)
     window.addEventListener('scroll', fix, { passive: true })
-    window.addEventListener('resize', fix)
     fix()
   })()
   </script>

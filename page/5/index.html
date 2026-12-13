@@ -782,9 +782,12 @@ Read timed out：Feign 默认 1s 读超时，用户查询这种接口要显式�
         if (near(el)) { el.src = el.getAttribute('data-src'); el.removeAttribute('data-src') }
       }
     }
+    var timer = setInterval(function () {
+      fix()
+      if (!document.querySelector('img[data-src]')) clearInterval(timer)
+    }, 500)
     window.addEventListener('load', fix)
     window.addEventListener('scroll', fix, { passive: true })
-    window.addEventListener('resize', fix)
     fix()
   })()
   </script>
