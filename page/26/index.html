@@ -220,6 +220,131 @@
     
       <div class="recent-post-item">
           <div class="post-title ">
+            <a href="/2024/08/29/2024-08-29-%E5%B8%A7%E7%8E%87%E4%BC%98%E5%8C%96%EF%BD%9C60FPS%E7%A8%B3%E5%AE%9A%E8%BE%BE%E6%88%90/">帧率优化｜60FPS稳定达成</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2024.08.29"><i class="far fa-calendar-alt"></i> 2024.08.29</span>
+              </div>
+              
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/2D%E6%A8%AA%E7%89%88%E9%97%AF%E5%85%B3%E6%B8%B8%E6%88%8F/">2D横版闯关游戏</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">477 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+                  今天实施昨天定的渲染优化方案，目标：低配机器也稳定 60FPS。
+方案1：静态层烘焙（RenderTarget）
+把不变的画面（瓦片地图 + 视差背景）预先画到一张纹理上，每帧只需一次 SDL_RenderCopy：
+123456// 关卡加载时烘焙一次SDL_Texture* bg = SDL_CreateTexture(ren, SDL_PIXELFORMAT_RGBA8888,    SDL_TEXTUREACCESS_TARGET, viewW, viewH);SDL_SetRen...
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2024/08/29/2024-08-29-%E5%B8%A7%E7%8E%87%E4%BC%98%E5%8C%96%EF%BD%9C60FPS%E7%A8%B3%E5%AE%9A%E8%BE%BE%E6%88%90/">阅读全文 »</a></div>   
+        
+    </div>
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
+            <a href="/2024/08/27/2024-08-27-Bug%E9%9B%86%E4%B8%AD%E4%BF%AE%E5%A4%8D%EF%BD%9C%E8%81%94%E8%B0%83%E9%97%AE%E9%A2%98%E6%B8%85%E5%8D%95%E6%B8%85%E9%9B%B6/">Bug集中修复｜联调问题清单清零</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2024.08.27"><i class="far fa-calendar-alt"></i> 2024.08.27</span>
+              </div>
+              
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/2D%E6%A8%AA%E7%89%88%E9%97%AF%E5%85%B3%E6%B8%B8%E6%88%8F/">2D横版闯关游戏</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">462 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+                  今天把累积的 Bug 清单集中清一遍。联调和试玩以来 GitHub Issues 里挂了 9 个问题，今天全部处理：
+
+
+
+#
+问题
+严重度
+处理
+
+
+
+1
+二段跳偶尔失效
+高
+跳跃缓冲时间窗口与二段跳冲突，重置跳跃次数时机修正
+
+
+2
+暂停后 BGM 不恢复
+中
+Mix_Resume 调用时机提前到恢复前一帧
+
+
+3
+结算界面星星动画卡顿
+低
+动画用固定帧率计时，改为 deltaTime
+
+
+4
+选关界面第6关按钮偏移
+低
+布局计算错误，改为按容器自动排列
+
+
+5
+金币音效重叠嘈杂
+中
+...
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2024/08/27/2024-08-27-Bug%E9%9B%86%E4%B8%AD%E4%BF%AE%E5%A4%8D%EF%BD%9C%E8%81%94%E8%B0%83%E9%97%AE%E9%A2%98%E6%B8%85%E5%8D%95%E6%B8%85%E9%9B%B6/">阅读全文 »</a></div>   
+        
+    </div>
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
             <a href="/2024/08/26/2024-08-26-%E7%A8%B3%E5%AE%9A%E6%80%A7%E6%B5%8B%E8%AF%95%EF%BD%9C%E9%95%BF%E6%97%B6%E9%97%B4%E8%BF%90%E8%A1%8C%E9%AA%8C%E8%AF%81/">稳定性测试｜长时间运行验证</a>
           </div>
           <div class="post-meta">
@@ -586,100 +711,6 @@
       <div class="post-footer">
         
         <div class="readmore"><a href="/2024/08/15/2024-08-15-UI%E7%B3%BB%E7%BB%9F%EF%BD%9CHUD%E8%8F%9C%E5%8D%95%E4%B8%8E%E7%8A%B6%E6%80%81%E6%A0%8F/">阅读全文 »</a></div>   
-        
-    </div>
-    
-      <div class="recent-post-item">
-          <div class="post-title ">
-            <a href="/2024/08/14/2024-08-14-%E5%AD%98%E6%A1%A3%E4%B8%8E%E6%A3%80%E6%9F%A5%E7%82%B9%EF%BD%9C%E8%BF%9B%E5%BA%A6%E6%8C%81%E4%B9%85%E5%8C%96/">存档与检查点｜进度持久化</a>
-          </div>
-          <div class="post-meta">
-            
-            
-              <div class="post-meta-item date">
-                <span title="发表于 2024.08.14"><i class="far fa-calendar-alt"></i> 2024.08.14</span>
-              </div>
-              
-             
-            
-              <div class="post-meta-item categories">
-                
-                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/2D%E6%A8%AA%E7%89%88%E9%97%AF%E5%85%B3%E6%B8%B8%E6%88%8F/">2D横版闯关游戏</a>
-                
-              </div>
-             
-            
-             <div class="post-meta-item wordcount">
-                
-                  <i class="fas fa-pencil-alt"></i> <span class="post-count">479 字</span>
-                   
-                
-                  <i class="far fa-clock"></i> <span class="post-count">2 分钟</span>
-                                       
-              </div>
-             
-        </div>
-          <div class="content">
-            
-                  今天完善存档系统，实现进度持久化。
-存档内容（JSON）：
-12345678910&#123;  &quot;version&quot;: 1,  &quot;player&quot;: &#123; &quot;coins&quot;: 128, &quot;hp&quot;: 3 &#125;,  &quot;levels&quot;: [    &#123; &quot;id&quot;: 1, &quot;unlocked&quot;: true,  &quot;cleared&q...
-             
-          </div>
-        </div>
-      <div class="post-footer">
-        
-        <div class="readmore"><a href="/2024/08/14/2024-08-14-%E5%AD%98%E6%A1%A3%E4%B8%8E%E6%A3%80%E6%9F%A5%E7%82%B9%EF%BD%9C%E8%BF%9B%E5%BA%A6%E6%8C%81%E4%B9%85%E5%8C%96/">阅读全文 »</a></div>   
-        
-    </div>
-    
-      <div class="recent-post-item">
-          <div class="post-title ">
-            <a href="/2024/08/12/2024-08-12-%E7%AC%AC%E5%85%AD%E5%85%B3%EF%BD%9C%E6%9C%80%E7%BB%88%E5%85%B3%E5%8D%A1%E4%B8%B2%E8%81%94/">第六关｜最终关卡串联</a>
-          </div>
-          <div class="post-meta">
-            
-            
-              <div class="post-meta-item date">
-                <span title="发表于 2024.08.12"><i class="far fa-calendar-alt"></i> 2024.08.12</span>
-              </div>
-              
-             
-            
-              <div class="post-meta-item categories">
-                
-                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/2D%E6%A8%AA%E7%89%88%E9%97%AF%E5%85%B3%E6%B8%B8%E6%88%8F/">2D横版闯关游戏</a>
-                
-              </div>
-             
-            
-             <div class="post-meta-item wordcount">
-                
-                  <i class="fas fa-pencil-alt"></i> <span class="post-count">530 字</span>
-                   
-                
-                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
-                                       
-              </div>
-             
-        </div>
-          <div class="content">
-            
-                  今天做第六关（最终关）”云端王座”，把前五关的机制全部串联起来。
-关卡设计：一段长流程关卡（120格），按段落组织：
-
-第1段（平台跳跃）：移动平台 + 浮空岛，复习第二关；
-第2段（战斗）：巡逻怪 + 追击怪混合编队，复习第三关；
-第3段（解谜）：连续 3 个压力机关-门联动，复习第四关；
-第4段（最终 Boss）：终极 Boss——黑暗骑士（比石头巨人多一个”召唤小怪”技能）。
-
-终极 Boss 新增技能：召唤 2 只巡逻怪助战（阶段2后触发），逼玩家处理”清小怪 + 躲 Boss”的...
-             
-          </div>
-        </div>
-      <div class="post-footer">
-        
-        <div class="readmore"><a href="/2024/08/12/2024-08-12-%E7%AC%AC%E5%85%AD%E5%85%B3%EF%BD%9C%E6%9C%80%E7%BB%88%E5%85%B3%E5%8D%A1%E4%B8%B2%E8%81%94/">阅读全文 »</a></div>   
         
     </div>
     

@@ -220,6 +220,111 @@
     
       <div class="recent-post-item">
           <div class="post-title ">
+            <a href="/2025/06/17/2025-06-17-%E4%BB%A3%E7%A0%81%E6%95%B4%E7%90%86%EF%BD%9C%E6%B8%85%E7%90%86%E4%B8%8E%E6%B3%A8%E9%87%8A%E5%AE%8C%E5%96%84/">代码整理｜清理与注释完善</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2025.06.17"><i class="far fa-calendar-alt"></i> 2025.06.17</span>
+              </div>
+              
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E5%A4%9A%E4%BA%BA%E8%81%94%E6%9C%BA%E5%AF%B9%E6%88%98/">多人联机对战</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">439 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+                  今天做代码整理（提交前的最后打磨）：清理、注释、格式统一。
+清理项：
+
+删除调试残留：printf 调试、注释掉的代码块、临时文件；
+统一错误处理风格：所有系统调用检查返回值（之前有 3 处遗漏）；
+头文件依赖梳理：去掉多余 include（编译时间 +30% 提升）。
+
+注释完善（公共接口必须有）：
+1234567891011/** * 从连接读取并解析一条完整消息（处理粘包/半包）。 * @param fd        已连接套接字 * @param pb        连接级缓冲（...
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2025/06/17/2025-06-17-%E4%BB%A3%E7%A0%81%E6%95%B4%E7%90%86%EF%BD%9C%E6%B8%85%E7%90%86%E4%B8%8E%E6%B3%A8%E9%87%8A%E5%AE%8C%E5%96%84/">阅读全文 »</a></div>   
+        
+    </div>
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
+            <a href="/2025/06/15/2025-06-15-%E5%89%8D%E5%90%8E%E7%AB%AF%E8%81%94%E8%B0%83%EF%BD%9C%E7%99%BB%E5%BD%95%E9%93%BE%E8%B7%AF%E6%89%93%E9%80%9A/">前后端联调｜登录链路打通</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2025.06.15"><i class="far fa-calendar-alt"></i> 2025.06.15</span>
+              </div>
+              
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E4%B8%87%E8%B1%A1%E6%99%BA%E6%9E%A2%E9%A1%B9%E7%9B%AE/">万象智枢项目</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">233 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+                  今天联调：
+
+注册→数据库有记录
+
+登录→返回JWT
+
+带Token访问受保护接口→正常
+
+不带Token→401跳登录
+
+
+修复了Axios 401拦截死循环问题。
+核心实现（真实代码，来自仓库 backend/src/main/java/com/aiempowerment/platform/security/JwtTokenProvider.java）
+123456789101112131415161718192021222324252627282930/** * JWT Token ...
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2025/06/15/2025-06-15-%E5%89%8D%E5%90%8E%E7%AB%AF%E8%81%94%E8%B0%83%EF%BD%9C%E7%99%BB%E5%BD%95%E9%93%BE%E8%B7%AF%E6%89%93%E9%80%9A/">阅读全文 »</a></div>   
+        
+    </div>
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
             <a href="/2025/06/12/2025-06-12-%E5%8D%95%E5%85%83%E6%B5%8B%E8%AF%95%E5%AE%8C%E5%96%84%EF%BD%9C%E9%80%BB%E8%BE%91%E5%B1%82%E5%85%A8%E8%A6%86%E7%9B%96/">单元测试完善｜逻辑层全覆盖</a>
           </div>
           <div class="post-meta">
@@ -643,100 +748,6 @@ main.js引入ElementPlus、Pinia、Router
       <div class="post-footer">
         
         <div class="readmore"><a href="/2025/05/28/2025-05-28-%E7%AD%94%E8%BE%A9%E5%87%86%E5%A4%87%EF%BD%9C%E6%BC%94%E7%A4%BA%E8%84%9A%E6%9C%AC%E4%B8%8E%E9%97%AE%E7%AD%94%E9%A2%84%E6%A1%88/">阅读全文 »</a></div>   
-        
-    </div>
-    
-      <div class="recent-post-item">
-          <div class="post-title ">
-            <a href="/2025/05/26/2025-05-26-%E7%AB%9E%E8%B5%9B%E6%9D%90%E6%96%99%EF%BD%9C%E6%8A%80%E6%9C%AF%E6%96%87%E6%A1%A3%E6%95%B4%E7%90%86/">竞赛材料｜技术文档整理</a>
-          </div>
-          <div class="post-meta">
-            
-            
-              <div class="post-meta-item date">
-                <span title="发表于 2025.05.26"><i class="far fa-calendar-alt"></i> 2025.05.26</span>
-              </div>
-              
-             
-            
-              <div class="post-meta-item categories">
-                
-                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E5%A4%9A%E4%BA%BA%E8%81%94%E6%9C%BA%E5%AF%B9%E6%88%98/">多人联机对战</a>
-                
-              </div>
-             
-            
-             <div class="post-meta-item wordcount">
-                
-                  <i class="fas fa-pencil-alt"></i> <span class="post-count">446 字</span>
-                   
-                
-                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
-                                       
-              </div>
-             
-        </div>
-          <div class="content">
-            
-                  今天系统整理竞赛技术文档，把项目的工程严谨性完整呈现。
-文档体系（docs&#x2F; 目录最终版）：
-12345678910docs/├── 01-需求分析.md        # 功能/非功能需求 + 验收标准├── 02-架构设计.md        # C/S 架构图、线程模型、模块划分├── 03-协议设计.md        # 消息格式、字段定义、字节序、示例├── 04-详细设计.md        # 服务器/客户端核心模块实现├── 05-测试报告.md        ...
-             
-          </div>
-        </div>
-      <div class="post-footer">
-        
-        <div class="readmore"><a href="/2025/05/26/2025-05-26-%E7%AB%9E%E8%B5%9B%E6%9D%90%E6%96%99%EF%BD%9C%E6%8A%80%E6%9C%AF%E6%96%87%E6%A1%A3%E6%95%B4%E7%90%86/">阅读全文 »</a></div>   
-        
-    </div>
-    
-      <div class="recent-post-item">
-          <div class="post-title ">
-            <a href="/2025/05/23/2025-05-23-%E5%90%8E%E7%AB%AF%E5%88%9D%E5%A7%8B%E5%8C%96%EF%BD%9CSpring%20Boot%E9%A1%B9%E7%9B%AE%E9%AA%A8%E6%9E%B6/">后端初始化｜Spring Boot项目骨架</a>
-          </div>
-          <div class="post-meta">
-            
-            
-              <div class="post-meta-item date">
-                <span title="发表于 2025.05.23"><i class="far fa-calendar-alt"></i> 2025.05.23</span>
-              </div>
-              
-             
-            
-              <div class="post-meta-item categories">
-                
-                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E4%B8%87%E8%B1%A1%E6%99%BA%E6%9E%A2%E9%A1%B9%E7%9B%AE/">万象智枢项目</a>
-                
-              </div>
-             
-            
-             <div class="post-meta-item wordcount">
-                
-                  <i class="fas fa-pencil-alt"></i> <span class="post-count">328 字</span>
-                   
-                
-                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
-                                       
-              </div>
-             
-        </div>
-          <div class="content">
-            
-                  今天用Spring Initializer初始化后端：
-
-依赖：web、data-jpa、security、validation、mysql-connector、lombok
-
-包结构：com.aiempowerment.platform.common&#x2F;config&#x2F;controller&#x2F;model&#x2F;repository&#x2F;security&#x2F;service
-
-启动类AiEmpowermentApplication.java
-
-app...
-             
-          </div>
-        </div>
-      <div class="post-footer">
-        
-        <div class="readmore"><a href="/2025/05/23/2025-05-23-%E5%90%8E%E7%AB%AF%E5%88%9D%E5%A7%8B%E5%8C%96%EF%BD%9CSpring%20Boot%E9%A1%B9%E7%9B%AE%E9%AA%A8%E6%9E%B6/">阅读全文 »</a></div>   
         
     </div>
     

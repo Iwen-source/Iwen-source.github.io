@@ -220,6 +220,109 @@
     
       <div class="recent-post-item">
           <div class="post-title ">
+            <a href="/2025/05/03/2025-05-03-%E5%8A%9F%E8%83%BD%E5%AE%8C%E5%96%84%EF%BD%9C%E7%BB%86%E8%8A%82%E4%B8%8E%E4%BD%93%E9%AA%8C%E6%8F%90%E5%8D%87/">功能完善｜细节与体验提升</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2025.05.03"><i class="far fa-calendar-alt"></i> 2025.05.03</span>
+              </div>
+              
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E5%A4%9A%E4%BA%BA%E8%81%94%E6%9C%BA%E5%AF%B9%E6%88%98/">多人联机对战</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">397 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+                  7 月开始竞赛冲刺前的最后一轮功能完善。今天处理体验细节。
+完善清单：
+
+倒计时：开局 3-2-1 大数字倒计时 + 音效（每秒”滴”、出发”嘟”）；
+击杀播报：屏幕顶部滚动显示”P1 击败了 P3”（5 秒消失）；
+连杀提示：同一人 10 秒内连杀 2 人 → “P1 双杀！”，3 人 → “三杀！”（服务器统计连杀数，事件带出）；
+低血量警示：1 命时 HUD 闪烁 + 呼吸红边；
+剩余玩家数：HUD 显示存活数（”存活 3&#x2F;4”）；
+观战切换：观战模式按 Tab 切换跟随目...
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2025/05/03/2025-05-03-%E5%8A%9F%E8%83%BD%E5%AE%8C%E5%96%84%EF%BD%9C%E7%BB%86%E8%8A%82%E4%B8%8E%E4%BD%93%E9%AA%8C%E6%8F%90%E5%8D%87/">阅读全文 »</a></div>   
+        
+    </div>
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
+            <a href="/2025/05/01/2025-05-01-%E5%AE%89%E5%85%A8%E6%A0%A1%E9%AA%8C%EF%BD%9C%E9%98%B2%E4%BD%9C%E5%BC%8A%E5%9F%BA%E7%A1%80/">安全校验｜防作弊基础</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2025.05.01"><i class="far fa-calendar-alt"></i> 2025.05.01</span>
+              </div>
+              
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E5%A4%9A%E4%BA%BA%E8%81%94%E6%9C%BA%E5%AF%B9%E6%88%98/">多人联机对战</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">470 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+                  今天加防作弊校验（服务器权威模型的天然优势——客户端无法伪造状态）。
+现有防线（架构自带）：
+
+位置&#x2F;生命&#x2F;得分全部服务器计算，客户端改本地数据无效；
+输入值范围钳制（-1~1）；
+输入频率限制。
+
+补充校验：
+
+输入频率限制（防刷屏攻击）：
+
+12/* 每连接每秒最多 60 条输入，超限丢弃 + 警告 */if (c-&gt;input_count_this_sec &gt; 60) &#123; drop_input(); warn_client(c); &#125...
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2025/05/01/2025-05-01-%E5%AE%89%E5%85%A8%E6%A0%A1%E9%AA%8C%EF%BD%9C%E9%98%B2%E4%BD%9C%E5%BC%8A%E5%9F%BA%E7%A1%80/">阅读全文 »</a></div>   
+        
+    </div>
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
             <a href="/2025/04/29/2025-04-29-%E8%BE%B9%E7%95%8C%E6%83%85%E5%86%B5%EF%BD%9C%E5%BC%82%E5%B8%B8%E8%BE%93%E5%85%A5%E4%B8%8E%E6%9E%81%E7%AB%AF%E5%9C%BA%E6%99%AF/">边界情况｜异常输入与极端场景</a>
           </div>
           <div class="post-meta">
@@ -646,106 +749,6 @@ TCP 可靠性机制复习（写进文档）：序号 + ACK + 超时重传 + 快�
       <div class="post-footer">
         
         <div class="readmore"><a href="/2025/04/13/2025-04-13-%E4%B8%A2%E5%8C%85%E4%B8%8E%E9%87%8D%E4%BC%A0%EF%BD%9CTCP%E5%8F%AF%E9%9D%A0%E6%80%A7%E7%A1%AE%E8%AE%A4/">阅读全文 »</a></div>   
-        
-    </div>
-    
-      <div class="recent-post-item">
-          <div class="post-title ">
-            <a href="/2025/04/11/2025-04-11-%E5%BB%B6%E8%BF%9F%E4%BC%98%E5%8C%96%EF%BD%9C%E5%B9%BF%E6%92%AD%E8%80%97%E6%97%B6%E5%8E%8B%E6%B5%8B/">延迟优化｜广播耗时压测</a>
-          </div>
-          <div class="post-meta">
-            
-            
-              <div class="post-meta-item date">
-                <span title="发表于 2025.04.11"><i class="far fa-calendar-alt"></i> 2025.04.11</span>
-              </div>
-              
-             
-            
-              <div class="post-meta-item categories">
-                
-                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E5%A4%9A%E4%BA%BA%E8%81%94%E6%9C%BA%E5%AF%B9%E6%88%98/">多人联机对战</a>
-                
-              </div>
-             
-            
-             <div class="post-meta-item wordcount">
-                
-                  <i class="fas fa-pencil-alt"></i> <span class="post-count">517 字</span>
-                   
-                
-                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
-                                       
-              </div>
-             
-        </div>
-          <div class="content">
-            
-                  今天专项优化延迟，目标是局域网内平均延迟 &lt; 30ms（用户点名指标）。
-先测量再优化：给服务器加精细打点，量化各环节耗时。
-1234567/* 逻辑 tick 内耗时分解（微秒） */struct &#123;    uint64_t input_consume;   /* 消费输入 */    uint64_t logic_update;    /* 逻辑更新 */    uint64_t state_encode;    /* 序列化 */    uint64_t queue_...
-             
-          </div>
-        </div>
-      <div class="post-footer">
-        
-        <div class="readmore"><a href="/2025/04/11/2025-04-11-%E5%BB%B6%E8%BF%9F%E4%BC%98%E5%8C%96%EF%BD%9C%E5%B9%BF%E6%92%AD%E8%80%97%E6%97%B6%E5%8E%8B%E6%B5%8B/">阅读全文 »</a></div>   
-        
-    </div>
-    
-      <div class="recent-post-item">
-          <div class="post-title ">
-            <a href="/2025/04/09/2025-04-09-%E6%88%BF%E9%97%B4%E5%AF%B9%E6%88%98%E8%81%94%E8%B0%83%EF%BD%9C%E9%A6%96%E5%B1%80%E5%AE%8C%E6%95%B4%E5%AF%B9%E5%B1%80/">房间对战联调｜首局完整对局</a>
-          </div>
-          <div class="post-meta">
-            
-            
-              <div class="post-meta-item date">
-                <span title="发表于 2025.04.09"><i class="far fa-calendar-alt"></i> 2025.04.09</span>
-              </div>
-              
-             
-            
-              <div class="post-meta-item categories">
-                
-                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E5%A4%9A%E4%BA%BA%E8%81%94%E6%9C%BA%E5%AF%B9%E6%88%98/">多人联机对战</a>
-                
-              </div>
-             
-            
-             <div class="post-meta-item wordcount">
-                
-                  <i class="fas fa-pencil-alt"></i> <span class="post-count">453 字</span>
-                   
-                
-                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
-                                       
-              </div>
-             
-        </div>
-          <div class="content">
-            
-                  今天里程碑时刻：4 人完整对局首次跑通（局域网真实机器）。
-联调环境：1 台服务器 + 3 台客户端（其中 1 台虚拟 2 个客户端进程模拟第 4 人）。
-完整流程验证：
-
-客户端连接 → JOIN（4 人全部进大厅）；
-房主创建房间 → 其余加入（房号 4 位）；
-满 4 人 → 房主点开始 → 3 秒倒计时；
-对局：4 台坦克移动、射击、互相命中；
-淘汰：某玩家 3 命用光 → 观战；
-终局：1 人存活 → 结算排名显示；
-回到房间 → 可再开一局。
-
-遇到的问题：
-
-开局瞬间状态错位...
-             
-          </div>
-        </div>
-      <div class="post-footer">
-        
-        <div class="readmore"><a href="/2025/04/09/2025-04-09-%E6%88%BF%E9%97%B4%E5%AF%B9%E6%88%98%E8%81%94%E8%B0%83%EF%BD%9C%E9%A6%96%E5%B1%80%E5%AE%8C%E6%95%B4%E5%AF%B9%E5%B1%80/">阅读全文 »</a></div>   
         
     </div>
     

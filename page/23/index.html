@@ -220,6 +220,104 @@
     
       <div class="recent-post-item">
           <div class="post-title ">
+            <a href="/2025/02/03/2025-02-03-%E5%9C%B0%E5%9D%80%E4%B8%8E%E7%AB%AF%E5%8F%A3%E7%AE%A1%E7%90%86%EF%BD%9C%E9%85%8D%E7%BD%AE%E5%8C%96%E8%AE%BE%E8%AE%A1/">地址与端口管理｜配置化设计</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2025.02.03"><i class="far fa-calendar-alt"></i> 2025.02.03</span>
+              </div>
+              
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E5%A4%9A%E4%BA%BA%E8%81%94%E6%9C%BA%E5%AF%B9%E6%88%98/">多人联机对战</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">419 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+                  今天做服务器地址与端口管理，支持配置化，方便不同环境部署。
+需求：
+
+服务器端口可配置（默认 9527）；
+客户端连接地址可配置（IP + 端口）；
+支持命令行参数 + 配置文件两种方式。
+
+服务器：
+1234567891011121314typedef struct &#123;    int port;    int max_players;    int tick_hz;       // 逻辑帧率    int broadcast_hz;  // 状态广播频率    const c...
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2025/02/03/2025-02-03-%E5%9C%B0%E5%9D%80%E4%B8%8E%E7%AB%AF%E5%8F%A3%E7%AE%A1%E7%90%86%EF%BD%9C%E9%85%8D%E7%BD%AE%E5%8C%96%E8%AE%BE%E8%AE%A1/">阅读全文 »</a></div>   
+        
+    </div>
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
+            <a href="/2025/02/01/2025-02-01-%E9%98%BB%E5%A1%9E%E4%B8%8E%E9%9D%9E%E9%98%BB%E5%A1%9E%EF%BD%9CIO%E6%A8%A1%E5%BC%8F%E9%80%89%E5%9E%8B/">阻塞与非阻塞｜IO模式选型</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2025.02.01"><i class="far fa-calendar-alt"></i> 2025.02.01</span>
+              </div>
+              
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E5%A4%9A%E4%BA%BA%E8%81%94%E6%9C%BA%E5%AF%B9%E6%88%98/">多人联机对战</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">509 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+                  今天研究阻塞&#x2F;非阻塞 IO，为服务器的并发模型选型。
+阻塞模式（默认）：recv 没数据时线程挂起等待。特点：简单，但一个线程只能服务一个连接（阻塞在 recv 上）。
+非阻塞模式：recv 立即返回，无数据返回 -1 + EAGAIN。特点：需要配合 select&#x2F;poll&#x2F;epoll 轮询。
+我们的方案（多人小规模）：每连接一线程（阻塞模式）+ 主线程 accept。理由：
+
+4 人对战，连接数极少（&lt;10），线程开销可忽略；
+阻塞模式代码直观、易调...
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2025/02/01/2025-02-01-%E9%98%BB%E5%A1%9E%E4%B8%8E%E9%9D%9E%E9%98%BB%E5%A1%9E%EF%BD%9CIO%E6%A8%A1%E5%BC%8F%E9%80%89%E5%9E%8B/">阅读全文 »</a></div>   
+        
+    </div>
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
             <a href="/2025/01/30/2025-01-30-Socket%E5%9F%BA%E7%A1%80%EF%BD%9CTCP%E8%BF%9E%E6%8E%A5%E5%BB%BA%E7%AB%8B%E4%B8%8E%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F/">Socket基础｜TCP连接建立与生命周期</a>
           </div>
           <div class="post-meta">
@@ -646,140 +744,6 @@ P2P 混合：玩家间直连。优点：无服务器成本；缺点：NAT 穿透
       <div class="post-footer">
         
         <div class="readmore"><a href="/2025/01/14/2025-01-14-%E5%9B%A2%E9%98%9F%E5%88%86%E5%B7%A5%EF%BD%9C%E9%A1%B9%E7%9B%AE%E7%BB%8F%E7%90%86%E8%A7%86%E8%A7%92%E7%9A%84%E8%81%8C%E8%B4%A3%E7%9F%A9%E9%98%B5/">阅读全文 »</a></div>   
-        
-    </div>
-    
-      <div class="recent-post-item">
-          <div class="post-title ">
-            <a href="/2025/01/12/2025-01-12-%E6%8A%80%E6%9C%AF%E6%96%B9%E6%A1%88%EF%BD%9CC%E4%B8%8ESocket%E9%80%89%E5%9E%8B%E7%A1%AE%E8%AE%A4/">技术方案｜C与Socket选型确认</a>
-          </div>
-          <div class="post-meta">
-            
-            
-              <div class="post-meta-item date">
-                <span title="发表于 2025.01.12"><i class="far fa-calendar-alt"></i> 2025.01.12</span>
-              </div>
-              
-             
-            
-              <div class="post-meta-item categories">
-                
-                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E5%A4%9A%E4%BA%BA%E8%81%94%E6%9C%BA%E5%AF%B9%E6%88%98/">多人联机对战</a>
-                
-              </div>
-             
-            
-             <div class="post-meta-item wordcount">
-                
-                  <i class="fas fa-pencil-alt"></i> <span class="post-count">541 字</span>
-                   
-                
-                  <i class="far fa-clock"></i> <span class="post-count">2 分钟</span>
-                                       
-              </div>
-             
-        </div>
-          <div class="content">
-            
-                  今天确认技术方案细节，把每个技术点定死，避免开发中途摇摆。
-技术栈定稿：
-
-
-
-模块
-方案
-
-
-
-语言
-C（C11）
-
-
-网络
-BSD Socket，TCP&#x2F;IP
-
-
-并发
-pthread 多线程（每连接一线程 + 主线程）
-
-
-渲染
-SDL2（客户端画面）
-
-
-构建
-Makefile（服务器&#x2F;客户端分离）
-
-
-版本控制
-Git + GitHub
-
-
-调试
-GDB、strace、tcpdump
-
-
-服务器&#x2F;客户端分工：
-
-服务器（纯逻辑，无渲染）：接受连接、管...
-             
-          </div>
-        </div>
-      <div class="post-footer">
-        
-        <div class="readmore"><a href="/2025/01/12/2025-01-12-%E6%8A%80%E6%9C%AF%E6%96%B9%E6%A1%88%EF%BD%9CC%E4%B8%8ESocket%E9%80%89%E5%9E%8B%E7%A1%AE%E8%AE%A4/">阅读全文 »</a></div>   
-        
-    </div>
-    
-      <div class="recent-post-item">
-          <div class="post-title ">
-            <a href="/2025/01/10/2025-01-10-%E9%9C%80%E6%B1%82%E5%88%86%E6%9E%90%EF%BD%9C%E5%AF%B9%E6%88%98%E7%8E%A9%E6%B3%95%E5%AE%9A%E4%B9%89/">需求分析｜对战玩法定义</a>
-          </div>
-          <div class="post-meta">
-            
-            
-              <div class="post-meta-item date">
-                <span title="发表于 2025.01.10"><i class="far fa-calendar-alt"></i> 2025.01.10</span>
-              </div>
-              
-             
-            
-              <div class="post-meta-item categories">
-                
-                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E5%A4%9A%E4%BA%BA%E8%81%94%E6%9C%BA%E5%AF%B9%E6%88%98/">多人联机对战</a>
-                
-              </div>
-             
-            
-             <div class="post-meta-item wordcount">
-                
-                  <i class="fas fa-pencil-alt"></i> <span class="post-count">502 字</span>
-                   
-                
-                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
-                                       
-              </div>
-             
-        </div>
-          <div class="content">
-            
-                  今天做需求分析，确定玩什么、怎么对战。
-玩法定位：俯视角 2D 对战（类似《坦克大战》风格的简化版）——4 名玩家在封闭竞技场内操作坦克互相射击，生存到最后者胜。
-核心功能清单：
-
-房间系统：创建房间 &#x2F; 加入房间（房号 4 位），满 4 人开局；
-对战规则：每人 3 条命，被击中扣 1 命，生命归零出局，存活者获胜；
-操作：WASD 移动、鼠标&#x2F;空格射击（简化为方向键+空格）；
-同步：实时同步玩家位置、朝向、子弹状态；
-结算：对局结束显示排名。
-
-非功能需求（和竞赛要...
-             
-          </div>
-        </div>
-      <div class="post-footer">
-        
-        <div class="readmore"><a href="/2025/01/10/2025-01-10-%E9%9C%80%E6%B1%82%E5%88%86%E6%9E%90%EF%BD%9C%E5%AF%B9%E6%88%98%E7%8E%A9%E6%B3%95%E5%AE%9A%E4%B9%89/">阅读全文 »</a></div>   
         
     </div>
     

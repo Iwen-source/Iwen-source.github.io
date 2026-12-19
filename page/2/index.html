@@ -220,6 +220,106 @@
     
       <div class="recent-post-item">
           <div class="post-title ">
+            <a href="/2026/07/17/2026-07-17-%E4%BB%A3%E7%A0%81%E6%95%B4%E7%90%86%E4%B8%8E%E6%B8%85%E7%90%86/">工程｜代码整理与清理</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2026.07.17"><i class="far fa-calendar-alt"></i> 2026.07.17</span>
+              </div>
+              
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E4%B8%9C%E8%BD%AF%E5%AE%9E%E4%B9%A0/">东软实习</a>
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E4%B8%9C%E8%BD%AF%E5%AE%9E%E4%B9%A0/%E9%87%8D%E6%9E%84/">重构</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">331 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+                  收尾阶段做了一次清理，原则是“只删自己造成的垃圾，不动别人的代码”：
+
+删掉调试用的 System.out.println 和前端 console.log；
+把重复的 DTO 合并到 common-api，避免三个服务各写一份；
+统一异常处理：业务异常 ApiException + 全局处理器，不再每个 Controller 写 try-catch；
+未使用的 import、死代码用 IDE 的 Inspect Code 扫一遍，人工确认后再删。
+
+没有做的事：没有为了“看起来整洁”去改包...
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2026/07/17/2026-07-17-%E4%BB%A3%E7%A0%81%E6%95%B4%E7%90%86%E4%B8%8E%E6%B8%85%E7%90%86/">阅读全文 »</a></div>   
+        
+    </div>
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
+            <a href="/2026/07/16/2026-07-16-README%E4%B8%8E%E6%96%87%E6%A1%A3/">文档｜README 与交接文档</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2026.07.16"><i class="far fa-calendar-alt"></i> 2026.07.16</span>
+              </div>
+              
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E4%B8%9C%E8%BD%AF%E5%AE%9E%E4%B9%A0/">东软实习</a>
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E4%B8%9C%E8%BD%AF%E5%AE%9E%E4%B9%A0/%E6%96%87%E6%A1%A3/">文档</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">572 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">2 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+                  README 不是“项目介绍”，是“别人拿到代码后能跑起来”的说明书。结构固定为：
+1234快速开始（依赖、启动顺序、默认账号）架构（服务划分、端口表）目录结构（逐目录说明）常见问题（端口占用、Nacos 未注册、AI 未配置）
+
+目录结构部分用脚本从 git ls-files 生成，保证和真实文件一致，不手写——手写的树三个月后必然过期。
+另外单独写了 docs/ 下的部署文档和接口说明，README 只保留入口链接，避免一个文件几百行没人读。
+README 的“30 秒上手”真正有用的...
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2026/07/16/2026-07-16-README%E4%B8%8E%E6%96%87%E6%A1%A3/">阅读全文 »</a></div>   
+        
+    </div>
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
             <a href="/2026/07/15/2026-07-15-%E6%8E%A5%E5%8F%A3%E6%96%87%E6%A1%A3%EF%BD%9CSwagger/">文档｜接口文档与 Swagger</a>
           </div>
           <div class="post-meta">
@@ -602,102 +702,6 @@ Ollama 的 /v1/chat/completions 兼容 OpenAI，但 max_...
       <div class="post-footer">
         
         <div class="readmore"><a href="/2026/07/08/2026-07-08-CT%E5%89%8D%E7%AB%AF%EF%BD%9C3D%E9%A2%84%E8%A7%88/">阅读全文 »</a></div>   
-        
-    </div>
-    
-      <div class="recent-post-item">
-          <div class="post-title ">
-            <a href="/2026/07/07/2026-07-07-CT%E5%89%8D%E7%AB%AF%EF%BD%9C%E5%88%87%E7%89%87%E6%9F%A5%E7%9C%8B/">CT 前端｜切片查看</a>
-          </div>
-          <div class="post-meta">
-            
-            
-              <div class="post-meta-item date">
-                <span title="发表于 2026.07.07"><i class="far fa-calendar-alt"></i> 2026.07.07</span>
-              </div>
-              
-             
-            
-              <div class="post-meta-item categories">
-                
-                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E4%B8%9C%E8%BD%AF%E5%AE%9E%E4%B9%A0/">东软实习</a>
-                
-                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E4%B8%9C%E8%BD%AF%E5%AE%9E%E4%B9%A0/Canvas/">Canvas</a>
-                
-              </div>
-             
-            
-             <div class="post-meta-item wordcount">
-                
-                  <i class="fas fa-pencil-alt"></i> <span class="post-count">454 字</span>
-                   
-                
-                  <i class="far fa-clock"></i> <span class="post-count">2 分钟</span>
-                                       
-              </div>
-             
-        </div>
-          <div class="content">
-            
-                  切片加载走“预取 + 缓存”：当前层前后各 3 层提前请求，滚轮切换时先显示缓存，未命中再请求。
-
-源码：hospital-platform/frontend/src/features/ct/components/ImageViewport.vue（ImageViewport.vue#L80-L160）
-
-123456789101112131415161718192021222324252627282930313233343536373839404142434445464748495051...
-             
-          </div>
-        </div>
-      <div class="post-footer">
-        
-        <div class="readmore"><a href="/2026/07/07/2026-07-07-CT%E5%89%8D%E7%AB%AF%EF%BD%9C%E5%88%87%E7%89%87%E6%9F%A5%E7%9C%8B/">阅读全文 »</a></div>   
-        
-    </div>
-    
-      <div class="recent-post-item">
-          <div class="post-title ">
-            <a href="/2026/07/06/2026-07-06-CT%E5%89%8D%E7%AB%AF%EF%BD%9C%E5%B7%A5%E4%BD%9C%E5%8F%B0%E5%B8%83%E5%B1%80/">CT 前端｜工作台布局</a>
-          </div>
-          <div class="post-meta">
-            
-            
-              <div class="post-meta-item date">
-                <span title="发表于 2026.07.06"><i class="far fa-calendar-alt"></i> 2026.07.06</span>
-              </div>
-              
-             
-            
-              <div class="post-meta-item categories">
-                
-                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E4%B8%9C%E8%BD%AF%E5%AE%9E%E4%B9%A0/">东软实习</a>
-                
-                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E4%B8%9C%E8%BD%AF%E5%AE%9E%E4%B9%A0/CT/">CT</a>
-                
-              </div>
-             
-            
-             <div class="post-meta-item wordcount">
-                
-                  <i class="fas fa-pencil-alt"></i> <span class="post-count">906 字</span>
-                   
-                
-                  <i class="far fa-clock"></i> <span class="post-count">5 分钟</span>
-                                       
-              </div>
-             
-        </div>
-          <div class="content">
-            
-                  CT 工作台的布局是“三栏 + 底部面板”：左侧患者&#x2F;检查列表，中间图像视口，右侧 AI 与病历面板，底部是序列缩略图。
-
-源码：hospital-platform/frontend/src/features/ct/App.vue（App.vue#L1-L60）
-
-1234567891011121314151617181920212223242526272829303132333435363738394041424344454647484950515253545556575859...
-             
-          </div>
-        </div>
-      <div class="post-footer">
-        
-        <div class="readmore"><a href="/2026/07/06/2026-07-06-CT%E5%89%8D%E7%AB%AF%EF%BD%9C%E5%B7%A5%E4%BD%9C%E5%8F%B0%E5%B8%83%E5%B1%80/">阅读全文 »</a></div>   
         
     </div>
     

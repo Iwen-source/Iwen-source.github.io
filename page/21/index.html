@@ -220,6 +220,100 @@
     
       <div class="recent-post-item">
           <div class="post-title ">
+            <a href="/2025/03/20/2025-03-20-%E8%83%9C%E8%B4%9F%E5%88%A4%E5%AE%9A%EF%BD%9C%E6%B7%98%E6%B1%B0%E4%B8%8E%E6%8E%92%E5%90%8D%E7%BB%93%E7%AE%97/">胜负判定｜淘汰与排名结算</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2025.03.20"><i class="far fa-calendar-alt"></i> 2025.03.20</span>
+              </div>
+              
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E5%A4%9A%E4%BA%BA%E8%81%94%E6%9C%BA%E5%AF%B9%E6%88%98/">多人联机对战</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">452 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+                  今天实现胜负判定与结算逻辑。
+胜负规则：
+
+每局 3 条命，生命归零出局（观战模式）；
+存活到最后 1 人 → 该玩家获胜；
+若多人同时存活到时间上限（2分钟）→ 按得分排序。
+
+逻辑实现：
+123456789101112131415int check_game_over(GameState *g) &#123;    int alive_count = 0, winner = -1;    for (int i = 0; i &lt; g-&gt;count; i++) &#123;  ...
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2025/03/20/2025-03-20-%E8%83%9C%E8%B4%9F%E5%88%A4%E5%AE%9A%EF%BD%9C%E6%B7%98%E6%B1%B0%E4%B8%8E%E6%8E%92%E5%90%8D%E7%BB%93%E7%AE%97/">阅读全文 »</a></div>   
+        
+    </div>
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
+            <a href="/2025/03/18/2025-03-18-%E5%B0%84%E5%87%BB%E4%B8%8E%E5%AD%90%E5%BC%B9%EF%BD%9C%E5%86%B7%E5%8D%B4%E4%B8%8E%E7%A2%B0%E6%92%9E/">射击与子弹｜冷却与碰撞</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2025.03.18"><i class="far fa-calendar-alt"></i> 2025.03.18</span>
+              </div>
+              
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E5%A4%9A%E4%BA%BA%E8%81%94%E6%9C%BA%E5%AF%B9%E6%88%98/">多人联机对战</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">480 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">2 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+                  今天实现射击与子弹系统。
+射击逻辑（服务器权威）：
+12345678910111213141516171819202122232425typedef struct &#123;    float x, y;    float vx, vy;    int owner_id;    int alive;    float life;       /* 子弹寿命（飞出边界前） */&#125; Bullet;#define MAX_BULLETS 64#define SHOOT_COOLDOW...
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2025/03/18/2025-03-18-%E5%B0%84%E5%87%BB%E4%B8%8E%E5%AD%90%E5%BC%B9%EF%BD%9C%E5%86%B7%E5%8D%B4%E4%B8%8E%E7%A2%B0%E6%92%9E/">阅读全文 »</a></div>   
+        
+    </div>
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
             <a href="/2025/03/15/2025-03-15-%E6%B8%B8%E6%88%8F%E9%80%BB%E8%BE%91%EF%BD%9C%E5%9D%A6%E5%85%8B%E5%AE%9E%E4%BD%93%E4%B8%8E%E7%A7%BB%E5%8A%A8/">游戏逻辑｜坦克实体与移动</a>
           </div>
           <div class="post-meta">
@@ -601,102 +695,6 @@ epoll 事件驱动
       <div class="post-footer">
         
         <div class="readmore"><a href="/2025/02/28/2025-02-28-%E6%B6%88%E6%81%AF%E5%88%86%E5%8F%91%E5%99%A8%EF%BD%9C%E6%9C%8D%E5%8A%A1%E5%99%A8%E6%B6%88%E6%81%AF%E8%B7%AF%E7%94%B1/">阅读全文 »</a></div>   
-        
-    </div>
-    
-      <div class="recent-post-item">
-          <div class="post-title ">
-            <a href="/2025/02/25/2025-02-25-%E6%88%BF%E9%97%B4%E7%B3%BB%E7%BB%9F%EF%BD%9C%E5%88%9B%E5%BB%BA%E5%8A%A0%E5%85%A5%E6%BB%A1%E5%91%98%E5%A4%84%E7%90%86/">房间系统｜创建加入满员处理</a>
-          </div>
-          <div class="post-meta">
-            
-            
-              <div class="post-meta-item date">
-                <span title="发表于 2025.02.25"><i class="far fa-calendar-alt"></i> 2025.02.25</span>
-              </div>
-              
-             
-            
-              <div class="post-meta-item categories">
-                
-                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E5%A4%9A%E4%BA%BA%E8%81%94%E6%9C%BA%E5%AF%B9%E6%88%98/">多人联机对战</a>
-                
-              </div>
-             
-            
-             <div class="post-meta-item wordcount">
-                
-                  <i class="fas fa-pencil-alt"></i> <span class="post-count">424 字</span>
-                   
-                
-                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
-                                       
-              </div>
-             
-        </div>
-          <div class="content">
-            
-                  今天实现房间系统：创建、加入、满员、开局。
-房间数据结构：
-1234567891011#define ROOM_CAPACITY 4typedef struct &#123;    int room_id;              // 4位数字房号    int host_id;              // 房主 player_id    int members[ROOM_CAPACITY];  // 成员 player_id，-1 为空    int member_count; ...
-             
-          </div>
-        </div>
-      <div class="post-footer">
-        
-        <div class="readmore"><a href="/2025/02/25/2025-02-25-%E6%88%BF%E9%97%B4%E7%B3%BB%E7%BB%9F%EF%BD%9C%E5%88%9B%E5%BB%BA%E5%8A%A0%E5%85%A5%E6%BB%A1%E5%91%98%E5%A4%84%E7%90%86/">阅读全文 »</a></div>   
-        
-    </div>
-    
-      <div class="recent-post-item">
-          <div class="post-title ">
-            <a href="/2025/02/23/2025-02-23-%E8%BF%9E%E6%8E%A5%E7%AE%A1%E7%90%86%EF%BD%9C%E5%AE%A2%E6%88%B7%E7%AB%AF%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F/">连接管理｜客户端生命周期</a>
-          </div>
-          <div class="post-meta">
-            
-            
-              <div class="post-meta-item date">
-                <span title="发表于 2025.02.23"><i class="far fa-calendar-alt"></i> 2025.02.23</span>
-              </div>
-              
-             
-            
-              <div class="post-meta-item categories">
-                
-                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E5%A4%9A%E4%BA%BA%E8%81%94%E6%9C%BA%E5%AF%B9%E6%88%98/">多人联机对战</a>
-                
-              </div>
-             
-            
-             <div class="post-meta-item wordcount">
-                
-                  <i class="fas fa-pencil-alt"></i> <span class="post-count">430 字</span>
-                   
-                
-                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
-                                       
-              </div>
-             
-        </div>
-          <div class="content">
-            
-                  今天实现连接管理：客户端从连接到断开的完整生命周期。
-状态机：
-12CONNECTED → AUTHED → IN_ROOM → PLAYING → DISCONNECTED   （已连接）  （已验证）  （在房间）  （对局中）
-
-各阶段职责：
-
-CONNECTED：分配 player_id、发送欢迎消息；
-AUTHED：客户端发 JOIN（含昵称）→ 服务器登记；
-IN_ROOM：加入&#x2F;创建房间、房间内通信；
-PLAYING：对局中输入转发、状态广播；
-DISCONNECT...
-             
-          </div>
-        </div>
-      <div class="post-footer">
-        
-        <div class="readmore"><a href="/2025/02/23/2025-02-23-%E8%BF%9E%E6%8E%A5%E7%AE%A1%E7%90%86%EF%BD%9C%E5%AE%A2%E6%88%B7%E7%AB%AF%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F/">阅读全文 »</a></div>   
         
     </div>
     

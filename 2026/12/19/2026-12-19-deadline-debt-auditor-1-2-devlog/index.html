@@ -1,0 +1,627 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+  <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  
+    <link rel="icon" href="/img/avatar.png">
+  
+  
+      <meta name="author" content="JeremyWard">
+  
+  
+      <meta name="subtitle" content="AI Agent · FED工程师 · 全栈开发工程师 · 软件工程">
+  
+  
+      <meta name="description" content="记录AI Agent、大模型应用、后端开发、项目实战，作为个人技术作品集，展示实习、课程项目与竞赛经历">
+  
+  
+      <meta name="keywords" content=",AI Agent,大模型应用,全栈开发,后端开发,软件工程,Python,PyTorch,Spring Cloud,Vue3,LangChain,FastAPI,C/C++,Linux,RAG,项目作品集">
+  
+  
+
+  
+
+  <title>开发日志｜deadline-debt-auditor 1.2：把超时审计 Skill 放进真实项目后，我重做了哪些东西 | JeremyWard✨ | 个人博客</title>
+
+  
+
+  
+
+  
+
+  <link rel="stylesheet" href="/css/style.css" >
+  <link rel="stylesheet" href="/css/partial/dark.css" >
+
+  
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin="">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;700&amp;display=swap"  media="print" onload="this.media='all'">
+  
+  
+  
+
+  
+    
+      <link rel="stylesheet" href="/css/partial/highlight/atom-one-light.css">
+    
+      <link rel="stylesheet" href="/css/about-projects.css">
+    
+      <link rel="stylesheet" href="/css/post-demos.css">
+    
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free/css/all.min.css">
+    
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@latest/dist/jquery.fancybox.min.css">
+    
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/a2396837/CDN@latest/css/iconfont.css">
+    
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css">
+    
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.5.7/dist/jquery.fancybox.min.css">
+    
+  
+
+  
+    <script src="/js/todark.js"></script>
+    
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+  <body>
+    
+<div class="nav index" style="height: 60px;">
+    <div class="title animated fadeInDown">
+        <div class="layui-container">
+                <div class="nav-title"><a href="/" title="JeremyWard✨ | 个人博客">JeremyWard✨ | 个人博客</a></div>
+            <div class="nav-list">
+                <button type="button" aria-label="站点导航" aria-controls="site-navigation" aria-expanded="false"><span></span><span></span><span></span></button>
+                <ul class="layui-nav" id="site-navigation" lay-filter="">
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/search/ ">
+                            <i class=" fas fa-search-plus " style="color: rgb(3 169 244);"></i>
+                            <span class="layui-nav-item-name">搜索</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/ ">
+                            <i class=" fab fa-fort-awesome " style="color: rgb(255 107 107);"></i>
+                            <span class="layui-nav-item-name">首页</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/archives/ ">
+                            <i class=" fas fa-archive " style="color: rgb(10 189 227);"></i>
+                            <span class="layui-nav-item-name">时间线</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/tags/ ">
+                            <i class=" fas fa-hashtag " style="color: rgb(254 202 87);"></i>
+                            <span class="layui-nav-item-name">标签</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/categories/ ">
+                            <i class=" far fa-folder-open " style="color: rgb(29 209 161);"></i>
+                            <span class="layui-nav-item-name">分类</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/about/ ">
+                            <i class=" fab fa-grav " style="color: rgb(154 106 247);"></i>
+                            <span class="layui-nav-item-name">关于</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/guestbook/ ">
+                            <i class=" fab fa-telegram " style="color: hsl(205deg 100% 50%);"></i>
+                            <span class="layui-nav-item-name">留言</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/link/ ">
+                            <i class=" fab fa-weixin " style="color: hsl(152deg 73% 45%);"></i>
+                            <span class="layui-nav-item-name">友链</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/shuoshuo/ ">
+                            <i class=" fas fa-coffee " style="color:#31c7c1;"></i>
+                            <span class="layui-nav-item-name">说说</span>
+                        </a>
+                    </li>
+                    
+                    
+                        <li class="layui-nav-item" id="btn-toggle-dark">🌙</li>
+                    
+                    <span class="layui-nav-bar" style="left: 342px; top: 78px; width: 0px; opacity: 0;"></span>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+    
+<header class="header">
+        
+            <div class="logo">
+                    <a href="/"><img src="/img/avatar.png" alt="JeremyWard✨ | 个人博客"></a>
+            </div>
+         
+     
+
+            <div class="motto">
+                <span>AI Agent · FED工程师 · 全栈开发工程师 · 软件工程</span>
+            </div>
+    
+    
+            <div class="social">
+                
+                        <a class="social-icon" href="https://github.com/Iwen-source" target="_blank" rel="noopener" aria-label="GitHub" style="color:#1898ed">
+                            <i class="fab fa-github" aria-hidden="true"></i>
+                          </a>
+                 
+                        <a class="social-icon" href="mailto:dod98017@gmail.com" target="_blank" rel="noopener" aria-label="Email" style="color:#dc2685">
+                            <i class="far fa-envelope" aria-hidden="true"></i>
+                          </a>
+                 
+            </div>
+     
+</header>
+
+    
+<article id="post">
+  <div class="post-title">开发日志｜deadline-debt-auditor 1.2：把超时审计 Skill 放进真实项目后，我重做了哪些东西</div>
+  
+<div class="post-meta">
+    
+    
+      <div class="post-meta-item date">
+        <span title="发表于 2026.12.19"><i class="far fa-calendar-alt"></i> 2026.12.19</span>
+      </div>
+      
+     
+    
+      <div class="post-meta-item categories">
+        
+          <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/AI-Agent/">AI Agent</a>
+        
+      </div>
+     
+    
+     <div class="post-meta-item wordcount">
+        
+          <i class="fas fa-pencil-alt"></i> <span class="post-count">7k 字</span>
+           
+        
+          <i class="far fa-clock"></i> <span class="post-count">27 分钟</span>
+                               
+      </div>
+     
+</div>
+
+
+  
+  
+    <div id="toc" class="toc">
+          <h1>目录</h1>
+          <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E3%80%81%E5%85%88%E6%8A%8A%E5%B7%A5%E5%85%B7%E7%9A%84%E8%81%8C%E8%B4%A3%E8%AF%B4%E6%B8%85%E6%A5%9A"><span class="toc-number">1.</span> <span class="toc-text">一、先把工具的职责说清楚</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C%E3%80%81%E7%9C%9F%E5%AE%9E%E9%A1%B9%E7%9B%AE%E8%AE%A9%E6%97%A7%E6%A8%A1%E5%9E%8B%E7%9A%84%E9%97%AE%E9%A2%98%E9%9B%86%E4%B8%AD%E6%9A%B4%E9%9C%B2"><span class="toc-number">2.</span> <span class="toc-text">二、真实项目让旧模型的问题集中暴露</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89%E3%80%81%E5%89%8D%E7%AB%AF%EF%BC%9A%E4%BB%8E-axios-%E5%AE%9E%E4%BE%8B%E8%BD%AC%E6%88%90%E8%AF%B7%E6%B1%82%E7%BA%A7%E5%88%86%E6%9E%90"><span class="toc-number">3.</span> <span class="toc-text">三、前端：从 axios 实例转成请求级分析</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#3-1-%E4%B8%BA%E4%BB%80%E4%B9%88%E4%B8%8D%E8%83%BD%E5%8F%AA%E6%89%BE%E5%88%B0-axios-create"><span class="toc-number">3.1.</span> <span class="toc-text">3.1 为什么不能只找到 axios.create</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-2-%E9%85%8D%E7%BD%AE%E5%90%88%E5%B9%B6%E5%BF%85%E9%A1%BB%E4%BF%9D%E7%95%99%E6%9C%AA%E7%9F%A5%E5%80%BC"><span class="toc-number">3.2.</span> <span class="toc-text">3.2 配置合并必须保留未知值</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-3-%E6%89%8B%E5%86%99%E9%87%8D%E8%AF%95%E4%B8%8D%E8%83%BD%E9%9D%A0%E7%9C%8B%E5%88%B0-for-%E5%B0%B1%E4%B8%8B%E7%BB%93%E8%AE%BA"><span class="toc-number">3.3.</span> <span class="toc-text">3.3 手写重试不能靠看到 for 就下结论</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B%E3%80%81%E7%9B%AE%E6%A0%87%E5%85%B3%E8%81%94%EF%BC%9A%E7%9B%B8%E5%AF%B9-URL-%E4%B8%8D%E5%8C%85%E5%90%AB%E7%94%9F%E4%BA%A7%E6%8B%93%E6%89%91"><span class="toc-number">4.</span> <span class="toc-text">四、目标关联：相对 URL 不包含生产拓扑</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%94%E3%80%81%E5%90%8E%E7%AB%AF%EF%BC%9A%E5%85%B1%E4%BA%AB-Feign-%E5%BF%85%E9%A1%BB%E7%AB%99%E5%9C%A8%E4%BD%BF%E7%94%A8%E6%96%B9%E7%9C%8B"><span class="toc-number">5.</span> <span class="toc-text">五、后端：共享 Feign 必须站在使用方看</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#5-1-%E4%B8%80%E4%B8%AA%E6%8E%A5%E5%8F%A3%E5%8F%AF%E4%BB%A5%E8%A2%AB%E4%B8%A4%E4%B8%AA%E6%9C%8D%E5%8A%A1%E4%BB%A5%E4%B8%8D%E5%90%8C%E9%85%8D%E7%BD%AE%E8%B0%83%E7%94%A8"><span class="toc-number">5.1.</span> <span class="toc-text">5.1 一个接口可以被两个服务以不同配置调用</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-2-%E6%89%AB%E6%8F%8F%E6%B3%A8%E5%86%8C%E5%8F%AA%E8%AF%81%E6%98%8E%E5%80%99%E9%80%89%EF%BC%8C%E8%BF%98%E8%A6%81%E6%89%BE%E4%B8%9A%E5%8A%A1%E8%B0%83%E7%94%A8"><span class="toc-number">5.2.</span> <span class="toc-text">5.2 扫描注册只证明候选，还要找业务调用</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AD%E3%80%81%E6%9C%80%E5%85%B3%E9%94%AE%E7%9A%84%E4%BF%AE%E5%A4%8D%EF%BC%9A%E8%AE%A9%E6%9C%AA%E7%9F%A5%E4%BF%A1%E6%81%AF%E5%BD%B1%E5%93%8D%E7%9C%9F%E6%AD%A3%E4%BE%9D%E8%B5%96%E5%AE%83%E7%9A%84%E7%BB%93%E8%AE%BA"><span class="toc-number">6.</span> <span class="toc-text">六、最关键的修复：让未知信息影响真正依赖它的结论</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%83%E3%80%81Diff%EF%BC%9A%E9%A2%84%E7%AE%97%E5%8F%91%E7%94%9F%E5%8F%98%E5%8C%96%EF%BC%8C%E8%AF%B7%E6%B1%82%E8%BA%AB%E4%BB%BD%E4%B8%8D%E5%BA%94%E8%B7%9F%E7%9D%80%E5%8F%98"><span class="toc-number">7.</span> <span class="toc-text">七、Diff：预算发生变化，请求身份不应跟着变</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AB%E3%80%81%E9%AA%8C%E8%AF%81%EF%BC%9A%E4%B8%8D%E8%83%BD%E8%AE%A9%E5%88%86%E6%9E%90%E5%99%A8%E5%8F%AA%E5%92%8C%E8%87%AA%E5%B7%B1%E5%86%99%E7%9A%84%E9%A2%84%E6%9C%9F%E6%AF%94%E8%BE%83"><span class="toc-number">8.</span> <span class="toc-text">八、验证：不能让分析器只和自己写的预期比较</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#8-1-173-%E9%A1%B9%E6%9C%AC%E5%9C%B0%E5%9B%9E%E5%BD%92%E6%84%8F%E5%91%B3%E7%9D%80%E4%BB%80%E4%B9%88"><span class="toc-number">8.1.</span> <span class="toc-text">8.1 173 项本地回归意味着什么</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#8-2-%E7%94%A8%E7%9C%9F%E5%AE%9E-axios-%E6%89%A7%E8%A1%8C%E7%BB%93%E6%9E%9C%E4%BD%9C%E4%B8%BA%E5%AF%B9%E7%85%A7"><span class="toc-number">8.2.</span> <span class="toc-text">8.2 用真实 axios 执行结果作为对照</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#8-3-%E7%94%A8%E7%9C%9F%E5%AE%9E-Spring-Context-%E6%A3%80%E6%9F%A5%E5%85%B1%E4%BA%AB-Feign"><span class="toc-number">8.3.</span> <span class="toc-text">8.3 用真实 Spring Context 检查共享 Feign</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B9%9D%E3%80%81%E7%9C%9F%E5%AE%9E%E9%A1%B9%E7%9B%AE%E5%A4%8D%E9%AA%8C%EF%BC%9A%E6%8A%8A%E6%94%B9%E5%96%84%E4%B8%8E%E5%89%A9%E4%BD%99%E7%BC%BA%E5%8F%A3%E4%B8%80%E8%B5%B7%E8%AE%B0%E5%BD%95"><span class="toc-number">9.</span> <span class="toc-text">九、真实项目复验：把改善与剩余缺口一起记录</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8D%81%E3%80%81Windows-%E5%A4%8D%E9%AA%8C%E6%9A%B4%E9%9C%B2%E7%9A%84%E4%B8%A4%E6%AC%A1%E5%B7%A5%E7%A8%8B%E9%97%AE%E9%A2%98"><span class="toc-number">10.</span> <span class="toc-text">十、Windows 复验暴露的两次工程问题</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#10-1-%E6%96%B0%E5%BC%95%E5%85%A5%E7%9A%84%E5%8E%9F%E7%94%9F%E8%A7%A3%E6%9E%90%E5%99%A8%E6%9B%BE%E7%BB%8F%E5%B4%A9%E6%BA%83"><span class="toc-number">10.1.</span> <span class="toc-text">10.1 新引入的原生解析器曾经崩溃</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#10-2-Python-%E6%B5%8B%E8%AF%95%E5%85%A8%E7%BB%BF%EF%BC%8C%E6%9C%80%E5%90%8E%E4%B8%80%E8%A1%8C%E4%B8%AD%E6%96%87%E8%BE%93%E5%87%BA%E4%BB%8D%E8%83%BD%E8%AE%A9-CI-%E5%A4%B1%E8%B4%A5"><span class="toc-number">10.2.</span> <span class="toc-text">10.2 Python 测试全绿，最后一行中文输出仍能让 CI 失败</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8D%81%E4%B8%80%E3%80%81%E7%8E%B0%E5%9C%A8%E5%A6%82%E4%BD%95%E4%BD%BF%E7%94%A8%EF%BC%8C%E6%80%8E%E6%A0%B7%E8%AF%BB%E6%8A%A5%E5%91%8A"><span class="toc-number">11.</span> <span class="toc-text">十一、现在如何使用，怎样读报告</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8D%81%E4%BA%8C%E3%80%81%E8%BF%99%E4%B8%80%E8%BD%AE%E4%B9%8B%E5%90%8E%E8%BF%98%E9%9C%80%E8%A6%81%E5%81%9A%E4%BB%80%E4%B9%88"><span class="toc-number">12.</span> <span class="toc-text">十二、这一轮之后还需要做什么</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%BA%90%E7%A0%81%E4%B8%8E%E5%8F%AF%E5%A4%8D%E6%A0%B8%E8%AE%B0%E5%BD%95"><span class="toc-number">13.</span> <span class="toc-text">源码与可复核记录</span></a></li></ol>
+      </div>
+    
+  <div class="content">
+        <div><p>写一个能谈论超时与重试的 Skill 并不困难；让它读进真实仓库后，能够区分“源码已经证明”“还需要部署证据”“当前根本没有分析到”，困难得多。</p>
+<p><code>deadline-debt-auditor</code> 的目标很具体：审查 Spring Cloud 与 axios 项目里的超时和重试配置，找出候选调用链上的预算冲突、潜在重试放大和写请求重试风险，并给出能回到源码核对的证据。它随 Skill 附带一个 Python 分析引擎，而不是让模型凭印象填写一份检查清单。</p>
+<p>这篇日志记录的是 1.2.0 的一次通用改造。过程中发现了跨文件封装漏识别、共享 Feign 归属错误、未知信息被压成确定结论、Diff 身份不稳定，以及 Windows 原生解析器崩溃和控制台编码问题。最终本地 173 项测试通过，云端 5 个任务全部成功；四个真实项目的扫描结果仍然是 <code>partial</code>。这两个结果同时成立，文章后面会解释原因。</p>
+<span id="more"></span>
+
+<blockquote>
+<p>文中的核心代码是指定提交的局部摘录，部分省略外围函数或分支；请结合源码链接阅读，不宜整段独立运行。</p>
+</blockquote>
+<h2 id="一、先把工具的职责说清楚"><a href="#一、先把工具的职责说清楚" class="headerlink" title="一、先把工具的职责说清楚"></a>一、先把工具的职责说清楚</h2><p>假设浏览器给一个操作 5 秒等待时间，网关最多等 30 秒，业务服务又给下游 60 秒，三层里还有重试。用户在浏览器看到失败，并不意味着后端已经停止工作；多层重试也可能把一次业务意图放大成多次尝试。</p>
+<p>这类问题不能只靠全文搜索 <code>timeout</code> 解决。需要知道这个数属于哪一个环境、哪个请求、哪个调用方、哪一种计时语义。axios 的实例默认超时可能被单次请求覆盖；Feign 接口所在的共享模块，通常也不是最终使用那份配置的服务。</p>
+<p>工具现在的工作过程是：发现模块和配置，提取客户端与请求，关联可证明的目标，构造服务级候选链，推导静态预算，再把结论与缺口一起输出。这里的“候选”很重要。服务 A 使用过 B、B 使用过 C，不能直接证明某个业务请求一定同时经过 A、B、C；接口之间的真实运行路径还需要调用追踪或更细的业务证据。</p>
+<p>因此它适合做配置盘点、修改审查、故障排查的前置分析。它不会替代线上 p95&#x2F;p99、负载测试、幂等性验证或取消传播测试。</p>
+<h2 id="二、真实项目让旧模型的问题集中暴露"><a href="#二、真实项目让旧模型的问题集中暴露" class="headerlink" title="二、真实项目让旧模型的问题集中暴露"></a>二、真实项目让旧模型的问题集中暴露</h2><p>原来的实现能在小样例里完成一条漂亮的预算链，但真实项目给出了几类非常常见的反例：</p>
+<table>
+<thead>
+<tr>
+<th>工程写法</th>
+<th>原来容易得到的错误</th>
+<th>这次调整</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>同一 axios 实例通过多个封装函数调用</td>
+<td>所有接口共享实例默认 timeout</td>
+<td>逐请求解析参数覆盖与调用上下文</td>
+</tr>
+<tr>
+<td>Feign 放在共享 API jar</td>
+<td>漏掉调用，或归到声明接口的模块</td>
+<td>按 Maven 可见依赖、注册、注入和调用绑定</td>
+</tr>
+<tr>
+<td>相对地址 <code>/api/...</code></td>
+<td>猜成仓库中的第一个网关</td>
+<td>缺部署依据时保留未知</td>
+</tr>
+<tr>
+<td>普通循环与手写失败重试并存</td>
+<td>把循环次数当重试次数</td>
+<td>检查失败路径、停止条件与调用作用域</td>
+</tr>
+<tr>
+<td>动态配置或不支持的客户端</td>
+<td>仍输出精确预算和建议</td>
+<td>缺口传递到受影响结论</td>
+</tr>
+<tr>
+<td>只修改 timeout 数值</td>
+<td>Diff 当成删除旧边、新增新边</td>
+<td>请求身份与预算值分开</td>
+</tr>
+</tbody></table>
+<p>修复目标因此不是给某个仓库增加几个固定规则，而是让输入模型能够表达这些工程事实。源码里没有加入业务项目名称、目录名或特定超时值的分支。</p>
+<h2 id="三、前端：从-axios-实例转成请求级分析"><a href="#三、前端：从-axios-实例转成请求级分析" class="headerlink" title="三、前端：从 axios 实例转成请求级分析"></a>三、前端：从 axios 实例转成请求级分析</h2><h3 id="3-1-为什么不能只找到-axios-create"><a href="#3-1-为什么不能只找到-axios-create" class="headerlink" title="3.1 为什么不能只找到 axios.create"></a>3.1 为什么不能只找到 axios.create</h3><p>下面是一个说明问题的简化例子，代码用于解释模型，并非私有项目源码：</p>
+<figure class="highlight javascript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">// client.js</span></span><br><span class="line"><span class="keyword">export</span> <span class="keyword">const</span> client = axios.<span class="title function_">create</span>(&#123; <span class="attr">timeout</span>: <span class="number">5000</span> &#125;);</span><br><span class="line"></span><br><span class="line"><span class="comment">// api.js</span></span><br><span class="line"><span class="keyword">import</span> &#123; client &#125; <span class="keyword">from</span> <span class="string">&#x27;./client.js&#x27;</span>;</span><br><span class="line"><span class="keyword">export</span> <span class="keyword">function</span> <span class="title function_">load</span>(<span class="params">options = &#123;&#125;</span>) &#123;</span><br><span class="line">  <span class="keyword">return</span> client.<span class="title function_">get</span>(<span class="string">&#x27;/detail&#x27;</span>, options);</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="comment">// page.js</span></span><br><span class="line"><span class="title function_">load</span>(&#123; <span class="attr">timeout</span>: <span class="number">20000</span> &#125;);</span><br></pre></td></tr></table></figure>
+
+<p>只读 <code>axios.create</code>，会把这次请求记成 5000ms；只读 <code>client.get</code> 所在文件，又看不到调用者传入的 20000ms。增加一条识别 <code>timeout: 数字</code> 的正则也解决不了 import、别名、重导出、对象展开和变量遮蔽。</p>
+<p>这次加入 Tree-sitter 解析，在 <code>js_analysis.py</code> 中做有界语义解释：把可证明的对象、函数、参数和导入关系传递下去。它不运行被审查项目的 JavaScript；遇到无法安全静态求值的表达式，就使用 <code>UNKNOWN</code>。</p>
+<p>函数调用会创建新的词法环境，并将实参绑定到形参。递归和过深调用设置了明确上限，避免为了解析一个仓库而陷入无限展开：</p>
+<p>源码：<a target="_blank" rel="noopener" href="https://github.com/Iwen-source/deadline-debt-auditor/blob/dd56704563c0516f7f23f8d822f05eb148d59afb/scripts/dda/js_analysis.py#L440"><code>scripts/dda/js_analysis.py</code> 第 440 行</a>。下面是该版本的原始片段。</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">def</span> <span class="title function_">invoke</span>(<span class="params">self, f, args, callsite=<span class="literal">None</span>, callsite_evidence=<span class="literal">None</span></span>):</span><br><span class="line">    key = (<span class="built_in">str</span>(f.module.path), f.node.start_byte)</span><br><span class="line">    <span class="variable language_">self</span>.called.add(key)</span><br><span class="line">    <span class="keyword">if</span> <span class="built_in">len</span>(<span class="variable language_">self</span>.stack) &gt;= <span class="number">12</span> <span class="keyword">or</span> key <span class="keyword">in</span> <span class="variable language_">self</span>.stack:</span><br><span class="line">        <span class="variable language_">self</span>.gap(</span><br><span class="line">            f.module, f.node, <span class="string">&quot;DYNAMIC_CODE&quot;</span>, <span class="string">f&quot;函数 <span class="subst">&#123;f.name&#125;</span> 递归或超过分析深度&quot;</span></span><br><span class="line">        )</span><br><span class="line">        <span class="keyword">return</span> UNKNOWN</span><br><span class="line">    <span class="variable language_">self</span>.stack.append(key)</span><br><span class="line">    <span class="variable language_">self</span>.call_scopes.append(callsite <span class="keyword">or</span> <span class="variable language_">self</span>.source_identity(f.module, f.node))</span><br><span class="line">    <span class="variable language_">self</span>.call_evidence.append(callsite_evidence)</span><br><span class="line">    env = Env(f.env)</span><br><span class="line">    <span class="keyword">for</span> i, param <span class="keyword">in</span> <span class="built_in">enumerate</span>(<span class="variable language_">self</span>.params(f)):</span><br><span class="line">        name_node = child(param, <span class="string">&quot;left&quot;</span>) <span class="keyword">or</span> child(param, <span class="string">&quot;pattern&quot;</span>) <span class="keyword">or</span> param</span><br><span class="line">        <span class="keyword">if</span> name_node.<span class="built_in">type</span> <span class="keyword">in</span> (<span class="string">&quot;required_parameter&quot;</span>, <span class="string">&quot;optional_parameter&quot;</span>):</span><br><span class="line">            name_node = child(name_node, <span class="string">&quot;pattern&quot;</span>) <span class="keyword">or</span> name_node.named_children[<span class="number">0</span>]</span><br><span class="line">        default = child(param, <span class="string">&quot;right&quot;</span>) <span class="keyword">or</span> child(param, <span class="string">&quot;value&quot;</span>)</span><br><span class="line">        env[f.module.text(name_node)] = (</span><br><span class="line">            args[i]</span><br><span class="line">            <span class="keyword">if</span> i &lt; <span class="built_in">len</span>(args)</span><br><span class="line">            <span class="keyword">else</span> <span class="variable language_">self</span>.value(default, env, f.module) <span class="keyword">if</span> default <span class="keyword">else</span> UNKNOWN</span><br><span class="line">        )</span><br><span class="line">    result = <span class="variable language_">self</span>.statement(child(f.node, <span class="string">&quot;body&quot;</span>), env, f.module)</span><br><span class="line">    <span class="variable language_">self</span>.stack.pop()</span><br><span class="line">    <span class="variable language_">self</span>.call_scopes.pop()</span><br><span class="line">    <span class="variable language_">self</span>.call_evidence.pop()</span><br><span class="line">    <span class="keyword">return</span> result</span><br></pre></td></tr></table></figure>
+
+<p>这段代码的价值在于保留调用者上下文。同一个 <code>load</code> 被两个页面以不同超时调用，可以产生不同的请求记录，而不是让后扫描的值覆盖前一个值。函数默认参数也在这里生效。</p>
+<p>有界解释的取舍是：可解释范围清楚，但无法自动理解任意运行时代码。复杂 setter、反射或外部状态决定的配置，仍需运行时证据。</p>
+<h3 id="3-2-配置合并必须保留未知值"><a href="#3-2-配置合并必须保留未知值" class="headerlink" title="3.2 配置合并必须保留未知值"></a>3.2 配置合并必须保留未知值</h3><p>请求级配置合并是核心步骤。可识别的单次配置覆盖实例配置；如果对象中含有无法解析的展开内容，关键字段先变为未知，再接受后续显式覆盖：</p>
+<p>源码：<a target="_blank" rel="noopener" href="https://github.com/Iwen-source/deadline-debt-auditor/blob/dd56704563c0516f7f23f8d822f05eb148d59afb/scripts/dda/js_analysis.py#L1281"><code>scripts/dda/js_analysis.py</code> 第 1281 行</a>。下面是该版本的原始片段。</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br></pre></td><td class="code"><pre><span class="line">inst.used = <span class="literal">True</span></span><br><span class="line">config = config <span class="keyword">if</span> <span class="built_in">isinstance</span>(config, <span class="built_in">dict</span>) <span class="keyword">else</span> &#123;<span class="string">&quot;*&quot;</span>: UNKNOWN&#125;</span><br><span class="line">merged = <span class="built_in">dict</span>(inst.config)</span><br><span class="line"><span class="keyword">if</span> <span class="string">&quot;*&quot;</span> <span class="keyword">in</span> merged:</span><br><span class="line">    merged.setdefault(<span class="string">&quot;timeout&quot;</span>, UNKNOWN)</span><br><span class="line">    merged.setdefault(<span class="string">&quot;baseURL&quot;</span>, UNKNOWN)</span><br><span class="line"><span class="keyword">if</span> <span class="string">&quot;*&quot;</span> <span class="keyword">in</span> config:</span><br><span class="line">    merged.update(timeout=UNKNOWN, baseURL=UNKNOWN)</span><br><span class="line">merged.update(config)</span><br><span class="line">base = merged.get(<span class="string">&quot;baseURL&quot;</span>, <span class="string">&quot;&quot;</span>)</span><br><span class="line"><span class="keyword">if</span> <span class="built_in">isinstance</span>(url, <span class="built_in">str</span>) <span class="keyword">and</span> url.startswith((<span class="string">&quot;http://&quot;</span>, <span class="string">&quot;https://&quot;</span>)):</span><br><span class="line">    full = url</span><br><span class="line"><span class="keyword">elif</span> <span class="built_in">isinstance</span>(base, <span class="built_in">str</span>) <span class="keyword">and</span> <span class="built_in">isinstance</span>(url, <span class="built_in">str</span>):</span><br><span class="line">    full = base.rstrip(<span class="string">&quot;/&quot;</span>) + <span class="string">&quot;/&quot;</span> + url.lstrip(<span class="string">&quot;/&quot;</span>)</span><br><span class="line"><span class="keyword">else</span>:</span><br><span class="line">    full = UNKNOWN</span><br><span class="line">ev = <span class="variable language_">self</span>.evidence(mod, node, <span class="string">&quot;http request&quot;</span>)</span><br><span class="line">proxy_gap = <span class="string">&quot;&quot;</span></span><br><span class="line"><span class="keyword">if</span> <span class="built_in">isinstance</span>(full, <span class="built_in">str</span>) <span class="keyword">and</span> full.startswith(<span class="string">&quot;/&quot;</span>) <span class="keyword">and</span> <span class="variable language_">self</span>.proxy_rules:</span><br></pre></td></tr></table></figure>
+
+<p>这比把未知对象忽略掉更保守，也更符合审查目的。不能因为解析器不认识一个表达式，就假装那段表达式不存在。</p>
+<p>每条请求最终保存方法、路径、有效超时、重试策略、调用范围和证据。证据不仅指向 <code>axios.create</code>，还包含封装函数的调用位置。否则报告虽然写了 20000ms，读者却只能跳到一个 5000ms 的实例定义，仍然无法验收。</p>
+<h3 id="3-3-手写重试不能靠看到-for-就下结论"><a href="#3-3-手写重试不能靠看到-for-就下结论" class="headerlink" title="3.3 手写重试不能靠看到 for 就下结论"></a>3.3 手写重试不能靠看到 for 就下结论</h3><p>这次补充了常见有界失败循环和一次重调回调的识别。重点是失败后的控制流，而不是循环语法本身。普通批量处理十条记录，与同一个 HTTP 请求失败后重试十次，是不同的事情。</p>
+<p>对能够证明的重试，报告保存最多尝试次数及条件。例如只有状态码 429 才继续，就不能被改写成“所有错误均重试”。<code>[1,N]</code> 表示最多 N 次尝试，也不代表线上一定执行满 N 次。</p>
+<p>等待时间同样需要证据。看到 <code>await fn(300)</code>，无法得出“退避 300ms”；只有能追到 <code>setTimeout</code> 等可证明等待时才计算。否则就保留等待上界未知。</p>
+<p>axios-retry 还存在单次超时与共享生命周期的差异。<code>shouldResetTimeout=true</code> 才能按重置计时处理，不能直接把每层次数与 timeout 相乘后当作所有情况下都会发生的耗时。</p>
+<h2 id="四、目标关联：相对-URL-不包含生产拓扑"><a href="#四、目标关联：相对-URL-不包含生产拓扑" class="headerlink" title="四、目标关联：相对 URL 不包含生产拓扑"></a>四、目标关联：相对 URL 不包含生产拓扑</h2><p>真实项目经常同时包含多个前端、网关、独立后端和开发代理。<code>/api</code> 只是一个地址前缀，无法证明最终由哪一个进程处理。</p>
+<p>这次删除了“关联不出来就取第一个网关”一类回退。明确地址可以作为依据；端口重复则保留歧义。Vite 开发代理只在显式开发上下文使用，不能拿开发机代理推断生产部署。</p>
+<p>生产相对地址支持外部部署证据配置。下面是通用演示：</p>
+<figure class="highlight yaml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="attr">frontend_targets:</span></span><br><span class="line">  <span class="attr">web-console:</span></span><br><span class="line">    <span class="string">/api/orders:</span> <span class="string">order-service</span></span><br><span class="line">    <span class="string">/api:</span> <span class="string">gateway-service</span></span><br></pre></td></tr></table></figure>
+
+<p>匹配遵守最长前缀和路径边界，这份配置只补充目标关联，不改写 timeout 或 retry。它应该来自实际反向代理或部署文档，不能为了让报告变绿而凭空填写。动态 URL 也不能被一份映射强行解释成确定目标。</p>
+<p>这次在真实业务仓库里使用独立部署证据后，已确认的前端目标关联从 25 个增加到 338 个调用上下文。这个数字反映补充输入后的关联变化，不是识别准确率，也不代表业务覆盖率。</p>
+<h2 id="五、后端：共享-Feign-必须站在使用方看"><a href="#五、后端：共享-Feign-必须站在使用方看" class="headerlink" title="五、后端：共享 Feign 必须站在使用方看"></a>五、后端：共享 Feign 必须站在使用方看</h2><h3 id="5-1-一个接口可以被两个服务以不同配置调用"><a href="#5-1-一个接口可以被两个服务以不同配置调用" class="headerlink" title="5.1 一个接口可以被两个服务以不同配置调用"></a>5.1 一个接口可以被两个服务以不同配置调用</h3><p>共享模块定义 <code>@FeignClient</code>，消费模块通过构造器注入，再在业务方法中调用，这是一种正常的多模块工程结构。原来的局部文件视角容易漏掉接口，也容易把整个仓库所有同名类混在一起。</p>
+<p>现在先建立 Maven 模块和依赖索引，再建立 Java 类型索引。父 POM、属性继承、聚合模块与实际可见生产依赖分别处理；<code>dependencyManagement</code> 并不等于引入了依赖，测试依赖也不能当生产代码可见性。</p>
+<p>Java 类型解析先限制在当前使用方能看见的模块范围，再处理全限定名和 import：</p>
+<p>源码：<a target="_blank" rel="noopener" href="https://github.com/Iwen-source/deadline-debt-auditor/blob/dd56704563c0516f7f23f8d822f05eb148d59afb/scripts/dda/java_index.py#L66"><code>scripts/dda/java_index.py</code> 第 66 行</a>。下面是该版本的原始片段。</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">def</span> <span class="title function_">visible_types</span>(<span class="params">self, module</span>):</span><br><span class="line">    visible = <span class="variable language_">self</span>.maven.visible(module.rel)</span><br><span class="line">    <span class="keyword">return</span> &#123;name: [entry <span class="keyword">for</span> entry <span class="keyword">in</span> entries <span class="keyword">if</span> entry[<span class="number">0</span>].rel <span class="keyword">in</span> visible]</span><br><span class="line">            <span class="keyword">for</span> name, entries <span class="keyword">in</span> <span class="variable language_">self</span>.types.items()</span><br><span class="line">            <span class="keyword">if</span> <span class="built_in">any</span>(entry[<span class="number">0</span>].rel <span class="keyword">in</span> visible <span class="keyword">for</span> entry <span class="keyword">in</span> entries)&#125;</span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">resolve</span>(<span class="params">self, jf, name, visible</span>):</span><br><span class="line">    name = re.sub(<span class="string">r&quot;&lt;.*&gt;|\[\]&quot;</span>, <span class="string">&quot;&quot;</span>, name).strip()</span><br><span class="line">    <span class="keyword">if</span> name <span class="keyword">in</span> visible:</span><br><span class="line">        <span class="keyword">return</span> name <span class="keyword">if</span> <span class="built_in">len</span>(visible[name]) == <span class="number">1</span> <span class="keyword">else</span> <span class="literal">None</span></span><br><span class="line">    imports = jf.imports</span><br><span class="line">    explicit = [value <span class="keyword">for</span> value <span class="keyword">in</span> imports <span class="keyword">if</span> value.rsplit(<span class="string">&quot;.&quot;</span>, <span class="number">1</span>)[-<span class="number">1</span>] == name]</span><br><span class="line">    <span class="keyword">if</span> explicit:</span><br><span class="line">        candidates = <span class="built_in">set</span>(explicit)</span><br><span class="line">    <span class="keyword">elif</span> <span class="string">f&quot;<span class="subst">&#123;jf.package&#125;</span>.<span class="subst">&#123;name&#125;</span>&quot;</span>.lstrip(<span class="string">&quot;.&quot;</span>) <span class="keyword">in</span> visible:</span><br><span class="line">        candidates = &#123;<span class="string">f&quot;<span class="subst">&#123;jf.package&#125;</span>.<span class="subst">&#123;name&#125;</span>&quot;</span>.lstrip(<span class="string">&quot;.&quot;</span>)&#125;</span><br><span class="line">    <span class="keyword">else</span>:</span><br><span class="line">        candidates = &#123;value[:-<span class="number">1</span>] + name <span class="keyword">for</span> value <span class="keyword">in</span> imports <span class="keyword">if</span> value.endswith(<span class="string">&quot;.*&quot;</span>)&#125;</span><br><span class="line">    candidates = &#123;c <span class="keyword">for</span> c <span class="keyword">in</span> candidates <span class="keyword">if</span> c <span class="keyword">in</span> visible <span class="keyword">and</span> <span class="built_in">len</span>(visible[c]) == <span class="number">1</span>&#125;</span><br><span class="line">    <span class="keyword">return</span> <span class="built_in">next</span>(<span class="built_in">iter</span>(candidates)) <span class="keyword">if</span> <span class="built_in">len</span>(candidates) == <span class="number">1</span> <span class="keyword">else</span> <span class="literal">None</span></span><br></pre></td></tr></table></figure>
+
+<p>同名类存在于两个互不依赖的子系统中，并不一定造成歧义；只有它们同时进入当前模块可见范围，才需要标记无法唯一绑定。反过来，如果当前范围确实有两个候选，也不能碰巧取第一个。</p>
+<h3 id="5-2-扫描注册只证明候选，还要找业务调用"><a href="#5-2-扫描注册只证明候选，还要找业务调用" class="headerlink" title="5.2 扫描注册只证明候选，还要找业务调用"></a>5.2 扫描注册只证明候选，还要找业务调用</h3><p>共享接口扫描出来了，仍然不等于服务使用了它。这里进一步检查注册、注入字段或构造参数，以及方法调用的接收者。参数遮蔽字段时，也必须避免把同名局部变量调用算到 Feign 上。</p>
+<p>源码：<a target="_blank" rel="noopener" href="https://github.com/Iwen-source/deadline-debt-auditor/blob/dd56704563c0516f7f23f8d822f05eb148d59afb/scripts/dda/java_index.py#L284"><code>scripts/dda/java_index.py</code> 第 284 行</a>。下面是该版本的原始片段。</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line">registrations = <span class="variable language_">self</span>.registration(files, fqcn, visible)</span><br><span class="line">evidence = registrations + usage.get(fqcn, [])</span><br><span class="line">shared = module.rel != svc.module.rel</span><br><span class="line"><span class="keyword">if</span> shared <span class="keyword">and</span> <span class="keyword">not</span> usage.get(fqcn):</span><br><span class="line">    <span class="comment"># 包扫描只证明注册候选，不能把全部共享接口当成实际使用。</span></span><br><span class="line">    <span class="keyword">if</span> registrations:</span><br><span class="line">        ctx.unresolved.append(Unresolved(</span><br><span class="line">            <span class="string">&quot;FEIGN_UNUSED_CANDIDATE&quot;</span>, <span class="string">f&quot;<span class="subst">&#123;svc.name&#125;</span>: 注册候选 <span class="subst">&#123;fqcn&#125;</span>，未证明业务调用&quot;</span>, registrations))</span><br><span class="line">    <span class="keyword">continue</span></span><br><span class="line">status = <span class="string">&quot;AMBIGUOUS&quot;</span> <span class="keyword">if</span> <span class="built_in">len</span>(entries) &gt; <span class="number">1</span> <span class="keyword">else</span> (<span class="string">&quot;RESOLVED&quot;</span> <span class="keyword">if</span> registrations <span class="keyword">and</span> usage.get(fqcn) <span class="keyword">else</span> <span class="string">&quot;UNKNOWN&quot;</span>)</span><br><span class="line">gaps = [] <span class="keyword">if</span> status == <span class="string">&quot;RESOLVED&quot;</span> <span class="keyword">else</span> [<span class="string">&quot;Feign注册或接收者调用尚未完整证明&quot;</span>]</span><br><span class="line"><span class="keyword">if</span> <span class="keyword">not</span> Parser:</span><br><span class="line">    gaps = [<span class="string">&quot;缺少 tree-sitter-java，无法证明Java接收者调用&quot;</span>]</span><br><span class="line"><span class="keyword">yield</span> jf, member, status, evidence, gaps</span><br></pre></td></tr></table></figure>
+
+<p>最终配置从实际使用方读取。两个消费服务依赖同一个接口 jar，可以具有不同的连接与读取超时；共享声明不能把它们压成一套全局配置。</p>
+<p>组合注册注解、常量服务名和明确共享 configuration 类也纳入了支持范围，但复杂动态注入仍然需要核对。整仓 Spring 语义并没有因为增加一个索引器就被完整实现。</p>
+<h2 id="六、最关键的修复：让未知信息影响真正依赖它的结论"><a href="#六、最关键的修复：让未知信息影响真正依赖它的结论" class="headerlink" title="六、最关键的修复：让未知信息影响真正依赖它的结论"></a>六、最关键的修复：让未知信息影响真正依赖它的结论</h2><p>一种危险的审计结果是：上游目标不确定、下游超时未知，报告却给出一份精确到毫秒、可以直接复制的 YAML。用户往往会把这样的格式当成工具已经完成验证。</p>
+<p>这次把分析缺口放进边和候选链，并区分 retry、backoff、timeout、work 等因果维度。局部存在未知，不该把全仓所有结论一起抹掉；某个已知写请求存在重试，也不应因为无关资源等待未知而消失。</p>
+<p>下面是边级缺口处理的一部分：</p>
+<p>源码：<a target="_blank" rel="noopener" href="https://github.com/Iwen-source/deadline-debt-auditor/blob/dd56704563c0516f7f23f8d822f05eb148d59afb/scripts/dda/analysis.py#L15"><code>scripts/dda/analysis.py</code> 第 15 行</a>。下面是该版本的原始片段。</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">def</span> <span class="title function_">edge_analysis_gaps</span>(<span class="params">edge: Edge, *, dimensions: <span class="built_in">frozenset</span>[<span class="built_in">str</span>] = ALL_DIMENSIONS</span>) -&gt; <span class="built_in">list</span>[<span class="built_in">str</span>]:</span><br><span class="line">    gaps = <span class="built_in">list</span>(edge.analysis_gaps)</span><br><span class="line">    <span class="keyword">if</span> edge.binding_status != <span class="string">&quot;RESOLVED&quot;</span>:</span><br><span class="line">        gaps.append(<span class="string">f&quot;<span class="subst">&#123;edge.<span class="built_in">id</span>&#125;</span>: 调用目标关联为 <span class="subst">&#123;edge.binding_status&#125;</span>&quot;</span>)</span><br><span class="line">    <span class="keyword">if</span> <span class="string">&quot;retry&quot;</span> <span class="keyword">in</span> dimensions <span class="keyword">and</span> edge.retry_status != <span class="string">&quot;KNOWN&quot;</span>:</span><br><span class="line">        gaps.append(<span class="string">f&quot;<span class="subst">&#123;edge.<span class="built_in">id</span>&#125;</span>: 重试控制流尚未确定&quot;</span>)</span><br><span class="line">    <span class="keyword">for</span> policy <span class="keyword">in</span> edge.retries:</span><br><span class="line">        <span class="keyword">if</span> <span class="string">&quot;retry&quot;</span> <span class="keyword">in</span> dimensions <span class="keyword">and</span> (policy.source == SourceKind.UNKNOWN <span class="keyword">or</span> policy.attempts.has_inf):</span><br><span class="line">            gaps.append(<span class="string">f&quot;<span class="subst">&#123;edge.<span class="built_in">id</span>&#125;</span>: <span class="subst">&#123;policy.mechanism&#125;</span> 重试次数或作用域未知&quot;</span>)</span><br><span class="line">        <span class="keyword">if</span> <span class="string">&quot;backoff&quot;</span> <span class="keyword">in</span> dimensions <span class="keyword">and</span> <span class="built_in">any</span>(delay.has_inf <span class="keyword">for</span> delay <span class="keyword">in</span> policy.backoff_ms):</span><br><span class="line">            gaps.append(<span class="string">f&quot;<span class="subst">&#123;edge.<span class="built_in">id</span>&#125;</span>: <span class="subst">&#123;policy.mechanism&#125;</span> 退避上界未知&quot;</span>)</span><br><span class="line">    timeout = edge.timeout</span><br><span class="line">    values = [timeout.connect, timeout.read, timeout.total_deadline]</span><br><span class="line">    <span class="keyword">if</span> timeout.effective:</span><br><span class="line">        values.append(timeout.total_per_attempt)</span><br><span class="line">    values.extend(value <span class="keyword">for</span> _, value <span class="keyword">in</span> edge.extra_caps)</span><br><span class="line">    <span class="keyword">if</span> <span class="string">&quot;timeout&quot;</span> <span class="keyword">in</span> dimensions <span class="keyword">and</span> <span class="built_in">any</span>(value <span class="keyword">and</span> value.source == SourceKind.UNKNOWN <span class="keyword">for</span> value <span class="keyword">in</span> values):</span><br><span class="line">        gaps.append(<span class="string">f&quot;<span class="subst">&#123;edge.<span class="built_in">id</span>&#125;</span>: 有效超时配置尚未确定&quot;</span>)</span><br><span class="line">    <span class="keyword">return</span> <span class="built_in">list</span>(<span class="built_in">dict</span>.fromkeys(gaps))</span><br></pre></td></tr></table></figure>
+
+<p>之后，候选链收集自身涉及的边、节点和相关诊断。<code>impact</code> 表示诊断的作用范围；只有缺少明确范围时，才利用证据文件定位影响。这样既避免“某处解析失败导致所有服务都不可用”，也避免共享依赖问题只通知第一个消费方。</p>
+<p>求解器遇到受影响链时，会停止生成可实施的精确配置：</p>
+<p>源码：<a target="_blank" rel="noopener" href="https://github.com/Iwen-source/deadline-debt-auditor/blob/dd56704563c0516f7f23f8d822f05eb148d59afb/scripts/dda/solver.py#L128"><code>scripts/dda/solver.py</code> 第 128 行</a>。下面是该版本的原始片段。</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">if</span> <span class="keyword">not</span> ch.edges:</span><br><span class="line">    <span class="keyword">continue</span></span><br><span class="line">gaps = chain_analysis_gaps(ctx, ch)</span><br><span class="line"><span class="keyword">if</span> gaps:</span><br><span class="line">    results.append(ChainSolveResult(</span><br><span class="line">        chain_id=ch.<span class="built_in">id</span>, method_class=ch.method_class, slo_ms=slo_ms,</span><br><span class="line">        feasible=<span class="literal">False</span>, min_feasible_slo_ms=<span class="literal">None</span>, analysis_gaps=gaps,</span><br><span class="line">        resource_notes=[<span class="string">&quot;当前调用关系或预算信息不完整，不能生成可实施的精确配置。&quot;</span>],</span><br><span class="line">    ))</span><br><span class="line">    <span class="keyword">continue</span></span><br><span class="line">cm = metrics_map[ch.<span class="built_in">id</span>]</span><br><span class="line">n_edges = <span class="built_in">len</span>(ch.edges)</span><br></pre></td></tr></table></figure>
+
+<p>对应状态是 <code>INSUFFICIENT_EVIDENCE</code>。没有精确边预算、没有虚构的最小 SLO，也没有伪造的回代验证。独立且输入充分的链仍能继续得到候选方案。</p>
+<p>报告还区分 <code>gate_eligible</code>。缺少风险阻断依据的推断不应直接以确定风险触发退出码 2；独立成立的配置事实仍然可以进入门禁。因此扫描 <code>partial</code> 和存在可阻断风险可以同时出现。</p>
+<p>这层处理让结果有时显得“不够确定”，但审查工具的职责就是明确证据边界。把未知显示出来，通常比替用户猜一个默认值更有帮助。</p>
+<h2 id="七、Diff：预算发生变化，请求身份不应跟着变"><a href="#七、Diff：预算发生变化，请求身份不应跟着变" class="headerlink" title="七、Diff：预算发生变化，请求身份不应跟着变"></a>七、Diff：预算发生变化，请求身份不应跟着变</h2><p>配置审查的常见入口是“我刚改了一个 timeout，风险改善了吗”。如果请求 ID 包含 timeout 数值，改前和改后就会成为两条不同的请求，无法准确比较。</p>
+<p>请求身份改为文件、AST 结构位置、调用上下文、方法与路径组成，预算值和行号不参与基础身份：</p>
+<p>源码：<a target="_blank" rel="noopener" href="https://github.com/Iwen-source/deadline-debt-auditor/blob/dd56704563c0516f7f23f8d822f05eb148d59afb/scripts/dda/js_analysis.py#L421"><code>scripts/dda/js_analysis.py</code> 第 421 行</a>。下面是该版本的原始片段。</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">def</span> <span class="title function_">source_identity</span>(<span class="params">self, mod, node</span>):</span><br><span class="line">    <span class="string">&quot;&quot;&quot;语法位置身份不包含字节偏移、行号或预算字面量。&quot;&quot;&quot;</span></span><br><span class="line">    address = []</span><br><span class="line">    current = node</span><br><span class="line">    <span class="keyword">while</span> current.parent <span class="keyword">is</span> <span class="keyword">not</span> <span class="literal">None</span>:</span><br><span class="line">        siblings = [n <span class="keyword">for</span> n <span class="keyword">in</span> current.parent.named_children <span class="keyword">if</span> n.<span class="built_in">type</span> != <span class="string">&quot;comment&quot;</span>]</span><br><span class="line">        address.append(</span><br><span class="line">            <span class="built_in">str</span>(</span><br><span class="line">                <span class="built_in">next</span>(</span><br><span class="line">                    i</span><br><span class="line">                    <span class="keyword">for</span> i, sibling <span class="keyword">in</span> <span class="built_in">enumerate</span>(siblings)</span><br><span class="line">                    <span class="keyword">if</span> sibling.<span class="built_in">id</span> == current.<span class="built_in">id</span></span><br><span class="line">                )</span><br><span class="line">            )</span><br><span class="line">        )</span><br><span class="line">        current = current.parent</span><br><span class="line">    file = mod.path.relative_to(<span class="variable language_">self</span>.ctx.root).as_posix()</span><br><span class="line">    <span class="keyword">return</span> <span class="string">f&quot;<span class="subst">&#123;file&#125;</span>:<span class="subst">&#123;node.<span class="built_in">type</span>&#125;</span>:<span class="subst">&#123;<span class="string">&#x27;.&#x27;</span>.join(<span class="built_in">reversed</span>(address))&#125;</span>&quot;</span></span><br></pre></td></tr></table></figure>
+
+<p>它解决了空行、注释和预算字面量变化造成的身份漂移，但不是任意重构后的全局语义身份。大幅调整语法结构、移动文件时，仍可能需要人工理解对应关系。</p>
+<p>Diff 还增加了 <code>analysis_regressions</code> 和 <code>possible_slo_breaches</code>。如果旧版本能确定，新版本因为动态表达式无法计算，这应该被报告成分析能力退化或待核实超限，不能当作故障已解决，也不能直接当作确定 SLO 超限。</p>
+<h2 id="八、验证：不能让分析器只和自己写的预期比较"><a href="#八、验证：不能让分析器只和自己写的预期比较" class="headerlink" title="八、验证：不能让分析器只和自己写的预期比较"></a>八、验证：不能让分析器只和自己写的预期比较</h2><h3 id="8-1-173-项本地回归意味着什么"><a href="#8-1-173-项本地回归意味着什么" class="headerlink" title="8.1 173 项本地回归意味着什么"></a>8.1 173 项本地回归意味着什么</h3><p>最终一次本地完整执行结果为：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">173 passed in 6.99s</span><br></pre></td></tr></table></figure>
+
+<p>这里包括参数错误、正反例、跨目录和变量改名、实际 CLI、Git Diff、求解降级、路径枚举以及原生解析器稳定性等回归。测试数量只是结果记录，不是工具成熟度评分。</p>
+<p>更重要的是测试能否抓住之前具体的错误：同一个封装函数传不同 timeout、共享 Feign 在两个服务中使用不同配置、无部署信息时不猜网关、动态重试不冒充一次、修改预算后 Diff 仍识别同一请求。这些用例才对应本次修复的风险。</p>
+<h3 id="8-2-用真实-axios-执行结果作为对照"><a href="#8-2-用真实-axios-执行结果作为对照" class="headerlink" title="8.2 用真实 axios 执行结果作为对照"></a>8.2 用真实 axios 执行结果作为对照</h3><p><code>tests/integration/request_oracle.py</code> 生成三个匿名项目变体，改变目录、别名和预算。JavaScript 原始代码由 Node 执行，使用真实 axios；网络用受控 adapter 替代，记录路径、有效 timeout 和实际尝试次数。另一边从 CLI 入口扫描同一份源码，再比较结果。</p>
+<p>实际覆盖了 3 个匿名变体、9 项请求事实，均一致。关键断言直接比较运行时事件与报告，而不是调用分析器内部函数生成期望：</p>
+<p>源码：<a target="_blank" rel="noopener" href="https://github.com/Iwen-source/deadline-debt-auditor/blob/dd56704563c0516f7f23f8d822f05eb148d59afb/tests/integration/request_oracle.py#L70"><code>tests/integration/request_oracle.py</code> 第 70 行</a>。下面是该版本的原始片段。</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">for</span> pathname <span class="keyword">in</span> (<span class="string">&#x27;/api/detail&#x27;</span>, <span class="string">&#x27;/api/write&#x27;</span>, <span class="string">&#x27;/api/limited&#x27;</span>):</span><br><span class="line">    events = [event <span class="keyword">for</span> event <span class="keyword">in</span> actual[<span class="string">&#x27;events&#x27;</span>] <span class="keyword">if</span> event[<span class="string">&#x27;path&#x27;</span>] == pathname]</span><br><span class="line">    <span class="keyword">assert</span> events, pathname</span><br><span class="line">    edge = edges[pathname]</span><br><span class="line">    <span class="keyword">assert</span> edge[<span class="string">&#x27;callee&#x27;</span>] == <span class="string">&#x27;svc:inventory&#x27;</span>, edge</span><br><span class="line">    timeout = edge[<span class="string">&#x27;timeout&#x27;</span>][<span class="string">&#x27;total_per_attempt&#x27;</span>][<span class="string">&#x27;interval&#x27;</span>]</span><br><span class="line">    <span class="keyword">assert</span> timeout[<span class="string">&#x27;lo&#x27;</span>] == timeout[<span class="string">&#x27;hi&#x27;</span>] == events[<span class="number">0</span>][<span class="string">&#x27;timeout&#x27;</span>], (pathname, timeout, events)</span><br><span class="line">    <span class="keyword">assert</span> <span class="built_in">all</span>(event[<span class="string">&#x27;timeout&#x27;</span>] == events[<span class="number">0</span>][<span class="string">&#x27;timeout&#x27;</span>] <span class="keyword">for</span> event <span class="keyword">in</span> events)</span><br><span class="line">    expected_attempts = <span class="number">3</span> <span class="keyword">if</span> pathname.endswith(<span class="string">&#x27;/limited&#x27;</span>) <span class="keyword">else</span> <span class="number">1</span></span><br><span class="line">    <span class="keyword">assert</span> <span class="built_in">len</span>(events) == expected_attempts, events</span><br><span class="line">    maximum = <span class="number">1</span></span><br><span class="line">    <span class="keyword">for</span> retry <span class="keyword">in</span> edge[<span class="string">&#x27;retries&#x27;</span>]:</span><br><span class="line">        maximum *= retry[<span class="string">&#x27;attempts&#x27;</span>][<span class="string">&#x27;hi&#x27;</span>]</span><br><span class="line">    <span class="keyword">assert</span> maximum == expected_attempts, (pathname, edge[<span class="string">&#x27;retries&#x27;</span>])</span><br><span class="line">    <span class="keyword">if</span> expected_attempts &gt; <span class="number">1</span>:</span><br><span class="line">        <span class="keyword">assert</span> <span class="built_in">any</span>(<span class="string">&#x27;429&#x27;</span> <span class="keyword">in</span> condition <span class="keyword">for</span> policy <span class="keyword">in</span> edge[<span class="string">&#x27;retries&#x27;</span>] <span class="keyword">for</span> condition <span class="keyword">in</span> policy[<span class="string">&#x27;conditions&#x27;</span>])</span><br><span class="line">    facts.append(<span class="built_in">dict</span>(path=pathname, timeout_ms=events[<span class="number">0</span>][<span class="string">&#x27;timeout&#x27;</span>],</span><br><span class="line">                      runtime_attempts=<span class="built_in">len</span>(events), static_max_attempts=maximum,</span><br></pre></td></tr></table></figure>
+
+<p>这种验证可以发现静态配置合并与真实库行为不一致的问题，但没有覆盖所有拦截器、插件版本和业务运行分支，也不是生产网络压测。</p>
+<h3 id="8-3-用真实-Spring-Context-检查共享-Feign"><a href="#8-3-用真实-Spring-Context-检查共享-Feign" class="headerlink" title="8.3 用真实 Spring Context 检查共享 Feign"></a>8.3 用真实 Spring Context 检查共享 Feign</h3><p>Java 集成样例是一个真实 Maven 多模块工程：共享 API 单独打成 jar，消费模块通过构造器注入。测试启动两个独立 Spring Context，观察到的 <code>Request.Options</code> 分别为：</p>
+<table>
+<thead>
+<tr>
+<th>Context</th>
+<th align="right">connectTimeout</th>
+<th align="right">readTimeout</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>第一个</td>
+<td align="right">500ms</td>
+<td align="right">1400ms</td>
+</tr>
+<tr>
+<td>第二个</td>
+<td align="right">900ms</td>
+<td align="right">2800ms</td>
+</tr>
+</tbody></table>
+<p>两套配置没有串台，CLI 也识别出共享 Feign 的使用关系。网络返回由 fake <code>feign.Client</code> 代替；这验证的是框架实际装配与配置隔离，不代表完整线上调用链已经打通。</p>
+<h2 id="九、真实项目复验：把改善与剩余缺口一起记录"><a href="#九、真实项目复验：把改善与剩余缺口一起记录" class="headerlink" title="九、真实项目复验：把改善与剩余缺口一起记录"></a>九、真实项目复验：把改善与剩余缺口一起记录</h2><p>复验使用一个本地业务仓库和三个公开项目。固定公开项目版本，可以避免未来源码变化后无法解释当时的结果：</p>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>固定提交</th>
+<th>这次核对的事实</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>RuoYi-Cloud</td>
+<td><code>d01367ce058c61be017d746089547bd56b46e816</code></td>
+<td>原先遗漏的共享 Feign，现在识别出 3 条具备使用方依据的调用</td>
+</tr>
+<tr>
+<td>vue-element-admin</td>
+<td><code>6858a9ad67483025f6a9432a926beb9327037be3</code></td>
+<td>从实例盘点改善为 45 个请求上下文，5000ms 与源码一致</td>
+</tr>
+<tr>
+<td>Spring Petclinic Microservices</td>
+<td><code>68549f192d730d9967c6fcde58cdcbb1ffb07e8c</code></td>
+<td>保留源码中的 POST 重试风险，并指出 Config Server 与 WebClient 缺口</td>
+</tr>
+</tbody></table>
+<p>本地业务仓库用于检验跨前后端、共享模块和业务封装。新增模型识别到 6 条共享 Feign 使用关系，区分了同实例下不同接口的有效超时，也保留了特定错误条件下最多 4 次尝试的重试策略。本文不公开其业务源码和部署配置。</p>
+<p>四个项目最终都是 <code>partial</code>。RuoYi 的远程 Nacos 配置、Petclinic 的 Config Server 与部分客户端、前端的生产相对地址，都存在当前输入无法直接证明的信息。vue-element-admin 的 45 个请求并没有因为识别出 5 秒超时，就自动获得一个虚构的生产后端。</p>
+<p>Petclinic 的退出码为 2，其余三个为 1。退出码 2 来自仍可独立成立的配置风险；1 则提示分析不完整或需要核查。它们不是“系统不可用”和“系统安全”的对应标签。</p>
+<p>相同业务仓库输入的重复扫描，最终 JSON 逐字节一致。这个检查用于发现遍历顺序和不稳定输出问题，无法证明所有结论正确。</p>
+<h2 id="十、Windows-复验暴露的两次工程问题"><a href="#十、Windows-复验暴露的两次工程问题" class="headerlink" title="十、Windows 复验暴露的两次工程问题"></a>十、Windows 复验暴露的两次工程问题</h2><h3 id="10-1-新引入的原生解析器曾经崩溃"><a href="#10-1-新引入的原生解析器曾经崩溃" class="headerlink" title="10.1 新引入的原生解析器曾经崩溃"></a>10.1 新引入的原生解析器曾经崩溃</h3><p>引入 AST 后，研发版本使用 Tree-sitter 0.25.2，在本机 Windows 的重复大仓扫描中出现原生访问异常，退出值记录为 <code>3221225477</code>。堆栈落在 Java 节点遍历附近。</p>
+<p>这是本轮引入原生解析依赖后发现的问题，不能反过来写成旧版纯扫描逻辑一直存在的崩溃。也没有充分证据断言已经确认 C 扩展的全部根因。</p>
+<p>对照使用 0.26.1 后，三次完整扫描均正常完成且输出一致。最终固定 <code>tree-sitter==0.26.1</code>，扫描开始前检查版本，并保留独立进程中的大型语法树、节点访问和 GC 回归。最终本地复扫及云端 Windows 组合也通过。</p>
+<p>这个处理仍然是基于当前平台证据选择经验证版本，不是承诺原生解析器永远不会再出问题。</p>
+<h3 id="10-2-Python-测试全绿，最后一行中文输出仍能让-CI-失败"><a href="#10-2-Python-测试全绿，最后一行中文输出仍能让-CI-失败" class="headerlink" title="10.2 Python 测试全绿，最后一行中文输出仍能让 CI 失败"></a>10.2 Python 测试全绿，最后一行中文输出仍能让 CI 失败</h3><p>第一轮云端检查中，Windows Python 3.13 的 171 项测试已经通过，但 Node 对照程序最后打印中文时遇到 CP1252 编码异常。Linux 和共享 Feign 任务成功，也不能抵消这次 Windows 失败。</p>
+<p>随后在 CLI 与对照入口明确使用 UTF-8，并增加 ASCII&#x2F;CP1252 管道输出回归。入口代码很短：</p>
+<p>源码：<a target="_blank" rel="noopener" href="https://github.com/Iwen-source/deadline-debt-auditor/blob/dd56704563c0516f7f23f8d822f05eb148d59afb/scripts/dda.py#L12"><code>scripts/dda.py</code> 第 12 行</a>。下面是该版本的原始片段。</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">if</span> __name__ == <span class="string">&quot;__main__&quot;</span>:</span><br><span class="line">    <span class="keyword">for</span> stream <span class="keyword">in</span> (sys.stdout, sys.stderr):</span><br><span class="line">        <span class="keyword">if</span> <span class="built_in">hasattr</span>(stream, <span class="string">&#x27;reconfigure&#x27;</span>):</span><br><span class="line">            stream.reconfigure(encoding=<span class="string">&#x27;utf-8&#x27;</span>)</span><br><span class="line">    <span class="keyword">raise</span> SystemExit(main())</span><br></pre></td></tr></table></figure>
+
+<p>同时将 CI matrix 的 <code>fail-fast</code> 关闭，避免一个组合失败后取消另一个组合，留下未经检查的平台。</p>
+<p>最终 GitHub Actions 的 5 个任务全部成功：Linux &#x2F; Windows × Python 3.10 &#x2F; 3.13，以及 Java 17 的共享 Feign 集成。Python 3.13 组合还执行了真实 axios 对照。</p>
+<h2 id="十一、现在如何使用，怎样读报告"><a href="#十一、现在如何使用，怎样读报告" class="headerlink" title="十一、现在如何使用，怎样读报告"></a>十一、现在如何使用，怎样读报告</h2><p>以下命令针对本文固定的 1.2.0 仓库布局：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">git <span class="built_in">clone</span> https://github.com/Iwen-<span class="built_in">source</span>/deadline-debt-auditor.git</span><br><span class="line"><span class="built_in">cd</span> deadline-debt-auditor</span><br><span class="line">git checkout dd56704563c0516f7f23f8d822f05eb148d59afb</span><br><span class="line">python -m venv .venv</span><br><span class="line"><span class="comment"># 激活虚拟环境后安装</span></span><br><span class="line">python -m pip install -r requirements.txt</span><br><span class="line">python scripts/dda.py scan /path/to/project --profile prod --out ./audit-report</span><br></pre></td></tr></table></figure>
+
+<p>审查配置改动时，可以保留 Git 基线并运行：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">python scripts/dda.py diff /path/to/project --base HEAD --all-profiles --out ./audit-diff</span><br></pre></td></tr></table></figure>
+
+<p>实际使用时先看 <code>scan_status</code> 和 unresolved，再看 findings。对关键请求，核对 <code>request_scope</code>、<code>binding_status</code>、<code>binding_evidence</code> 和 <code>analysis_gaps</code>；不要只盯最后一个 HIGH 数量。</p>
+<p><code>complete</code> 表示支持范围内的静态输入扫描完成，不表示全系统安全。<code>partial</code> 表示存在未解析、盲区、降级或截断；<code>unsupported</code> 表示没有形成有效审查范围。报告给出预算建议时，还要检查它所依赖的关系与运行时假设。</p>
+<p>工具的正确使用方式是一条可以回查的闭环：从入口和配置出发，核对关键边，补真实部署或远程配置证据，修改后比较。不要通过降低阈值、删除诊断或编造映射来换取一份全绿报告。</p>
+<h2 id="十二、这一轮之后还需要做什么"><a href="#十二、这一轮之后还需要做什么" class="headerlink" title="十二、这一轮之后还需要做什么"></a>十二、这一轮之后还需要做什么</h2><p>当前仍然是有界静态分析，不能理解任意 JavaScript 动态行为，也没有实现完整 Java 全程序分析。复杂 Maven profiles、外部父模型、动态 Spring 注入和运行时修改配置，都可能要求额外输入。</p>
+<p>RestTemplate、WebClient、JDK HttpClient 的预算没有全面覆盖；服务级候选链也不能替代请求级调用追踪。真实取消传播、并发幂等、线上延迟分位数和故障恢复行为，需要其他观测与测试。</p>
+<p>接下来的改进应该继续围绕可复现样例推进：收集漏识别或误关联的最小仓库，先保留失败回归，再决定扩展哪一类语义；对新框架能力增加真实库对照；给不支持的输入清晰缺口。单纯继续堆规则编号、增加宣传词或追求更高的“已知字段比例”，都不足以说明工具更可靠。</p>
+<p>本轮最大的收获是把审查结论与证据范围放在同一个模型里。源码能证明多少，工具就应说到哪里；剩下的部分让用户看得见，并知道该去哪里补证据。</p>
+<h2 id="源码与可复核记录"><a href="#源码与可复核记录" class="headerlink" title="源码与可复核记录"></a>源码与可复核记录</h2><ul>
+<li><a target="_blank" rel="noopener" href="https://github.com/Iwen-source/deadline-debt-auditor/commit/dd56704563c0516f7f23f8d822f05eb148d59afb">本文对应提交：dd56704</a></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/Iwen-source/deadline-debt-auditor/blob/dd56704563c0516f7f23f8d822f05eb148d59afb/README.md">固定版本 README</a></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/Iwen-source/deadline-debt-auditor/blob/dd56704563c0516f7f23f8d822f05eb148d59afb/references/validation.md">固定版本验证说明</a></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/Iwen-source/deadline-debt-auditor/actions/runs/50488750316">最终 GitHub Actions：5 个任务成功</a></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/Iwen-source/deadline-debt-auditor/blob/dd56704563c0516f7f23f8d822f05eb148d59afb/tests/integration/request_oracle.py">真实 axios 对照入口</a></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/Iwen-source/deadline-debt-auditor/tree/dd56704563c0516f7f23f8d822f05eb148d59afb/tests/integration/shared-feign">共享 Feign 集成工程</a></li>
+</ul>
+<p>本文的 173 项测试、真实项目复扫、原生解析器对照及编码修复数据来自该轮本地验收材料和对应云端运行。代码引用固定到同一提交，后续版本的目录和能力请以当前 README 为准。</p>
+</div>
+        
+          <div class="post-copyright">
+                  <div class="copyright-item">
+                      <span> 作者: JeremyWard</span>
+                  </div>
+                  <div class="copyright-item">
+                      <span> 链接: <a href="https://iwen-source.github.io/2026/12/19/2026-12-19-deadline-debt-auditor-1-2-devlog/">https://iwen-source.github.io/2026/12/19/2026-12-19-deadline-debt-auditor-1-2-devlog/</a></span>
+                  </div>
+                  <div class="copyright-item">
+                      <span> 声明: 本博客所有文章除特别声明外，均采用许可协议 <a target="_blank" rel="noopener" href="http://creativecommons.org/licenses/by-nc/4.0/">CC-BY-NC-4.0</a> 转载请注明出处！</span>
+                  </div>
+          </div>
+        
+  </div>
+
+    <div class="post_tags">
+      
+        <i class="fas fa-tag"></i> <a href="/tags/%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97/" class="tag">开发日志</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/Python/" class="tag">Python</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/Spring-Cloud/" class="tag">Spring Cloud</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/OpenFeign/" class="tag">OpenFeign</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/%E6%B5%8B%E8%AF%95/" class="tag">测试</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/Agent-Skill/" class="tag">Agent Skill</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/axios/" class="tag">axios</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/Tree-sitter/" class="tag">Tree-sitter</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/%E9%9D%99%E6%80%81%E5%88%86%E6%9E%90/" class="tag">静态分析</a>
+      
+    </div>
+    <div class="post-nav">
+      
+      
+        <div class="post-nav-next post-nav-item">
+            <a href="/2026/12/19/2026-12-19-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9Cmock-reality-check-%E4%B8%93%E6%B2%BB%E5%B9%BB%E8%A7%89Mock%E4%B8%8E%E5%81%87%E7%BB%BF%E7%81%AF%E5%8D%95%E6%B5%8B%E7%9A%84%E5%8F%8C%E5%B1%82%E5%AE%A1%E8%AE%A1%E6%8A%80%E8%83%BD/" >开发日志｜mock-reality-check：核对 Mock 契约，再用微变异检查测试能否发现错误<i class="fa fa-chevron-right"></i></a>
+        </div>
+      
+    </div>
+      
+
+
+
+
+</article>
+
+
+    
+<a id="gotop" href="javascript:" title="返回顶部"><i class="fa fa-arrow-up"></i></a>
+    
+
+
+
+
+
+
+    <div id="bottom-outer">
+    <div id="bottom-inner">
+        © 2026 <i class="fa fa-heart" id="heart"></i> JeremyWard
+        <br>
+        由 <a target="_blank" rel="noopener" href="http://hexo.io">Hexo</a> 装订 · Theme 御猫手作 · Bug 已归档
+        
+    </div>  
+  </div>
+  
+<script src="https://cdn.jsdelivr.net/npm/layui-src@2.5.5/dist/layui.min.js"></script>
+
+
+
+  
+    <script src="/js/script.js"></script>
+  
+    <script src="https://cdn.jsdelivr.net/npm/jquery@latest/dist/jquery.min.js"></script>
+  
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+  
+
+ 
+
+
+
+
+
+  <script>
+    var images = $('img').not('.nav-logo img').not('.card img').not($('a>img')).not('.reward-content img')
+    images.each(function (i, o) {
+      var lazyloadSrc = $(o).attr('data-src') ? $(o).attr('data-src') : $(o).attr('src')
+      $(o).wrap(`<a href="${lazyloadSrc}" data-fancybox="group" data-caption="${$(o).attr('alt')}" class="fancybox"></a>`)
+    })
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.5.7/dist/jquery.fancybox.min.js"></script>
+  <script>
+        $().fancybox({
+      selector: '[data-fancybox]',
+      loop: true,
+      transitionEffect: 'slide',
+      protect: true,
+      buttons: ['slideShow', 'fullScreen', 'thumbs', 'close']
+    })
+  </script>   
+  
+
+
+
+
+
+
+
+
+
+
+  <script src="https://cdn.jsdelivr.net/npm/instant.page/instantpage.min.js" type="module" defer></script>
+  
+
+
+  <script src="/js/firework.js"></script>
+  
+
+
+  
+<script src="https://cdn.jsdelivr.net/npm/clipboard@2.0.4/dist/clipboard.min.js"></script>
+<script>
+!function (e, t, a) {
+  var initCopyCode = function(){
+    var copyHtml = '';
+    copyHtml += '<button class="btn-copy" data-clipboard-snippet="">';
+    copyHtml += '  <i class="fa fa-clipboard"></i><span>复制</span>';
+    copyHtml += '</button>';
+    $(".highlight .code pre").before(copyHtml);
+    new ClipboardJS('.btn-copy', {
+      target: function(trigger) {
+        return trigger.nextElementSibling;
+      }
+    });
+  }
+  initCopyCode();
+}(window, document);
+</script>  
+  
+
+<script>
+  var btntop = $('#gotop');
+  btntop.on('click', function (e) {
+    e.preventDefault();
+    $('html, body').animate({ scrollTop: 0 }, '300');
+  });
+
+  var $table = $('.content table').not($('figure.highlight > table'))
+$table.each(function () {
+  $(this).wrap('<div class="table-wrap"></div>')
+})
+</script>
+
+
+  </body>
+</html>

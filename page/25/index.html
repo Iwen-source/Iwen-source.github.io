@@ -220,6 +220,102 @@
     
       <div class="recent-post-item">
           <div class="post-title ">
+            <a href="/2024/10/22/2024-10-22-%E5%A4%9A%E5%88%86%E8%BE%A8%E7%8E%87%E9%80%82%E9%85%8D%EF%BD%9C%E7%AA%97%E5%8F%A3%E7%BC%A9%E6%94%BE%E6%96%B9%E6%A1%88/">多分辨率适配｜窗口缩放方案</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2024.10.22"><i class="far fa-calendar-alt"></i> 2024.10.22</span>
+              </div>
+              
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/2D%E6%A8%AA%E7%89%88%E9%97%AF%E5%85%B3%E6%B8%B8%E6%88%8F/">2D横版闯关游戏</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">282 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+                  今天做多分辨率适配，让游戏在不同屏幕上都正常显示。
+方案选择：固定内部逻辑分辨率（1280x720）+ 拉伸&#x2F;留边适配显示。
+12345678910111213const int LOGICAL_W = 1280, LOGICAL_H = 720;void Game::handleResize() &#123;    int winW, winH;    SDL_GetWindowSize(m_window, &amp;winW, &amp;winH);    // 保持 16:...
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2024/10/22/2024-10-22-%E5%A4%9A%E5%88%86%E8%BE%A8%E7%8E%87%E9%80%82%E9%85%8D%EF%BD%9C%E7%AA%97%E5%8F%A3%E7%BC%A9%E6%94%BE%E6%96%B9%E6%A1%88/">阅读全文 »</a></div>   
+        
+    </div>
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
+            <a href="/2024/10/09/2024-10-09-%E6%8C%89%E9%94%AE%E8%87%AA%E5%AE%9A%E4%B9%89%EF%BD%9C%E8%AE%BE%E7%BD%AE%E9%A1%B5%E5%AE%8C%E6%88%90/">按键自定义｜设置页完成</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2024.10.09"><i class="far fa-calendar-alt"></i> 2024.10.09</span>
+              </div>
+              
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/2D%E6%A8%AA%E7%89%88%E9%97%AF%E5%85%B3%E6%B8%B8%E6%88%8F/">2D横版闯关游戏</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">335 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+                  今天完成按键自定义设置页，收尾遗留问题 #1。
+功能设计：
+
+设置 → 按键设置：列出所有动作（左移&#x2F;右移&#x2F;跳跃&#x2F;攻击&#x2F;暂停）；
+点击某项 → “按下新按键…” → 检测按键 → 绑定；
+冲突检测：新按键已被占用 → 提示并拒绝；
+恢复默认按钮；
+配置保存到存档文件（settings 段）。
+
+实现（InputManager 扩展）：
+123456789class InputManager &#123;public:    void setBindi...
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2024/10/09/2024-10-09-%E6%8C%89%E9%94%AE%E8%87%AA%E5%AE%9A%E4%B9%89%EF%BD%9C%E8%AE%BE%E7%BD%AE%E9%A1%B5%E5%AE%8C%E6%88%90/">阅读全文 »</a></div>   
+        
+    </div>
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
             <a href="/2024/10/08/2024-10-08-%E8%8A%82%E5%90%8E%E6%81%A2%E5%A4%8D%EF%BD%9C%E9%81%97%E7%95%99%E9%97%AE%E9%A2%98%E6%B8%85%E5%8D%95%E6%8E%A8%E8%BF%9B/">节后恢复｜遗留问题清单推进</a>
           </div>
           <div class="post-meta">
@@ -688,131 +784,6 @@
       <div class="post-footer">
         
         <div class="readmore"><a href="/2024/08/30/2024-08-30-%E5%86%85%E5%AD%98%E4%BC%98%E5%8C%96%EF%BD%9C%E6%B3%84%E6%BC%8F%E7%8E%87%E4%BD%8E%E4%BA%8E0.5%25%E9%AA%8C%E8%AF%81/">阅读全文 »</a></div>   
-        
-    </div>
-    
-      <div class="recent-post-item">
-          <div class="post-title ">
-            <a href="/2024/08/29/2024-08-29-%E5%B8%A7%E7%8E%87%E4%BC%98%E5%8C%96%EF%BD%9C60FPS%E7%A8%B3%E5%AE%9A%E8%BE%BE%E6%88%90/">帧率优化｜60FPS稳定达成</a>
-          </div>
-          <div class="post-meta">
-            
-            
-              <div class="post-meta-item date">
-                <span title="发表于 2024.08.29"><i class="far fa-calendar-alt"></i> 2024.08.29</span>
-              </div>
-              
-             
-            
-              <div class="post-meta-item categories">
-                
-                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/2D%E6%A8%AA%E7%89%88%E9%97%AF%E5%85%B3%E6%B8%B8%E6%88%8F/">2D横版闯关游戏</a>
-                
-              </div>
-             
-            
-             <div class="post-meta-item wordcount">
-                
-                  <i class="fas fa-pencil-alt"></i> <span class="post-count">477 字</span>
-                   
-                
-                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
-                                       
-              </div>
-             
-        </div>
-          <div class="content">
-            
-                  今天实施昨天定的渲染优化方案，目标：低配机器也稳定 60FPS。
-方案1：静态层烘焙（RenderTarget）
-把不变的画面（瓦片地图 + 视差背景）预先画到一张纹理上，每帧只需一次 SDL_RenderCopy：
-123456// 关卡加载时烘焙一次SDL_Texture* bg = SDL_CreateTexture(ren, SDL_PIXELFORMAT_RGBA8888,    SDL_TEXTUREACCESS_TARGET, viewW, viewH);SDL_SetRen...
-             
-          </div>
-        </div>
-      <div class="post-footer">
-        
-        <div class="readmore"><a href="/2024/08/29/2024-08-29-%E5%B8%A7%E7%8E%87%E4%BC%98%E5%8C%96%EF%BD%9C60FPS%E7%A8%B3%E5%AE%9A%E8%BE%BE%E6%88%90/">阅读全文 »</a></div>   
-        
-    </div>
-    
-      <div class="recent-post-item">
-          <div class="post-title ">
-            <a href="/2024/08/27/2024-08-27-Bug%E9%9B%86%E4%B8%AD%E4%BF%AE%E5%A4%8D%EF%BD%9C%E8%81%94%E8%B0%83%E9%97%AE%E9%A2%98%E6%B8%85%E5%8D%95%E6%B8%85%E9%9B%B6/">Bug集中修复｜联调问题清单清零</a>
-          </div>
-          <div class="post-meta">
-            
-            
-              <div class="post-meta-item date">
-                <span title="发表于 2024.08.27"><i class="far fa-calendar-alt"></i> 2024.08.27</span>
-              </div>
-              
-             
-            
-              <div class="post-meta-item categories">
-                
-                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/2D%E6%A8%AA%E7%89%88%E9%97%AF%E5%85%B3%E6%B8%B8%E6%88%8F/">2D横版闯关游戏</a>
-                
-              </div>
-             
-            
-             <div class="post-meta-item wordcount">
-                
-                  <i class="fas fa-pencil-alt"></i> <span class="post-count">462 字</span>
-                   
-                
-                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
-                                       
-              </div>
-             
-        </div>
-          <div class="content">
-            
-                  今天把累积的 Bug 清单集中清一遍。联调和试玩以来 GitHub Issues 里挂了 9 个问题，今天全部处理：
-
-
-
-#
-问题
-严重度
-处理
-
-
-
-1
-二段跳偶尔失效
-高
-跳跃缓冲时间窗口与二段跳冲突，重置跳跃次数时机修正
-
-
-2
-暂停后 BGM 不恢复
-中
-Mix_Resume 调用时机提前到恢复前一帧
-
-
-3
-结算界面星星动画卡顿
-低
-动画用固定帧率计时，改为 deltaTime
-
-
-4
-选关界面第6关按钮偏移
-低
-布局计算错误，改为按容器自动排列
-
-
-5
-金币音效重叠嘈杂
-中
-...
-             
-          </div>
-        </div>
-      <div class="post-footer">
-        
-        <div class="readmore"><a href="/2024/08/27/2024-08-27-Bug%E9%9B%86%E4%B8%AD%E4%BF%AE%E5%A4%8D%EF%BD%9C%E8%81%94%E8%B0%83%E9%97%AE%E9%A2%98%E6%B8%85%E5%8D%95%E6%B8%85%E9%9B%B6/">阅读全文 »</a></div>   
         
     </div>
     
