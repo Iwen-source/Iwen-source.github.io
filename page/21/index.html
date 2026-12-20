@@ -220,6 +220,98 @@
     
       <div class="recent-post-item">
           <div class="post-title ">
+            <a href="/2025/03/24/2025-03-24-%E8%BE%93%E5%85%A5%E5%A4%84%E7%90%86%EF%BD%9C%E5%AE%A2%E6%88%B7%E7%AB%AF%E6%8C%87%E4%BB%A4%E6%B5%81%E8%BD%AC/">输入处理｜客户端指令流转</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2025.03.24"><i class="far fa-calendar-alt"></i> 2025.03.24</span>
+              </div>
+              
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E5%A4%9A%E4%BA%BA%E8%81%94%E6%9C%BA%E5%AF%B9%E6%88%98/">多人联机对战</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">479 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+                  今天打通输入通道：客户端按键 → 服务器 → 游戏逻辑的完整链路。
+客户端（采集输入）：
+123456789/* 键盘状态（SDL 事件更新） */static uint8_t g_keys[512];void collect_input(InputPayload *in) &#123;    in-&gt;move_x = (g_keys[SDLK_d]||g_keys[SDLK_RIGHT]) - (g_keys[SDLK_a]||g_keys[SDLK_LEFT]);    in-&...
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2025/03/24/2025-03-24-%E8%BE%93%E5%85%A5%E5%A4%84%E7%90%86%EF%BD%9C%E5%AE%A2%E6%88%B7%E7%AB%AF%E6%8C%87%E4%BB%A4%E6%B5%81%E8%BD%AC/">阅读全文 »</a></div>   
+        
+    </div>
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
+            <a href="/2025/03/22/2025-03-22-%E7%8A%B6%E6%80%81%E5%90%8C%E6%AD%A5%EF%BD%9C%E6%9C%8D%E5%8A%A1%E5%99%A8%E5%B9%BF%E6%92%AD%E6%9C%BA%E5%88%B6/">状态同步｜服务器广播机制</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2025.03.22"><i class="far fa-calendar-alt"></i> 2025.03.22</span>
+              </div>
+              
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E5%A4%9A%E4%BA%BA%E8%81%94%E6%9C%BA%E5%AF%B9%E6%88%98/">多人联机对战</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">454 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+                  今天实现状态广播——服务器权威模型的”输出通道”。
+广播流程：
+123456逻辑线程 tick（50Hz）  → 处理输入队列  → 更新游戏状态  → 序列化 GameState  → 入队到每个客户端的 send_queue  → 各连接线程发送
+
+广播频率：默认 20Hz（50ms），配置可调 10~30Hz。
+实现：
+123456789void broadcast_state(Server *srv) &#123;    char buf[2048];    size_t len ...
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2025/03/22/2025-03-22-%E7%8A%B6%E6%80%81%E5%90%8C%E6%AD%A5%EF%BD%9C%E6%9C%8D%E5%8A%A1%E5%99%A8%E5%B9%BF%E6%92%AD%E6%9C%BA%E5%88%B6/">阅读全文 »</a></div>   
+        
+    </div>
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
             <a href="/2025/03/20/2025-03-20-%E8%83%9C%E8%B4%9F%E5%88%A4%E5%AE%9A%EF%BD%9C%E6%B7%98%E6%B1%B0%E4%B8%8E%E6%8E%92%E5%90%8D%E7%BB%93%E7%AE%97/">胜负判定｜淘汰与排名结算</a>
           </div>
           <div class="post-meta">
@@ -607,94 +699,6 @@ epoll 事件驱动
       <div class="post-footer">
         
         <div class="readmore"><a href="/2025/03/04/2025-03-04-%E6%96%AD%E7%BA%BF%E9%87%8D%E8%BF%9E%EF%BD%9C%E6%8E%89%E7%BA%BF%E6%81%A2%E5%A4%8D%E6%96%B9%E6%A1%88/">阅读全文 »</a></div>   
-        
-    </div>
-    
-      <div class="recent-post-item">
-          <div class="post-title ">
-            <a href="/2025/03/02/2025-03-02-%E5%BF%83%E8%B7%B3%E6%A3%80%E6%B5%8B%EF%BD%9C%E6%96%AD%E7%BA%BF%E6%84%9F%E7%9F%A5%E4%B8%8E%E4%BF%9D%E6%B4%BB/">心跳检测｜断线感知与保活</a>
-          </div>
-          <div class="post-meta">
-            
-            
-              <div class="post-meta-item date">
-                <span title="发表于 2025.03.02"><i class="far fa-calendar-alt"></i> 2025.03.02</span>
-              </div>
-              
-             
-            
-              <div class="post-meta-item categories">
-                
-                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E5%A4%9A%E4%BA%BA%E8%81%94%E6%9C%BA%E5%AF%B9%E6%88%98/">多人联机对战</a>
-                
-              </div>
-             
-            
-             <div class="post-meta-item wordcount">
-                
-                  <i class="fas fa-pencil-alt"></i> <span class="post-count">302 字</span>
-                   
-                
-                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
-                                       
-              </div>
-             
-        </div>
-          <div class="content">
-            
-                  今天实现心跳机制，解决两个问题：①客户端断线后服务器及时感知（TCP 断线有时不通知）；②空闲连接保活。
-方案：客户端每 2 秒发 MSG_PING（空负载），服务器收到回 MSG_PONG，服务器记录每个连接最后活跃时间。
-12345678910111213141516/* 服务器侧：每连接记录活跃时间 */typedef struct &#123;    ...    time_t last_active;&#125; ClientConn;/* 逻辑线程每 1 秒检查一次 */voi...
-             
-          </div>
-        </div>
-      <div class="post-footer">
-        
-        <div class="readmore"><a href="/2025/03/02/2025-03-02-%E5%BF%83%E8%B7%B3%E6%A3%80%E6%B5%8B%EF%BD%9C%E6%96%AD%E7%BA%BF%E6%84%9F%E7%9F%A5%E4%B8%8E%E4%BF%9D%E6%B4%BB/">阅读全文 »</a></div>   
-        
-    </div>
-    
-      <div class="recent-post-item">
-          <div class="post-title ">
-            <a href="/2025/02/28/2025-02-28-%E6%B6%88%E6%81%AF%E5%88%86%E5%8F%91%E5%99%A8%EF%BD%9C%E6%9C%8D%E5%8A%A1%E5%99%A8%E6%B6%88%E6%81%AF%E8%B7%AF%E7%94%B1/">消息分发器｜服务器消息路由</a>
-          </div>
-          <div class="post-meta">
-            
-            
-              <div class="post-meta-item date">
-                <span title="发表于 2025.02.28"><i class="far fa-calendar-alt"></i> 2025.02.28</span>
-              </div>
-              
-             
-            
-              <div class="post-meta-item categories">
-                
-                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E5%A4%9A%E4%BA%BA%E8%81%94%E6%9C%BA%E5%AF%B9%E6%88%98/">多人联机对战</a>
-                
-              </div>
-             
-            
-             <div class="post-meta-item wordcount">
-                
-                  <i class="fas fa-pencil-alt"></i> <span class="post-count">468 字</span>
-                   
-                
-                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
-                                       
-              </div>
-             
-        </div>
-          <div class="content">
-            
-                  今天实现消息分发器——服务器收到各种消息后怎么路由到对应处理函数。
-分发器设计（表驱动，避免一长串 if-else）：
-123456789101112131415161718192021222324252627typedef void (*MsgHandler)(ClientConn *c, const MsgHeader *hdr, const char *payload);typedef struct &#123;    uint16_t type;    MsgHandler han...
-             
-          </div>
-        </div>
-      <div class="post-footer">
-        
-        <div class="readmore"><a href="/2025/02/28/2025-02-28-%E6%B6%88%E6%81%AF%E5%88%86%E5%8F%91%E5%99%A8%EF%BD%9C%E6%9C%8D%E5%8A%A1%E5%99%A8%E6%B6%88%E6%81%AF%E8%B7%AF%E7%94%B1/">阅读全文 »</a></div>   
         
     </div>
     

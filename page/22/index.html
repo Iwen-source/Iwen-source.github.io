@@ -220,6 +220,94 @@
     
       <div class="recent-post-item">
           <div class="post-title ">
+            <a href="/2025/03/02/2025-03-02-%E5%BF%83%E8%B7%B3%E6%A3%80%E6%B5%8B%EF%BD%9C%E6%96%AD%E7%BA%BF%E6%84%9F%E7%9F%A5%E4%B8%8E%E4%BF%9D%E6%B4%BB/">心跳检测｜断线感知与保活</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2025.03.02"><i class="far fa-calendar-alt"></i> 2025.03.02</span>
+              </div>
+              
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E5%A4%9A%E4%BA%BA%E8%81%94%E6%9C%BA%E5%AF%B9%E6%88%98/">多人联机对战</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">302 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+                  今天实现心跳机制，解决两个问题：①客户端断线后服务器及时感知（TCP 断线有时不通知）；②空闲连接保活。
+方案：客户端每 2 秒发 MSG_PING（空负载），服务器收到回 MSG_PONG，服务器记录每个连接最后活跃时间。
+12345678910111213141516/* 服务器侧：每连接记录活跃时间 */typedef struct &#123;    ...    time_t last_active;&#125; ClientConn;/* 逻辑线程每 1 秒检查一次 */voi...
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2025/03/02/2025-03-02-%E5%BF%83%E8%B7%B3%E6%A3%80%E6%B5%8B%EF%BD%9C%E6%96%AD%E7%BA%BF%E6%84%9F%E7%9F%A5%E4%B8%8E%E4%BF%9D%E6%B4%BB/">阅读全文 »</a></div>   
+        
+    </div>
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
+            <a href="/2025/02/28/2025-02-28-%E6%B6%88%E6%81%AF%E5%88%86%E5%8F%91%E5%99%A8%EF%BD%9C%E6%9C%8D%E5%8A%A1%E5%99%A8%E6%B6%88%E6%81%AF%E8%B7%AF%E7%94%B1/">消息分发器｜服务器消息路由</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2025.02.28"><i class="far fa-calendar-alt"></i> 2025.02.28</span>
+              </div>
+              
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E5%A4%9A%E4%BA%BA%E8%81%94%E6%9C%BA%E5%AF%B9%E6%88%98/">多人联机对战</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">468 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+                  今天实现消息分发器——服务器收到各种消息后怎么路由到对应处理函数。
+分发器设计（表驱动，避免一长串 if-else）：
+123456789101112131415161718192021222324252627typedef void (*MsgHandler)(ClientConn *c, const MsgHeader *hdr, const char *payload);typedef struct &#123;    uint16_t type;    MsgHandler han...
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2025/02/28/2025-02-28-%E6%B6%88%E6%81%AF%E5%88%86%E5%8F%91%E5%99%A8%EF%BD%9C%E6%9C%8D%E5%8A%A1%E5%99%A8%E6%B6%88%E6%81%AF%E8%B7%AF%E7%94%B1/">阅读全文 »</a></div>   
+        
+    </div>
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
             <a href="/2025/02/25/2025-02-25-%E6%88%BF%E9%97%B4%E7%B3%BB%E7%BB%9F%EF%BD%9C%E5%88%9B%E5%BB%BA%E5%8A%A0%E5%85%A5%E6%BB%A1%E5%91%98%E5%A4%84%E7%90%86/">房间系统｜创建加入满员处理</a>
           </div>
           <div class="post-meta">
@@ -592,94 +680,6 @@ src/common/net.h 接口：
       <div class="post-footer">
         
         <div class="readmore"><a href="/2025/02/10/2025-02-10-%E5%AD%97%E8%8A%82%E5%BA%8F%EF%BD%9C%E5%A4%A7%E5%B0%8F%E7%AB%AF%E4%B8%8E%E5%BA%8F%E5%88%97%E5%8C%96%E5%9F%BA%E7%A1%80/">阅读全文 »</a></div>   
-        
-    </div>
-    
-      <div class="recent-post-item">
-          <div class="post-title ">
-            <a href="/2025/02/08/2025-02-08-%E7%B2%98%E5%8C%85%E4%B8%8E%E5%8D%8A%E5%8C%85%EF%BD%9CTCP%E5%AD%97%E8%8A%82%E6%B5%81%E8%BE%B9%E7%95%8C%E5%A4%84%E7%90%86/">粘包与半包｜TCP字节流边界处理</a>
-          </div>
-          <div class="post-meta">
-            
-            
-              <div class="post-meta-item date">
-                <span title="发表于 2025.02.08"><i class="far fa-calendar-alt"></i> 2025.02.08</span>
-              </div>
-              
-             
-            
-              <div class="post-meta-item categories">
-                
-                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E5%A4%9A%E4%BA%BA%E8%81%94%E6%9C%BA%E5%AF%B9%E6%88%98/">多人联机对战</a>
-                
-              </div>
-             
-            
-             <div class="post-meta-item wordcount">
-                
-                  <i class="fas fa-pencil-alt"></i> <span class="post-count">369 字</span>
-                   
-                
-                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
-                                       
-              </div>
-             
-        </div>
-          <div class="content">
-            
-                  今天解决 TCP 编程的第一个大坑：粘包&#x2F;半包。TCP 是字节流，没有消息边界——发送方两次 send 可能被一次 recv 收到（粘包），一次大 send 可能被拆成多次 recv（半包）。
-协议设计（今天定稿，写入 protocol.h）：
-1234567/* 消息头：固定 8 字节 */typedef struct &#123;    uint16_t magic;    // 魔数 0x4A54 (&quot;JT&quot;)    uint16_t type;    ...
-             
-          </div>
-        </div>
-      <div class="post-footer">
-        
-        <div class="readmore"><a href="/2025/02/08/2025-02-08-%E7%B2%98%E5%8C%85%E4%B8%8E%E5%8D%8A%E5%8C%85%EF%BD%9CTCP%E5%AD%97%E8%8A%82%E6%B5%81%E8%BE%B9%E7%95%8C%E5%A4%84%E7%90%86/">阅读全文 »</a></div>   
-        
-    </div>
-    
-      <div class="recent-post-item">
-          <div class="post-title ">
-            <a href="/2025/02/05/2025-02-05-%E5%9B%9E%E6%98%BE%E6%9C%8D%E5%8A%A1%E5%99%A8%EF%BD%9C%E9%A6%96%E4%B8%AA%E5%8F%AF%E8%BF%90%E8%A1%8C%E7%BD%91%E7%BB%9C%E7%A8%8B%E5%BA%8F/">回显服务器｜首个可运行网络程序</a>
-          </div>
-          <div class="post-meta">
-            
-            
-              <div class="post-meta-item date">
-                <span title="发表于 2025.02.05"><i class="far fa-calendar-alt"></i> 2025.02.05</span>
-              </div>
-              
-             
-            
-              <div class="post-meta-item categories">
-                
-                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E5%A4%9A%E4%BA%BA%E8%81%94%E6%9C%BA%E5%AF%B9%E6%88%98/">多人联机对战</a>
-                
-              </div>
-             
-            
-             <div class="post-meta-item wordcount">
-                
-                  <i class="fas fa-pencil-alt"></i> <span class="post-count">404 字</span>
-                   
-                
-                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
-                                       
-              </div>
-             
-        </div>
-          <div class="content">
-            
-                  迭代1里程碑：今天完成首个可运行的回显服务器（echo server），客户端发什么回什么。
-服务器（src/server/echo_server.c）：
-123456789101112void *handle_client(void *arg) &#123;    int fd = (int)(long)arg;    char buf[4096];    while (1) &#123;        ssize_t n = recv_all(fd, buf, sizeof(buf),...
-             
-          </div>
-        </div>
-      <div class="post-footer">
-        
-        <div class="readmore"><a href="/2025/02/05/2025-02-05-%E5%9B%9E%E6%98%BE%E6%9C%8D%E5%8A%A1%E5%99%A8%EF%BD%9C%E9%A6%96%E4%B8%AA%E5%8F%AF%E8%BF%90%E8%A1%8C%E7%BD%91%E7%BB%9C%E7%A8%8B%E5%BA%8F/">阅读全文 »</a></div>   
         
     </div>
     

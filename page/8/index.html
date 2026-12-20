@@ -220,6 +220,125 @@
     
       <div class="recent-post-item">
           <div class="post-title ">
+            <a href="/2026/05/20/2026-05-20-%E6%9E%B6%E6%9E%84%E8%AE%BE%E8%AE%A1%EF%BD%9C%E5%BE%AE%E6%9C%8D%E5%8A%A1%E6%8B%86%E5%88%86/">架构设计｜微服务拆分</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2026.05.20"><i class="far fa-calendar-alt"></i> 2026.05.20</span>
+              </div>
+              
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E4%B8%9C%E8%BD%AF%E5%AE%9E%E4%B9%A0/">东软实习</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">420 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">2 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+                  拆服务的依据是“数据归属”，不是“代码行数”。最终五个业务服务：
+
+
+
+服务
+端口
+数据
+职责
+
+
+
+gateway-service
+8080
+无
+路由、JWT 校验、限流
+
+
+auth-service
+8081
+auth_db
+用户、角色、科室、医生&#x2F;患者资料
+
+
+appointment-service
+8082
+appointment_db
+排班、号源、挂号、候诊、结算
+
+
+clinical-service
+8083
+clinical_db
+病历、处方、检查&#x2F;检验&...
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2026/05/20/2026-05-20-%E6%9E%B6%E6%9E%84%E8%AE%BE%E8%AE%A1%EF%BD%9C%E5%BE%AE%E6%9C%8D%E5%8A%A1%E6%8B%86%E5%88%86/">阅读全文 »</a></div>   
+        
+    </div>
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
+            <a href="/2026/05/19/2026-05-19-%E9%9C%80%E6%B1%82%E5%88%86%E6%9E%90%EF%BD%9C7%E7%B1%BB%E8%A7%92%E8%89%B2%E4%B8%8E%E4%B8%9A%E5%8A%A1%E6%B5%81%E7%A8%8B/">需求分析｜角色与门诊主流程</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2026.05.19"><i class="far fa-calendar-alt"></i> 2026.05.19</span>
+              </div>
+              
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E4%B8%9C%E8%BD%AF%E5%AE%9E%E4%B9%A0/">东软实习</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">691 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">2 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+                  需求文档里写的是“7 类角色”，落到菜单和权限上其实是 9 个入口：患者、挂号收费员、门诊医生、检查医生、检验医生、处置医生、药房医生、管理员、收费员。每一类对应前端一个 Layout，权限边界就是菜单边界。
+主流程只有一条主线，但分叉多：
+患者挂号 → 收费员确认&#x2F;线下挂号 → 门诊医生叫号、写病历 → 开检查&#x2F;检验&#x2F;处置或处方 → 对应科室执行 → 收费结算 → 药房发药 → 结束。
+写需求时我特意要求把“状态”定义清楚，比如挂号单有 BOOKED &#x...
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2026/05/19/2026-05-19-%E9%9C%80%E6%B1%82%E5%88%86%E6%9E%90%EF%BD%9C7%E7%B1%BB%E8%A7%92%E8%89%B2%E4%B8%8E%E4%B8%9A%E5%8A%A1%E6%B5%81%E7%A8%8B/">阅读全文 »</a></div>   
+        
+    </div>
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
             <a href="/2026/05/18/2026-05-18-%E9%A1%B9%E7%9B%AE%E5%90%AF%E5%8A%A8%EF%BD%9CAI%E6%99%BA%E6%85%A7%E4%BA%91%E8%84%91%E8%AF%8A%E7%96%97%E5%B9%B3%E5%8F%B0/">项目启动｜AI智慧云脑诊疗平台</a>
           </div>
           <div class="post-meta">
@@ -649,110 +768,6 @@ git tag v1.0.0 +...
       <div class="post-footer">
         
         <div class="readmore"><a href="/2026/03/31/2026-03-31-%E9%A1%B9%E7%9B%AE%E9%AA%8C%E6%94%B6/">阅读全文 »</a></div>   
-        
-    </div>
-    
-      <div class="recent-post-item">
-          <div class="post-title ">
-            <a href="/2026/03/23/2026-03-23-%E5%85%A8%E9%87%8F%E6%B5%8B%E8%AF%95/">全量测试</a>
-          </div>
-          <div class="post-meta">
-            
-            
-              <div class="post-meta-item date">
-                <span title="发表于 2026.03.23"><i class="far fa-calendar-alt"></i> 2026.03.23</span>
-              </div>
-              
-             
-            
-              <div class="post-meta-item categories">
-                
-                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E4%B8%87%E8%B1%A1%E6%99%BA%E6%9E%A2%E9%A1%B9%E7%9B%AE/">万象智枢项目</a>
-                
-              </div>
-             
-            
-             <div class="post-meta-item wordcount">
-                
-                  <i class="fas fa-pencil-alt"></i> <span class="post-count">233 字</span>
-                   
-                
-                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
-                                       
-              </div>
-             
-        </div>
-          <div class="content">
-            
-                  今天全量测试：
-
-mvn test 101用例通过
-
-前端build成功
-
-启动验证
-
-
-核心实现（真实代码，来自仓库 backend/src/test/java/com/aiempowerment/platform/controller/AuthControllerIntegrationTest.java）
-123456789101112131415161718192021@SpringBootTest(webEnvironment = SpringBootTest.WebEnviron...
-             
-          </div>
-        </div>
-      <div class="post-footer">
-        
-        <div class="readmore"><a href="/2026/03/23/2026-03-23-%E5%85%A8%E9%87%8F%E6%B5%8B%E8%AF%95/">阅读全文 »</a></div>   
-        
-    </div>
-    
-      <div class="recent-post-item">
-          <div class="post-title ">
-            <a href="/2026/03/15/2026-03-15-%E4%BB%A3%E7%A0%81%E6%B8%85%E7%90%86/">代码清理</a>
-          </div>
-          <div class="post-meta">
-            
-            
-              <div class="post-meta-item date">
-                <span title="发表于 2026.03.15"><i class="far fa-calendar-alt"></i> 2026.03.15</span>
-              </div>
-              
-             
-            
-              <div class="post-meta-item categories">
-                
-                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E4%B8%87%E8%B1%A1%E6%99%BA%E6%9E%A2%E9%A1%B9%E7%9B%AE/">万象智枢项目</a>
-                
-              </div>
-             
-            
-             <div class="post-meta-item wordcount">
-                
-                  <i class="fas fa-pencil-alt"></i> <span class="post-count">275 字</span>
-                   
-                
-                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
-                                       
-              </div>
-             
-        </div>
-          <div class="content">
-            
-                  今天清理代码：
-
-删除调试日志
-
-统一格式
-
-Git提交
-
-
-核心实现（真实代码，来自仓库 README.md）
-12345678910111213141516171819202122﻿# 万象智枢 (MyriHub)&gt; 基于 **Spring Boot 3.2 + Vue 3 + MySQL** 的前后端分离智能分析平台，覆盖 **能源管理、环境监测、金融风控、医疗诊断、交通仿真** 五大核心AI应用场景。---## 目录- [项目概述](#项目概述)- [技术栈](#技术栈)- ...
-             
-          </div>
-        </div>
-      <div class="post-footer">
-        
-        <div class="readmore"><a href="/2026/03/15/2026-03-15-%E4%BB%A3%E7%A0%81%E6%B8%85%E7%90%86/">阅读全文 »</a></div>   
         
     </div>
     

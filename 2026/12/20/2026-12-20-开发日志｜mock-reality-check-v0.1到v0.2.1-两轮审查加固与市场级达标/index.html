@@ -1,0 +1,714 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+  <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  
+    <link rel="icon" href="/img/avatar.png">
+  
+  
+      <meta name="author" content="JeremyWard">
+  
+  
+      <meta name="subtitle" content="AI Agent · FED工程师 · 全栈开发工程师 · 软件工程">
+  
+  
+      <meta name="description" content="记录AI Agent、大模型应用、后端开发、项目实战，作为个人技术作品集，展示实习、课程项目与竞赛经历">
+  
+  
+      <meta name="keywords" content=",AI Agent,大模型应用,全栈开发,后端开发,软件工程,Python,PyTorch,Spring Cloud,Vue3,LangChain,FastAPI,C/C++,Linux,RAG,项目作品集">
+  
+  
+
+  
+
+  <title>开发日志｜mock-reality-check v0.1.1 → v0.2.1：两轮审查加固、消灭工具自身假绿与市场级达标 | JeremyWard✨ | 个人博客</title>
+
+  
+
+  
+
+  
+
+  <link rel="stylesheet" href="/css/style.css" >
+  <link rel="stylesheet" href="/css/partial/dark.css" >
+
+  
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin="">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;700&amp;display=swap"  media="print" onload="this.media='all'">
+  
+  
+  
+
+  
+    
+      <link rel="stylesheet" href="/css/partial/highlight/atom-one-light.css">
+    
+      <link rel="stylesheet" href="/css/about-projects.css">
+    
+      <link rel="stylesheet" href="/css/post-demos.css">
+    
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free/css/all.min.css">
+    
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@latest/dist/jquery.fancybox.min.css">
+    
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/a2396837/CDN@latest/css/iconfont.css">
+    
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css">
+    
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.5.7/dist/jquery.fancybox.min.css">
+    
+  
+
+  
+    <script src="/js/todark.js"></script>
+    
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+  <body>
+    
+<div class="nav index" style="height: 60px;">
+    <div class="title animated fadeInDown">
+        <div class="layui-container">
+                <div class="nav-title"><a href="/" title="JeremyWard✨ | 个人博客">JeremyWard✨ | 个人博客</a></div>
+            <div class="nav-list">
+                <button type="button" aria-label="站点导航" aria-controls="site-navigation" aria-expanded="false"><span></span><span></span><span></span></button>
+                <ul class="layui-nav" id="site-navigation" lay-filter="">
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/search/ ">
+                            <i class=" fas fa-search-plus " style="color: rgb(3 169 244);"></i>
+                            <span class="layui-nav-item-name">搜索</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/ ">
+                            <i class=" fab fa-fort-awesome " style="color: rgb(255 107 107);"></i>
+                            <span class="layui-nav-item-name">首页</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/archives/ ">
+                            <i class=" fas fa-archive " style="color: rgb(10 189 227);"></i>
+                            <span class="layui-nav-item-name">时间线</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/tags/ ">
+                            <i class=" fas fa-hashtag " style="color: rgb(254 202 87);"></i>
+                            <span class="layui-nav-item-name">标签</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/categories/ ">
+                            <i class=" far fa-folder-open " style="color: rgb(29 209 161);"></i>
+                            <span class="layui-nav-item-name">分类</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/about/ ">
+                            <i class=" fab fa-grav " style="color: rgb(154 106 247);"></i>
+                            <span class="layui-nav-item-name">关于</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/guestbook/ ">
+                            <i class=" fab fa-telegram " style="color: hsl(205deg 100% 50%);"></i>
+                            <span class="layui-nav-item-name">留言</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/link/ ">
+                            <i class=" fab fa-weixin " style="color: hsl(152deg 73% 45%);"></i>
+                            <span class="layui-nav-item-name">友链</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/shuoshuo/ ">
+                            <i class=" fas fa-coffee " style="color:#31c7c1;"></i>
+                            <span class="layui-nav-item-name">说说</span>
+                        </a>
+                    </li>
+                    
+                    
+                        <li class="layui-nav-item" id="btn-toggle-dark">🌙</li>
+                    
+                    <span class="layui-nav-bar" style="left: 342px; top: 78px; width: 0px; opacity: 0;"></span>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+    
+<header class="header">
+        
+            <div class="logo">
+                    <a href="/"><img src="/img/avatar.png" alt="JeremyWard✨ | 个人博客"></a>
+            </div>
+         
+     
+
+            <div class="motto">
+                <span>AI Agent · FED工程师 · 全栈开发工程师 · 软件工程</span>
+            </div>
+    
+    
+            <div class="social">
+                
+                        <a class="social-icon" href="https://github.com/Iwen-source" target="_blank" rel="noopener" aria-label="GitHub" style="color:#1898ed">
+                            <i class="fab fa-github" aria-hidden="true"></i>
+                          </a>
+                 
+                        <a class="social-icon" href="mailto:dod98017@gmail.com" target="_blank" rel="noopener" aria-label="Email" style="color:#dc2685">
+                            <i class="far fa-envelope" aria-hidden="true"></i>
+                          </a>
+                 
+            </div>
+     
+</header>
+
+    
+<article id="post">
+  <div class="post-title">开发日志｜mock-reality-check v0.1.1 → v0.2.1：两轮审查加固、消灭工具自身假绿与市场级达标</div>
+  
+<div class="post-meta">
+    
+    
+      <div class="post-meta-item date">
+        <span title="发表于 2026.12.20"><i class="far fa-calendar-alt"></i> 2026.12.20</span>
+      </div>
+      
+     
+    
+      <div class="post-meta-item categories">
+        
+          <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/AI-Agent/">AI Agent</a>
+        
+      </div>
+     
+    
+     <div class="post-meta-item wordcount">
+        
+          <i class="fas fa-pencil-alt"></i> <span class="post-count">3.3k 字</span>
+           
+        
+          <i class="far fa-clock"></i> <span class="post-count">12 分钟</span>
+                               
+      </div>
+     
+</div>
+
+
+  
+  
+    <div id="toc" class="toc">
+          <h1>目录</h1>
+          <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E3%80%81%E6%A0%B8%E5%BF%83%E4%BB%A3%E7%A0%81%E7%B3%BB%E7%BB%9F%E6%9E%B6%E6%9E%84%E5%85%A8%E6%99%AF%EF%BC%88v0-2-1%EF%BC%89"><span class="toc-number">1.</span> <span class="toc-text">一、核心代码系统架构全景（v0.2.1）</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C%E3%80%81%E5%BE%AE%E5%8F%98%E5%BC%82%E4%BA%94%E6%80%81%E5%88%86%E7%B1%BB%E4%B8%8E%E9%97%A8%E7%A6%81%E6%B5%81%E8%BD%AC"><span class="toc-number">2.</span> <span class="toc-text">二、微变异五态分类与门禁流转</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89%E3%80%81%E6%9C%AC%E8%BD%AE%E8%A7%A3%E5%86%B3%E4%BA%86%E5%93%AA%E4%BA%9B%E5%85%B7%E4%BD%93%E9%97%AE%E9%A2%98"><span class="toc-number">3.</span> <span class="toc-text">三、本轮解决了哪些具体问题</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E5%AE%89%E5%85%A8%E5%8F%A3%E5%BE%84%E4%B8%8E%E5%B7%A5%E4%BD%9C%E5%89%AF%E6%9C%AC%E5%86%99%E5%9B%9E%E9%A3%8E%E9%99%A9%EF%BC%88P0-01-P0-03%EF%BC%89"><span class="toc-number">3.1.</span> <span class="toc-text">1. 安全口径与工作副本写回风险（P0-01 ~ P0-03）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E5%BD%BB%E5%BA%95%E6%B6%88%E7%81%AD%E5%B7%A5%E5%85%B7%E8%87%AA%E8%BA%AB%E7%9A%84%E3%80%8C%E5%81%87%E7%BB%BF%E7%81%AF%E3%80%8D%EF%BC%88P0-04-P0-07%EF%BC%89"><span class="toc-number">3.2.</span> <span class="toc-text">2. 彻底消灭工具自身的「假绿灯」（P0-04 ~ P0-07）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-%E5%8F%8C%E8%AF%AD%E8%A8%80%E9%9D%99%E6%80%81%E8%A6%86%E7%9B%96%E4%B8%8E%E7%B2%BE%E5%BA%A6%E8%B7%83%E5%8D%87%EF%BC%88P1-01-P1-05%EF%BC%89"><span class="toc-number">3.3.</span> <span class="toc-text">3. 双语言静态覆盖与精度跃升（P1-01 ~ P1-05）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-%E5%8F%98%E5%BC%82%E5%BC%95%E6%93%8E%E5%81%A5%E5%A3%AE%E6%80%A7%E4%B8%8E-diff-%E5%A2%9E%E9%87%8F%E5%AE%A1%E6%9F%A5%EF%BC%88P1-06-P1-13-P2-01%EF%BC%89"><span class="toc-number">3.4.</span> <span class="toc-text">4. 变异引擎健壮性与 --diff 增量审查（P1-06 ~ P1-13 &amp; P2-01）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-%E5%B7%A5%E7%A8%8B%E5%8C%96%E4%B8%8E%E9%AA%8C%E8%AF%81%E9%97%AD%E7%8E%AF%EF%BC%88P2-02-P2-05%EF%BC%89"><span class="toc-number">3.5.</span> <span class="toc-text">5. 工程化与验证闭环（P2-02 ~ P2-05）</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B%E3%80%81%E5%9B%9E%E5%BD%92%E4%B8%8E%E5%AE%9E%E6%B5%8B%E7%BB%93%E6%9E%9C"><span class="toc-number">4.</span> <span class="toc-text">四、回归与实测结果</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%94%E3%80%81%E8%BE%B9%E7%95%8C%E4%B8%8E%E5%90%8E%E7%BB%AD%E8%A7%84%E5%88%92"><span class="toc-number">5.</span> <span class="toc-text">五、边界与后续规划</span></a></li></ol>
+      </div>
+    
+  <div class="content">
+        <div><blockquote>
+<p>专治 AI 幻觉 Mock、契约漂移与假绿灯单测的双层测试审计工具——<a target="_blank" rel="noopener" href="https://github.com/Iwen-source/mock-reality-check"><code>mock-reality-check</code></a>（Agent Skill &#x2F; DSH 插件 &#x2F; 独立 Python CLI）。</p>
+<p>从 <code>v0.1.1</code> 到 <code>v0.2.1</code>（JSON Report <code>schema_version: 1.1</code>），我们对照 25 项深度审计清单 + 13 项第二轮边界核实清单，完成了从「原型能跑」到「陌生人拿去就能放心用」的系统级加固：全仓清零误导性的「隔离沙盒」措辞并改为默认全复制 + 环境变量白名单；把 <code>TIMEOUT</code> 与启发式 <code>ERROR</code> 移出击杀分子并堵死零候选&#x2F;全基础设施失败的退出码假绿；补齐 Python <code>conftest.py</code>&#x2F;继承&#x2F;别名 与 TS 类方法&#x2F;<code>interface extends</code>&#x2F;<code>beforeEach</code>&#x2F;<code>Class.prototype</code> 审计；修复 <code>--diff</code> 源码契约穿透与中文路径转义；Python 测试从基线 <code>17</code> 项扩展至 <strong><code>48 passed</code></strong>，Node 插件打包验收 <strong><code>3/3 passed</code></strong>，GitHub Actions 三 OS × Python 3.10&#x2F;3.12 <strong>6&#x2F;6 全绿</strong>。</p>
+</blockquote>
+<span id="more"></span>
+
+<h2 id="一、核心代码系统架构全景（v0-2-1）"><a href="#一、核心代码系统架构全景（v0-2-1）" class="headerlink" title="一、核心代码系统架构全景（v0.2.1）"></a>一、核心代码系统架构全景（v0.2.1）</h2><p><code>mock-reality-check</code> 坚持<strong>静态引擎纯 Python 3.10+ 标准库、零第三方运行依赖</strong>的架构约束。整个系统按职责拆分为五层：入口与宿主协同层、文件发现与 Git 增量层、双语言静态分析与契约核对层、工作副本微变异引擎层，以及模型汇总与报告门禁层。</p>
+<div style="margin: 1.6rem 0; padding: 1rem; border-radius: 14px; background: linear-gradient(145deg, #0b1120 0%, #111827 60%, #0f172a 100%); box-shadow: 0 18px 40px rgba(2, 6, 23, 0.35); border: 1px solid rgba(148, 163, 184, 0.18); overflow-x: auto;">
+<svg viewBox="0 0 980 650" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="mock-reality-check v0.2.1 五层核心系统架构图" style="display: block; max-width: 980px; margin: 0 auto; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;">
+  <defs>
+    <linearGradient id="mrcBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+    <linearGradient id="mrcEntry" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1d4ed8"/>
+      <stop offset="100%" stop-color="#2563eb"/>
+    </linearGradient>
+    <linearGradient id="mrcDisc" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0f766e"/>
+      <stop offset="100%" stop-color="#0d9488"/>
+    </linearGradient>
+    <linearGradient id="mrcStatic" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#4338ca"/>
+      <stop offset="100%" stop-color="#6366f1"/>
+    </linearGradient>
+    <linearGradient id="mrcMut" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#9a3412"/>
+      <stop offset="100%" stop-color="#ea580c"/>
+    </linearGradient>
+    <linearGradient id="mrcOut" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#15803d"/>
+      <stop offset="100%" stop-color="#16a34a"/>
+    </linearGradient>
+    <marker id="mrcArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#94a3b8"/>
+    </marker>
+    <marker id="mrcArrCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#38bdf8"/>
+    </marker>
+    <filter id="mrcShadow" x="-5%" y="-10%" width="110%" height="125%">
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#000000" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+
+  <rect width="980" height="650" rx="12" fill="url(#mrcBg)"/>
+
+  <!-- Header -->
+<p>  <text x="32" y="38" fill="#f8fafc" font-size="18" font-weight="700" letter-spacing="0.5">mock-reality-check v0.2.1 · 五层核心系统架构</text><br>  <text x="32" y="58" fill="#94a3b8" font-size="12">Python AST + TS&#x2F;JS 结构化契约审计与工作副本微变异引擎（纯标准库 · schema_version &#x3D; 1.1）</text><br>  <rect x="742" y="20" width="206" height="28" rx="14" fill="rgba(56,189,248,0.12)" stroke="#38bdf8" stroke-width="1"/><br>  <text x="845" y="38" fill="#7dd3fc" font-size="11.5" font-weight="600" text-anchor="middle">48 PyTests · 3 Node · CI 6&#x2F;6</text></p>
+  <!-- L1: Access -->
+  <rect x="28" y="76" width="924" height="86" rx="10" fill="rgba(30,58,138,0.16)" stroke="rgba(96,165,250,0.35)" stroke-width="1"/>
+  <text x="44" y="96" fill="#93c5fd" font-size="11" font-weight="700">L1 · 入口、插件适配与 Agent 编排层</text>
+  <rect x="44" y="106" width="286" height="44" rx="8" fill="url(#mrcEntry)" filter="url(#mrcShadow)"/>
+  <text x="187" y="124" fill="#fff" font-size="12.5" font-weight="700" text-anchor="middle">SKILL.md · dsh/index.js · plugin.json</text>
+  <text x="187" y="141" fill="#dbeafe" font-size="10.2" text-anchor="middle">DSH/Claude 适配 · 安装根优先定位 · 盲区复核约束</text>
+
+  <line x1="330" y1="128" x2="378" y2="128" stroke="#38bdf8" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#mrcArrCyan)"/>
+
+  <rect x="384" y="106" width="550" height="44" rx="8" fill="url(#mrcEntry)" filter="url(#mrcShadow)"/>
+  <text x="659" y="124" fill="#fff" font-size="12.5" font-weight="700" text-anchor="middle">scripts/mrc.py &amp; mrc/cli.py</text>
+  <text x="659" y="141" fill="#dbeafe" font-size="10.2" text-anchor="middle">scan / mutate / verify / explain · --diff / --env / --share-deps / --mutation-budget / --max-mutant-timeout</text>
+
+  <!-- Arrow L1 -> L2 -->
+  <line x1="490" y1="162" x2="490" y2="184" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#mrcArr)"/>
+
+  <!-- L2: Discovery -->
+  <rect x="28" y="188" width="924" height="88" rx="10" fill="rgba(15,118,110,0.16)" stroke="rgba(45,212,191,0.35)" stroke-width="1"/>
+  <text x="44" y="208" fill="#5eead4" font-size="11" font-weight="700">L2 · 仓库发现与 Git 增量切片层（mrc/discover.py）</text>
+  <rect x="44" y="218" width="430" height="46" rx="8" fill="url(#mrcDisc)" filter="url(#mrcShadow)"/>
+  <text x="259" y="237" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">discover_repo · RepoLayout</text>
+  <text x="259" y="254" fill="#ccfbf1" font-size="10" text-anchor="middle">识别 .py / conftest.py / .ts / .tsx / .js / .jsx / .mjs / .cjs · 读取 norecursedirs</text>
+
+  <rect x="494" y="218" width="440" height="46" rx="8" fill="url(#mrcDisc)" filter="url(#mrcShadow)"/>
+  <text x="714" y="237" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">git_changed_lines（行级 + 契约穿透 + 中文路径）</text>
+  <text x="714" y="254" fill="#ccfbf1" font-size="10" text-anchor="middle">core.quotepath=false · 纳入未跟踪文件 · ref `-` 防注入与 30s 超时</text>
+
+  <!-- Arrow L2 -> L3 -->
+  <line x1="490" y1="276" x2="490" y2="298" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#mrcArr)"/>
+
+  <!-- L3: Static Engine -->
+  <rect x="28" y="302" width="924" height="96" rx="10" fill="rgba(67,56,202,0.16)" stroke="rgba(129,140,248,0.35)" stroke-width="1"/>
+  <text x="44" y="322" fill="#a5b4fc" font-size="11" font-weight="700">L3 · 双语言静态索引、审计与契约核对层（确定性静态扫描 MRC001–MRC006）</text>
+
+  <rect x="44" y="332" width="284" height="52" rx="8" fill="url(#mrcStatic)" filter="url(#mrcShadow)"/>
+  <text x="186" y="352" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">py_indexer.py + py_auditor.py</text>
+  <text x="186" y="369" fill="#e0e7ff" font-size="9.8" text-anchor="middle">AST 继承合并 / 除 ClassVar / conftest 审计</text>
+  <text x="186" y="381" fill="#c7d2fe" font-size="9.2" text-anchor="middle">patch 别名 / 顶层包拼写 POSSIBLE / create=True</text>
+
+  <rect x="348" y="332" width="284" height="52" rx="8" fill="url(#mrcStatic)" filter="url(#mrcShadow)"/>
+  <text x="490" y="352" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">ts_indexer.py + ts_auditor.py</text>
+  <text x="490" y="369" fill="#e0e7ff" font-size="9.8" text-anchor="middle">注释/字符串剥离 / interface extends / 类方法</text>
+  <text x="490" y="381" fill="#c7d2fe" font-size="9.2" text-anchor="middle">beforeEach / mockImpl / prototype / matcher 家族</text>
+
+  <rect x="652" y="332" width="282" height="52" rx="8" fill="url(#mrcStatic)" filter="url(#mrcShadow)"/>
+  <text x="793" y="352" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">contract.py（跨语言契约核对器）</text>
+  <text x="793" y="369" fill="#e0e7ff" font-size="9.8" text-anchor="middle">字段存在性 / 必填项 / 类型枚举 / 访问模式</text>
+  <text x="793" y="381" fill="#c7d2fe" font-size="9.2" text-anchor="middle">调用签名绑定 + 嵌套未知载荷与同名冲突追踪</text>
+
+  <!-- Arrow L3 -> L4 -->
+  <line x1="490" y1="398" x2="490" y2="420" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#mrcArr)"/>
+
+  <!-- L4: Mutator -->
+  <rect x="28" y="424" width="924" height="96" rx="10" fill="rgba(154,52,18,0.16)" stroke="rgba(251,146,60,0.38)" stroke-width="1"/>
+  <text x="44" y="444" fill="#fdba74" font-size="11" font-weight="700">L4 · 工作副本微变异引擎（mrc/mutator.py · 非安全隔离环境，仅对可信项目运行 · MRC007）</text>
+
+  <rect x="44" y="454" width="212" height="52" rx="8" fill="url(#mrcMut)" filter="url(#mrcShadow)"/>
+  <text x="150" y="474" fill="#fff" font-size="11.5" font-weight="700" text-anchor="middle">按文件轮询抽样</text>
+  <text x="150" y="492" fill="#ffedd5" font-size="9.5" text-anchor="middle">Py AST+compile() · TS CRLF防护</text>
+
+  <rect x="272" y="454" width="212" height="52" rx="8" fill="url(#mrcMut)" filter="url(#mrcShadow)"/>
+  <text x="378" y="474" fill="#fff" font-size="11.5" font-weight="700" text-anchor="middle">工作副本 &amp; 环境变量</text>
+  <text x="378" y="492" fill="#ffedd5" font-size="9.5" text-anchor="middle">默认全复制 / 除 .env* / 白名单</text>
+
+  <rect x="500" y="454" width="212" height="52" rx="8" fill="url(#mrcMut)" filter="url(#mrcShadow)"/>
+  <text x="606" y="474" fill="#fff" font-size="11.5" font-weight="700" text-anchor="middle">运行器与进程组回收</text>
+  <text x="606" y="492" fill="#ffedd5" font-size="9.5" text-anchor="middle">语言对齐 / npx --no-install / 字节还原</text>
+
+  <rect x="728" y="454" width="206" height="52" rx="8" fill="url(#mrcMut)" filter="url(#mrcShadow)"/>
+  <text x="831" y="474" fill="#fff" font-size="11.5" font-weight="700" text-anchor="middle">五态分类 &amp; 脱敏尾部</text>
+  <text x="831" y="492" fill="#ffedd5" font-size="9.5" text-anchor="middle">KILLED/SURVIVED/TIMEOUT/ERROR/SKIP</text>
+
+  <!-- Arrow L4 -> L5 -->
+  <line x1="490" y1="520" x2="490" y2="542" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#mrcArr)"/>
+
+  <!-- L5: Output -->
+  <rect x="28" y="546" width="924" height="84" rx="10" fill="rgba(21,128,61,0.16)" stroke="rgba(74,222,128,0.35)" stroke-width="1"/>
+  <text x="44" y="566" fill="#86efac" font-size="11" font-weight="700">L5 · 模型汇总、结构化证据报告与退出码门禁（models.py + report.py）</text>
+
+  <rect x="44" y="576" width="430" height="42" rx="8" fill="url(#mrcOut)" filter="url(#mrcShadow)"/>
+  <text x="259" y="594" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">report.md + report.json (Schema 1.1)</text>
+  <text x="259" y="610" fill="#dcfce7" font-size="9.8" text-anchor="middle">动态反引号围栏 · 相对路径 · 分层盲区 · 不变量 checked = resolved + unresolved</text>
+
+  <rect x="494" y="576" width="440" height="42" rx="8" fill="url(#mrcOut)" filter="url(#mrcShadow)"/>
+  <text x="714" y="594" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">严格退出码门禁 (_compute_exit_code)</text>
+  <text x="714" y="610" fill="#dcfce7" font-size="9.8" text-anchor="middle">0=达标且有有效结论 · 1=MED/零候选/全异常无结论 · 2=HIGH阻断 · 3=执行/基线错误</text>
+</svg>
+</div>
+
+<hr>
+<h2 id="二、微变异五态分类与门禁流转"><a href="#二、微变异五态分类与门禁流转" class="headerlink" title="二、微变异五态分类与门禁流转"></a>二、微变异五态分类与门禁流转</h2><p>为了彻底解决旧版本「编译报错算击杀、超时算击杀、全异常仍退出 0」的自身假绿问题，<code>v0.2.x</code> 重新定义了变异执行到退出码的完整判定链路：</p>
+<div style="margin: 1.4rem 0; padding: 1rem; border-radius: 14px; background: linear-gradient(145deg, #0b1120 0%, #111827 100%); box-shadow: 0 14px 32px rgba(2, 6, 23, 0.3); border: 1px solid rgba(148, 163, 184, 0.18); overflow-x: auto;">
+<svg viewBox="0 0 980 270" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="微变异五态分类与退出码门禁流转图" style="display: block; max-width: 980px; margin: 0 auto; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;">
+  <defs>
+    <marker id="arrW" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#94a3b8"/>
+    </marker>
+  </defs>
+  <rect width="980" height="270" rx="12" fill="#0b1120"/>
+  <text x="28" y="34" fill="#f8fafc" font-size="15.5" font-weight="700">微变异执行状态机与退出码判定口径</text>
+  <text x="28" y="52" fill="#94a3b8" font-size="11.5">击杀率公式：KILLED / (KILLED + SURVIVED + TIMEOUT + ERROR)，SKIPPED 不计入分母</text>
+
+  <!-- Stage 1 -->
+  <rect x="28" y="74" width="160" height="58" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1.2"/>
+  <text x="108" y="99" fill="#e0f2fe" font-size="12" font-weight="700" text-anchor="middle">候选生成与基线</text>
+  <text x="108" y="118" fill="#94a3b8" font-size="10" text-anchor="middle">轮询抽样 · 预算检查</text>
+
+  <!-- Branch Zero / Baseline Fail -->
+  <line x1="108" y1="132" x2="108" y2="176" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrW)"/>
+  <rect x="28" y="180" width="160" height="66" rx="8" fill="rgba(239,68,68,0.14)" stroke="#f87171" stroke-width="1.2"/>
+  <text x="108" y="202" fill="#fca5a5" font-size="11.5" font-weight="700" text-anchor="middle">前置中断（不假绿）</text>
+  <text x="108" y="219" fill="#fecaca" font-size="9.5" text-anchor="middle">零候选 → 警告 + 退出码 1</text>
+  <text x="108" y="234" fill="#fecaca" font-size="9.5" text-anchor="middle">基线失败/无运行器 → 留报告 + 3</text>
+
+  <!-- Arrow to Exec -->
+  <line x1="188" y1="103" x2="232" y2="103" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#arrW)"/>
+
+  <!-- Stage 2: Execute -->
+  <rect x="236" y="74" width="166" height="58" rx="8" fill="#1e293b" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="319" y="99" fill="#fef3c7" font-size="12" font-weight="700" text-anchor="middle">单变异进程组执行</text>
+  <text x="319" y="118" fill="#94a3b8" font-size="10" text-anchor="middle">超时封顶 · 字节无损还原</text>
+
+  <!-- Arrows to 5 states -->
+  <line x1="402" y1="103" x2="444" y2="103" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#arrW)"/>
+
+  <!-- 5 states column -->
+  <rect x="448" y="64" width="218" height="32" rx="6" fill="rgba(22,163,74,0.22)" stroke="#4ade80" stroke-width="1"/>
+  <text x="557" y="84" fill="#bbf7d0" font-size="11" font-weight="700" text-anchor="middle">KILLED（断言失败 · 计入击杀）</text>
+
+  <rect x="448" y="102" width="218" height="32" rx="6" fill="rgba(220,38,38,0.22)" stroke="#f87171" stroke-width="1"/>
+  <text x="557" y="122" fill="#fecaca" font-size="11" font-weight="700" text-anchor="middle">SURVIVED（exit=0 · 报 MRC007）</text>
+
+  <rect x="448" y="140" width="218" height="32" rx="6" fill="rgba(234,179,8,0.2)" stroke="#facc15" stroke-width="1"/>
+  <text x="557" y="160" fill="#fef08a" font-size="11" font-weight="700" text-anchor="middle">TIMEOUT（超时 · 不计入击杀）</text>
+
+  <rect x="448" y="178" width="218" height="32" rx="6" fill="rgba(249,115,22,0.2)" stroke="#fb923c" stroke-width="1"/>
+  <text x="557" y="198" fill="#fed7aa" font-size="11" font-weight="700" text-anchor="middle">ERROR [POSSIBLE]（收集/OOM/语法）</text>
+
+  <rect x="448" y="216" width="218" height="32" rx="6" fill="rgba(148,163,184,0.16)" stroke="#94a3b8" stroke-width="1"/>
+  <text x="557" y="236" fill="#cbd5e1" font-size="11" font-weight="700" text-anchor="middle">SKIPPED（总预算耗尽 · 不进分母）</text>
+
+  <!-- Arrow to Exit Gate -->
+  <line x1="666" y1="156" x2="710" y2="156" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#arrW)"/>
+
+  <!-- Exit Gate Box -->
+  <rect x="714" y="74" width="238" height="172" rx="10" fill="#1e293b" stroke="#a78bfa" stroke-width="1.3"/>
+  <text x="833" y="99" fill="#ede9fe" font-size="12.5" font-weight="700" text-anchor="middle">最终门禁结论</text>
+  <text x="730" y="124" fill="#f87171" font-size="10.8" font-weight="600">• 命中 --fail-on（默认 HIGH）→ 退出码 2</text>
+  <text x="730" y="148" fill="#fbbf24" font-size="10.8" font-weight="600">• 仅 MED 警告 → 退出码 1</text>
+  <text x="730" y="172" fill="#fb923c" font-size="10.8" font-weight="600">• KILLED=0 且 SURVIVED=0</text>
+  <text x="742" y="188" fill="#fdba74" font-size="10">（无有效结论）→ 退出码 1</text>
+  <text x="730" y="214" fill="#4ade80" font-size="10.8" font-weight="600">• 无阻断且有有效结论 → 退出码 0</text>
+  <text x="730" y="235" fill="#94a3b8" font-size="9.5">所有状态均附脱敏 2KB 输出尾部</text>
+</svg>
+</div>
+
+<hr>
+<h2 id="三、本轮解决了哪些具体问题"><a href="#三、本轮解决了哪些具体问题" class="headerlink" title="三、本轮解决了哪些具体问题"></a>三、本轮解决了哪些具体问题</h2><h3 id="1-安全口径与工作副本写回风险（P0-01-P0-03）"><a href="#1-安全口径与工作副本写回风险（P0-01-P0-03）" class="headerlink" title="1. 安全口径与工作副本写回风险（P0-01 ~ P0-03）"></a>1. 安全口径与工作副本写回风险（P0-01 ~ P0-03）</h3><ul>
+<li><strong>全仓统一诚实口径</strong>：<code>v0.1.1</code> 在 <code>plugin.json</code>、<code>mrc/cli.py --help</code>、<code>mrc/report.py</code> 规则目录与标题里写了「隔离沙盒 &#x2F; Isolated sandbox &#x2F; 证明测试未能覆盖」，但实际并没有做容器或网络隔离。<code>v0.2.x</code> 明确采取「改诚实口径 + 堵写回与密钥面」方案，全仓（含代码、提示词、CLI help、报告、测试注释）清零误导性措辞，在子命令 <code>--help</code> 与报告头直接标注「工作副本非安全隔离环境，仅对可信项目运行」。</li>
+<li><strong>环境变量默认白名单与 <code>.env*</code> 隔离</strong>：废弃 <code>os.environ.copy()</code> 全量透传，改为跨平台最小必需集白名单（<code>PATH</code>、<code>PYTHONPATH</code>、<code>SystemRoot</code>、<code>HOME</code> 等），凭据类变量默认剔除；新增可重复的 <code>--env NAME</code> 显式放行，报告仅列透传变量名、绝不记录值；<code>.env</code> &#x2F; <code>.env.*</code> 默认不复制进工作副本（需 <code>--copy-dotenv</code> 显式启用），并在文档中透明告知白名单包含 <code>HOME</code>&#x2F;<code>PYTHONPATH</code>&#x2F;<code>NODE_OPTIONS</code> 的边界。</li>
+<li><strong>默认全复制防写回</strong>：取消 <code>data</code>&#x2F;<code>uploads</code>&#x2F;<code>public</code>&#x2F;<code>assets</code> 目录链接与 &gt;1MB 文件硬链接，并将默认策略改为<strong>全复制模式</strong>（默认配置下工具自身不创建任何指向原仓库的链接）；提供 <code>--share-deps</code> 显式开关给大仓库提速并附带写回警告；超过 50MB 的单文件、嵌套 <code>node_modules</code> 与源码内 <code>.sandbox</code> 均不再静默跳过，统一写入报告的跳过清单。</li>
+</ul>
+<h3 id="2-彻底消灭工具自身的「假绿灯」（P0-04-P0-07）"><a href="#2-彻底消灭工具自身的「假绿灯」（P0-04-P0-07）" class="headerlink" title="2. 彻底消灭工具自身的「假绿灯」（P0-04 ~ P0-07）"></a>2. 彻底消灭工具自身的「假绿灯」（P0-04 ~ P0-07）</h3><ul>
+<li><strong>计分公式修正</strong>：<code>TIMEOUT</code> 与 <code>ERROR</code> 均不再计入击杀，分母统一为 <code>KILLED + SURVIVED + TIMEOUT + ERROR</code>，<code>SKIPPED</code> 不进分母，消除慢机器分数虚高与分母口径不一致问题。</li>
+<li><strong>变异证据留存、启发式 <code>ERROR</code> 分类与脱敏</strong>：pytest 默认改为 <code>--tb=line</code>，每个变异记录 <code>exit_code</code> 与脱敏后的末 2KB <code>output_tail</code>（自动对 <code>Bearer</code>、<code>sk-</code>、<code>ghp_</code>、<code>AKIA</code>、<code>api_key/token/secret/password=</code> 进行 <code>[REDACTED]</code> 脱敏）；识别收集失败、语法错误、Node <code>ERR_MODULE_NOT_FOUND</code>、pytest <code>fixture not found</code>、OOM 等基础设施错误并归类为 <code>ERROR</code>（附 <code>[POSSIBLE]</code> 启发式边界标注）；非 pytest 运行器不再无条件记 <code>KILLED</code>，需命中失败断言特征才记 <code>KILLED</code>。</li>
+<li><strong>退出码门禁收紧</strong>：<code>--max-mutants &lt;= 0</code>（0 或负数）报错退出 <code>3</code>；零候选（<code>zero_candidates</code>）以及全部变异均为 <code>TIMEOUT</code>&#x2F;<code>ERROR</code>&#x2F;<code>SKIPPED</code>（<code>inconclusive_mutation</code>）时，报告显式警告「无有效变异结论」，退出码强制返回 <code>1</code> 而非 <code>0</code>。</li>
+<li><strong>未知&#x2F;未解析透明计数与不变量锁死</strong>：统一 Python 与 TS 的 Mock 计数口径，强制满足 <code>checked_mocks == resolved_mocks + unresolved_mocks</code>（<code>unresolved_mocks</code> 由 <code>unresolved_targets + ts_unresolved_mocks</code> 真实求和）；按 <code>file_level</code> &#x2F; <code>mock_level</code> &#x2F; <code>payload_and_schema_level</code> 分层输出盲区计数，并排除子计数避免 <code>total_unknowns</code> 重复统计；零发现报告强制附带已检查数、成功解析数与未解析项数限定语。</li>
+</ul>
+<h3 id="3-双语言静态覆盖与精度跃升（P1-01-P1-05）"><a href="#3-双语言静态覆盖与精度跃升（P1-01-P1-05）" class="headerlink" title="3. 双语言静态覆盖与精度跃升（P1-01 ~ P1-05）"></a>3. 双语言静态覆盖与精度跃升（P1-01 ~ P1-05）</h3><ul>
+<li><strong>Python 侧</strong>：<ul>
+<li><code>conftest.py</code>（含顶层与类内 fixture）正式纳入 Mock 审计（只查目标、契约与约束，跳过 MRC006 避免把 fixture 误报为空壳测试），并追踪模块级 <code>patch(...).start()</code> 动态盲区。</li>
+<li>Schema 提取支持多轮跨文件基类字段合并，排除 <code>ClassVar</code>，同名 Schema 短名冲突时拒绝盲目覆盖并记入盲区。</li>
+<li><code>patch</code> 识别支持导入别名（<code>from unittest.mock import patch as p</code>）、防止本地 <code>def patch(...)</code> 误认、仓库自有模块（如自有 <code>time.py</code>）优先于 <code>EXTERNAL_PREFIXES</code>、装饰器绑定跳过 pytest fixture 占位、<code>create=True</code> 幽灵目标降级为 <code>POSSIBLE</code> 并附说明。</li>
+<li><strong>一次有意思的审核核实与反驳</strong>：第二轮审核曾怀疑我们在 <code>_is_internal_target</code> 末尾误将 <code>return True</code> 改成了 <code>return False</code> 导致拼错包名漏报。经 <code>git show a45ccf9</code> 查证，基线第 554 行原即为 <code>return False</code>（因为无条件 <code>True</code> 会把 <code>stripe</code>&#x2F;<code>redis</code> 等第三方库全误报为幽灵）；我们用证据反驳了「引入回归」的误判，同时针对「拼错仓库顶层包名（如 <code>biling</code> vs <code>billing</code>）」这一真实漏报，新增编辑距离匹配 <code>_find_typo_internal_top_pkg</code>，输出 <code>POSSIBLE</code> MRC001 且不误伤第三方库。</li>
+</ul>
+</li>
+<li><strong>TypeScript &#x2F; JavaScript 侧</strong>：<ul>
+<li>索引层补齐类方法、<code>interface extends</code> 字段合并（防跨文件同名短名串话）、单参无括号箭头函数；修正 <code>x: T | undefined</code> 为必填键；引入字符串&#x2F;正则区间防护，杜绝字符串字面量里的伪 <code>function</code> 或 <code>expect(</code> 造成误索引&#x2F;误计数。</li>
+<li>审计层补齐 <code>beforeEach</code>&#x2F;<code>beforeAll</code> 块内 Mock 扫描、<code>mockImplementation</code>&#x2F;<code>mockImplementationOnce</code> 载荷校验、<code>vi.spyOn(Class.prototype, &#39;method&#39;)</code>（含幽灵原型方法报 <code>MRC001</code>）、调用签名 matcher 家族（<code>toHaveBeenCalledWith</code>&#x2F;<code>OnceWith</code>&#x2F;<code>LastCalledWith</code>&#x2F;<code>NthCalledWith</code>）；无 <code>tsconfig.json</code> 时不再盲猜 <code>@/</code> 报幽灵，与 <code>mockRejectedValue</code>、CommonJS（<code>module.exports</code>&#x2F;<code>exports.*</code>）、<code>export {...} from</code> 重导出一起计入盲区并在 README 支持矩阵对齐。</li>
+</ul>
+</li>
+</ul>
+<h3 id="4-变异引擎健壮性与-diff-增量审查（P1-06-P1-13-P2-01）"><a href="#4-变异引擎健壮性与-diff-增量审查（P1-06-P1-13-P2-01）" class="headerlink" title="4. 变异引擎健壮性与 --diff 增量审查（P1-06 ~ P1-13 &amp; P2-01）"></a>4. 变异引擎健壮性与 <code>--diff</code> 增量审查（P1-06 ~ P1-13 &amp; P2-01）</h3><ul>
+<li><strong>按文件确定性轮询抽样</strong>：多文件仓库不再只测字母序排最前的文件，报告明示候选总数与覆盖文件数。</li>
+<li><strong>超时封顶、总预算与进程组回收</strong>：支持 <code>--max-mutant-timeout</code>（默认 120s，基线上限 <code>min(cap, 60s)</code>）与 <code>--mutation-budget</code>（超预算标记 <code>SKIPPED</code>，不压缩单变异超时防分数漂移）；POSIX <code>start_new_session</code>&#x2F;<code>os.killpg</code> 与 Windows <code>CREATE_NEW_PROCESS_GROUP</code>&#x2F;<code>taskkill /F /T</code> 回收整棵子进程树。</li>
+<li><strong>基线失败与无运行器保报告</strong>：均通过 <code>BaselineFailureError</code> 保留完整静态发现与 <code>mutation_meta</code> 写入报告后再返回退出码 <code>3</code>。</li>
+<li><strong>混合仓库与运行器探测加固</strong>：结构化解析 <code>package.json</code>，<code>npx</code> 强制加 <code>--no-install</code> 禁联网下载；显式混合 <code>--target</code> 报错，TS 无运行器不静默回退 pytest；混合仓库未指定 <code>--target</code> 运行默认 <code>verify</code> 时自动对齐探测到的语言，并在 MD 与 JSON 报告中列出跳过的异语言源文件。</li>
+<li><strong>防副本自噬与字节级无损还原</strong>：<code>--out</code> 落在仓库内时自动忽略 <code>.sandbox</code>；源码改写保留原编码并在 <code>finally</code> 按原始 <code>bytes</code> 字节级无损还原（兼容 GBK 源码）；TS 变异规范化 CRLF 并跳过注释&#x2F;字符串&#x2F;泛型&#x2F;箭头。</li>
+<li><strong><code>--diff</code> 行级过滤、契约穿透与中文路径</strong>：发现过滤精确到改动行并纳入未跟踪文件；仅修改源码契约&#x2F;签名而测试未改时，指向该源码的漂移发现（MRC001&#x2F;002&#x2F;003）自动穿透保留不被吞掉；所有 <code>git</code> 命令加 <code>-c core.quotepath=false</code> 完整支持中文目录与文件名，加 30s 超时与 ref <code>-</code> 前缀防注入。</li>
+<li><strong>报告元数据与防破版转义</strong>：JSON 升级 Schema <code>1.1</code>（新增 <code>report_meta</code>，仓库名相对化不泄漏本机绝对路径），Markdown 使用动态反引号围栏防止测试输出里的 <code>```</code> 或 <code>|</code> 冲破排版。</li>
+</ul>
+<h3 id="5-工程化与验证闭环（P2-02-P2-05）"><a href="#5-工程化与验证闭环（P2-02-P2-05）" class="headerlink" title="5. 工程化与验证闭环（P2-02 ~ P2-05）"></a>5. 工程化与验证闭环（P2-02 ~ P2-05）</h3><ul>
+<li>CI 中 <code>actions/checkout</code>、<code>setup-python</code>、<code>setup-node</code> 全部固定为官方真实 Commit SHA，固定 <code>pytest</code>&#x2F;<code>ruff</code>&#x2F;<code>build</code> 版本并增加 <code>ruff</code> 检查；<code>pyproject.toml</code> 固定 <code>setuptools&lt;82</code>；缺失 <code>node</code> 改显式 <code>pytest.skip</code>。</li>
+<li><code>SKILL.md</code> 将 <code>./...</code> 相对路径降到 <code>$HOME/...</code> 受信任安装根之后并以单测锁死排序；7 处版本清单同步至 <code>0.2.1</code> 并由一致性单测守护。</li>
+<li>新增 <code>ts_clean_repo</code> 与基于 <code>node --test</code> 的 TS&#x2F;JS 变异 E2E 测试；将 <code>py_bad_repo</code>（<code>MRC001:1, MRC002:7, MRC003:1, MRC004:6, MRC005:1, MRC006:1, MRC007:7</code>）与 <code>ts_bad_repo</code>（<code>MRC001:1, MRC002:3, MRC003:1, MRC006:1</code>）升级为全规则精确计数锁死。</li>
+</ul>
+<hr>
+<h2 id="四、回归与实测结果"><a href="#四、回归与实测结果" class="headerlink" title="四、回归与实测结果"></a>四、回归与实测结果</h2><table>
+<thead>
+<tr>
+<th>检查项</th>
+<th>v0.1.1 基线 (<code>a45ccf9</code>)</th>
+<th>v0.2.1 当前状态 (<code>94f40db</code>)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>编译与语法警告检查 (<code>-W error::SyntaxWarning -m compileall</code>)</td>
+<td>exit <code>0</code></td>
+<td>exit <code>0</code></td>
+</tr>
+<tr>
+<td>Python 单元与端到端测试 (<code>python -m pytest -v</code>)</td>
+<td><code>17 passed</code></td>
+<td><strong><code>48 passed, 0 failed, 0 skipped</code></strong></td>
+</tr>
+<tr>
+<td>Node 插件注册、打包搬移与包内 CLI 验收 (<code>npm test</code>)</td>
+<td><code>3 passed</code></td>
+<td><strong><code>3 passed, 0 failed</code></strong></td>
+</tr>
+<tr>
+<td>全仓措辞扫描（<code>隔离沙盒 | Isolated sandbox | 沙盒微变异</code>）</td>
+<td>4 处</td>
+<td><strong><code>0</code> 处</strong></td>
+</tr>
+<tr>
+<td>GitHub Actions 3 OS × Python 3.10&#x2F;3.12 矩阵</td>
+<td>—</td>
+<td>全绿通过</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="五、边界与后续规划"><a href="#五、边界与后续规划" class="headerlink" title="五、边界与后续规划"></a>五、边界与后续规划</h2><p>本工具现在已达到「公开试用」标准，但我们始终把边界讲清楚：</p>
+<ul>
+<li>静态分析不是完整编译器或类型检查器，动态元编程、CommonJS 导出与复杂跨文件重导出会进入盲区计数，零发现不等于零风险；</li>
+<li>工作副本默认全复制 + 环境变量白名单显著压低了写回与凭据暴露面，但仍继承当前用户权限与网络，<strong>只应对可信项目运行</strong>；</li>
+<li>变异分数仅代表抽样候选的启发式击杀情况，不能替代完整覆盖率与人工代码审查。</li>
+</ul>
+<p>完整代码与使用文档见仓库：<a target="_blank" rel="noopener" href="https://github.com/Iwen-source/mock-reality-check">Iwen-source&#x2F;mock-reality-check</a>。</p>
+</div>
+        
+          <div class="post-copyright">
+                  <div class="copyright-item">
+                      <span> 作者: JeremyWard</span>
+                  </div>
+                  <div class="copyright-item">
+                      <span> 链接: <a href="https://iwen-source.github.io/2026/12/20/2026-12-20-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9Cmock-reality-check-v0.1%E5%88%B0v0.2.1-%E4%B8%A4%E8%BD%AE%E5%AE%A1%E6%9F%A5%E5%8A%A0%E5%9B%BA%E4%B8%8E%E5%B8%82%E5%9C%BA%E7%BA%A7%E8%BE%BE%E6%A0%87/">https://iwen-source.github.io/2026/12/20/2026-12-20-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9Cmock-reality-check-v0.1%E5%88%B0v0.2.1-%E4%B8%A4%E8%BD%AE%E5%AE%A1%E6%9F%A5%E5%8A%A0%E5%9B%BA%E4%B8%8E%E5%B8%82%E5%9C%BA%E7%BA%A7%E8%BE%BE%E6%A0%87/</a></span>
+                  </div>
+                  <div class="copyright-item">
+                      <span> 声明: 本博客所有文章除特别声明外，均采用许可协议 <a target="_blank" rel="noopener" href="http://creativecommons.org/licenses/by-nc/4.0/">CC-BY-NC-4.0</a> 转载请注明出处！</span>
+                  </div>
+          </div>
+        
+  </div>
+
+    <div class="post_tags">
+      
+        <i class="fas fa-tag"></i> <a href="/tags/%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97/" class="tag">开发日志</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/AI-Agent/" class="tag">AI Agent</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/Python/" class="tag">Python</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/%E6%B5%8B%E8%AF%95/" class="tag">测试</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/DSH/" class="tag">DSH</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/DeepSeek-Harness/" class="tag">DeepSeek Harness</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/%E8%A7%84%E5%88%99%E5%BC%95%E6%93%8E/" class="tag">规则引擎</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/CLI-%E5%B7%A5%E5%85%B7/" class="tag">CLI 工具</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/%E5%AE%89%E5%85%A8%E5%8A%A0%E5%9B%BA/" class="tag">安全加固</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/Agent-Skill/" class="tag">Agent Skill</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/AST-%E9%9D%99%E6%80%81%E5%88%86%E6%9E%90/" class="tag">AST 静态分析</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/%E5%8F%98%E5%BC%82%E6%B5%8B%E8%AF%95/" class="tag">变异测试</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/TypeScript/" class="tag">TypeScript</a>
+      
+    </div>
+    <div class="post-nav">
+      
+      
+        <div class="post-nav-next post-nav-item">
+            <a href="/2026/12/20/2026-12-20-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9Cdeadline-debt-auditor-v1.2%E5%88%B0v1.4-%E4%B8%89%E8%BD%AE%E5%AE%A1%E6%9F%A5%E4%B8%8E%E5%AE%9E%E6%B5%8B%E8%BE%BE%E6%A0%87/" >开发日志｜deadline-debt-auditor v1.2 → v1.4：三轮核实、双口径建模与真实项目误报压降（55.9% → 4.5%）<i class="fa fa-chevron-right"></i></a>
+        </div>
+      
+    </div>
+      
+
+
+
+
+</article>
+
+
+    
+<a id="gotop" href="javascript:" title="返回顶部"><i class="fa fa-arrow-up"></i></a>
+    
+
+
+
+
+
+
+    <div id="bottom-outer">
+    <div id="bottom-inner">
+        © 2026 <i class="fa fa-heart" id="heart"></i> JeremyWard
+        <br>
+        由 <a target="_blank" rel="noopener" href="http://hexo.io">Hexo</a> 装订 · Theme 御猫手作 · Bug 已归档
+        
+    </div>  
+  </div>
+  
+<script src="https://cdn.jsdelivr.net/npm/layui-src@2.5.5/dist/layui.min.js"></script>
+
+
+
+  
+    <script src="/js/script.js"></script>
+  
+    <script src="https://cdn.jsdelivr.net/npm/jquery@latest/dist/jquery.min.js"></script>
+  
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+  
+
+ 
+
+
+
+
+
+  <script>
+    var images = $('img').not('.nav-logo img').not('.card img').not($('a>img')).not('.reward-content img')
+    images.each(function (i, o) {
+      var lazyloadSrc = $(o).attr('data-src') ? $(o).attr('data-src') : $(o).attr('src')
+      $(o).wrap(`<a href="${lazyloadSrc}" data-fancybox="group" data-caption="${$(o).attr('alt')}" class="fancybox"></a>`)
+    })
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.5.7/dist/jquery.fancybox.min.js"></script>
+  <script>
+        $().fancybox({
+      selector: '[data-fancybox]',
+      loop: true,
+      transitionEffect: 'slide',
+      protect: true,
+      buttons: ['slideShow', 'fullScreen', 'thumbs', 'close']
+    })
+  </script>   
+  
+
+
+
+
+
+
+
+
+
+
+  <script src="https://cdn.jsdelivr.net/npm/instant.page/instantpage.min.js" type="module" defer></script>
+  
+
+
+  <script src="/js/firework.js"></script>
+  
+
+
+  
+<script src="https://cdn.jsdelivr.net/npm/clipboard@2.0.4/dist/clipboard.min.js"></script>
+<script>
+!function (e, t, a) {
+  var initCopyCode = function(){
+    var copyHtml = '';
+    copyHtml += '<button class="btn-copy" data-clipboard-snippet="">';
+    copyHtml += '  <i class="fa fa-clipboard"></i><span>复制</span>';
+    copyHtml += '</button>';
+    $(".highlight .code pre").before(copyHtml);
+    new ClipboardJS('.btn-copy', {
+      target: function(trigger) {
+        return trigger.nextElementSibling;
+      }
+    });
+  }
+  initCopyCode();
+}(window, document);
+</script>  
+  
+
+<script>
+  var btntop = $('#gotop');
+  btntop.on('click', function (e) {
+    e.preventDefault();
+    $('html, body').animate({ scrollTop: 0 }, '300');
+  });
+
+  var $table = $('.content table').not($('figure.highlight > table'))
+$table.each(function () {
+  $(this).wrap('<div class="table-wrap"></div>')
+})
+</script>
+
+
+  </body>
+</html>

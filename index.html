@@ -220,13 +220,148 @@
     
       <div class="recent-post-item">
           <div class="post-title ">
-            <a href="/2026/12/19/2026-12-19-deadline-debt-auditor-1-2-devlog/">开发日志｜deadline-debt-auditor 1.2：把超时审计 Skill 放进真实项目后，我重做了哪些东西</a>
+            <a href="/2026/12/20/2026-12-20-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9Cmock-reality-check-v0.1%E5%88%B0v0.2.1-%E4%B8%A4%E8%BD%AE%E5%AE%A1%E6%9F%A5%E5%8A%A0%E5%9B%BA%E4%B8%8E%E5%B8%82%E5%9C%BA%E7%BA%A7%E8%BE%BE%E6%A0%87/">开发日志｜mock-reality-check v0.1.1 → v0.2.1：两轮审查加固、消灭工具自身假绿与市场级达标</a>
           </div>
           <div class="post-meta">
             
             
               <div class="post-meta-item date">
-                <span title="发表于 2026.12.19"><i class="far fa-calendar-alt"></i> 2026.12.19</span>
+                <span title="发表于 2026.12.20"><i class="far fa-calendar-alt"></i> 2026.12.20</span>
+              </div>
+              
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/AI-Agent/">AI Agent</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">3.3k 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">12 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+              <blockquote>
+<p>专治 AI 幻觉 Mock、契约漂移与假绿灯单测的双层测试审计工具——<a target="_blank" rel="noopener" href="https://github.com/Iwen-source/mock-reality-check"><code>mock-reality-check</code></a>（Agent Skill &#x2F; DSH 插件 &#x2F; 独立 Python CLI）。</p>
+<p>从 <code>v0.1.1</code> 到 <code>v0.2.1</code>（JSON Report <code>schema_version: 1.1</code>），我们对照 25 项深度审计清单 + 13 项第二轮边界核实清单，完成了从「原型能跑」到「陌生人拿去就能放心用」的系统级加固：全仓清零误导性的「隔离沙盒」措辞并改为默认全复制 + 环境变量白名单；把 <code>TIMEOUT</code> 与启发式 <code>ERROR</code> 移出击杀分子并堵死零候选&#x2F;全基础设施失败的退出码假绿；补齐 Python <code>conftest.py</code>&#x2F;继承&#x2F;别名 与 TS 类方法&#x2F;<code>interface extends</code>&#x2F;<code>beforeEach</code>&#x2F;<code>Class.prototype</code> 审计；修复 <code>--diff</code> 源码契约穿透与中文路径转义；Python 测试从基线 <code>17</code> 项扩展至 <strong><code>48 passed</code></strong>，Node 插件打包验收 <strong><code>3/3 passed</code></strong>，GitHub Actions 三 OS × Python 3.10&#x2F;3.12 <strong>6&#x2F;6 全绿</strong>。</p>
+</blockquote>
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2026/12/20/2026-12-20-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9Cmock-reality-check-v0.1%E5%88%B0v0.2.1-%E4%B8%A4%E8%BD%AE%E5%AE%A1%E6%9F%A5%E5%8A%A0%E5%9B%BA%E4%B8%8E%E5%B8%82%E5%9C%BA%E7%BA%A7%E8%BE%BE%E6%A0%87/">阅读全文 »</a></div>   
+        
+    </div>
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
+            <a href="/2026/12/20/2026-12-20-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9Cdeadline-debt-auditor-v1.2%E5%88%B0v1.4-%E4%B8%89%E8%BD%AE%E5%AE%A1%E6%9F%A5%E4%B8%8E%E5%AE%9E%E6%B5%8B%E8%BE%BE%E6%A0%87/">开发日志｜deadline-debt-auditor v1.2 → v1.4：三轮核实、双口径建模与真实项目误报压降（55.9% → 4.5%）</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2026.12.20"><i class="far fa-calendar-alt"></i> 2026.12.20</span>
+              </div>
+              
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/AI-Agent/">AI Agent</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">2.9k 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">12 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+              <blockquote>
+<p>给 Spring Cloud + axios 微服务项目做超时预算、重试放大与僵尸工作静态审计的 Agent Skill 与 Python 引擎——<a target="_blank" rel="noopener" href="https://github.com/Iwen-source/deadline-debt-auditor"><code>deadline-debt-auditor</code></a>。</p>
+<p>从 <code>v1.2.0</code> 到 <code>v1.4.0</code>（<code>schema_version: 1.4</code>），我们针对 3 轮外部审核清单执行了「先核实、再修复、拒绝凑绿」的完整返工：重构了慢服务端对齐与墙钟上界双口径模型，用 <code>javap</code> 字节码核实了 OpenFeign 默认值，在真实多模块项目 <code>cloud-hospital-ct-workbench</code>（6 服务、2 前端、473 条前端请求）上完成 <strong>100% 全量逐条对账</strong>，将前端误报率从最初粗粒度口径的 <strong>55.9%</strong>（逐条核实基线 <strong>49.6%</strong>）压降至 <strong>4.5%</strong>，前端 <code>UNKNOWN</code> 目标占比从 <strong>94.7%</strong> 降至 <strong>32.8%</strong>，单测从 173 增至 <strong>198 passed</strong>，GitHub Actions CI <strong>7&#x2F;7 全绿</strong>。</p>
+</blockquote>
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2026/12/20/2026-12-20-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9Cdeadline-debt-auditor-v1.2%E5%88%B0v1.4-%E4%B8%89%E8%BD%AE%E5%AE%A1%E6%9F%A5%E4%B8%8E%E5%AE%9E%E6%B5%8B%E8%BE%BE%E6%A0%87/">阅读全文 »</a></div>   
+        
+    </div>
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
+            <a href="/2026/12/18/2026-12-19-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9Cmock-reality-check-%E4%B8%93%E6%B2%BB%E5%B9%BB%E8%A7%89Mock%E4%B8%8E%E5%81%87%E7%BB%BF%E7%81%AF%E5%8D%95%E6%B5%8B%E7%9A%84%E5%8F%8C%E5%B1%82%E5%AE%A1%E8%AE%A1%E6%8A%80%E8%83%BD/">开发日志｜mock-reality-check：专治 AI 幻觉 Mock 与假绿灯单测的双层审计技能</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2026.12.18"><i class="far fa-calendar-alt"></i> 2026.12.18</span>
+              </div>
+              
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/AI-Agent/">AI Agent</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">6.3k 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">28 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+              <blockquote>
+<p>一个面向 Coding Agent 与 CI 门禁的双层单测真伪审计工具：静态层用 AST 提取业务源码里的真实数据契约与函数签名，逐处对撞单测里的 Mock 返回值和调用断言；动态层在非系统盘隔离沙盒中注入单点微变异，把业务改错后依然绿灯通过的假测试当场打回。</p>
+<p>纯 Python 3.10+ 标准库零第三方依赖实现，原生覆盖 Python（<code>pytest</code> &#x2F; <code>unittest.mock</code>）与 TypeScript &#x2F; JavaScript（<code>vitest</code> &#x2F; <code>jest</code> &#x2F; <code>playwright</code> &#x2F; <code>node:test</code>）。核心实现约 3900 行，并在本地 4 个真实代码库、6631 条测试用例上跑通零误报实战校验。</p>
+</blockquote>
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2026/12/18/2026-12-19-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9Cmock-reality-check-%E4%B8%93%E6%B2%BB%E5%B9%BB%E8%A7%89Mock%E4%B8%8E%E5%81%87%E7%BB%BF%E7%81%AF%E5%8D%95%E6%B5%8B%E7%9A%84%E5%8F%8C%E5%B1%82%E5%AE%A1%E8%AE%A1%E6%8A%80%E8%83%BD/">阅读全文 »</a></div>   
+        
+    </div>
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
+            <a href="/2026/12/17/2026-12-19-deadline-debt-auditor-1-2-devlog/">开发日志｜deadline-debt-auditor 1.2：把超时审计 Skill 放进真实项目后，我重做了哪些东西</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2026.12.17"><i class="far fa-calendar-alt"></i> 2026.12.17</span>
               </div>
               
              
@@ -258,63 +393,19 @@
         </div>
       <div class="post-footer">
         
-        <div class="readmore"><a href="/2026/12/19/2026-12-19-deadline-debt-auditor-1-2-devlog/">阅读全文 »</a></div>   
+        <div class="readmore"><a href="/2026/12/17/2026-12-19-deadline-debt-auditor-1-2-devlog/">阅读全文 »</a></div>   
         
     </div>
     
       <div class="recent-post-item">
           <div class="post-title ">
-            <a href="/2026/12/19/2026-12-19-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9Cmock-reality-check-%E4%B8%93%E6%B2%BB%E5%B9%BB%E8%A7%89Mock%E4%B8%8E%E5%81%87%E7%BB%BF%E7%81%AF%E5%8D%95%E6%B5%8B%E7%9A%84%E5%8F%8C%E5%B1%82%E5%AE%A1%E8%AE%A1%E6%8A%80%E8%83%BD/">开发日志｜mock-reality-check：核对 Mock 契约，再用微变异检查测试能否发现错误</a>
+            <a href="/2026/12/15/2026-12-13-%E4%B8%80%E5%8F%A5%E6%8F%90%E7%A4%BA%E8%AF%8D%E9%80%A0%E4%B8%80%E5%BA%A7%E7%B4%AB%E7%A6%81%E5%9F%8E-%E6%95%85%E5%AE%AB3D%E5%BB%BA%E6%A8%A1%E4%B8%8E%E5%AE%9E%E6%97%B6%E6%BC%AB%E6%B8%B8/">一句提示词造一座紫禁城：2866 个构件的故宫、四季天气与能跑图的第一人称漫游</a>
           </div>
           <div class="post-meta">
             
             
               <div class="post-meta-item date">
-                <span title="发表于 2026.12.19"><i class="far fa-calendar-alt"></i> 2026.12.19</span>
-              </div>
-              
-             
-            
-              <div class="post-meta-item categories">
-                
-                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/AI-Agent/">AI Agent</a>
-                
-              </div>
-             
-            
-             <div class="post-meta-item wordcount">
-                
-                  <i class="fas fa-pencil-alt"></i> <span class="post-count">4.9k 字</span>
-                   
-                
-                  <i class="far fa-clock"></i> <span class="post-count">19 分钟</span>
-                                       
-              </div>
-             
-        </div>
-          <div class="content">
-            
-              <p>测试通过，能说明测试运行过程中没有触发失败；它能不能说明业务正确，取决于测试到底执行了什么、断言了什么。<code>mock-reality-check</code> 关注的是其中一类具体问题：测试中的替身已经偏离真实代码，或者业务逻辑改错之后，原有断言仍然通过。</p>
-<p>这个项目把检查分成两层。静态层核对 Mock 目标、返回结构、参数和断言；动态层在项目副本中生成少量单行变异，再执行指定测试。Skill 负责告诉 Agent 怎样收集证据、怎样解释结果；Python 程序负责产生可以重复运行的检查记录。</p>
-<p>本文按仓库当前实现重新核对，展示真实源码和本次复验。Python 使用标准库 AST；TypeScript &#x2F; JavaScript 使用正则与结构化扫描，并没有接入完整 TypeScript 编译器。动态执行使用目录副本，这个“沙盒”也不能当成操作系统安全隔离。</p>
-             
-          </div>
-        </div>
-      <div class="post-footer">
-        
-        <div class="readmore"><a href="/2026/12/19/2026-12-19-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9Cmock-reality-check-%E4%B8%93%E6%B2%BB%E5%B9%BB%E8%A7%89Mock%E4%B8%8E%E5%81%87%E7%BB%BF%E7%81%AF%E5%8D%95%E6%B5%8B%E7%9A%84%E5%8F%8C%E5%B1%82%E5%AE%A1%E8%AE%A1%E6%8A%80%E8%83%BD/">阅读全文 »</a></div>   
-        
-    </div>
-    
-      <div class="recent-post-item">
-          <div class="post-title ">
-            <a href="/2026/12/13/2026-12-13-%E4%B8%80%E5%8F%A5%E6%8F%90%E7%A4%BA%E8%AF%8D%E9%80%A0%E4%B8%80%E5%BA%A7%E7%B4%AB%E7%A6%81%E5%9F%8E-%E6%95%85%E5%AE%AB3D%E5%BB%BA%E6%A8%A1%E4%B8%8E%E5%AE%9E%E6%97%B6%E6%BC%AB%E6%B8%B8/">一句提示词造一座紫禁城：2866 个构件的故宫、四季天气与能跑图的第一人称漫游</a>
-          </div>
-          <div class="post-meta">
-            
-            
-              <div class="post-meta-item date">
-                <span title="发表于 2026.12.13"><i class="far fa-calendar-alt"></i> 2026.12.13</span>
+                <span title="发表于 2026.12.15"><i class="far fa-calendar-alt"></i> 2026.12.15</span>
               </div>
               
              
@@ -344,7 +435,7 @@
         </div>
       <div class="post-footer">
         
-        <div class="readmore"><a href="/2026/12/13/2026-12-13-%E4%B8%80%E5%8F%A5%E6%8F%90%E7%A4%BA%E8%AF%8D%E9%80%A0%E4%B8%80%E5%BA%A7%E7%B4%AB%E7%A6%81%E5%9F%8E-%E6%95%85%E5%AE%AB3D%E5%BB%BA%E6%A8%A1%E4%B8%8E%E5%AE%9E%E6%97%B6%E6%BC%AB%E6%B8%B8/">阅读全文 »</a></div>   
+        <div class="readmore"><a href="/2026/12/15/2026-12-13-%E4%B8%80%E5%8F%A5%E6%8F%90%E7%A4%BA%E8%AF%8D%E9%80%A0%E4%B8%80%E5%BA%A7%E7%B4%AB%E7%A6%81%E5%9F%8E-%E6%95%85%E5%AE%AB3D%E5%BB%BA%E6%A8%A1%E4%B8%8E%E5%AE%9E%E6%97%B6%E6%BC%AB%E6%B8%B8/">阅读全文 »</a></div>   
         
     </div>
     
@@ -392,13 +483,13 @@
     
       <div class="recent-post-item">
           <div class="post-title ">
-            <a href="/2026/12/13/2026-12-13-%E4%B8%89%E4%B8%AA%E6%A8%A1%E5%9E%8B%E7%94%BB%E9%B9%88%E9%B9%95%E9%AA%91%E8%BD%A6-SVG%E5%8A%A8%E7%94%BB%E6%A8%AA%E5%90%91%E5%AF%B9%E6%AF%94/">同一句提示词，11 个模型画鹈鹕骑车：从 8 KB 到 61 KB 的 SVG 动画横评</a>
+            <a href="/2026/12/10/2026-12-13-%E4%B8%89%E4%B8%AA%E6%A8%A1%E5%9E%8B%E7%94%BB%E9%B9%88%E9%B9%95%E9%AA%91%E8%BD%A6-SVG%E5%8A%A8%E7%94%BB%E6%A8%AA%E5%90%91%E5%AF%B9%E6%AF%94/">同一句提示词，11 个模型画鹈鹕骑车：从 8 KB 到 61 KB 的 SVG 动画横评</a>
           </div>
           <div class="post-meta">
             
             
               <div class="post-meta-item date">
-                <span title="发表于 2026.12.13"><i class="far fa-calendar-alt"></i> 2026.12.13</span>
+                <span title="发表于 2026.12.10"><i class="far fa-calendar-alt"></i> 2026.12.10</span>
               </div>
               
              
@@ -429,19 +520,19 @@
         </div>
       <div class="post-footer">
         
-        <div class="readmore"><a href="/2026/12/13/2026-12-13-%E4%B8%89%E4%B8%AA%E6%A8%A1%E5%9E%8B%E7%94%BB%E9%B9%88%E9%B9%95%E9%AA%91%E8%BD%A6-SVG%E5%8A%A8%E7%94%BB%E6%A8%AA%E5%90%91%E5%AF%B9%E6%AF%94/">阅读全文 »</a></div>   
+        <div class="readmore"><a href="/2026/12/10/2026-12-13-%E4%B8%89%E4%B8%AA%E6%A8%A1%E5%9E%8B%E7%94%BB%E9%B9%88%E9%B9%95%E9%AA%91%E8%BD%A6-SVG%E5%8A%A8%E7%94%BB%E6%A8%AA%E5%90%91%E5%AF%B9%E6%AF%94/">阅读全文 »</a></div>   
         
     </div>
     
       <div class="recent-post-item">
           <div class="post-title ">
-            <a href="/2026/12/09/bluffhouse-devlog-unity-multiplayer-character-pipeline/">BluffHouse 开发日志｜从 Unity 联机牌桌到 Steam 语音与 Blender 角色管线</a>
+            <a href="/2026/12/07/bluffhouse-devlog-unity-multiplayer-character-pipeline/">BluffHouse 开发日志｜从 Unity 联机牌桌到 Steam 语音与 Blender 角色管线</a>
           </div>
           <div class="post-meta">
             
             
               <div class="post-meta-item date">
-                <span title="发表于 2026.12.09"><i class="far fa-calendar-alt"></i> 2026.12.09</span>
+                <span title="发表于 2026.12.07"><i class="far fa-calendar-alt"></i> 2026.12.07</span>
               </div>
               
              
@@ -472,19 +563,19 @@
         </div>
       <div class="post-footer">
         
-        <div class="readmore"><a href="/2026/12/09/bluffhouse-devlog-unity-multiplayer-character-pipeline/">阅读全文 »</a></div>   
+        <div class="readmore"><a href="/2026/12/07/bluffhouse-devlog-unity-multiplayer-character-pipeline/">阅读全文 »</a></div>   
         
     </div>
     
       <div class="recent-post-item">
           <div class="post-title ">
-            <a href="/2026/12/06/2026-12-06-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9CDSH%E4%BB%A3%E7%90%86%E8%A1%8C%E4%B8%BA%E5%88%86%E6%9E%90%E5%B8%88-v0.4%E5%88%B0v0.5.12-%E4%BA%94%E7%AB%AF%E9%80%82%E9%85%8D%E4%B8%8E37%E6%9D%A1%E6%AC%A0%E8%B4%A6/">开发日志｜DSH 代理行为分析师 v0.4 → v0.5.12：五端适配、插件注册翻车与 37 条欠账</a>
+            <a href="/2026/12/03/2026-12-06-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9CDSH%E4%BB%A3%E7%90%86%E8%A1%8C%E4%B8%BA%E5%88%86%E6%9E%90%E5%B8%88-v0.4%E5%88%B0v0.5.12-%E4%BA%94%E7%AB%AF%E9%80%82%E9%85%8D%E4%B8%8E37%E6%9D%A1%E6%AC%A0%E8%B4%A6/">开发日志｜DSH 代理行为分析师 v0.4 → v0.5.12：五端适配、插件注册翻车与 37 条欠账</a>
           </div>
           <div class="post-meta">
             
             
               <div class="post-meta-item date">
-                <span title="发表于 2026.12.06"><i class="far fa-calendar-alt"></i> 2026.12.06</span>
+                <span title="发表于 2026.12.03"><i class="far fa-calendar-alt"></i> 2026.12.03</span>
               </div>
               
              
@@ -518,19 +609,19 @@
         </div>
       <div class="post-footer">
         
-        <div class="readmore"><a href="/2026/12/06/2026-12-06-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9CDSH%E4%BB%A3%E7%90%86%E8%A1%8C%E4%B8%BA%E5%88%86%E6%9E%90%E5%B8%88-v0.4%E5%88%B0v0.5.12-%E4%BA%94%E7%AB%AF%E9%80%82%E9%85%8D%E4%B8%8E37%E6%9D%A1%E6%AC%A0%E8%B4%A6/">阅读全文 »</a></div>   
+        <div class="readmore"><a href="/2026/12/03/2026-12-06-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9CDSH%E4%BB%A3%E7%90%86%E8%A1%8C%E4%B8%BA%E5%88%86%E6%9E%90%E5%B8%88-v0.4%E5%88%B0v0.5.12-%E4%BA%94%E7%AB%AF%E9%80%82%E9%85%8D%E4%B8%8E37%E6%9D%A1%E6%AC%A0%E8%B4%A6/">阅读全文 »</a></div>   
         
     </div>
     
       <div class="recent-post-item">
           <div class="post-title ">
-            <a href="/2026/11/30/2026-11-30-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9CDSH%E4%BB%A3%E7%90%86%E8%A1%8C%E4%B8%BA%E5%88%86%E6%9E%90%E5%B8%88-%E4%BB%8E%E4%BC%9A%E8%AF%9D%E6%97%A5%E5%BF%97%E5%88%B0%E5%B8%A6%E9%94%9A%E7%82%B9%E7%9A%84%E8%AF%8A%E6%96%AD%E6%8A%A5%E5%91%8A/">开发日志｜DSH 代理行为分析师：把 Agent 会话日志变成带锚点的诊断报告（v0.2.0 → v0.3.6）</a>
+            <a href="/2026/11/28/2026-11-30-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9CDSH%E4%BB%A3%E7%90%86%E8%A1%8C%E4%B8%BA%E5%88%86%E6%9E%90%E5%B8%88-%E4%BB%8E%E4%BC%9A%E8%AF%9D%E6%97%A5%E5%BF%97%E5%88%B0%E5%B8%A6%E9%94%9A%E7%82%B9%E7%9A%84%E8%AF%8A%E6%96%AD%E6%8A%A5%E5%91%8A/">开发日志｜DSH 代理行为分析师：把 Agent 会话日志变成带锚点的诊断报告（v0.2.0 → v0.3.6）</a>
           </div>
           <div class="post-meta">
             
             
               <div class="post-meta-item date">
-                <span title="发表于 2026.11.30"><i class="far fa-calendar-alt"></i> 2026.11.30</span>
+                <span title="发表于 2026.11.28"><i class="far fa-calendar-alt"></i> 2026.11.28</span>
               </div>
               
              
@@ -563,106 +654,7 @@
         </div>
       <div class="post-footer">
         
-        <div class="readmore"><a href="/2026/11/30/2026-11-30-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9CDSH%E4%BB%A3%E7%90%86%E8%A1%8C%E4%B8%BA%E5%88%86%E6%9E%90%E5%B8%88-%E4%BB%8E%E4%BC%9A%E8%AF%9D%E6%97%A5%E5%BF%97%E5%88%B0%E5%B8%A6%E9%94%9A%E7%82%B9%E7%9A%84%E8%AF%8A%E6%96%AD%E6%8A%A5%E5%91%8A/">阅读全文 »</a></div>   
-        
-    </div>
-    
-      <div class="recent-post-item">
-          <div class="post-title ">
-            <a href="/2026/09/30/2026-09-30-%E4%B8%87%E8%B1%A1%E6%99%BA%E6%9E%A2%EF%BD%9C%E5%85%A8%E6%A0%88%E6%8E%92%E9%9A%9C%E4%B8%8E%E8%B1%86%E8%8A%BD%E6%99%BA%E8%83%BD%E5%8A%A9%E6%89%8B/">万象智枢｜一次真实的全栈排障：从环境崩溃到自研「豆芽」智能助手</a>
-          </div>
-          <div class="post-meta">
-            
-            
-              <div class="post-meta-item date">
-                <span title="发表于 2026.09.30"><i class="far fa-calendar-alt"></i> 2026.09.30</span>
-              </div>
-              
-             
-            
-              <div class="post-meta-item categories">
-                
-                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E9%A1%B9%E7%9B%AE%E5%AE%9E%E6%88%98/">项目实战</a>
-                
-              </div>
-             
-            
-             <div class="post-meta-item wordcount">
-                
-                  <i class="fas fa-pencil-alt"></i> <span class="post-count">2.2k 字</span>
-                   
-                
-                  <i class="far fa-clock"></i> <span class="post-count">8 分钟</span>
-                                       
-              </div>
-             
-        </div>
-          <div class="content">
-            
-              <blockquote>
-<p>记录一次对「万象智枢（MyriHub）」平台的完整工程维护：把一台几乎跑不起来的环境救活、系统性地找出并修复 10 个隐藏 bug，最后给平台装上一个真正懂它的智能助手——<strong>豆芽 🌱</strong>。</p>
-</blockquote>
-             
-          </div>
-        </div>
-      <div class="post-footer">
-        
-        <div class="readmore"><a href="/2026/09/30/2026-09-30-%E4%B8%87%E8%B1%A1%E6%99%BA%E6%9E%A2%EF%BD%9C%E5%85%A8%E6%A0%88%E6%8E%92%E9%9A%9C%E4%B8%8E%E8%B1%86%E8%8A%BD%E6%99%BA%E8%83%BD%E5%8A%A9%E6%89%8B/">阅读全文 »</a></div>   
-        
-    </div>
-    
-      <div class="recent-post-item">
-          <div class="post-title ">
-            <a href="/2026/07/18/2026-07-18-%E9%A1%B9%E7%9B%AE%E9%AA%8C%E6%94%B6%E5%A4%8D%E7%9B%98/">复盘｜项目验收与总结</a>
-          </div>
-          <div class="post-meta">
-            
-            
-              <div class="post-meta-item date">
-                <span title="发表于 2026.07.18"><i class="far fa-calendar-alt"></i> 2026.07.18</span>
-              </div>
-              
-             
-            
-              <div class="post-meta-item categories">
-                
-                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E4%B8%9C%E8%BD%AF%E5%AE%9E%E4%B9%A0/">东软实习</a>
-                
-                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E4%B8%9C%E8%BD%AF%E5%AE%9E%E4%B9%A0/%E5%A4%8D%E7%9B%98/">复盘</a>
-                
-              </div>
-             
-            
-             <div class="post-meta-item wordcount">
-                
-                  <i class="fas fa-pencil-alt"></i> <span class="post-count">344 字</span>
-                   
-                
-                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
-                                       
-              </div>
-             
-        </div>
-          <div class="content">
-            
-                  项目验收时跑通了完整链路：患者注册 → 挂号 → 缴费 → 医生接诊 → 病历 → 处方&#x2F;检查 → 药房发药 → CT 影像分析 → AI 报告。
-做得好的：
-
-服务边界清楚，医院端和 CT 端解耦，CT 端可以独立部署；
-启动脚本一键拉起，换机器部署没踩大坑；
-AI 接口做了降级，模型不可用时主流程不受影响。
-
-不足：
-
-早期没有统一端口约定，联调阶段花了半天排查端口漂移；
-前端部分页面为了赶进度，组件复用不够，views 里有重复的表格逻辑；
-测试以手工 curl 为主，没有...
-             
-          </div>
-        </div>
-      <div class="post-footer">
-        
-        <div class="readmore"><a href="/2026/07/18/2026-07-18-%E9%A1%B9%E7%9B%AE%E9%AA%8C%E6%94%B6%E5%A4%8D%E7%9B%98/">阅读全文 »</a></div>   
+        <div class="readmore"><a href="/2026/11/28/2026-11-30-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9CDSH%E4%BB%A3%E7%90%86%E8%A1%8C%E4%B8%BA%E5%88%86%E6%9E%90%E5%B8%88-%E4%BB%8E%E4%BC%9A%E8%AF%9D%E6%97%A5%E5%BF%97%E5%88%B0%E5%B8%A6%E9%94%9A%E7%82%B9%E7%9A%84%E8%AF%8A%E6%96%AD%E6%8A%A5%E5%91%8A/">阅读全文 »</a></div>   
         
     </div>
     

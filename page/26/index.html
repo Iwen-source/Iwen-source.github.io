@@ -220,6 +220,140 @@
     
       <div class="recent-post-item">
           <div class="post-title ">
+            <a href="/2024/08/31/2024-08-31-%E6%80%A7%E8%83%BD%E8%AF%84%E5%AE%A1%EF%BD%9C%E4%BC%98%E5%8C%96%E6%88%90%E6%9E%9C%E6%80%BB%E7%BB%93/">性能评审｜优化成果总结</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2024.08.31"><i class="far fa-calendar-alt"></i> 2024.08.31</span>
+              </div>
+              
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/2D%E6%A8%AA%E7%89%88%E9%97%AF%E5%85%B3%E6%B8%B8%E6%88%8F/">2D横版闯关游戏</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">513 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+                  今天做性能专项评审，把两周的性能工作做个总结，也请成员交叉验证。
+优化成果汇总：
+
+
+
+指标
+优化前
+优化后
+提升
+
+
+
+渲染耗时&#x2F;帧
+13.5ms
+5.8ms
+57%↓
+
+
+平均帧率
+52
+60
++15%
+
+
+最低帧率
+38
+57
++50%
+
+
+瓦片绘制调用
+~120次&#x2F;帧
+~20次&#x2F;帧
+83%↓
+
+
+内存泄漏率
+0.5%(估)
+0.0009%
+达标
+
+
+关卡加载时间
+1.2s
+0.4s
+67%↓
+
+
+经验沉淀（写进 docs&#x2F;performanc...
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2024/08/31/2024-08-31-%E6%80%A7%E8%83%BD%E8%AF%84%E5%AE%A1%EF%BD%9C%E4%BC%98%E5%8C%96%E6%88%90%E6%9E%9C%E6%80%BB%E7%BB%93/">阅读全文 »</a></div>   
+        
+    </div>
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
+            <a href="/2024/08/30/2024-08-30-%E5%86%85%E5%AD%98%E4%BC%98%E5%8C%96%EF%BD%9C%E6%B3%84%E6%BC%8F%E7%8E%87%E4%BD%8E%E4%BA%8E0.5%25%E9%AA%8C%E8%AF%81/">内存优化｜泄漏率低于0.5%验证</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2024.08.30"><i class="far fa-calendar-alt"></i> 2024.08.30</span>
+              </div>
+              
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/2D%E6%A8%AA%E7%89%88%E9%97%AF%E5%85%B3%E6%B8%B8%E6%88%8F/">2D横版闯关游戏</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">506 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+                  今天做内存专项优化，验证泄漏率指标。验收标准：内存泄漏率 &lt; 0.5%（以分配总量计）。
+测量方法：Valgrind massif 工具做堆内存分析 + 自定义计数：
+1234// 重载 new/delete 计数分配次数与字节static std::atomic&lt;size_t&gt; g_allocs, g_frees;void* operator new(size_t n) &#123; g_allocs++; return malloc(n); &#125;void op...
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2024/08/30/2024-08-30-%E5%86%85%E5%AD%98%E4%BC%98%E5%8C%96%EF%BD%9C%E6%B3%84%E6%BC%8F%E7%8E%87%E4%BD%8E%E4%BA%8E0.5%25%E9%AA%8C%E8%AF%81/">阅读全文 »</a></div>   
+        
+    </div>
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
             <a href="/2024/08/29/2024-08-29-%E5%B8%A7%E7%8E%87%E4%BC%98%E5%8C%96%EF%BD%9C60FPS%E7%A8%B3%E5%AE%9A%E8%BE%BE%E6%88%90/">帧率优化｜60FPS稳定达成</a>
           </div>
           <div class="post-meta">
@@ -619,98 +753,6 @@ Mix_Resume 调用时机提前到恢复前一帧
       <div class="post-footer">
         
         <div class="readmore"><a href="/2024/08/18/2024-08-18-%E6%A8%A1%E5%9D%97%E8%81%94%E8%B0%83%EF%BD%9C%E6%B8%B2%E6%9F%93%E9%80%BB%E8%BE%91%E8%BE%93%E5%85%A5%E5%85%A8%E9%93%BE%E8%B7%AF/">阅读全文 »</a></div>   
-        
-    </div>
-    
-      <div class="recent-post-item">
-          <div class="post-title ">
-            <a href="/2024/08/17/2024-08-17-%E7%BB%93%E7%AE%97%E8%AF%84%E5%88%86%EF%BD%9C%E8%BF%87%E5%85%B3%E7%BB%9F%E8%AE%A1%E4%B8%8E%E6%98%9F%E7%BA%A7/">结算评分｜过关统计与星级</a>
-          </div>
-          <div class="post-meta">
-            
-            
-              <div class="post-meta-item date">
-                <span title="发表于 2024.08.17"><i class="far fa-calendar-alt"></i> 2024.08.17</span>
-              </div>
-              
-             
-            
-              <div class="post-meta-item categories">
-                
-                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/2D%E6%A8%AA%E7%89%88%E9%97%AF%E5%85%B3%E6%B8%B8%E6%88%8F/">2D横版闯关游戏</a>
-                
-              </div>
-             
-            
-             <div class="post-meta-item wordcount">
-                
-                  <i class="fas fa-pencil-alt"></i> <span class="post-count">377 字</span>
-                   
-                
-                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
-                                       
-              </div>
-             
-        </div>
-          <div class="content">
-            
-                  今天做关卡结算系统：过关后统计表现并评星级。
-统计维度（三个，各1星）：
-
-时间星：用时 ≤ 关卡标准时间（每关不同，第一关90秒）；
-金币星：收集金币 ≥ 总数 80%；
-无伤星：本关未受任何伤害。
-
-12345678910111213struct LevelStats &#123;    float clearTime;    int coinsCollected, coinsTotal;    int deaths;    bool tookDamage;    int stars(...
-             
-          </div>
-        </div>
-      <div class="post-footer">
-        
-        <div class="readmore"><a href="/2024/08/17/2024-08-17-%E7%BB%93%E7%AE%97%E8%AF%84%E5%88%86%EF%BD%9C%E8%BF%87%E5%85%B3%E7%BB%9F%E8%AE%A1%E4%B8%8E%E6%98%9F%E7%BA%A7/">阅读全文 »</a></div>   
-        
-    </div>
-    
-      <div class="recent-post-item">
-          <div class="post-title ">
-            <a href="/2024/08/15/2024-08-15-UI%E7%B3%BB%E7%BB%9F%EF%BD%9CHUD%E8%8F%9C%E5%8D%95%E4%B8%8E%E7%8A%B6%E6%80%81%E6%A0%8F/">UI系统｜HUD菜单与状态栏</a>
-          </div>
-          <div class="post-meta">
-            
-            
-              <div class="post-meta-item date">
-                <span title="发表于 2024.08.15"><i class="far fa-calendar-alt"></i> 2024.08.15</span>
-              </div>
-              
-             
-            
-              <div class="post-meta-item categories">
-                
-                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/2D%E6%A8%AA%E7%89%88%E9%97%AF%E5%85%B3%E6%B8%B8%E6%88%8F/">2D横版闯关游戏</a>
-                
-              </div>
-             
-            
-             <div class="post-meta-item wordcount">
-                
-                  <i class="fas fa-pencil-alt"></i> <span class="post-count">449 字</span>
-                   
-                
-                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
-                                       
-              </div>
-             
-        </div>
-          <div class="content">
-            
-                  今天集中开发 UI 系统：HUD（游戏内）、菜单、暂停界面。之前 UI 是零散的，今天统一成组件框架。
-123456789101112131415161718192021class UIElement &#123;public:    virtual void update(float dt) &#123;&#125;    virtual void render(Renderer&amp; ren) = 0;    void setPosition(const Vec2&amp; p);...
-             
-          </div>
-        </div>
-      <div class="post-footer">
-        
-        <div class="readmore"><a href="/2024/08/15/2024-08-15-UI%E7%B3%BB%E7%BB%9F%EF%BD%9CHUD%E8%8F%9C%E5%8D%95%E4%B8%8E%E7%8A%B6%E6%80%81%E6%A0%8F/">阅读全文 »</a></div>   
         
     </div>
     

@@ -1,0 +1,707 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+  <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  
+    <link rel="icon" href="/img/avatar.png">
+  
+  
+      <meta name="author" content="JeremyWard">
+  
+  
+      <meta name="subtitle" content="AI Agent · FED工程师 · 全栈开发工程师 · 软件工程">
+  
+  
+      <meta name="description" content="记录AI Agent、大模型应用、后端开发、项目实战，作为个人技术作品集，展示实习、课程项目与竞赛经历">
+  
+  
+      <meta name="keywords" content=",AI Agent,大模型应用,全栈开发,后端开发,软件工程,Python,PyTorch,Spring Cloud,Vue3,LangChain,FastAPI,C/C++,Linux,RAG,项目作品集">
+  
+  
+
+  
+
+  <title>开发日志｜mock-reality-check：专治 AI 幻觉 Mock 与假绿灯单测的双层审计技能 | JeremyWard✨ | 个人博客</title>
+
+  
+
+  
+
+  
+
+  <link rel="stylesheet" href="/css/style.css" >
+  <link rel="stylesheet" href="/css/partial/dark.css" >
+
+  
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin="">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;700&amp;display=swap"  media="print" onload="this.media='all'">
+  
+  
+  
+
+  
+    
+      <link rel="stylesheet" href="/css/partial/highlight/atom-one-light.css">
+    
+      <link rel="stylesheet" href="/css/about-projects.css">
+    
+      <link rel="stylesheet" href="/css/post-demos.css">
+    
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free/css/all.min.css">
+    
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@latest/dist/jquery.fancybox.min.css">
+    
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/a2396837/CDN@latest/css/iconfont.css">
+    
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css">
+    
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.5.7/dist/jquery.fancybox.min.css">
+    
+  
+
+  
+    <script src="/js/todark.js"></script>
+    
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+  <body>
+    
+<div class="nav index" style="height: 60px;">
+    <div class="title animated fadeInDown">
+        <div class="layui-container">
+                <div class="nav-title"><a href="/" title="JeremyWard✨ | 个人博客">JeremyWard✨ | 个人博客</a></div>
+            <div class="nav-list">
+                <button type="button" aria-label="站点导航" aria-controls="site-navigation" aria-expanded="false"><span></span><span></span><span></span></button>
+                <ul class="layui-nav" id="site-navigation" lay-filter="">
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/search/ ">
+                            <i class=" fas fa-search-plus " style="color: rgb(3 169 244);"></i>
+                            <span class="layui-nav-item-name">搜索</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/ ">
+                            <i class=" fab fa-fort-awesome " style="color: rgb(255 107 107);"></i>
+                            <span class="layui-nav-item-name">首页</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/archives/ ">
+                            <i class=" fas fa-archive " style="color: rgb(10 189 227);"></i>
+                            <span class="layui-nav-item-name">时间线</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/tags/ ">
+                            <i class=" fas fa-hashtag " style="color: rgb(254 202 87);"></i>
+                            <span class="layui-nav-item-name">标签</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/categories/ ">
+                            <i class=" far fa-folder-open " style="color: rgb(29 209 161);"></i>
+                            <span class="layui-nav-item-name">分类</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/about/ ">
+                            <i class=" fab fa-grav " style="color: rgb(154 106 247);"></i>
+                            <span class="layui-nav-item-name">关于</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/guestbook/ ">
+                            <i class=" fab fa-telegram " style="color: hsl(205deg 100% 50%);"></i>
+                            <span class="layui-nav-item-name">留言</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/link/ ">
+                            <i class=" fab fa-weixin " style="color: hsl(152deg 73% 45%);"></i>
+                            <span class="layui-nav-item-name">友链</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/shuoshuo/ ">
+                            <i class=" fas fa-coffee " style="color:#31c7c1;"></i>
+                            <span class="layui-nav-item-name">说说</span>
+                        </a>
+                    </li>
+                    
+                    
+                        <li class="layui-nav-item" id="btn-toggle-dark">🌙</li>
+                    
+                    <span class="layui-nav-bar" style="left: 342px; top: 78px; width: 0px; opacity: 0;"></span>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+    
+<header class="header">
+        
+            <div class="logo">
+                    <a href="/"><img src="/img/avatar.png" alt="JeremyWard✨ | 个人博客"></a>
+            </div>
+         
+     
+
+            <div class="motto">
+                <span>AI Agent · FED工程师 · 全栈开发工程师 · 软件工程</span>
+            </div>
+    
+    
+            <div class="social">
+                
+                        <a class="social-icon" href="https://github.com/Iwen-source" target="_blank" rel="noopener" aria-label="GitHub" style="color:#1898ed">
+                            <i class="fab fa-github" aria-hidden="true"></i>
+                          </a>
+                 
+                        <a class="social-icon" href="mailto:dod98017@gmail.com" target="_blank" rel="noopener" aria-label="Email" style="color:#dc2685">
+                            <i class="far fa-envelope" aria-hidden="true"></i>
+                          </a>
+                 
+            </div>
+     
+</header>
+
+    
+<article id="post">
+  <div class="post-title">开发日志｜mock-reality-check：专治 AI 幻觉 Mock 与假绿灯单测的双层审计技能</div>
+  
+<div class="post-meta">
+    
+    
+      <div class="post-meta-item date">
+        <span title="发表于 2026.12.18"><i class="far fa-calendar-alt"></i> 2026.12.18</span>
+      </div>
+      
+     
+    
+      <div class="post-meta-item categories">
+        
+          <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/AI-Agent/">AI Agent</a>
+        
+      </div>
+     
+    
+     <div class="post-meta-item wordcount">
+        
+          <i class="fas fa-pencil-alt"></i> <span class="post-count">6.3k 字</span>
+           
+        
+          <i class="far fa-clock"></i> <span class="post-count">28 分钟</span>
+                               
+      </div>
+     
+</div>
+
+
+  
+  
+    <div id="toc" class="toc">
+          <h1>目录</h1>
+          <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%9B%B6%E3%80%81%E5%85%88%E7%9C%8B%E5%AE%83%E8%B7%91%E8%B5%B7%E6%9D%A5%E6%98%AF%E4%BB%80%E4%B9%88%E6%A0%B7"><span class="toc-number">1.</span> <span class="toc-text">零、先看它跑起来是什么样</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E3%80%81%E5%AE%83%E5%88%B0%E5%BA%95%E8%A7%A3%E5%86%B3%E4%BB%80%E4%B9%88%E9%97%AE%E9%A2%98"><span class="toc-number">2.</span> <span class="toc-text">一、它到底解决什么问题</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C%E3%80%81%E4%BB%93%E5%BA%93%E7%BB%93%E6%9E%84%E4%B8%8E%E7%9C%9F%E5%AE%9E%E4%BB%A3%E7%A0%81%E8%A7%84%E6%A8%A1"><span class="toc-number">3.</span> <span class="toc-text">二、仓库结构与真实代码规模</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89%E3%80%81%E9%9D%99%E6%80%81%E5%A5%91%E7%BA%A6%E5%B1%82%E6%A0%B8%E5%BF%83%E4%BB%A3%E7%A0%81%EF%BC%9A%E8%B7%A8%E8%AF%AD%E8%A8%80%E5%AF%B9%E6%92%9E%E6%98%AF%E6%80%8E%E4%B9%88%E8%90%BD%E5%9C%B0%E7%9A%84"><span class="toc-number">4.</span> <span class="toc-text">三、静态契约层核心代码：跨语言对撞是怎么落地的</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#3-1-Python%E3%80%8CPatch-%E5%9C%A8%E4%BD%BF%E7%94%A8%E5%A4%84%E3%80%8D%E7%9A%84%E4%BA%8C%E9%98%B6%E6%AE%B5%E5%AF%BC%E5%85%A5%E9%93%BE%E6%8E%A5%EF%BC%88py-indexer-py%EF%BC%89"><span class="toc-number">4.1.</span> <span class="toc-text">3.1 Python「Patch 在使用处」的二阶段导入链接（py_indexer.py）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-2-%E5%B1%9E%E6%80%A7%E5%AF%B9%E8%B1%A1-vs-%E5%AD%97%E5%85%B8%E5%A5%91%E7%BA%A6-%E7%BC%96%E8%BE%91%E8%B7%9D%E7%A6%BB%E5%B9%BB%E8%A7%89%E6%8F%90%E7%A4%BA%EF%BC%88contract-py%EF%BC%89"><span class="toc-number">4.2.</span> <span class="toc-text">3.2 属性对象 vs 字典契约 + 编辑距离幻觉提示（contract.py）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-3-%E8%B0%83%E7%94%A8%E5%8F%82%E6%95%B0%E7%AD%BE%E5%90%8D%E7%9A%84%E7%BA%AF%E9%9D%99%E6%80%81%E7%BB%91%E5%AE%9A%EF%BC%88contract-py%EF%BC%89"><span class="toc-number">4.3.</span> <span class="toc-text">3.3 调用参数签名的纯静态绑定（contract.py）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-4-%E9%9B%B6-Node-%E4%BE%9D%E8%B5%96%E8%A7%A3%E6%9E%90%E7%9C%9F%E5%AE%9E%E4%B8%96%E7%95%8C%E7%9A%84-TypeScript-%E6%B5%8B%E8%AF%95%EF%BC%88ts-indexer-py-ts-auditor-py%EF%BC%89"><span class="toc-number">4.4.</span> <span class="toc-text">3.4 零 Node 依赖解析真实世界的 TypeScript 测试（ts_indexer.py &amp; ts_auditor.py）</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B%E3%80%81%E5%8A%A8%E6%80%81%E5%A4%84%E5%88%91%E5%B1%82%E6%A0%B8%E5%BF%83%E4%BB%A3%E7%A0%81%EF%BC%9A%E9%9A%94%E7%A6%BB%E6%B2%99%E7%9B%92%E5%8D%95%E7%82%B9%E5%BE%AE%E5%8F%98%E5%BC%82%EF%BC%88mutator-py%EF%BC%89"><span class="toc-number">5.</span> <span class="toc-text">四、动态处刑层核心代码：隔离沙盒单点微变异（mutator.py）</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#4-1-AST-%E5%88%B6%E5%AF%BC-compile-%E9%A2%84%E6%A3%80%EF%BC%8C%E6%AF%8F%E8%A1%8C%E6%9C%80%E5%A4%9A-1-%E4%B8%AA%E9%AB%98%E4%BB%B7%E5%80%BC%E5%8F%98%E5%BC%82%E4%BD%93"><span class="toc-number">5.1.</span> <span class="toc-text">4.1 AST 制导 + compile() 预检，每行最多 1 个高价值变异体</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-2-%E5%A4%A7%E6%96%87%E4%BB%B6%E7%A1%AC%E9%93%BE%E6%8E%A5%E6%B2%99%E7%9B%92-Python-3-10-Windows-%E7%9B%AE%E5%BD%95%E8%81%94%E6%8E%A5%E5%AE%89%E5%85%A8%E5%8D%B8%E8%BD%BD"><span class="toc-number">5.2.</span> <span class="toc-text">4.2 大文件硬链接沙盒 + Python 3.10 Windows 目录联接安全卸载</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%94%E3%80%81%E6%8B%89%E8%BF%9B-6631-%E6%9D%A1%E7%9C%9F%E5%AE%9E%E7%94%A8%E4%BE%8B%E5%BC%80%E7%BB%83%EF%BC%9A%E8%B8%A9%E7%BF%BB%E7%9A%84-9-%E4%B8%AA%E5%9D%91%E4%B8%8E%E5%BD%93%E5%9C%BA%E6%8A%93%E5%87%BA%E7%9A%84%E7%9C%9F-Bug"><span class="toc-number">6.</span> <span class="toc-text">五、拉进 6631 条真实用例开练：踩翻的 9 个坑与当场抓出的真 Bug</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#5-1-%E5%9B%9B%E8%BD%AE%E6%89%93%E7%A3%A8%EF%BC%9A%E6%8A%8A-6631-%E6%9D%A1%E7%9C%9F%E5%AE%9E%E6%B5%8B%E8%AF%95%E4%B8%8A%E7%9A%84%E8%AF%AF%E6%8A%A5%E4%BB%8E-2271-%E5%8E%8B%E5%88%B0-0"><span class="toc-number">6.1.</span> <span class="toc-text">5.1 四轮打磨：把 6631 条真实测试上的误报从 2271 压到 0</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-2-%E5%BD%93%E5%9C%BA%E6%8A%93%E5%87%BA%E7%9A%84%E7%9C%9F%E5%AE%9E%E9%A1%B9%E7%9B%AE-Bug"><span class="toc-number">6.2.</span> <span class="toc-text">5.2 当场抓出的真实项目 Bug</span></a></li></ol></li></ol>
+      </div>
+    
+  <div class="content">
+        <div><blockquote>
+<p>一个面向 Coding Agent 与 CI 门禁的双层单测真伪审计工具：静态层用 AST 提取业务源码里的真实数据契约与函数签名，逐处对撞单测里的 Mock 返回值和调用断言；动态层在非系统盘隔离沙盒中注入单点微变异，把业务改错后依然绿灯通过的假测试当场打回。</p>
+<p>纯 Python 3.10+ 标准库零第三方依赖实现，原生覆盖 Python（<code>pytest</code> &#x2F; <code>unittest.mock</code>）与 TypeScript &#x2F; JavaScript（<code>vitest</code> &#x2F; <code>jest</code> &#x2F; <code>playwright</code> &#x2F; <code>node:test</code>）。核心实现约 3900 行，并在本地 4 个真实代码库、6631 条测试用例上跑通零误报实战校验。</p>
+</blockquote>
+<span id="more"></span>
+
+<h2 id="零、先看它跑起来是什么样"><a href="#零、先看它跑起来是什么样" class="headerlink" title="零、先看它跑起来是什么样"></a>零、先看它跑起来是什么样</h2><p>常用入口只有 4 个子命令：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 1) 全仓静态契约与断言质量扫描（只读 AST 对撞，毫秒级）</span></span><br><span class="line">$ python skills/mock-reality-check/scripts/mrc.py scan &lt;repo_path&gt;</span><br><span class="line"></span><br><span class="line"><span class="comment"># 2) 只审当前 Git 改动涉及的测试文件</span></span><br><span class="line">$ python skills/mock-reality-check/scripts/mrc.py scan &lt;repo_path&gt; --diff HEAD</span><br><span class="line"></span><br><span class="line"><span class="comment"># 3) 静态契约 + 隔离沙盒微变异全链路门禁</span></span><br><span class="line">$ python skills/mock-reality-check/scripts/mrc.py verify &lt;repo_path&gt; \</span><br><span class="line">    --target billing/checkout.py \</span><br><span class="line">    --tests tests/test_checkout.py</span><br><span class="line"></span><br><span class="line"><span class="comment"># 4) 下钻单条违规的真实契约位置与修复提示</span></span><br><span class="line">$ python skills/mock-reality-check/scripts/mrc.py explain &lt;repo_path&gt; --finding F-005</span><br></pre></td></tr></table></figure>
+
+<p>拿靶场 <code>py_bad_repo</code> 举例：直接跑原生 <code>pytest -q</code>，4 条测试全部绿灯通过；换 <code>mrc.py verify</code> 跑一遍，直接以退出码 <code>2</code> 阻断，并给出双端 <code>file:line</code> 证据：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br></pre></td><td class="code"><pre><span class="line">[mrc] Tests=4 Mocks=7 Findings=24 (HIGH=17, MED=7) | Mutants Killed: 2/9 (22.2%) -&gt; .mrc/report/report.md</span><br><span class="line"></span><br><span class="line">### [F-004] [HIGH] `MRC001` 幽灵 Patch 目标：`billing.checkout.legacy_audit_log` 不存在</span><br><span class="line">- 位置：`tests/test_checkout.py:10`（测试：`test_checkout_with_drifted_mocks`）</span><br><span class="line">- 证据：模块 `billing.checkout` 中既未定义也未导入符号 `legacy_audit_log`，Mock 命中了不存在的幻觉符号或已重构的旧路径。</span><br><span class="line"></span><br><span class="line">### [F-005] [HIGH] `MRC002` Mock 返回值与真实契约漂移：`get_user_account`</span><br><span class="line">- 位置：`tests/test_checkout.py:16`（测试：`test_checkout_with_drifted_mocks`）（真实契约：`billing/gateway.py:8`）</span><br><span class="line">- 证据：真实函数返回属性模型 `UserAccount` (billing/__init__.py:10，通过 `.字段` 访问)，但 Mock 返回了裸 `dict`（生产代码访问属性将抛 `AttributeError`）</span><br><span class="line"></span><br><span class="line">### [F-011] [HIGH] `MRC002` Mock 返回值与真实契约漂移：`fetch_coupon`</span><br><span class="line">- 位置：`tests/test_checkout.py:18`（测试：`test_checkout_with_drifted_mocks`）（真实契约：`billing/gateway.py:12`）</span><br><span class="line">- 证据：字段 `status` 类型漂移（契约 `CouponInfo`）：期望字面量枚举 `Literal[&#x27;active&#x27;, &#x27;expired&#x27;]`，实际 Mock 值为 `&#x27;valid&#x27;`</span><br><span class="line"></span><br><span class="line">### [F-012] [HIGH] `MRC003` Mock 调用断言与真实函数签名冲突：`send_receipt`</span><br><span class="line">- 位置：`tests/test_checkout.py:24`（测试：`test_checkout_with_drifted_mocks`）（真实契约：`billing/gateway.py:16`）</span><br><span class="line">- 证据：未知关键字参数 `[&#x27;email&#x27;]`：真实函数 `send_receipt` (billing/gateway.py:16) 仅接受 `[&#x27;order_id&#x27;]`</span><br><span class="line"></span><br><span class="line">### [F-021] [HIGH] `MRC007` 存活变异体 `M-005` (ARITH_OP_FLIP)：破坏业务代码后测试依然全绿</span><br><span class="line">- 位置：`billing/checkout.py:22`（测试：`&lt;test-suite&gt;`）</span><br><span class="line">- 证据：将 `total = max(0, total - int(coupon.get(&quot;discount_cents&quot;, 0)))` 篡改为 `total + int(...)` 后，现有测试套件全部通过。</span><br></pre></td></tr></table></figure>
+
+<hr>
+<h2 id="一、它到底解决什么问题"><a href="#一、它到底解决什么问题" class="headerlink" title="一、它到底解决什么问题"></a>一、它到底解决什么问题</h2><p>让 AI Agent 写完业务代码顺手补单测，最常出现五种「CI 全绿、上线即崩」的假象：</p>
+<ol>
+<li><strong>幽灵 Patch &#x2F; 过期导出（<code>MRC001</code>）</strong>：业务模块早就把 <code>charge_card</code> 改名成了 <code>capture_payment</code>，或者压根没导出 <code>hasMinimax</code>。Agent 写 <code>@patch(..., create=True)</code> 或 <code>vi.mock(&#39;...&#39;, () =&gt; ({ hasMinimax: () =&gt; true }))</code> 强行捏造符号，连带着把业务层 <code>(m as any).hasMinimax</code> 的调用错误一起掩盖过去。</li>
+<li><strong>Mock 返回载荷与真实 Schema 脱节（<code>MRC002</code>）</strong>：真实函数声明返回 <code>@dataclass UserAccount(id: int, email: str)</code>，生产代码用 <code>user.id</code> 读属性；Agent 在测试里图省事塞一个裸字典 <code>{&quot;user_id&quot;: 7}</code>，字段名写错、必填项漏填、访问方式也错位。</li>
+<li><strong>无规格约束掩盖参数签名退化（<code>MRC003</code> &#x2F; <code>MRC004</code>）</strong>：Python <code>patch()</code> 默认不带 <code>autospec=True</code>，生成的 <code>MagicMock</code> 喂什么参数都照单全收。下游函数删掉了 <code>email</code> 参数，上游调用方忘了改，单测里的 <code>assert_called_once_with(order_id=99, email=...)</code> 还在断言旧签名。</li>
+<li><strong>自 Mock 被测函数与空壳弱断言（<code>MRC005</code> &#x2F; <code>MRC006</code>）</strong>：测 <code>calculate_price</code> 时把 <code>calculate_price</code> 自己给 Patch 掉，在测试里直接调 <code>mock_calc()</code> 验证返回值等于刚设进去的常数；或者搭了二十行 Mock，末尾只写一句 <code>assert res is not None</code> 或悬空的 <code>expect(1 + 1);</code>。</li>
+<li><strong>分支零校验的假绿灯（<code>MRC007</code>）</strong>：测试确实跑过了业务函数，但只测了不触发折扣的默认路径，或者只断言了 <code>res[&quot;ok&quot;] is True</code>。把 VIP 扣减逻辑里的减号改成加号，测试照样全绿。</li>
+</ol>
+<p>市面上现有的测试类 <code>SKILL.md</code> 基本停留在提示词规约（「请不要过度 Mock」「请记得加有效断言」），缺少确定性校验手段。<code>mock-reality-check</code> 把上述七类病灶全部落成了静态 AST 对撞与沙盒微变异规则：</p>
+<table>
+<thead>
+<tr>
+<th>规则 ID</th>
+<th>默认级别</th>
+<th>确定性</th>
+<th>覆盖语言</th>
+<th>拦截目标</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>MRC001</code></td>
+<td><code>HIGH</code></td>
+<td><code>DEFINITE</code></td>
+<td>Python &#x2F; TS &#x2F; JS</td>
+<td>Patch、<code>spyOn</code>、<code>vi.mock</code> 命中不存在或未导出的幽灵符号</td>
+</tr>
+<tr>
+<td><code>MRC002</code></td>
+<td><code>HIGH</code></td>
+<td><code>DEFINITE</code> &#x2F; <code>POSSIBLE</code></td>
+<td>Python &#x2F; TS &#x2F; JS</td>
+<td>Mock 返回值含幻觉字段、缺必填字段、枚举&#x2F;类型冲突、裸 <code>dict</code> 冒充属性模型</td>
+</tr>
+<tr>
+<td><code>MRC003</code></td>
+<td><code>HIGH</code></td>
+<td><code>DEFINITE</code></td>
+<td>Python &#x2F; TS &#x2F; JS</td>
+<td><code>assert_called_with</code> &#x2F; <code>toHaveBeenCalledWith</code> 参数个数或关键字越界</td>
+</tr>
+<tr>
+<td><code>MRC004</code></td>
+<td><code>MED</code></td>
+<td><code>DEFINITE</code></td>
+<td>Python</td>
+<td>对仓库内部模块 <code>patch(...)</code> 未开启 <code>autospec=True</code> &#x2F; <code>spec_set</code></td>
+</tr>
+<tr>
+<td><code>MRC005</code></td>
+<td><code>HIGH</code></td>
+<td><code>DEFINITE</code> &#x2F; <code>POSSIBLE</code></td>
+<td>Python</td>
+<td>把被测函数自身 Mock 掉并直接调用 Mock 断言结果</td>
+</tr>
+<tr>
+<td><code>MRC006</code></td>
+<td><code>HIGH</code> &#x2F; <code>MED</code></td>
+<td><code>DEFINITE</code></td>
+<td>Python &#x2F; TS &#x2F; JS</td>
+<td>零断言、恒真断言、悬空无 Matcher 的 <code>expect(x);</code>、仅断言 <code>is not None</code></td>
+</tr>
+<tr>
+<td><code>MRC007</code></td>
+<td><code>HIGH</code></td>
+<td><code>DEFINITE</code></td>
+<td>Python &#x2F; TS &#x2F; JS</td>
+<td>隔离沙盒内翻转条件、运算符或破坏返回值后，测试套件依然绿灯</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="二、仓库结构与真实代码规模"><a href="#二、仓库结构与真实代码规模" class="headerlink" title="二、仓库结构与真实代码规模"></a>二、仓库结构与真实代码规模</h2><p>项目按跨端技能包结构组织，既能直接作为 <code>SKILL.md</code> 挂载到 Claude Code、Codex、Antigravity，也支持封装进 DSH 插件市场：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br></pre></td><td class="code"><pre><span class="line">mock-reality-check/</span><br><span class="line">├── pytest.ini</span><br><span class="line">├── skills/</span><br><span class="line">│   └── mock-reality-check/</span><br><span class="line">│       ├── SKILL.md                  # Agent 闭环门禁工作流与修复铁律</span><br><span class="line">│       ├── references/</span><br><span class="line">│       │   └── rules.md              # MRC001-MRC007 判定边界与误报豁免说明</span><br><span class="line">│       └── scripts/</span><br><span class="line">│           ├── mrc.py                # CLI 入口</span><br><span class="line">│           └── mrc/</span><br><span class="line">│               ├── models.py         # 统一契约模型（SchemaSpec / FuncSpec / PayloadValue）</span><br><span class="line">│               ├── discover.py       # 源码/测试发现、pytest.ini 忽略目录继承、git diff 行切片</span><br><span class="line">│               ├── py_indexer.py     # Python AST 契约提取与跨模块重导出符号链接</span><br><span class="line">│               ├── py_auditor.py     # Python 单测 Mock 绑定追踪与断言审计</span><br><span class="line">│               ├── ts_indexer.py     # 零 Node 依赖的 TS interface/type/export 结构化索引器</span><br><span class="line">│               ├── ts_auditor.py     # Vitest / Jest / Playwright / node:test 审计器</span><br><span class="line">│               ├── contract.py       # 跨语言载荷对撞与调用签名绑定引擎</span><br><span class="line">│               ├── mutator.py        # 非系统盘隔离沙盒单点微变异生成器与执行器</span><br><span class="line">│               ├── report.py         # Markdown + JSON 双格式报告渲染</span><br><span class="line">│               └── cli.py            # scan / mutate / verify / explain 编排与退出码门禁</span><br><span class="line">└── tests/</span><br><span class="line">    ├── fixtures/                     # py_bad_repo / py_clean_repo / ts_bad_repo 靶场</span><br><span class="line">    ├── unit/</span><br><span class="line">    │   ├── test_contract_and_indexers.py</span><br><span class="line">    │   └── test_battle_regressions.py</span><br><span class="line">    └── e2e/</span><br><span class="line">        └── test_cli_and_mutation.py</span><br></pre></td></tr></table></figure>
+
+<p>各模块实测规模如下：</p>
+<table>
+<thead>
+<tr>
+<th>模块文件</th>
+<th align="right">行数</th>
+<th align="right">体积</th>
+<th>核心职责</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>mrc/ts_auditor.py</code></td>
+<td align="right">810</td>
+<td align="right">32.8 KB</td>
+<td><code>tsconfig</code> 路径别名、<code>vi.mock</code> 工厂、平衡括号 <code>expect</code> 链、<code>node:assert</code> 审计</td>
+</tr>
+<tr>
+<td><code>mrc/py_auditor.py</code></td>
+<td align="right">789</td>
+<td align="right">32.9 KB</td>
+<td><code>@patch</code> 自底向上参数映射、<code>with patch</code>、<code>monkeypatch</code>、链式类实例 Mock 审计</td>
+</tr>
+<tr>
+<td><code>mrc/ts_indexer.py</code></td>
+<td align="right">510</td>
+<td align="right">17.5 KB</td>
+<td>剥注释保行号、JS 正则字面量词法跳过、多行泛型函数与 <code>interface</code>&#x2F;<code>type</code> 提取</td>
+</tr>
+<tr>
+<td><code>mrc/mutator.py</code></td>
+<td align="right">456</td>
+<td align="right">17.5 KB</td>
+<td>AST 制导变异生成、<code>compile()</code> 预检、大文件硬链接沙盒、NTFS 联接安全卸载</td>
+</tr>
+<tr>
+<td><code>mrc/py_indexer.py</code></td>
+<td align="right">428</td>
+<td align="right">17.1 KB</td>
+<td><code>@dataclass</code> &#x2F; <code>BaseModel</code> &#x2F; <code>TypedDict</code> 提取、<code>from X import Y</code> 二阶段符号决议</td>
+</tr>
+<tr>
+<td><code>mrc/contract.py</code></td>
+<td align="right">269</td>
+<td align="right">11.1 KB</td>
+<td>属性&#x2F;字典访问模式核对、必填&#x2F;幻觉键比对、编辑距离纠错、调用参数静态绑定</td>
+</tr>
+<tr>
+<td><code>mrc/cli.py</code></td>
+<td align="right">225</td>
+<td align="right">9.8 KB</td>
+<td>命令行入口、<code>--diff</code> 增量过滤、网络层拦截盲区提示、<code>0/1/2/3</code> 退出码</td>
+</tr>
+<tr>
+<td><code>mrc/discover.py</code></td>
+<td align="right">135</td>
+<td align="right">4.6 KB</td>
+<td>语言文件分流、<code>pytest.ini</code> <code>norecursedirs</code> 解析、<code>git diff -U0</code> 行号映射</td>
+</tr>
+<tr>
+<td><code>mrc/report.py</code></td>
+<td align="right">134</td>
+<td align="right">7.5 KB</td>
+<td>Markdown 报告表格、JSON 结构化指标、<code>explain</code> 规则字典</td>
+</tr>
+<tr>
+<td><code>mrc/models.py</code></td>
+<td align="right">121</td>
+<td align="right">3.2 KB</td>
+<td>跨语言中间表示（IR）数据结构</td>
+</tr>
+<tr>
+<td><code>tests/**/*.py</code></td>
+<td align="right">345</td>
+<td align="right">13.4 KB</td>
+<td>单元测试、实战回归守卫与端到端沙盒变异测试</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="三、静态契约层核心代码：跨语言对撞是怎么落地的"><a href="#三、静态契约层核心代码：跨语言对撞是怎么落地的" class="headerlink" title="三、静态契约层核心代码：跨语言对撞是怎么落地的"></a>三、静态契约层核心代码：跨语言对撞是怎么落地的</h2><p>Python 和 TypeScript 的语法树截然不同，但「真实函数承诺返回什么、接受什么参数」和「测试里的 Mock 伪造了什么」完全可以收敛到同一套中间表示（<code>SchemaSpec</code>、<code>FuncSpec</code>、<code>PayloadValue</code>）。双端索引器各自把源码降维成这套 IR，再交给 <code>contract.py</code> 统一判决。</p>
+<h3 id="3-1-Python「Patch-在使用处」的二阶段导入链接（py-indexer-py）"><a href="#3-1-Python「Patch-在使用处」的二阶段导入链接（py-indexer-py）" class="headerlink" title="3.1 Python「Patch 在使用处」的二阶段导入链接（py_indexer.py）"></a>3.1 Python「Patch 在使用处」的二阶段导入链接（<code>py_indexer.py</code>）</h3><p>Python <code>unittest.mock.patch</code> 有一条经典铁律：<strong>Patch where it is used, not where it is defined</strong>。假设 <code>send_receipt</code> 定义在 <code>billing/gateway.py</code>，被 <code>billing/checkout.py</code> 通过 <code>from .gateway import send_receipt</code> 引入，那么测试里写的是 <code>@patch(&quot;billing.checkout.send_receipt&quot;)</code>。</p>
+<p>如果静态索引器只记录函数定义所在的模块，看到 <code>billing.checkout.send_receipt</code> 就会直接误报成「幽灵符号」，更拿不到 <code>gateway.py</code> 里的真实参数签名。因此 <code>py_indexer.py</code> 做了两遍扫描：第一遍收集所有顶层定义、类方法与 <code>ImportFrom</code> 原始边，第二遍沿导入链把真实 <code>FuncSpec</code> 和类方法挂到消费端模块的命名空间下：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># Pass 2: Link `from X import Y` aliases so `@patch(&quot;consumer_mod.Y&quot;)` resolves to `X.Y`&#x27;s FuncSpec</span></span><br><span class="line"><span class="keyword">for</span> _ <span class="keyword">in</span> <span class="built_in">range</span>(<span class="number">2</span>):</span><br><span class="line">    <span class="keyword">for</span> mod_names, as_name, from_mod, orig_name <span class="keyword">in</span> raw_imports:</span><br><span class="line">        target_qname = <span class="string">f&quot;<span class="subst">&#123;from_mod&#125;</span>.<span class="subst">&#123;orig_name&#125;</span>&quot;</span> <span class="keyword">if</span> from_mod <span class="keyword">else</span> orig_name</span><br><span class="line">        <span class="keyword">if</span> from_mod <span class="keyword">in</span> idx.module_symbols <span class="keyword">and</span> orig_name <span class="keyword">in</span> idx.module_symbols[from_mod]:</span><br><span class="line">            target_qname = idx.module_symbols[from_mod][orig_name]</span><br><span class="line">        <span class="keyword">for</span> m <span class="keyword">in</span> mod_names:</span><br><span class="line">            idx.module_symbols[m][as_name] = target_qname</span><br><span class="line">            <span class="keyword">if</span> target_qname <span class="keyword">in</span> idx.functions:</span><br><span class="line">                idx.functions.setdefault(<span class="string">f&quot;<span class="subst">&#123;m&#125;</span>.<span class="subst">&#123;as_name&#125;</span>&quot;</span>, idx.functions[target_qname])</span><br><span class="line">            <span class="keyword">if</span> target_qname <span class="keyword">in</span> idx.classes:</span><br><span class="line">                idx.classes.setdefault(<span class="string">f&quot;<span class="subst">&#123;m&#125;</span>.<span class="subst">&#123;as_name&#125;</span>&quot;</span>, idx.classes[target_qname])</span><br><span class="line">                <span class="keyword">for</span> method_name <span class="keyword">in</span> idx.classes[target_qname]:</span><br><span class="line">                    orig_method = idx.functions.get(<span class="string">f&quot;<span class="subst">&#123;target_qname&#125;</span>.<span class="subst">&#123;method_name&#125;</span>&quot;</span>)</span><br><span class="line">                    <span class="keyword">if</span> orig_method:</span><br><span class="line">                        idx.functions.setdefault(<span class="string">f&quot;<span class="subst">&#123;m&#125;</span>.<span class="subst">&#123;as_name&#125;</span>.<span class="subst">&#123;method_name&#125;</span>&quot;</span>, orig_method)</span><br></pre></td></tr></table></figure>
+
+<p>这样一来：</p>
+<ul>
+<li><code>@patch(&quot;billing.checkout.send_receipt&quot;)</code> 能精准穿透到 <code>billing.gateway.send_receipt</code> 的 <code>FuncSpec</code>；</li>
+<li><code>@patch(&quot;billing.checkout.PaymentClient&quot;)</code> 配合测试体内的 <code>mock_cls.return_value.charge.return_value = ...</code> 也能一路解析到 <code>PaymentClient.charge</code> 的返回契约；</li>
+<li>如果 <code>checkout.py</code> 根本没导入 <code>legacy_audit_log</code>，<code>billing.checkout</code> 的 <code>module_symbols</code> 查无此人，立刻触发 <code>MRC001</code>。</li>
+</ul>
+<h3 id="3-2-属性对象-vs-字典契约-编辑距离幻觉提示（contract-py）"><a href="#3-2-属性对象-vs-字典契约-编辑距离幻觉提示（contract-py）" class="headerlink" title="3.2 属性对象 vs 字典契约 + 编辑距离幻觉提示（contract.py）"></a>3.2 属性对象 vs 字典契约 + 编辑距离幻觉提示（<code>contract.py</code>）</h3><p>在 Python 里，<code>TypedDict</code> 运行时本质是 <code>dict</code>（走 <code>coupon[&quot;code&quot;]</code> 下标访问），而 <code>@dataclass</code>、Pydantic <code>BaseModel</code>、<code>NamedTuple</code> 运行时是属性对象（走 <code>user.id</code> 属性访问）。AI 写测试时极爱拿裸字典 <code>{&quot;id&quot;: 1}</code> 去糊弄 <code>@dataclass</code> 返回值。</p>
+<p>我们在 <code>SchemaSpec</code> 上区分了 <code>access_mode</code>（<code>&quot;attr&quot;</code> 与 <code>&quot;dict&quot;</code>），并在测试载荷解析时把 <code>{&quot;k&quot;: v}</code>、<code>SimpleNamespace(k=v)</code>（闭合属性包）和 <code>MagicMock(k=v)</code>（部分属性包，仅校验显式写出字段是否存在及类型是否匹配，不报缺失字段）拆成三种 <code>PayloadValue.kind</code>：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">if</span> schema.access_mode == <span class="string">&quot;attr&quot;</span> <span class="keyword">and</span> item.kind == <span class="string">&quot;dict&quot;</span>:</span><br><span class="line">    issues.append((</span><br><span class="line">        <span class="string">&quot;DEFINITE&quot;</span>,</span><br><span class="line">        <span class="string">f&quot;<span class="subst">&#123;prefix&#125;</span>真实函数返回属性模型 `<span class="subst">&#123;schema.name&#125;</span>` (<span class="subst">&#123;schema.file&#125;</span>:<span class="subst">&#123;schema.line&#125;</span>，通过 `.字段` 访问)，&quot;</span></span><br><span class="line">        <span class="string">f&quot;但 Mock 返回了裸 `dict`（生产代码访问属性将抛 `AttributeError`）&quot;</span>,</span><br><span class="line">    ))</span><br><span class="line"><span class="keyword">elif</span> schema.access_mode == <span class="string">&quot;dict&quot;</span> <span class="keyword">and</span> item.kind <span class="keyword">in</span> (<span class="string">&quot;attr_bag&quot;</span>, <span class="string">&quot;partial_mock_bag&quot;</span>):</span><br><span class="line">    issues.append((</span><br><span class="line">        <span class="string">&quot;DEFINITE&quot;</span>,</span><br><span class="line">        <span class="string">f&quot;<span class="subst">&#123;prefix&#125;</span>真实函数返回字典契约 `<span class="subst">&#123;schema.name&#125;</span>` (<span class="subst">&#123;schema.file&#125;</span>:<span class="subst">&#123;schema.line&#125;</span>，通过 `[&#x27;字段&#x27;]` 访问)，&quot;</span></span><br><span class="line">        <span class="string">f&quot;但 Mock 返回了属性对象 `<span class="subst">&#123;item.type_tag&#125;</span>`&quot;</span>,</span><br><span class="line">    ))</span><br><span class="line">check_missing = item.kind != <span class="string">&quot;partial_mock_bag&quot;</span></span><br><span class="line">issues.extend(_diff_dict_against_schema(item, schema, schemas, prefix, check_missing=check_missing))</span><br></pre></td></tr></table></figure>
+
+<p>具体的字段级对撞里，除了递归校验嵌套模型、联合类型（<code>int|none</code>）和字面量枚举（<code>Literal[&#39;active&#39;, &#39;expired&#39;]</code> &#x2F; TS <code>&#39;admin&#39; | &#39;member&#39;</code>），还用 <code>difflib.get_close_matches</code> 给幻觉字段附上了近似真实字段提示；遇到包含 <code>**spread</code> 或 <code>{ ...baseUser }</code> 的展开字面量则自动降级为 <code>unknown</code>，宁可放过不闭合字典也绝不乱报缺失字段：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">def</span> <span class="title function_">_diff_dict_against_schema</span>(<span class="params"></span></span><br><span class="line"><span class="params">    item: PayloadValue,</span></span><br><span class="line"><span class="params">    schema: SchemaSpec,</span></span><br><span class="line"><span class="params">    all_schemas: <span class="built_in">dict</span>[<span class="built_in">str</span>, SchemaSpec],</span></span><br><span class="line"><span class="params">    prefix: <span class="built_in">str</span> = <span class="string">&quot;&quot;</span>,</span></span><br><span class="line"><span class="params">    check_missing: <span class="built_in">bool</span> = <span class="literal">True</span>,</span></span><br><span class="line"><span class="params"></span>) -&gt; <span class="built_in">list</span>[<span class="built_in">tuple</span>[<span class="built_in">str</span>, <span class="built_in">str</span>]]:</span><br><span class="line">    issues: <span class="built_in">list</span>[<span class="built_in">tuple</span>[<span class="built_in">str</span>, <span class="built_in">str</span>]] = []</span><br><span class="line">    certainty = <span class="string">&quot;DEFINITE&quot;</span> <span class="keyword">if</span> schema.strict_keys <span class="keyword">else</span> <span class="string">&quot;POSSIBLE&quot;</span></span><br><span class="line">    real_keys = <span class="built_in">set</span>(schema.fields.keys())</span><br><span class="line">    mock_keys = <span class="built_in">set</span>(item.dict_entries.keys())</span><br><span class="line"></span><br><span class="line">    unknown = <span class="built_in">sorted</span>(mock_keys - real_keys)</span><br><span class="line">    <span class="keyword">if</span> unknown <span class="keyword">and</span> schema.strict_keys:</span><br><span class="line">        hints = _suggest_keys(unknown, real_keys)</span><br><span class="line">        issues.append((</span><br><span class="line">            certainty,</span><br><span class="line">            <span class="string">f&quot;<span class="subst">&#123;prefix&#125;</span>Mock 载荷包含幻觉/过期字段 `<span class="subst">&#123;unknown&#125;</span>`<span class="subst">&#123;hints&#125;</span>，&quot;</span></span><br><span class="line">            <span class="string">f&quot;不在契约 `<span class="subst">&#123;schema.name&#125;</span>` (<span class="subst">&#123;schema.file&#125;</span>:<span class="subst">&#123;schema.line&#125;</span>) 中&quot;</span>,</span><br><span class="line">        ))</span><br><span class="line"></span><br><span class="line">    <span class="keyword">if</span> check_missing:</span><br><span class="line">        required_keys = &#123;k <span class="keyword">for</span> k, f <span class="keyword">in</span> schema.fields.items() <span class="keyword">if</span> f.required&#125;</span><br><span class="line">        missing = <span class="built_in">sorted</span>(required_keys - mock_keys)</span><br><span class="line">        <span class="keyword">if</span> missing:</span><br><span class="line">            issues.append((</span><br><span class="line">                certainty,</span><br><span class="line">                <span class="string">f&quot;<span class="subst">&#123;prefix&#125;</span>Mock 载荷缺失必填字段 `<span class="subst">&#123;missing&#125;</span>`（契约 `<span class="subst">&#123;schema.name&#125;</span>` 定义于 <span class="subst">&#123;schema.file&#125;</span>:<span class="subst">&#123;schema.line&#125;</span>）&quot;</span>,</span><br><span class="line">            ))</span><br><span class="line"></span><br><span class="line">    <span class="keyword">for</span> key <span class="keyword">in</span> <span class="built_in">sorted</span>(mock_keys &amp; real_keys):</span><br><span class="line">        fspec: FieldSpec = schema.fields[key]</span><br><span class="line">        val = item.dict_entries[key]</span><br><span class="line">        nested_schema = _resolve_schema(fspec.type_tag, all_schemas)</span><br><span class="line">        <span class="keyword">if</span> nested_schema <span class="keyword">and</span> val.kind <span class="keyword">in</span> (<span class="string">&quot;dict&quot;</span>, <span class="string">&quot;attr_bag&quot;</span>, <span class="string">&quot;partial_mock_bag&quot;</span>):</span><br><span class="line">            issues.extend(_diff_dict_against_schema(</span><br><span class="line">                val, nested_schema, all_schemas,</span><br><span class="line">                prefix=<span class="string">f&quot;<span class="subst">&#123;prefix&#125;</span>字段 `<span class="subst">&#123;key&#125;</span>` -&gt; &quot;</span>,</span><br><span class="line">                check_missing=(val.kind != <span class="string">&quot;partial_mock_bag&quot;</span>),</span><br><span class="line">            ))</span><br><span class="line">            <span class="keyword">continue</span></span><br><span class="line">        <span class="keyword">if</span> fspec.type_tag <span class="keyword">in</span> PRIMITIVE_TAGS <span class="keyword">or</span> <span class="string">&quot;|&quot;</span> <span class="keyword">in</span> fspec.type_tag <span class="keyword">or</span> fspec.type_tag == <span class="string">&quot;literal&quot;</span>:</span><br><span class="line">            ok, msg = type_compatible(fspec.type_tag, val, fspec.literals)</span><br><span class="line">            <span class="keyword">if</span> <span class="keyword">not</span> ok:</span><br><span class="line">                issues.append((<span class="string">&quot;DEFINITE&quot;</span>, <span class="string">f&quot;<span class="subst">&#123;prefix&#125;</span>字段 `<span class="subst">&#123;key&#125;</span>` 类型漂移（契约 `<span class="subst">&#123;schema.name&#125;</span>`）：<span class="subst">&#123;msg&#125;</span>&quot;</span>))</span><br><span class="line">    <span class="keyword">return</span> issues</span><br></pre></td></tr></table></figure>
+
+<h3 id="3-3-调用参数签名的纯静态绑定（contract-py）"><a href="#3-3-调用参数签名的纯静态绑定（contract-py）" class="headerlink" title="3.3 调用参数签名的纯静态绑定（contract.py）"></a>3.3 调用参数签名的纯静态绑定（<code>contract.py</code>）</h3><p>为什么不用 <code>inspect.signature</code> 动态 <code>import</code> 业务模块？因为真实工程往往依赖数据库连接、环境变量或重型第三方包，静态扫描器一旦去 <code>import</code> 业务代码，十有八九卡死在模块初始化上。我们在 AST 层完整还原了 Python 的五类参数（<code>posonly</code>、<code>pos_or_kw</code>、<code>vararg</code>、<code>kwonly</code>、<code>kwarg</code>）与默认值标记，纯静态完成调用实参绑定：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">def</span> <span class="title function_">check_call_against_signature</span>(<span class="params">func: FuncSpec, call: CallAssertion, bound_method: <span class="built_in">bool</span> = <span class="literal">True</span></span>) -&gt; <span class="built_in">str</span> | <span class="literal">None</span>:</span><br><span class="line">    params = <span class="built_in">list</span>(func.params)</span><br><span class="line">    <span class="keyword">if</span> func.is_method <span class="keyword">and</span> bound_method <span class="keyword">and</span> params <span class="keyword">and</span> params[<span class="number">0</span>].name <span class="keyword">in</span> (<span class="string">&quot;self&quot;</span>, <span class="string">&quot;cls&quot;</span>):</span><br><span class="line">        params = params[<span class="number">1</span>:]</span><br><span class="line"></span><br><span class="line">    has_vararg = <span class="built_in">any</span>(p.kind == <span class="string">&quot;vararg&quot;</span> <span class="keyword">for</span> p <span class="keyword">in</span> params)</span><br><span class="line">    has_kwarg = <span class="built_in">any</span>(p.kind == <span class="string">&quot;kwarg&quot;</span> <span class="keyword">for</span> p <span class="keyword">in</span> params)</span><br><span class="line">    pos_params = [p <span class="keyword">for</span> p <span class="keyword">in</span> params <span class="keyword">if</span> p.kind <span class="keyword">in</span> (<span class="string">&quot;posonly&quot;</span>, <span class="string">&quot;pos_or_kw&quot;</span>)]</span><br><span class="line">    kw_allowed = &#123;p.name <span class="keyword">for</span> p <span class="keyword">in</span> params <span class="keyword">if</span> p.kind <span class="keyword">in</span> (<span class="string">&quot;pos_or_kw&quot;</span>, <span class="string">&quot;kwonly&quot;</span>)&#125;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">if</span> <span class="keyword">not</span> call.has_star_args <span class="keyword">and</span> <span class="keyword">not</span> has_vararg <span class="keyword">and</span> call.pos_count &gt; <span class="built_in">len</span>(pos_params):</span><br><span class="line">        <span class="keyword">return</span> (</span><br><span class="line">            <span class="string">f&quot;位置参数过多：真实函数 `<span class="subst">&#123;func.name&#125;</span>` (<span class="subst">&#123;func.file&#125;</span>:<span class="subst">&#123;func.line&#125;</span>) &quot;</span></span><br><span class="line">            <span class="string">f&quot;最多接受 <span class="subst">&#123;<span class="built_in">len</span>(pos_params)&#125;</span> 个位置参数，测试传入/断言了 <span class="subst">&#123;call.pos_count&#125;</span> 个&quot;</span></span><br><span class="line">        )</span><br><span class="line"></span><br><span class="line">    <span class="keyword">if</span> <span class="keyword">not</span> has_kwarg:</span><br><span class="line">        bad_kw = <span class="built_in">sorted</span>(call.kw_names - kw_allowed)</span><br><span class="line">        <span class="keyword">if</span> bad_kw:</span><br><span class="line">            hints = _suggest_keys(bad_kw, kw_allowed)</span><br><span class="line">            <span class="keyword">return</span> (</span><br><span class="line">                <span class="string">f&quot;未知关键字参数 `<span class="subst">&#123;bad_kw&#125;</span>`<span class="subst">&#123;hints&#125;</span>：真实函数 `<span class="subst">&#123;func.name&#125;</span>` (<span class="subst">&#123;func.file&#125;</span>:<span class="subst">&#123;func.line&#125;</span>) &quot;</span></span><br><span class="line">                <span class="string">f&quot;仅接受 `<span class="subst">&#123;<span class="built_in">sorted</span>(kw_allowed)&#125;</span>`&quot;</span></span><br><span class="line">            )</span><br><span class="line"></span><br><span class="line">    <span class="keyword">if</span> <span class="keyword">not</span> call.has_star_args <span class="keyword">and</span> <span class="keyword">not</span> call.has_double_star:</span><br><span class="line">        filled_pos = pos_params[: call.pos_count]</span><br><span class="line">        filled_names = &#123;p.name <span class="keyword">for</span> p <span class="keyword">in</span> filled_pos&#125; | call.kw_names</span><br><span class="line">        missing_req = [</span><br><span class="line">            p.name <span class="keyword">for</span> p <span class="keyword">in</span> params</span><br><span class="line">            <span class="keyword">if</span> p.kind <span class="keyword">in</span> (<span class="string">&quot;posonly&quot;</span>, <span class="string">&quot;pos_or_kw&quot;</span>, <span class="string">&quot;kwonly&quot;</span>) <span class="keyword">and</span> <span class="keyword">not</span> p.has_default <span class="keyword">and</span> p.name <span class="keyword">not</span> <span class="keyword">in</span> filled_names</span><br><span class="line">        ]</span><br><span class="line">        <span class="keyword">if</span> missing_req:</span><br><span class="line">            <span class="keyword">return</span> <span class="string">f&quot;缺少必填参数 `<span class="subst">&#123;missing_req&#125;</span>`：真实函数 `<span class="subst">&#123;func.name&#125;</span>` (<span class="subst">&#123;func.file&#125;</span>:<span class="subst">&#123;func.line&#125;</span>) 调用签名不满足&quot;</span></span><br><span class="line">    <span class="keyword">return</span> <span class="literal">None</span></span><br></pre></td></tr></table></figure>
+
+<h3 id="3-4-零-Node-依赖解析真实世界的-TypeScript-测试（ts-indexer-py-ts-auditor-py）"><a href="#3-4-零-Node-依赖解析真实世界的-TypeScript-测试（ts-indexer-py-ts-auditor-py）" class="headerlink" title="3.4 零 Node 依赖解析真实世界的 TypeScript 测试（ts_indexer.py &amp; ts_auditor.py）"></a>3.4 零 Node 依赖解析真实世界的 TypeScript 测试（<code>ts_indexer.py</code> &amp; <code>ts_auditor.py</code>）</h3><p>为了让工具在没有装 <code>node_modules</code> 或 TypeScript 编译器的环境里也能秒扫 TS 仓库，我们用纯 Python 写了一套保留精确行号的注释剥离器与平衡括号&#x2F;正则词法扫描器。</p>
+<p>真实 TS 测试里有三个最容易把朴素正则坑翻的语法现象：</p>
+<ol>
+<li><strong>Playwright &#x2F; <code>it.each</code> 的解构参数</strong>：<code>test(&#39;...&#39;, async ({ page }) =&gt; { ... })</code>，如果直接找 <code>test(</code> 后面的第一个 <code>{</code>，拿到的是参数列表里的 <code>{ page }</code>，真正的函数体被截丢了；</li>
+<li><strong>无花括号的单行箭头测试</strong>：<code>it(&#39;200 -&gt; ok&#39;, () =&gt; expect(classify(200)).toBe(&#39;ok&#39;))</code>，压根没有外层 <code>{}</code>；</li>
+<li><strong>JS 正则字面量里的未闭合括号与单引号</strong>：例如 <code>expect(/emit\(&#39;pipelineError&#39;/g.test(code)).toBe(true)</code>，如果不识别 <code>/.../</code> 正则字面量，里面的单引号 <code>&#39;</code> 会被当成字符串起点，一路吞掉后面的 <code>.toBe(true)</code>。</li>
+</ol>
+<p>对应的测试体提取器与正则字面量跳过逻辑如下：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">def</span> <span class="title function_">_extract_test_callback_body</span>(<span class="params">text: <span class="built_in">str</span>, after_comma_idx: <span class="built_in">int</span>, open_call_paren: <span class="built_in">int</span></span>) -&gt; <span class="built_in">tuple</span>[<span class="built_in">str</span> | <span class="literal">None</span>, <span class="built_in">int</span>]:</span><br><span class="line">    <span class="string">&quot;&quot;&quot;Extract callback body from `it(&#x27;name&#x27;, [opts,] async (&#123; page &#125;) =&gt; &#123; ... &#125;)` or braceless `() =&gt; expr`.&quot;&quot;&quot;</span></span><br><span class="line">    n = <span class="built_in">len</span>(text)</span><br><span class="line">    i = after_comma_idx</span><br><span class="line">    <span class="keyword">while</span> i &lt; n <span class="keyword">and</span> text[i].isspace():</span><br><span class="line">        i += <span class="number">1</span></span><br><span class="line">    <span class="comment"># Optional Playwright/Vitest options object `&#123; timeout: 5000 &#125;,` before callback</span></span><br><span class="line">    <span class="keyword">if</span> i &lt; n <span class="keyword">and</span> text[i] == <span class="string">&quot;&#123;&quot;</span>:</span><br><span class="line">        _, close_opt = extract_balanced(text, i, <span class="string">&quot;&#123;&quot;</span>, <span class="string">&quot;&#125;&quot;</span>)</span><br><span class="line">        j = close_opt + <span class="number">1</span></span><br><span class="line">        <span class="keyword">while</span> j &lt; n <span class="keyword">and</span> text[j].isspace():</span><br><span class="line">            j += <span class="number">1</span></span><br><span class="line">        <span class="keyword">if</span> j &lt; n <span class="keyword">and</span> text[j] == <span class="string">&quot;,&quot;</span>:</span><br><span class="line">            i = j + <span class="number">1</span></span><br><span class="line">            <span class="keyword">while</span> i &lt; n <span class="keyword">and</span> text[i].isspace():</span><br><span class="line">                i += <span class="number">1</span></span><br><span class="line"></span><br><span class="line">    <span class="keyword">if</span> text.startswith(<span class="string">&quot;async&quot;</span>, i) <span class="keyword">and</span> (i + <span class="number">5</span> &lt; n <span class="keyword">and</span> <span class="keyword">not</span> (text[i + <span class="number">5</span>].isalnum() <span class="keyword">or</span> text[i + <span class="number">5</span>] == <span class="string">&quot;_&quot;</span>)):</span><br><span class="line">        i += <span class="number">5</span></span><br><span class="line">        <span class="keyword">while</span> i &lt; n <span class="keyword">and</span> text[i].isspace():</span><br><span class="line">            i += <span class="number">1</span></span><br><span class="line"></span><br><span class="line">    <span class="comment"># Arrow function parameters: skip balanced `(&#123; page &#125;)` before searching `=&gt;`</span></span><br><span class="line">    <span class="keyword">if</span> i &lt; n <span class="keyword">and</span> text[i] == <span class="string">&quot;(&quot;</span>:</span><br><span class="line">        _, p_close = extract_balanced(text, i, <span class="string">&quot;(&quot;</span>, <span class="string">&quot;)&quot;</span>)</span><br><span class="line">        i = p_close + <span class="number">1</span></span><br><span class="line"></span><br><span class="line">    arrow_idx = text.find(<span class="string">&quot;=&gt;&quot;</span>, i)</span><br><span class="line">    <span class="keyword">if</span> arrow_idx == -<span class="number">1</span> <span class="keyword">or</span> arrow_idx - i &gt; <span class="number">200</span>:</span><br><span class="line">        <span class="keyword">return</span> <span class="literal">None</span>, i</span><br><span class="line">    j = arrow_idx + <span class="number">2</span></span><br><span class="line">    <span class="keyword">while</span> j &lt; n <span class="keyword">and</span> text[j].isspace():</span><br><span class="line">        j += <span class="number">1</span></span><br><span class="line">    <span class="keyword">if</span> j &lt; n <span class="keyword">and</span> text[j] == <span class="string">&quot;&#123;&quot;</span>:</span><br><span class="line">        body, _ = extract_balanced(text, j, <span class="string">&quot;&#123;&quot;</span>, <span class="string">&quot;&#125;&quot;</span>)</span><br><span class="line">        <span class="keyword">return</span> body, j</span><br><span class="line"></span><br><span class="line">    <span class="comment"># Braceless arrow expression up to matching `)` of outer `it(...)`</span></span><br><span class="line">    <span class="keyword">if</span> open_call_paren != -<span class="number">1</span> <span class="keyword">and</span> text[open_call_paren] == <span class="string">&quot;(&quot;</span>:</span><br><span class="line">        full_args, call_close = extract_balanced(text, open_call_paren, <span class="string">&quot;(&quot;</span>, <span class="string">&quot;)&quot;</span>)</span><br><span class="line">        <span class="keyword">if</span> full_args <span class="keyword">is</span> <span class="keyword">not</span> <span class="literal">None</span> <span class="keyword">and</span> call_close &gt; j:</span><br><span class="line">            parts = _split_top_level(text[j:call_close], seps=&#123;<span class="string">&quot;,&quot;</span>&#125;)</span><br><span class="line">            <span class="keyword">return</span> parts[<span class="number">0</span>], j</span><br><span class="line">    <span class="keyword">return</span> <span class="literal">None</span>, j</span><br></pre></td></tr></table></figure>
+
+<hr>
+<h2 id="四、动态处刑层核心代码：隔离沙盒单点微变异（mutator-py）"><a href="#四、动态处刑层核心代码：隔离沙盒单点微变异（mutator-py）" class="headerlink" title="四、动态处刑层核心代码：隔离沙盒单点微变异（mutator.py）"></a>四、动态处刑层核心代码：隔离沙盒单点微变异（<code>mutator.py</code>）</h2><p>静态分析只能证明「Mock 长得像真数据、测试里有 <code>assert</code>」，证明不了「这句 <code>assert</code> 真能拦住业务回归」。传统变异测试工具（如 <code>mutmut</code>、<code>Stryker</code>）动辄跑几十分钟，而且很多工具会直接就地改写工作区源码，进程一旦被强杀就会把脏代码留在本地。</p>
+<p><code>mutator.py</code> 针对 Agent 单次任务的验收场景做了三项专门设计：</p>
+<h3 id="4-1-AST-制导-compile-预检，每行最多-1-个高价值变异体"><a href="#4-1-AST-制导-compile-预检，每行最多-1-个高价值变异体" class="headerlink" title="4.1 AST 制导 + compile() 预检，每行最多 1 个高价值变异体"></a>4.1 AST 制导 + <code>compile()</code> 预检，每行最多 1 个高价值变异体</h3><p>先用 <code>ast.walk</code> 筛出真正承载业务逻辑的单行节点（自动跳过文档字符串、<code>__name__ == &quot;__main__&quot;</code>、<code>logger.*</code>、纯类型声明和字符串拼接），按优先级生成 6 类算子（<code>COND_FLIP</code>、<code>LOGIC_OP_FLIP</code>、<code>BOOL_CONST_FLIP</code>、<code>ARITH_OP_FLIP</code>、<code>GUARD_NEGATE</code>、<code>RETURN_SABOTAGE</code>），并在启动子进程前先过一遍内存 <code>compile()</code>，确保零语法错误废片：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">for</span> lineno <span class="keyword">in</span> <span class="built_in">sorted</span>(line_ops.keys()):</span><br><span class="line">    orig = lines[lineno - <span class="number">1</span>]</span><br><span class="line">    stripped = orig.strip()</span><br><span class="line">    <span class="keyword">if</span> <span class="keyword">not</span> stripped <span class="keyword">or</span> stripped.startswith((<span class="string">&quot;#&quot;</span>, <span class="string">&quot;@&quot;</span>, <span class="string">&quot;logger.&quot;</span>, <span class="string">&quot;logging.&quot;</span>, <span class="string">&quot;print(&quot;</span>)):</span><br><span class="line">        <span class="keyword">continue</span></span><br><span class="line">    <span class="keyword">for</span> op <span class="keyword">in</span> <span class="built_in">dict</span>.fromkeys(line_ops[lineno]):</span><br><span class="line">        mut_line = _apply_py_line_mutation(orig, op)</span><br><span class="line">        <span class="keyword">if</span> <span class="keyword">not</span> mut_line <span class="keyword">or</span> mut_line == orig <span class="keyword">or</span> (lineno, mut_line) <span class="keyword">in</span> seen:</span><br><span class="line">            <span class="keyword">continue</span></span><br><span class="line">        trial_lines = <span class="built_in">list</span>(lines)</span><br><span class="line">        trial_lines[lineno - <span class="number">1</span>] = mut_line</span><br><span class="line">        <span class="keyword">try</span>:</span><br><span class="line">            <span class="built_in">compile</span>(<span class="string">&quot;\n&quot;</span>.join(trial_lines), rel_file, <span class="string">&quot;exec&quot;</span>)</span><br><span class="line">        <span class="keyword">except</span> SyntaxError:</span><br><span class="line">            <span class="keyword">continue</span></span><br><span class="line">        seen.add((lineno, mut_line))</span><br><span class="line">        mutants.append(CandidateMutant(</span><br><span class="line">            operator=op, rel_file=rel_file, line=lineno,</span><br><span class="line">            original_line=orig, mutated_line=mut_line,</span><br><span class="line">        ))</span><br><span class="line">        <span class="keyword">break</span>  <span class="comment"># 每行仅保留最高优的 1 个变异体，20 个变异体通常 10~20 秒跑完</span></span><br></pre></td></tr></table></figure>
+
+<p>支持结合 <code>--diff HEAD</code> 只对本次 Git 改动行注入变异，把耗时压在十几秒以内。</p>
+<h3 id="4-2-大文件硬链接沙盒-Python-3-10-Windows-目录联接安全卸载"><a href="#4-2-大文件硬链接沙盒-Python-3-10-Windows-目录联接安全卸载" class="headerlink" title="4.2 大文件硬链接沙盒 + Python 3.10 Windows 目录联接安全卸载"></a>4.2 大文件硬链接沙盒 + Python 3.10 Windows 目录联接安全卸载</h3><p>为了完全不碰用户工作区、也不往 C 盘 <code>%TEMP%</code> 塞任何垃圾缓存，沙盒固定建在输出目录旁的 <code>.sandbox/run_&lt;pid&gt;_&lt;ts&gt;</code> 下，超过 1 MB 的大文件同盘走 <code>os.link</code> 零拷贝硬链接（改写目标源码前先 <code>sfile.unlink()</code> 断开链接，绝不污染原文件），根目录下的 <code>node_modules</code>、<code>data</code>、<code>public</code> 走 Windows NTFS 目录联接（<code>mklink /J</code>）。</p>
+<p>这里藏着一个非常凶险的 Windows + Python 3.10 底层坑：<strong>Python 直到 3.12 才加入 <code>os.path.isjunction()</code></strong>。在 Python 3.10 下对含有 NTFS 目录联接的沙盒直接调 <code>shutil.rmtree()</code>，<code>rmtree</code> 会把联接当成普通文件夹一路钻进去，<strong>把原项目真实的 <code>node_modules</code> 或 <code>data</code> 目录删空</strong>。</p>
+<p>解决办法是显式记录所有创建的联接路径，在 <code>finally</code> 块里先调 <code>os.rmdir()</code>（Windows 下对目录联接调 <code>rmdir</code> 只摘除重解析点本身，绝不触碰目标目录内容），再清只读位执行 <code>shutil.rmtree</code>：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">def</span> <span class="title function_">_safe_cleanup_sandbox</span>(<span class="params">run_sandbox: Path, junctions: <span class="built_in">list</span>[Path]</span>) -&gt; <span class="literal">None</span>:</span><br><span class="line">    <span class="string">&quot;&quot;&quot;Safely detach NTFS junctions via os.rmdir() BEFORE rmtree (critical on Python &lt;3.12 Windows!).&quot;&quot;&quot;</span></span><br><span class="line">    <span class="keyword">for</span> jpath <span class="keyword">in</span> junctions:</span><br><span class="line">        <span class="keyword">try</span>:</span><br><span class="line">            <span class="keyword">if</span> jpath.exists() <span class="keyword">or</span> jpath.is_symlink():</span><br><span class="line">                os.rmdir(jpath)</span><br><span class="line">        <span class="keyword">except</span> OSError:</span><br><span class="line">            <span class="keyword">pass</span></span><br><span class="line"></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">_on_rm_error</span>(<span class="params">func, fpath, _exc_info</span>):</span><br><span class="line">        <span class="keyword">try</span>:</span><br><span class="line">            os.chmod(fpath, stat.S_IWRITE)</span><br><span class="line">            func(fpath)</span><br><span class="line">        <span class="keyword">except</span> OSError:</span><br><span class="line">            <span class="keyword">pass</span></span><br><span class="line"></span><br><span class="line">    <span class="keyword">if</span> run_sandbox.exists():</span><br><span class="line">        shutil.rmtree(run_sandbox, onerror=_on_rm_error)</span><br></pre></td></tr></table></figure>
+
+<p>这处防线专门配了一条回归单测 <code>test_safe_cleanup_sandbox_never_deletes_junction_target_contents</code> 死锁行为。</p>
+<hr>
+<h2 id="五、拉进-6631-条真实用例开练：踩翻的-9-个坑与当场抓出的真-Bug"><a href="#五、拉进-6631-条真实用例开练：踩翻的-9-个坑与当场抓出的真-Bug" class="headerlink" title="五、拉进 6631 条真实用例开练：踩翻的 9 个坑与当场抓出的真 Bug"></a>五、拉进 6631 条真实用例开练：踩翻的 9 个坑与当场抓出的真 Bug</h2><p>靶场自己造得再漂亮也只能算自嗨。代码成型后，直接拉了本机 4 个不同形态的真实代码库做盲扫与变异实测：</p>
+<ul>
+<li><code>wind-comic-main</code>：840 个业务源文件、958 个 TS 数据契约、634 个测试文件、5740 条 Vitest + Playwright 用例、162 处 Mock；</li>
+<li><code>drama-skills-main</code>：39 个 Python 源文件、721 个函数、534 条单测、32 处 Mock；</li>
+<li><code>codex_plugins</code>：480 个混合语言源文件、338 条（Python + <code>node:test</code> + Playwright）单测；</li>
+<li><code>deadline-debt-auditor</code>：Spring Cloud 超时链审计技能库，28 个 Python 模块、19 条单测与黄金端到端测试。</li>
+</ul>
+<h3 id="5-1-四轮打磨：把-6631-条真实测试上的误报从-2271-压到-0"><a href="#5-1-四轮打磨：把-6631-条真实测试上的误报从-2271-压到-0" class="headerlink" title="5.1 四轮打磨：把 6631 条真实测试上的误报从 2271 压到 0"></a>5.1 四轮打磨：把 6631 条真实测试上的误报从 2271 压到 0</h3><p>第一轮扫上去时，<code>wind-comic-main</code> 报了 2229 条问题，<code>codex_plugins</code> 报了 41 条。逐一扒开源码核对，全是真实工程写法给静态解析器上的课：</p>
+<table>
+<thead>
+<tr>
+<th>轮次</th>
+<th align="right"><code>drama</code> (534)</th>
+<th align="right"><code>codex</code> (338)</th>
+<th align="right"><code>wind-comic</code> (5740)</th>
+<th>暴露出的工具自身缺陷与修复</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>第 1 轮</td>
+<td align="right">1</td>
+<td align="right">41</td>
+<td align="right">2229</td>
+<td>① <code>expect(fn())</code> 内层括号截断了旧正则；② 未识别 <code>node:assert</code>；③ <code>tsconfig.json</code> 把 <code>@/*</code> 映射到 <code>./*</code> 而非 <code>src/*</code>，导致 115 处 <code>@/lib/...</code> Mock 误报文件不存在；④ 无 Mock 的 <code>json.loads</code> &#x2F; <code>validate_*</code> 校验型单测被误判为空壳</td>
+</tr>
+<tr>
+<td>第 2 轮</td>
+<td align="right"><strong>0</strong></td>
+<td align="right">8</td>
+<td align="right">76</td>
+<td>⑤ Playwright <code>async ({ page }) =&gt;</code> 与 <code>it.each</code> 解构花括号被误当成函数体；⑥ 无花括号单行箭头用例 <code>() =&gt; expect(...)</code> 漏提取；⑦ <code>expect(getDb()).toBe(getDb())</code> 单例&#x2F;幂等性测试被 <code>x == x</code> 规则误伤为恒真断言；⑧ 模板字符串里的示例代码被误扫</td>
+</tr>
+<tr>
+<td>第 3 轮</td>
+<td align="right"><strong>0</strong></td>
+<td align="right"><strong>0</strong></td>
+<td align="right">14</td>
+<td>⑨ JS 正则字面量 <code>/emit\(&#39;pipelineError&#39;/g</code> 内的单引号吞掉了后续 <code>.toBe()</code>；⑩ <code>_split_top_level</code> 把嵌套对象里的箭头 <code>=&gt;</code> 误当成泛型右尖括号 <code>&gt;</code> 扣减了括号深度；⑪ <code>vi.mock</code> 工厂体内含内部方法 <code>return</code> 时误取了内层对象</td>
+</tr>
+<tr>
+<td>第 4 轮</td>
+<td align="right"><strong>0</strong></td>
+<td align="right"><strong>0</strong></td>
+<td align="right"><strong>8（全真 Bug）</strong></td>
+<td>全部误报清零；顺带修复了 Windows 下 <code>PYTEST_ADDOPTS</code> 反斜杠被 <code>pytest</code> 按 POSIX <code>shlex</code> 吞掉生成畸形缓存目录的问题</td>
+</tr>
+</tbody></table>
+<h3 id="5-2-当场抓出的真实项目-Bug"><a href="#5-2-当场抓出的真实项目-Bug" class="headerlink" title="5.2 当场抓出的真实项目 Bug"></a>5.2 当场抓出的真实项目 Bug</h3><p>误报归零之后，剩下来的每一条都打在了真痛点上：</p>
+<p><strong>第一处（<code>wind-comic-main</code>，幻觉 Mock 掩盖生产环境配置失效）</strong>：<br><code>MRC001</code> 在 <code>tests/pipeline.test.ts:18</code> 等 4 个测试文件里抓出：<code>vi.mock(&#39;@/services/minimax.service&#39;)</code> 伪造了导出项 <code>hasMinimax: () =&gt; true</code>，而真实的 <code>services/minimax.service.ts</code> 只导出了 <code>MinimaxService</code> 等 4 个符号，从未导出过 <code>hasMinimax</code>。</p>
+<p>顺着这个符号反查业务源码，在 <code>lib/image-providers/builtins.ts:44</code> 和 <code>lib/video-providers/builtins.ts:40</code> 找到了病根：</p>
+<figure class="highlight typescript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">const</span> m = <span class="keyword">await</span> <span class="keyword">import</span>(<span class="string">&#x27;@/services/minimax.service&#x27;</span>);</span><br><span class="line"><span class="comment">// 生产环境里 m.hasMinimax 永远是 undefined！因为用了 (m as any)，tsc 也没报警</span></span><br><span class="line"><span class="keyword">const</span> hasFn = (m <span class="keyword">as</span> <span class="built_in">any</span>).<span class="property">hasMinimax</span> || (<span class="function">() =&gt;</span> !!process.<span class="property">env</span>.<span class="property">MINIMAX_API_KEY</span>);</span><br></pre></td></tr></table></figure>
+
+<p>写这段业务代码时，作者（或当时的 Agent）以为 <code>minimax.service</code> 有一个 <code>hasMinimax</code> 函数，还加了 <code>(m as any)</code> 绕过 TypeScript 编译检查；随后写单测时又在 <code>vi.mock</code> 里贴心地补上了 <code>hasMinimax: () =&gt; true</code>。结果单测里永远走 <code>hasMinimax()</code> 一路绿灯，到了生产环境 <code>m.hasMinimax</code> 恒为 <code>undefined</code>，只要用户通过配置文件&#x2F;后台而非环境变量配置密钥，功能直接静默失效。</p>
+<p>同仓抓出的另外两处也是实打实的陈旧漂移：</p>
+<ul>
+<li><code>tests/plan-gate.test.ts:61, 69, 78</code>（<code>MRC002</code>）：<code>mockGetUser.mockReturnValue({ sub: &#39;user-X&#39; })</code> 漏掉了 <code>app/api/auth/lib.ts:82</code> 中 <code>JWTPayload</code> 接口必填的 <code>role: string</code> 字段；</li>
+<li><code>tests/v2-18-1-thin-idea-guard.test.ts:42</code>（<code>MRC001</code>）：<code>hybrid-orchestrator.ts</code> 早已把进程内 <code>activeOrchestrators</code> Map 迁入持久化存储（源码第 851 行注释还写着「病根：原实现只认 <code>activeOrchestrators</code>」），单测却还在 Mock 这个早就不存在的导出项。</li>
+</ul>
+<p><strong>第二处（<code>deadline-debt-auditor</code>，微变异揪出 <code>inf == inf</code> 逻辑缺陷与格式化零覆盖）</strong>：<br>拿 <code>mrc.py mutate</code> 对我自己的 <code>deadline-debt-auditor</code> 核心模块（<code>units.py</code>、<code>interval.py</code>、<code>calculator.py</code>、<code>solver.py</code>）跑 40 个微变异体，全量 19 项单测与端到端测试跑完后，有 5 个变异体活了下来（击杀率 <code>35/40 = 87.5%</code>）：</p>
+<ol>
+<li><code>interval.py:76</code> 的 <code>is_exact</code> 属性写的是 <code>return self.lo == self.hi</code>。当区间为无上限 <code>Interval.unbounded()</code>（<code>lo = math.inf, hi = math.inf</code>）时，Python 中 <code>math.inf == math.inf</code> 为 <code>True</code>，导致无上限区间被误判为「精确有限值」；修复为 <code>return self.lo == self.hi and self.hi != INF</code>。</li>
+<li><code>interval.py:84</code> 的 <code>if self.lo == INF: return &quot;无上限&quot;</code> 被微变异翻转成 <code>if self.lo != INF:</code>（意味着所有正常数值全部被格式化成 <code>&quot;无上限&quot;</code>）后，全仓 19 项测试居然照样全绿——没有任何一条测试断言过 <code>Interval.fmt()</code> 的输出文本。</li>
+<li><code>units.py:46</code> 针对「整数毫秒配置项被误写成 <code>&quot;5000ms&quot;</code> 时自动容错解析」的分支，以及 <code>interval.py:66</code> 的 <code>ceil_div</code> 零&#x2F;无穷除数保护分支，同样处于全仓零测试覆盖状态。</li>
+</ol>
+<p>补齐 <code>is_exact</code> 边界修复与对应断言后，复跑 <code>mrc.py verify</code> 的最终结果：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">[mrc] Tests=19 Mocks=0 Findings=0 (HIGH=0, MED=0) | Mutants Killed: 40/40 (100.0%)</span><br></pre></td></tr></table></figure>
+
+<p>本仓自身的 11 项单元与端到端回归测试（含实战踩出来的 9 项语法与平台边界守卫）同样在 19.9 秒内全绿通过，自举扫描 <code>Findings=0</code>。一个真正能进日常开发闭环的 Agent Skill，靠的就是这层不讲情面的确定性代码底座。</p>
+</div>
+        
+          <div class="post-copyright">
+                  <div class="copyright-item">
+                      <span> 作者: JeremyWard</span>
+                  </div>
+                  <div class="copyright-item">
+                      <span> 链接: <a href="https://iwen-source.github.io/2026/12/18/2026-12-19-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9Cmock-reality-check-%E4%B8%93%E6%B2%BB%E5%B9%BB%E8%A7%89Mock%E4%B8%8E%E5%81%87%E7%BB%BF%E7%81%AF%E5%8D%95%E6%B5%8B%E7%9A%84%E5%8F%8C%E5%B1%82%E5%AE%A1%E8%AE%A1%E6%8A%80%E8%83%BD/">https://iwen-source.github.io/2026/12/18/2026-12-19-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9Cmock-reality-check-%E4%B8%93%E6%B2%BB%E5%B9%BB%E8%A7%89Mock%E4%B8%8E%E5%81%87%E7%BB%BF%E7%81%AF%E5%8D%95%E6%B5%8B%E7%9A%84%E5%8F%8C%E5%B1%82%E5%AE%A1%E8%AE%A1%E6%8A%80%E8%83%BD/</a></span>
+                  </div>
+                  <div class="copyright-item">
+                      <span> 声明: 本博客所有文章除特别声明外，均采用许可协议 <a target="_blank" rel="noopener" href="http://creativecommons.org/licenses/by-nc/4.0/">CC-BY-NC-4.0</a> 转载请注明出处！</span>
+                  </div>
+          </div>
+        
+  </div>
+
+    <div class="post_tags">
+      
+        <i class="fas fa-tag"></i> <a href="/tags/%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97/" class="tag">开发日志</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/AI-Agent/" class="tag">AI Agent</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/Python/" class="tag">Python</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/%E6%B5%8B%E8%AF%95/" class="tag">测试</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/DSH/" class="tag">DSH</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/DeepSeek-Harness/" class="tag">DeepSeek Harness</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/%E8%A7%84%E5%88%99%E5%BC%95%E6%93%8E/" class="tag">规则引擎</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/CLI-%E5%B7%A5%E5%85%B7/" class="tag">CLI 工具</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/Windows/" class="tag">Windows</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/Agent-Skill/" class="tag">Agent Skill</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/AST-%E9%9D%99%E6%80%81%E5%88%86%E6%9E%90/" class="tag">AST 静态分析</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/%E5%8F%98%E5%BC%82%E6%B5%8B%E8%AF%95/" class="tag">变异测试</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/TypeScript/" class="tag">TypeScript</a>
+      
+    </div>
+    <div class="post-nav">
+      
+        <div class="post-nav-prev post-nav-item">
+            <a href="/2026/12/20/2026-12-20-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9Cdeadline-debt-auditor-v1.2%E5%88%B0v1.4-%E4%B8%89%E8%BD%AE%E5%AE%A1%E6%9F%A5%E4%B8%8E%E5%AE%9E%E6%B5%8B%E8%BE%BE%E6%A0%87/" >开发日志｜deadline-debt-auditor v1.2 → v1.4：三轮核实、双口径建模与真实项目误报压降（55.9% → 4.5%）<i class="fa fa-chevron-left"></i></a>
+        </div>
+      
+      
+        <div class="post-nav-next post-nav-item">
+            <a href="/2026/12/17/2026-12-19-deadline-debt-auditor-1-2-devlog/" >开发日志｜deadline-debt-auditor 1.2：把超时审计 Skill 放进真实项目后，我重做了哪些东西<i class="fa fa-chevron-right"></i></a>
+        </div>
+      
+    </div>
+      
+
+
+
+
+</article>
+
+
+    
+<a id="gotop" href="javascript:" title="返回顶部"><i class="fa fa-arrow-up"></i></a>
+    
+
+
+
+
+
+
+    <div id="bottom-outer">
+    <div id="bottom-inner">
+        © 2026 <i class="fa fa-heart" id="heart"></i> JeremyWard
+        <br>
+        由 <a target="_blank" rel="noopener" href="http://hexo.io">Hexo</a> 装订 · Theme 御猫手作 · Bug 已归档
+        
+    </div>  
+  </div>
+  
+<script src="https://cdn.jsdelivr.net/npm/layui-src@2.5.5/dist/layui.min.js"></script>
+
+
+
+  
+    <script src="/js/script.js"></script>
+  
+    <script src="https://cdn.jsdelivr.net/npm/jquery@latest/dist/jquery.min.js"></script>
+  
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+  
+
+ 
+
+
+
+
+
+  <script>
+    var images = $('img').not('.nav-logo img').not('.card img').not($('a>img')).not('.reward-content img')
+    images.each(function (i, o) {
+      var lazyloadSrc = $(o).attr('data-src') ? $(o).attr('data-src') : $(o).attr('src')
+      $(o).wrap(`<a href="${lazyloadSrc}" data-fancybox="group" data-caption="${$(o).attr('alt')}" class="fancybox"></a>`)
+    })
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.5.7/dist/jquery.fancybox.min.js"></script>
+  <script>
+        $().fancybox({
+      selector: '[data-fancybox]',
+      loop: true,
+      transitionEffect: 'slide',
+      protect: true,
+      buttons: ['slideShow', 'fullScreen', 'thumbs', 'close']
+    })
+  </script>   
+  
+
+
+
+
+
+
+
+
+
+
+  <script src="https://cdn.jsdelivr.net/npm/instant.page/instantpage.min.js" type="module" defer></script>
+  
+
+
+  <script src="/js/firework.js"></script>
+  
+
+
+  
+<script src="https://cdn.jsdelivr.net/npm/clipboard@2.0.4/dist/clipboard.min.js"></script>
+<script>
+!function (e, t, a) {
+  var initCopyCode = function(){
+    var copyHtml = '';
+    copyHtml += '<button class="btn-copy" data-clipboard-snippet="">';
+    copyHtml += '  <i class="fa fa-clipboard"></i><span>复制</span>';
+    copyHtml += '</button>';
+    $(".highlight .code pre").before(copyHtml);
+    new ClipboardJS('.btn-copy', {
+      target: function(trigger) {
+        return trigger.nextElementSibling;
+      }
+    });
+  }
+  initCopyCode();
+}(window, document);
+</script>  
+  
+
+<script>
+  var btntop = $('#gotop');
+  btntop.on('click', function (e) {
+    e.preventDefault();
+    $('html, body').animate({ scrollTop: 0 }, '300');
+  });
+
+  var $table = $('.content table').not($('figure.highlight > table'))
+$table.each(function () {
+  $(this).wrap('<div class="table-wrap"></div>')
+})
+</script>
+
+
+  </body>
+</html>

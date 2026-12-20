@@ -1,0 +1,686 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+  <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  
+    <link rel="icon" href="/img/avatar.png">
+  
+  
+      <meta name="author" content="JeremyWard">
+  
+  
+      <meta name="subtitle" content="AI Agent · FED工程师 · 全栈开发工程师 · 软件工程">
+  
+  
+      <meta name="description" content="记录AI Agent、大模型应用、后端开发、项目实战，作为个人技术作品集，展示实习、课程项目与竞赛经历">
+  
+  
+      <meta name="keywords" content=",AI Agent,大模型应用,全栈开发,后端开发,软件工程,Python,PyTorch,Spring Cloud,Vue3,LangChain,FastAPI,C/C++,Linux,RAG,项目作品集">
+  
+  
+
+  
+
+  <title>开发日志｜deadline-debt-auditor v1.2 → v1.4：三轮核实、双口径建模与真实项目误报压降（55.9% → 4.5%） | JeremyWard✨ | 个人博客</title>
+
+  
+
+  
+
+  
+
+  <link rel="stylesheet" href="/css/style.css" >
+  <link rel="stylesheet" href="/css/partial/dark.css" >
+
+  
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin="">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;700&amp;display=swap"  media="print" onload="this.media='all'">
+  
+  
+  
+
+  
+    
+      <link rel="stylesheet" href="/css/partial/highlight/atom-one-light.css">
+    
+      <link rel="stylesheet" href="/css/about-projects.css">
+    
+      <link rel="stylesheet" href="/css/post-demos.css">
+    
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free/css/all.min.css">
+    
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@latest/dist/jquery.fancybox.min.css">
+    
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/a2396837/CDN@latest/css/iconfont.css">
+    
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css">
+    
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.5.7/dist/jquery.fancybox.min.css">
+    
+  
+
+  
+    <script src="/js/todark.js"></script>
+    
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+  <body>
+    
+<div class="nav index" style="height: 60px;">
+    <div class="title animated fadeInDown">
+        <div class="layui-container">
+                <div class="nav-title"><a href="/" title="JeremyWard✨ | 个人博客">JeremyWard✨ | 个人博客</a></div>
+            <div class="nav-list">
+                <button type="button" aria-label="站点导航" aria-controls="site-navigation" aria-expanded="false"><span></span><span></span><span></span></button>
+                <ul class="layui-nav" id="site-navigation" lay-filter="">
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/search/ ">
+                            <i class=" fas fa-search-plus " style="color: rgb(3 169 244);"></i>
+                            <span class="layui-nav-item-name">搜索</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/ ">
+                            <i class=" fab fa-fort-awesome " style="color: rgb(255 107 107);"></i>
+                            <span class="layui-nav-item-name">首页</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/archives/ ">
+                            <i class=" fas fa-archive " style="color: rgb(10 189 227);"></i>
+                            <span class="layui-nav-item-name">时间线</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/tags/ ">
+                            <i class=" fas fa-hashtag " style="color: rgb(254 202 87);"></i>
+                            <span class="layui-nav-item-name">标签</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/categories/ ">
+                            <i class=" far fa-folder-open " style="color: rgb(29 209 161);"></i>
+                            <span class="layui-nav-item-name">分类</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/about/ ">
+                            <i class=" fab fa-grav " style="color: rgb(154 106 247);"></i>
+                            <span class="layui-nav-item-name">关于</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/guestbook/ ">
+                            <i class=" fab fa-telegram " style="color: hsl(205deg 100% 50%);"></i>
+                            <span class="layui-nav-item-name">留言</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/link/ ">
+                            <i class=" fab fa-weixin " style="color: hsl(152deg 73% 45%);"></i>
+                            <span class="layui-nav-item-name">友链</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/shuoshuo/ ">
+                            <i class=" fas fa-coffee " style="color:#31c7c1;"></i>
+                            <span class="layui-nav-item-name">说说</span>
+                        </a>
+                    </li>
+                    
+                    
+                        <li class="layui-nav-item" id="btn-toggle-dark">🌙</li>
+                    
+                    <span class="layui-nav-bar" style="left: 342px; top: 78px; width: 0px; opacity: 0;"></span>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+    
+<header class="header">
+        
+            <div class="logo">
+                    <a href="/"><img src="/img/avatar.png" alt="JeremyWard✨ | 个人博客"></a>
+            </div>
+         
+     
+
+            <div class="motto">
+                <span>AI Agent · FED工程师 · 全栈开发工程师 · 软件工程</span>
+            </div>
+    
+    
+            <div class="social">
+                
+                        <a class="social-icon" href="https://github.com/Iwen-source" target="_blank" rel="noopener" aria-label="GitHub" style="color:#1898ed">
+                            <i class="fab fa-github" aria-hidden="true"></i>
+                          </a>
+                 
+                        <a class="social-icon" href="mailto:dod98017@gmail.com" target="_blank" rel="noopener" aria-label="Email" style="color:#dc2685">
+                            <i class="far fa-envelope" aria-hidden="true"></i>
+                          </a>
+                 
+            </div>
+     
+</header>
+
+    
+<article id="post">
+  <div class="post-title">开发日志｜deadline-debt-auditor v1.2 → v1.4：三轮核实、双口径建模与真实项目误报压降（55.9% → 4.5%）</div>
+  
+<div class="post-meta">
+    
+    
+      <div class="post-meta-item date">
+        <span title="发表于 2026.12.20"><i class="far fa-calendar-alt"></i> 2026.12.20</span>
+      </div>
+      
+     
+    
+      <div class="post-meta-item categories">
+        
+          <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/AI-Agent/">AI Agent</a>
+        
+      </div>
+     
+    
+     <div class="post-meta-item wordcount">
+        
+          <i class="fas fa-pencil-alt"></i> <span class="post-count">2.9k 字</span>
+           
+        
+          <i class="far fa-clock"></i> <span class="post-count">12 分钟</span>
+                               
+      </div>
+     
+</div>
+
+
+  
+  
+    <div id="toc" class="toc">
+          <h1>目录</h1>
+          <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E3%80%81%E7%B3%BB%E7%BB%9F%E6%9E%B6%E6%9E%84%E5%85%A8%E6%99%AF%EF%BC%88v1-4-0%EF%BC%89"><span class="toc-number">1.</span> <span class="toc-text">一、系统架构全景（v1.4.0）</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C%E3%80%81%E6%A0%B8%E5%BF%83%E6%A8%A1%E5%9E%8B%E5%8D%87%E7%BA%A7%EF%BC%9A%E5%8F%8C%E5%8F%A3%E5%BE%84%E8%B6%85%E6%97%B6%E4%B8%8E%E5%83%B5%E5%B0%B8%E6%97%B6%E9%95%BF"><span class="toc-number">2.</span> <span class="toc-text">二、核心模型升级：双口径超时与僵尸时长</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89%E3%80%81%E4%B8%89%E8%BD%AE%E8%BF%AD%E4%BB%A3%E8%A7%A3%E5%86%B3%E7%9A%84%E5%85%A8%E9%83%A8%E9%97%AE%E9%A2%98%E6%B8%85%E5%8D%95"><span class="toc-number">3.</span> <span class="toc-text">三、三轮迭代解决的全部问题清单</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#Round-1%EF%BC%88v1-2-0-%E4%BC%98%E5%8C%96%E6%94%B6%E5%8F%A3%EF%BC%9A17-%E9%A1%B9%E9%80%90%E6%9D%A1%E6%A0%B8%E5%AE%9E%E4%B8%8E%E4%BF%AE%E5%A4%8D%EF%BC%89"><span class="toc-number">3.1.</span> <span class="toc-text">Round 1（v1.2.0 优化收口：17 项逐条核实与修复）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Round-2%EF%BC%88v1-3-0-schema-1-3%EF%BC%9A%E5%AD%97%E8%8A%82%E7%A0%81%E6%A0%B8%E5%AE%9E%E4%B8%8E%E7%9C%9F%E5%AE%9E%E9%A1%B9%E7%9B%AE%E9%A6%96%E6%B5%8B%EF%BC%89"><span class="toc-number">3.2.</span> <span class="toc-text">Round 2（v1.3.0 &#x2F; schema 1.3：字节码核实与真实项目首测）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Round-3%EF%BC%88v1-4-0-schema-1-4%EF%BC%9A%E7%BB%88%E8%BD%AE%E6%B8%85%E8%B4%A6%E4%B8%8E%E5%AE%9E%E6%B5%8B%E8%BE%BE%E6%A0%87%EF%BC%89"><span class="toc-number">3.3.</span> <span class="toc-text">Round 3（v1.4.0 &#x2F; schema 1.4：终轮清账与实测达标）</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B%E3%80%81%E6%A0%B8%E5%BF%83%E4%BB%A3%E7%A0%81%E5%89%96%E6%9E%90"><span class="toc-number">4.</span> <span class="toc-text">四、核心代码剖析</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E6%8C%89%E5%9B%9E%E8%B0%83%E8%B0%83%E7%94%A8%E7%82%B9%E7%B2%BE%E7%A1%AE%E6%8C%82%E8%BD%BD-callback-retry%EF%BC%88scripts-dda-js-analysis-py%EF%BC%89"><span class="toc-number">4.1.</span> <span class="toc-text">1. 按回调调用点精确挂载 callback-retry（scripts&#x2F;dda&#x2F;js_analysis.py）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E7%BD%91%E5%85%B3%E8%B7%AF%E7%94%B1%E8%A1%A8-INFERRED-%E6%8E%A8%E6%96%AD%EF%BC%88scripts-dda-js-analysis-py%EF%BC%89"><span class="toc-number">4.2.</span> <span class="toc-text">2. 网关路由表 INFERRED 推断（scripts&#x2F;dda&#x2F;js_analysis.py）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-CALL-CYCLE-%E7%9C%9F%E5%AE%9E%E7%8E%AF%E8%B7%AF%E5%90%8E%E7%BC%80%E5%8E%BB%E9%87%8D%EF%BC%88scripts-dda-rules-py%EF%BC%89"><span class="toc-number">4.3.</span> <span class="toc-text">3. CALL_CYCLE 真实环路后缀去重（scripts&#x2F;dda&#x2F;rules.py）</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%94%E3%80%81%E7%9C%9F%E5%AE%9E%E9%A1%B9%E7%9B%AE%E5%A4%8D%E6%B5%8B%E5%AF%B9%E7%85%A7%E4%B8%8E%E8%AF%9A%E5%AE%9E%E8%BE%B9%E7%95%8C"><span class="toc-number">5.</span> <span class="toc-text">五、真实项目复测对照与诚实边界</span></a></li></ol>
+      </div>
+    
+  <div class="content">
+        <div><blockquote>
+<p>给 Spring Cloud + axios 微服务项目做超时预算、重试放大与僵尸工作静态审计的 Agent Skill 与 Python 引擎——<a target="_blank" rel="noopener" href="https://github.com/Iwen-source/deadline-debt-auditor"><code>deadline-debt-auditor</code></a>。</p>
+<p>从 <code>v1.2.0</code> 到 <code>v1.4.0</code>（<code>schema_version: 1.4</code>），我们针对 3 轮外部审核清单执行了「先核实、再修复、拒绝凑绿」的完整返工：重构了慢服务端对齐与墙钟上界双口径模型，用 <code>javap</code> 字节码核实了 OpenFeign 默认值，在真实多模块项目 <code>cloud-hospital-ct-workbench</code>（6 服务、2 前端、473 条前端请求）上完成 <strong>100% 全量逐条对账</strong>，将前端误报率从最初粗粒度口径的 <strong>55.9%</strong>（逐条核实基线 <strong>49.6%</strong>）压降至 <strong>4.5%</strong>，前端 <code>UNKNOWN</code> 目标占比从 <strong>94.7%</strong> 降至 <strong>32.8%</strong>，单测从 173 增至 <strong>198 passed</strong>，GitHub Actions CI <strong>7&#x2F;7 全绿</strong>。</p>
+</blockquote>
+<span id="more"></span>
+
+<h2 id="一、系统架构全景（v1-4-0）"><a href="#一、系统架构全景（v1-4-0）" class="headerlink" title="一、系统架构全景（v1.4.0）"></a>一、系统架构全景（v1.4.0）</h2><p><code>deadline-debt-auditor</code> 采用「Agent Skill 编排 + 确定性 Python 静态引擎」双层结构：<code>SKILL.md</code> 约束 Agent 如何核验环境、解释未知项与避免盲目下结论；底层 Python 引擎基于 <code>PyYAML</code> + 固定版本的 <code>tree-sitter==0.26.1</code> 对 Maven POM、Spring 配置、Java 源码与 JS&#x2F;TS&#x2F;Vue 前端代码做有界静态分析，输出带 <code>file:line</code> 源码证据的 <code>report.md</code> 与 <code>report.json</code>。</p>
+<div style="margin: 1.6rem 0; padding: 1rem; border-radius: 14px; background: linear-gradient(145deg, #0b1120 0%, #111827 60%, #0f172a 100%); box-shadow: 0 18px 40px rgba(2, 6, 23, 0.35); border: 1px solid rgba(148, 163, 184, 0.18); overflow-x: auto;">
+<svg viewBox="0 0 980 650" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="deadline-debt-auditor v1.4.0 五层系统架构图" style="display: block; max-width: 980px; margin: 0 auto; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;">
+  <defs>
+    <linearGradient id="bgGrid" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+    <linearGradient id="gEntry" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1d4ed8"/>
+      <stop offset="100%" stop-color="#2563eb"/>
+    </linearGradient>
+    <linearGradient id="gIngest" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0f766e"/>
+      <stop offset="100%" stop-color="#0d9488"/>
+    </linearGradient>
+    <linearGradient id="gExt" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#4338ca"/>
+      <stop offset="100%" stop-color="#6366f1"/>
+    </linearGradient>
+    <linearGradient id="gCore" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#9a3412"/>
+      <stop offset="100%" stop-color="#ea580c"/>
+    </linearGradient>
+    <linearGradient id="gOut" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#15803d"/>
+      <stop offset="100%" stop-color="#16a34a"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#94a3b8"/>
+    </marker>
+    <marker id="arrowCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#38bdf8"/>
+    </marker>
+    <filter id="shadow" x="-5%" y="-10%" width="110%" height="125%">
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#000000" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+
+  <rect width="980" height="650" rx="12" fill="url(#bgGrid)"/>
+  <!-- Title -->
+  <text x="32" y="38" fill="#f8fafc" font-size="18" font-weight="700" letter-spacing="0.5">deadline-debt-auditor v1.4.0 · 五层静态分析流水线架构</text>
+  <text x="32" y="58" fill="#94a3b8" font-size="12">Spring Cloud + axios 超时预算、重试放大与因果缺口传播引擎（schema_version = 1.4）</text>
+  <rect x="772" y="20" width="176" height="28" rx="14" fill="rgba(56,189,248,0.12)" stroke="#38bdf8" stroke-width="1"/>
+  <text x="860" y="38" fill="#7dd3fc" font-size="11.5" font-weight="600" text-anchor="middle">198 Tests · CI 7/7 Green</text>
+
+  <!-- Layer 1: Entry -->
+  <rect x="28" y="76" width="924" height="86" rx="10" fill="rgba(30,58,138,0.16)" stroke="rgba(96,165,250,0.35)" stroke-width="1"/>
+  <text x="44" y="96" fill="#93c5fd" font-size="11" font-weight="700">L1 · 入口与宿主协同层</text>
+  <rect x="44" y="106" width="270" height="44" rx="8" fill="url(#gEntry)" filter="url(#shadow)"/>
+  <text x="179" y="124" fill="#fff" font-size="12.5" font-weight="700" text-anchor="middle">SKILL.md · dsh/index.js</text>
+  <text x="179" y="141" fill="#dbeafe" font-size="10.5" text-anchor="middle">DSH / Claude 插件注册 · Agent 审查规范</text>
+
+  <line x1="314" y1="128" x2="364" y2="128" stroke="#38bdf8" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arrowCyan)"/>
+
+  <rect x="370" y="106" width="564" height="44" rx="8" fill="url(#gEntry)" filter="url(#shadow)"/>
+  <text x="652" y="124" fill="#fff" font-size="12.5" font-weight="700" text-anchor="middle">scripts/dda.py &amp; dda/cli.py</text>
+  <text x="652" y="141" fill="#dbeafe" font-size="10.5" text-anchor="middle">scan / diff / explain / --version / --slo / --extra-config / --frontend-mode</text>
+
+  <!-- Arrow L1 -> L2 -->
+  <line x1="490" y1="162" x2="490" y2="184" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- Layer 2: Ingest -->
+  <rect x="28" y="188" width="924" height="92" rx="10" fill="rgba(15,118,110,0.16)" stroke="rgba(45,212,191,0.35)" stroke-width="1"/>
+  <text x="44" y="208" fill="#5eead4" font-size="11" font-weight="700">L2 · 发现、配置合并与语法索引层</text>
+  <rect x="44" y="218" width="278" height="48" rx="8" fill="url(#gIngest)" filter="url(#shadow)"/>
+  <text x="183" y="238" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">discover · maven · config · loaders</text>
+  <text x="183" y="255" fill="#ccfbf1" font-size="10" text-anchor="middle">多模块服务发现 / 逐模块版本 / .dda.yml / 外部快照</text>
+
+  <rect x="342" y="218" width="280" height="48" rx="8" fill="url(#gIngest)" filter="url(#shadow)"/>
+  <text x="482" y="238" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">props · units · defaults.json</text>
+  <text x="482" y="255" fill="#ccfbf1" font-size="10" text-anchor="middle">YAML/Properties 合并 · 时长解析 · 带出处默认值表</text>
+
+  <rect x="642" y="218" width="292" height="48" rx="8" fill="url(#gIngest)" filter="url(#shadow)"/>
+  <text x="788" y="238" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">java_index · javasrc · js_analysis</text>
+  <text x="788" y="255" fill="#ccfbf1" font-size="10" text-anchor="middle">Tree-sitter 0.26.1 · 共享 Feign 绑定 · 前端控制流</text>
+
+  <!-- Arrow L2 -> L3 -->
+  <line x1="490" y1="280" x2="490" y2="302" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- Layer 3: Extractors -->
+  <rect x="28" y="306" width="924" height="90" rx="10" fill="rgba(67,56,202,0.16)" stroke="rgba(129,140,248,0.35)" stroke-width="1"/>
+  <text x="44" y="326" fill="#a5b4fc" font-size="11" font-weight="700">L3 · 7 类框架配置提取器（scripts/dda/extractors/，按依赖顺序编排）</text>
+
+  <rect x="44" y="336" width="166" height="46" rx="8" fill="url(#gExt)" filter="url(#shadow)"/>
+  <text x="127" y="356" fill="#fff" font-size="11.5" font-weight="700" text-anchor="middle">gateway.py</text>
+  <text x="127" y="372" fill="#e0e7ff" font-size="9.5" text-anchor="middle">路由谓词 / 超时 / Retry</text>
+
+  <rect x="224" y="336" width="174" height="46" rx="8" fill="url(#gExt)" filter="url(#shadow)"/>
+  <text x="311" y="356" fill="#fff" font-size="11.5" font-weight="700" text-anchor="middle">feign + loadbalancer</text>
+  <text x="311" y="372" fill="#e0e7ff" font-size="9.5" text-anchor="middle">OpenFeign / LB / Ribbon</text>
+
+  <rect x="412" y="336" width="166" height="46" rx="8" fill="url(#gExt)" filter="url(#shadow)"/>
+  <text x="495" y="356" fill="#fff" font-size="11.5" font-weight="700" text-anchor="middle">resilience4j.py</text>
+  <text x="495" y="372" fill="#e0e7ff" font-size="9.5" text-anchor="middle">Retry / TimeLimiter AOP</text>
+
+  <rect x="592" y="336" width="166" height="46" rx="8" fill="url(#gExt)" filter="url(#shadow)"/>
+  <text x="675" y="356" fill="#fff" font-size="11.5" font-weight="700" text-anchor="middle">resources + blindspots</text>
+  <text x="675" y="372" fill="#e0e7ff" font-size="9.5" text-anchor="middle">Hikari/Redis/MyBatis · 盲区</text>
+
+  <rect x="772" y="336" width="162" height="46" rx="8" fill="url(#gExt)" filter="url(#shadow)"/>
+  <text x="853" y="356" fill="#fff" font-size="11.5" font-weight="700" text-anchor="middle">frontend_axios.py</text>
+  <text x="853" y="372" fill="#e0e7ff" font-size="9.5" text-anchor="middle">axios · 路由表 INFERRED</text>
+
+  <!-- Arrow L3 -> L4 -->
+  <line x1="490" y1="396" x2="490" y2="418" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- Layer 4: Core Engine -->
+  <rect x="28" y="422" width="924" height="92" rx="10" fill="rgba(154,52,18,0.16)" stroke="rgba(251,146,60,0.38)" stroke-width="1"/>
+  <text x="44" y="442" fill="#fdba74" font-size="11" font-weight="700">L4 · 依赖图、双口径区间预算与规则求解引擎</text>
+
+  <rect x="44" y="452" width="278" height="48" rx="8" fill="url(#gCore)" filter="url(#shadow)"/>
+  <text x="183" y="472" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">graph · chains · analysis</text>
+  <text x="183" y="489" fill="#ffedd5" font-size="10" text-anchor="middle">服务依赖图 · 候选链枚举 · 因果维度缺口传播</text>
+
+  <rect x="342" y="452" width="280" height="48" rx="8" fill="url(#gCore)" filter="url(#shadow)"/>
+  <text x="482" y="472" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">interval · calculator · model</text>
+  <text x="482" y="489" fill="#ffedd5" font-size="10" text-anchor="middle">response_cap 对齐口径 / 墙钟上界 / 僵尸时长 / 放大倍数</text>
+
+  <rect x="642" y="452" width="292" height="48" rx="8" fill="url(#gCore)" filter="url(#shadow)"/>
+  <text x="788" y="472" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">rules · solver · diff</text>
+  <text x="788" y="489" fill="#ffedd5" font-size="10" text-anchor="middle">12 类风险规则 · 环路去重 · SLO 回代 · Git 基线对比</text>
+
+  <!-- Arrow L4 -> L5 -->
+  <line x1="490" y1="514" x2="490" y2="536" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- Layer 5: Output -->
+  <rect x="28" y="540" width="924" height="86" rx="10" fill="rgba(21,128,61,0.16)" stroke="rgba(74,222,128,0.35)" stroke-width="1"/>
+  <text x="44" y="560" fill="#86efac" font-size="11" font-weight="700">L5 · 证据锚定交付层（report.py）</text>
+
+  <rect x="44" y="570" width="424" height="42" rx="8" fill="url(#gOut)" filter="url(#shadow)"/>
+  <text x="256" y="588" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">report.md · 逐跳推导 + 人话引导</text>
+  <text x="256" y="603" fill="#dcfce7" font-size="10" text-anchor="middle">第一屏静态声明 · POSSIBLE 解释 · 自动生成 .dda.yml 模板</text>
+
+  <rect x="492" y="570" width="442" height="42" rx="8" fill="url(#gOut)" filter="url(#shadow)"/>
+  <text x="713" y="588" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">report.json (schema 1.4) &amp; 门禁退出码 (0 / 1 / 2 / 3)</text>
+  <text x="713" y="603" fill="#dcfce7" font-size="10" text-anchor="middle">全量 Evidence 索引 · INFERRED 统计 · 确定性 CI 集成</text>
+</svg>
+</div>
+
+<hr>
+<h2 id="二、核心模型升级：双口径超时与僵尸时长"><a href="#二、核心模型升级：双口径超时与僵尸时长" class="headerlink" title="二、核心模型升级：双口径超时与僵尸时长"></a>二、核心模型升级：双口径超时与僵尸时长</h2><p><code>v1.2.0</code> 曾存在一个隐蔽的物理口径混用：把网关和 Feign 的 <code>connect-timeout</code> 直接加进单次上限参与僵尸时长与预算溢出判定。但在「下游慢服务端」场景中，TCP 建连是瞬间完成的，网关真正返回 504 的时刻是 <code>response-timeout</code>，而不是 <code>connect + response</code>。</p>
+<p>在 <code>v1.3.0+</code> 中，我们在 <code>calculator.py</code> 里将两套物理口径彻底拆开并同时输出：</p>
+<div style="margin: 1.4rem 0; padding: 1rem; border-radius: 14px; background: #0f172a; border: 1px solid rgba(148, 163, 184, 0.2); overflow-x: auto;">
+<svg viewBox="0 0 920 270" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="双口径超时与僵尸时长对照图" style="display: block; max-width: 920px; margin: 0 auto; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif;">
+  <rect width="920" height="270" rx="10" fill="#0f172a"/>
+  <text x="24" y="32" fill="#f8fafc" font-size="15" font-weight="700">fx-acceptance 验收场景：双口径拆解（5500 / 3000 / 2500 / 6000 / 6x）</text>
+  <text x="24" y="50" fill="#94a3b8" font-size="11.5">网关 response=3000ms, connect=500ms · Feign connect=500ms, read=1000ms, R4j N=3, backoff=500ms</text>
+
+  <!-- Axis -->
+  <line x1="150" y1="226" x2="880" y2="226" stroke="#475569" stroke-width="1.2"/>
+  <text x="150" y="246" fill="#94a3b8" font-size="10.5" text-anchor="middle">0ms</text>
+  <text x="450" y="246" fill="#f59e0b" font-size="10.5" font-weight="700" text-anchor="middle">3000ms (网关 504)</text>
+  <text x="700" y="246" fill="#ef4444" font-size="10.5" font-weight="700" text-anchor="middle">5500ms (Feign 结束)</text>
+  <text x="850" y="246" fill="#94a3b8" font-size="10.5" text-anchor="middle">7000ms</text>
+
+  <!-- Row 1: Gateway Aligned -->
+<p>  <text x="24" y="96" fill="#e2e8f0" font-size="12" font-weight="600">网关对齐口径</text><br>  <text x="24" y="112" fill="#64748b" font-size="10">response_cap &#x2F; observed</text><br>  <rect x="150" y="80" width="300" height="32" rx="6" fill="#2563eb"/><br>  <text x="300" y="100" fill="#fff" font-size="11.5" font-weight="700" text-anchor="middle">response-timeout &#x3D; 3000ms</text><br>  <!-- Zombie bracket --><br>  <rect x="450" y="80" width="250" height="32" rx="6" fill="rgba(239,68,68,0.22)" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="5 3"/><br>  <text x="575" y="100" fill="#fca5a5" font-size="11.5" font-weight="700" text-anchor="middle">僵尸工作 Z &#x3D; 2500ms</text></p>
+  <!-- Row 2: Feign Wall -->
+<p>  <text x="24" y="152" fill="#e2e8f0" font-size="12" font-weight="600">Feign 墙钟上界</text><br>  <text x="24" y="168" fill="#64748b" font-size="10">observed_wall (N&#x3D;3)</text><br>  <rect x="150" y="136" width="150" height="30" rx="5" fill="#0d9488"/><br>  <text x="225" y="155" fill="#fff" font-size="10.5" font-weight="600" text-anchor="middle">尝试1 (500+1000)</text><br>  <rect x="302" y="140" width="48" height="22" rx="4" fill="#475569"/><br>  <text x="326" y="154" fill="#e2e8f0" font-size="9.5" text-anchor="middle">500</text><br>  <rect x="352" y="136" width="150" height="30" rx="5" fill="#0d9488"/><br>  <text x="427" y="155" fill="#fff" font-size="10.5" font-weight="600" text-anchor="middle">尝试2 (500+1000)</text><br>  <rect x="504" y="140" width="48" height="22" rx="4" fill="#475569"/><br>  <text x="528" y="154" fill="#e2e8f0" font-size="9.5" text-anchor="middle">500</text><br>  <rect x="554" y="136" width="146" height="30" rx="5" fill="#0d9488"/><br>  <text x="627" y="155" fill="#fff" font-size="10.5" font-weight="600" text-anchor="middle">尝试3 (500+1000)</text></p>
+  <!-- Row 3: User Total -->
+<p>  <text x="24" y="202" fill="#e2e8f0" font-size="12" font-weight="600">用户最坏等待</text><br>  <text x="24" y="216" fill="#64748b" font-size="10">前端 N&#x3D;2 × 网关</text><br>  <rect x="150" y="188" width="600" height="24" rx="5" fill="#7c3aed"/><br>  <text x="450" y="204" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">对齐口径 user_worst &#x3D; 6000ms（墙钟上界 user_worst_wall &#x3D; 7000ms，放大 6x）</text></p>
+  <!-- Vertical marker at 3000ms -->
+  <line x1="450" y1="70" x2="450" y2="226" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="4 3"/>
+</svg>
+</div>
+
+<hr>
+<h2 id="三、三轮迭代解决的全部问题清单"><a href="#三、三轮迭代解决的全部问题清单" class="headerlink" title="三、三轮迭代解决的全部问题清单"></a>三、三轮迭代解决的全部问题清单</h2><h3 id="Round-1（v1-2-0-优化收口：17-项逐条核实与修复）"><a href="#Round-1（v1-2-0-优化收口：17-项逐条核实与修复）" class="headerlink" title="Round 1（v1.2.0 优化收口：17 项逐条核实与修复）"></a>Round 1（v1.2.0 优化收口：17 项逐条核实与修复）</h3><ol>
+<li><strong>双口径拆分（P0-1）</strong>：引入 <code>response_cap</code>（慢服务端对齐口径，用于 <code>zombie</code>、<code>BUDGET_OVERFLOW</code>、<code>observed</code>、<code>user_worst</code>）与 <code>cap</code> &#x2F; <code>observed_wall</code> &#x2F; <code>user_worst_wall</code>（含 <code>connect</code> 的墙钟上界），彻底消除慢服务端与建连失败的口径混用。</li>
+<li><strong>验收夹具锁定（P0-2）</strong>：新增 <code>tests/fixtures/fx-acceptance</code>、<code>fx-acceptance-raw</code> 与 <code>test_acceptance.py</code>，在 CI 中直接锁定 <code>5500 / 3000 / 2500 / 6000 / 6x</code> 与 <code>≠ 7500</code>。</li>
+<li><strong>未核实默认值降级（P0-3）</strong>：为 <code>UNBOUNDED_WAIT</code> 与 <code>CONNECT_READ_IMBALANCE</code> 补齐 <code>UNKNOWN</code> 默认值走 <code>POSSIBLE</code>（<code>gate_eligible=False</code>）分支，不再拿未核实默认值误触发阻断退出码 <code>2</code>。</li>
+<li><strong>反驳一条不实缺陷（P1-2）</strong>：核实代码发现有限大次数指数退避会完整展开 <code>attempts.hi - 1</code> 项，仅在 <code>attempts.has_inf</code> 时截断；没有改代码凑数，而是补了 <code>maxAttempts=10</code>（9 项退避总和 <code>51100ms</code>）回归断言锁定。</li>
+<li><strong>CLI 与提取器细节（P1-1 ~ P1-8, P2-2 ~ P2-6）</strong>：全子命令支持 <code>--version</code>；Gateway 简写与解析失败记 <code>UNIT_ERROR</code> + <code>UNKNOWN</code>；LoadBalancer&#x2F;Ribbon 标 <code>backoff_applicable=False</code>；<code>completeness</code> 无叶子来源返回 <code>null</code>；<code>diff.py</code> 计算真实 <code>relevant_changes</code>；CI 接入 <code>axios_retry.mjs</code> 与 <code>spring-aop</code>。</li>
+</ol>
+<h3 id="Round-2（v1-3-0-schema-1-3：字节码核实与真实项目首测）"><a href="#Round-2（v1-3-0-schema-1-3：字节码核实与真实项目首测）" class="headerlink" title="Round 2（v1.3.0 &#x2F; schema 1.3：字节码核实与真实项目首测）"></a>Round 2（v1.3.0 &#x2F; schema 1.3：字节码核实与真实项目首测）</h3><ol>
+<li><strong>Schema 递增与迁移说明</strong>：<code>schema_version</code> 升至 <code>&quot;1.3&quot;</code>，5 处版本清单统一升至 <code>1.3.0</code>。</li>
+<li><strong>OpenFeign 默认值字节码核实</strong>：用 <code>javap -c</code> 反编译本地 Maven 缓存中的 <code>feign-core-13.2.1.jar</code>，实证 <code>Request$Options()</code> 为 <code>10s / 60s</code>、<code>Retryer$Default()</code> 为 <code>100ms / 1000ms / 5</code>，将 5 项 Feign 默认值升级为 <code>corroborated</code>（并标注适用版本范围）。</li>
+<li><strong>Solver 回代口径修正</strong>：回代时保留原边共享 <code>total_deadline</code>，仅将建议单次上限写入 <code>total_per_attempt</code>，不再混用共享预算与单次预算。</li>
+<li><strong>真实项目首测暴露核心痛点</strong>：在真实多模块项目 <code>cloud-hospital-ct-workbench</code> @ <code>8497400</code> 上只读扫描，暴露出两大硬伤——前端 <code>callback-retry</code> &#x2F; <code>loop-retry</code> 误报率高达 <strong>55.9%</strong>（远超 <code>&lt;20%</code> 推广阈值），且前端相对路径 <code>/api</code> 导致 <strong>94.7%</strong>（448&#x2F;473）目标为 <code>UNKNOWN</code>。</li>
+</ol>
+<h3 id="Round-3（v1-4-0-schema-1-4：终轮清账与实测达标）"><a href="#Round-3（v1-4-0-schema-1-4：终轮清账与实测达标）" class="headerlink" title="Round 3（v1.4.0 &#x2F; schema 1.4：终轮清账与实测达标）"></a>Round 3（v1.4.0 &#x2F; schema 1.4：终轮清账与实测达标）</h3><ol>
+<li><strong>前端误报率从 55.9%（逐条核实基线 49.6%）压降至 4.5%</strong>：<ul>
+<li>收紧 <code>callback-retry</code>：不再因 <code>try/catch</code> 共用 UI&#x2F;状态 helper（如 <code>setAssistantStatus</code>）污染整个 <code>try</code> 块；仅当同参重调的高阶回调<strong>自身实际发出了 HTTP 请求</strong>时，才仅对该回调调用点挂载 <code>callback-retry</code>。</li>
+<li>收紧 <code>loop-retry</code>：<code>for...of</code> &#x2F; <code>for...in</code> 候选 ID 遍历与多地址故障转移循环、以及无重试信号的下标数组遍历+空 <code>catch</code> 不再误判为失败重试。</li>
+<li><code>CALL_CYCLE</code> 环路去重：提取真实服务级环路后缀作为去重键，消除 127 条前端入口重复刷屏同一 <code>appointment-service &lt;-&gt; clinical-service</code> 环路的现象。</li>
+</ul>
+</li>
+<li><strong>前端 <code>UNKNOWN</code> 占比从 94.7% 降至 32.8%</strong>：<ul>
+<li>新增仓内唯一 Spring Cloud Gateway 具体 <code>Path</code> 谓词自动匹配（排除 <code>/**</code> 根通配），匹配结果标为 <code>binding_status=&quot;INFERRED&quot;</code>（可拼出端到端链、附带网关路由证据，但不触发门禁阻断退出码 <code>2</code>）。</li>
+<li>无法匹配的 155 条不凭空造边，继续保持 <code>UNKNOWN</code>，并在报告第 7 节自动聚合输出可直接复制的 <code>.dda.yml</code> <code>frontend_targets</code> 配置模板。</li>
+</ul>
+</li>
+<li><strong>纯 JDBC 服务与默认值出处</strong>：仅含 <code>spring-boot-starter-jdbc</code> 且无 MyBatis 依赖的服务不再误标 <code>mybatis.default-statement-timeout</code>；<code>defaults.json</code> 展开全部 <code>&quot;同上&quot;</code>，所有条目出处自包含可查。</li>
+<li><strong>100% 全量逐条对账 + 独立反向查漏入仓</strong>：将基线 127 条、复测 222 条逐条 <code>file:line</code> 判定表，以及先不看工具报告独立 <code>git grep</code> 的 15 类反向查漏清单全部入仓 <code>references/audits/cloud-hospital-checklist.md</code>。</li>
+<li><strong>真实宿主与原生 POSIX 验证</strong>：在 E 盘隔离 <code>$DSH_HOME</code> 中用本机真实 <code>dsh 0.3.0-rc.4</code> 完成 <code>dsh plugin add</code> + <code>--dump-config</code> 挂载实测；在 <code>.github/workflows/tests.yml</code> 新增 <code>posix-readme-smoke</code>（Ubuntu 原生 <code>bash</code> 逐字执行 README 命令并校验退出码）。</li>
+</ol>
+<hr>
+<h2 id="四、核心代码剖析"><a href="#四、核心代码剖析" class="headerlink" title="四、核心代码剖析"></a>四、核心代码剖析</h2><h3 id="1-按回调调用点精确挂载-callback-retry（scripts-dda-js-analysis-py）"><a href="#1-按回调调用点精确挂载-callback-retry（scripts-dda-js-analysis-py）" class="headerlink" title="1. 按回调调用点精确挂载 callback-retry（scripts/dda/js_analysis.py）"></a>1. 按回调调用点精确挂载 <code>callback-retry</code>（<code>scripts/dda/js_analysis.py</code>）</h3><p>此前只要 <code>try</code> 和 <code>catch</code> 里都调用了任意本地函数（比如 <code>setStatus(&#39;loading&#39;)</code> &#x2F; <code>setStatus(&#39;error&#39;)</code>），就会把 <code>callback-retry</code> 贴到整个 <code>try</code> 块的所有 HTTP 请求上。改造后，我们改为在 <code>call()</code> 中拦截命中的回调，并用单调递增的 <code>self.request_count</code> 验证该回调自身是否真的发起了请求：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># scripts/dda/js_analysis.py — call() 精确作用域挂载</span></span><br><span class="line"><span class="keyword">if</span> <span class="built_in">isinstance</span>(target, Function):</span><br><span class="line">    matched_hook = <span class="literal">None</span></span><br><span class="line">    <span class="keyword">if</span> fn.<span class="built_in">type</span> == <span class="string">&quot;identifier&quot;</span> <span class="keyword">and</span> <span class="variable language_">self</span>.callback_retry_hooks:</span><br><span class="line">        <span class="keyword">for</span> hook <span class="keyword">in</span> <span class="built_in">reversed</span>(<span class="variable language_">self</span>.callback_retry_hooks):</span><br><span class="line">            <span class="keyword">if</span> text <span class="keyword">in</span> hook[<span class="number">0</span>]:</span><br><span class="line">                matched_hook = hook</span><br><span class="line">                <span class="keyword">break</span></span><br><span class="line">    <span class="keyword">if</span> matched_hook <span class="keyword">is</span> <span class="keyword">not</span> <span class="literal">None</span>:</span><br><span class="line">        before_reqs = <span class="variable language_">self</span>.request_count</span><br><span class="line">        <span class="variable language_">self</span>.policies.append(matched_hook[<span class="number">1</span>])</span><br><span class="line">        <span class="keyword">try</span>:</span><br><span class="line">            res = <span class="variable language_">self</span>.invoke(</span><br><span class="line">                target, args,</span><br><span class="line">                <span class="variable language_">self</span>.source_identity(mod, n),</span><br><span class="line">                <span class="variable language_">self</span>.evidence(mod, n, <span class="string">&quot;wrapper invocation&quot;</span>),</span><br><span class="line">            )</span><br><span class="line">        <span class="keyword">finally</span>:</span><br><span class="line">            <span class="variable language_">self</span>.policies.pop()</span><br><span class="line">        <span class="keyword">if</span> <span class="variable language_">self</span>.request_count &gt; before_reqs:</span><br><span class="line">            matched_hook[<span class="number">2</span>][<span class="string">&quot;triggered&quot;</span>] = <span class="literal">True</span></span><br><span class="line">        <span class="keyword">return</span> res</span><br></pre></td></tr></table></figure>
+
+<p>这样既完整保留了 <code>Login.vue:280-290</code> <code>loginWithRetry(() =&gt; api.post(...))</code> 的真实 POST 重试检出，又零误报地排除了 <code>ScheduleManage.vue</code>、<code>TriageAssistantPanel.vue</code> 等 51 条 UI helper 引起的假重试。</p>
+<h3 id="2-网关路由表-INFERRED-推断（scripts-dda-js-analysis-py）"><a href="#2-网关路由表-INFERRED-推断（scripts-dda-js-analysis-py）" class="headerlink" title="2. 网关路由表 INFERRED 推断（scripts/dda/js_analysis.py）"></a>2. 网关路由表 <code>INFERRED</code> 推断（<code>scripts/dda/js_analysis.py</code>）</h3><p>不凭空猜第一个网关，而是复用 <code>chains._path_matches</code> 严格校验「仓内唯一 Gateway + 至少包含一段非通配路径前缀」，并标记为 <code>INFERRED</code>（区别于显式配置的 <code>RESOLVED</code>）：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">def</span> <span class="title function_">_match_gateway_routes</span>(<span class="params">self, clean_path: <span class="built_in">str</span></span>) -&gt; <span class="built_in">dict</span>[<span class="built_in">str</span>, Evidence | <span class="literal">None</span>]:</span><br><span class="line">    <span class="keyword">from</span> .chains <span class="keyword">import</span> _path_matches</span><br><span class="line"></span><br><span class="line">    matched: <span class="built_in">dict</span>[<span class="built_in">str</span>, Evidence | <span class="literal">None</span>] = &#123;&#125;</span><br><span class="line">    <span class="keyword">for</span> edge <span class="keyword">in</span> <span class="variable language_">self</span>.ctx.graph.edges.values():</span><br><span class="line">        <span class="keyword">if</span> edge.kind != <span class="string">&quot;GW_SVC&quot;</span>:</span><br><span class="line">            <span class="keyword">continue</span></span><br><span class="line">        <span class="keyword">for</span> ep <span class="keyword">in</span> edge.endpoints:</span><br><span class="line">            pattern = (ep.path <span class="keyword">or</span> <span class="string">&quot;&quot;</span>).strip()</span><br><span class="line">            <span class="keyword">if</span> <span class="keyword">not</span> pattern <span class="keyword">or</span> pattern <span class="keyword">in</span> (<span class="string">&quot;/&quot;</span>, <span class="string">&quot;/*&quot;</span>, <span class="string">&quot;/**&quot;</span>):</span><br><span class="line">                <span class="keyword">continue</span></span><br><span class="line">            concrete_segs = [</span><br><span class="line">                seg <span class="keyword">for</span> seg <span class="keyword">in</span> pattern.split(<span class="string">&quot;/&quot;</span>)</span><br><span class="line">                <span class="keyword">if</span> seg <span class="keyword">and</span> <span class="keyword">not</span> <span class="built_in">any</span>(ch <span class="keyword">in</span> seg <span class="keyword">for</span> ch <span class="keyword">in</span> (<span class="string">&quot;*&quot;</span>, <span class="string">&quot;?&quot;</span>, <span class="string">&quot;&#123;&quot;</span>, <span class="string">&quot;&#125;&quot;</span>))</span><br><span class="line">            ]</span><br><span class="line">            <span class="keyword">if</span> <span class="keyword">not</span> concrete_segs:</span><br><span class="line">                <span class="keyword">continue</span></span><br><span class="line">            <span class="keyword">if</span> _path_matches(pattern, clean_path):</span><br><span class="line">                <span class="keyword">if</span> edge.caller <span class="keyword">not</span> <span class="keyword">in</span> matched:</span><br><span class="line">                    <span class="comment"># 附带 gateway application.yml 的 Path 谓词证据</span></span><br><span class="line">                    matched[edge.caller] = <span class="variable language_">self</span>._route_evidence(edge, pattern)</span><br><span class="line">                <span class="keyword">break</span></span><br><span class="line">    <span class="keyword">return</span> matched</span><br></pre></td></tr></table></figure>
+
+<h3 id="3-CALL-CYCLE-真实环路后缀去重（scripts-dda-rules-py）"><a href="#3-CALL-CYCLE-真实环路后缀去重（scripts-dda-rules-py）" class="headerlink" title="3. CALL_CYCLE 真实环路后缀去重（scripts/dda/rules.py）"></a>3. <code>CALL_CYCLE</code> 真实环路后缀去重（<code>scripts/dda/rules.py</code>）</h3><p>当 127 条前端请求通过网关命中同一个后端服务双向依赖环时，不再把整条包含前端入口的 <code>ch.edges</code> 当成去重键，而是截取真正的环路后缀：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">cycle_nodes = <span class="built_in">list</span>(ch.nodes)</span><br><span class="line">cycle_edges = <span class="built_in">list</span>(ch.edges)</span><br><span class="line"><span class="keyword">if</span> <span class="built_in">len</span>(ch.nodes) &gt;= <span class="number">2</span> <span class="keyword">and</span> ch.nodes[-<span class="number">1</span>] <span class="keyword">in</span> ch.nodes[:-<span class="number">1</span>]:</span><br><span class="line">    start_idx = ch.nodes.index(ch.nodes[-<span class="number">1</span>])</span><br><span class="line">    cycle_nodes = ch.nodes[start_idx:]</span><br><span class="line">    cycle_edges = ch.edges[start_idx:]</span><br></pre></td></tr></table></figure>
+
+<hr>
+<h2 id="五、真实项目复测对照与诚实边界"><a href="#五、真实项目复测对照与诚实边界" class="headerlink" title="五、真实项目复测对照与诚实边界"></a>五、真实项目复测对照与诚实边界</h2><p>在 <code>cloud-hospital-ct-workbench</code> @ <code>8497400</code> 上的 100% 全量逐条对账结果（完整 222 + 127 条清单见仓库 <a target="_blank" rel="noopener" href="https://github.com/Iwen-source/deadline-debt-auditor/blob/main/references/audits/cloud-hospital-checklist.md"><code>references/audits/cloud-hospital-checklist.md</code></a>）：</p>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th>基线（v1.3.0 @ <code>a956aba</code>）</th>
+<th>复测（v1.4.0 @ <code>9b06789</code>）</th>
+<th>变化</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>前端请求 <code>UNKNOWN</code> 占比</td>
+<td>448 &#x2F; 473 (<strong>94.7%</strong>)</td>
+<td>155 &#x2F; 473 (<strong>32.8%</strong>)</td>
+<td><strong>-61.9 pct</strong>（293 条由网关路由表匹配为 <code>INFERRED</code>）</td>
+</tr>
+<tr>
+<td>Finding 总数</td>
+<td>127</td>
+<td>222</td>
+<td>拼通端到端链后新暴露 146 条真实预算倒挂 + 2 条去重环路</td>
+</tr>
+<tr>
+<td>真问题数</td>
+<td>64（首轮粗粒度记 56）</td>
+<td><strong>212 (95.5%)</strong></td>
+<td>零漏报换取，真问题显著增加</td>
+</tr>
+<tr>
+<td><strong>误报数 &#x2F; 误报率</strong></td>
+<td>63 &#x2F; <strong>49.6%</strong>（粗粒度 <strong>55.9%</strong>）</td>
+<td><strong>10 &#x2F; 4.5%</strong></td>
+<td><strong>远低于 <code>&lt; 20%</code> 推广门槛</strong></td>
+</tr>
+<tr>
+<td>全量单测 &#x2F; 插件测 &#x2F; CI</td>
+<td>173 &#x2F; 3 &#x2F; 4 jobs</td>
+<td><strong>198 &#x2F; 3 &#x2F; 7 jobs 全绿</strong></td>
+<td>新增 POSIX 冒烟、axios-retry、Spring AOP 对照</td>
+</tr>
+</tbody></table>
+<p><strong>仍保留的透明边界（不粉饰）</strong>：</p>
+<ul>
+<li>剩余 10 条误报集中在 <code>HomeMedicalRecord.vue:779-785</code> 的 <code>try/catch</code> 同参降级调用（已逐条归因）。</li>
+<li>反向查漏在已支持配置范围内未发现 P0 级漏报；工具不支持解析 JDK <code>HttpClient</code> 与 Sentinel 内部规则（均已报 <code>BLINDSPOT</code>），剩余 155 条 <code>UNKNOWN</code> 前端请求（107 条动态 URL + 48 条非网关直连路径）未凭空造边。</li>
+<li>DSH 宿主已完成真实安装与配置树挂载验证（<code>dsh 0.3.0-rc.4</code>）；真实 LLM 会话自动触发、Claude Code 宿主安装以及 CI 的 macOS &#x2F; 覆盖率 &#x2F; linter 仍作为挂账边界明确写在 <code>README.md</code>。</li>
+</ul>
+</div>
+        
+          <div class="post-copyright">
+                  <div class="copyright-item">
+                      <span> 作者: JeremyWard</span>
+                  </div>
+                  <div class="copyright-item">
+                      <span> 链接: <a href="https://iwen-source.github.io/2026/12/20/2026-12-20-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9Cdeadline-debt-auditor-v1.2%E5%88%B0v1.4-%E4%B8%89%E8%BD%AE%E5%AE%A1%E6%9F%A5%E4%B8%8E%E5%AE%9E%E6%B5%8B%E8%BE%BE%E6%A0%87/">https://iwen-source.github.io/2026/12/20/2026-12-20-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9Cdeadline-debt-auditor-v1.2%E5%88%B0v1.4-%E4%B8%89%E8%BD%AE%E5%AE%A1%E6%9F%A5%E4%B8%8E%E5%AE%9E%E6%B5%8B%E8%BE%BE%E6%A0%87/</a></span>
+                  </div>
+                  <div class="copyright-item">
+                      <span> 声明: 本博客所有文章除特别声明外，均采用许可协议 <a target="_blank" rel="noopener" href="http://creativecommons.org/licenses/by-nc/4.0/">CC-BY-NC-4.0</a> 转载请注明出处！</span>
+                  </div>
+          </div>
+        
+  </div>
+
+    <div class="post_tags">
+      
+        <i class="fas fa-tag"></i> <a href="/tags/%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97/" class="tag">开发日志</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/AI-Agent/" class="tag">AI Agent</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/Python/" class="tag">Python</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/Spring-Cloud/" class="tag">Spring Cloud</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/DSH/" class="tag">DSH</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/DeepSeek-Harness/" class="tag">DeepSeek Harness</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/CLI-%E5%B7%A5%E5%85%B7/" class="tag">CLI 工具</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/Agent-Skill/" class="tag">Agent Skill</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/Tree-sitter/" class="tag">Tree-sitter</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/%E9%9D%99%E6%80%81%E5%88%86%E6%9E%90/" class="tag">静态分析</a>
+      
+    </div>
+    <div class="post-nav">
+      
+        <div class="post-nav-prev post-nav-item">
+            <a href="/2026/12/20/2026-12-20-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9Cmock-reality-check-v0.1%E5%88%B0v0.2.1-%E4%B8%A4%E8%BD%AE%E5%AE%A1%E6%9F%A5%E5%8A%A0%E5%9B%BA%E4%B8%8E%E5%B8%82%E5%9C%BA%E7%BA%A7%E8%BE%BE%E6%A0%87/" >开发日志｜mock-reality-check v0.1.1 → v0.2.1：两轮审查加固、消灭工具自身假绿与市场级达标<i class="fa fa-chevron-left"></i></a>
+        </div>
+      
+      
+        <div class="post-nav-next post-nav-item">
+            <a href="/2026/12/18/2026-12-19-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9Cmock-reality-check-%E4%B8%93%E6%B2%BB%E5%B9%BB%E8%A7%89Mock%E4%B8%8E%E5%81%87%E7%BB%BF%E7%81%AF%E5%8D%95%E6%B5%8B%E7%9A%84%E5%8F%8C%E5%B1%82%E5%AE%A1%E8%AE%A1%E6%8A%80%E8%83%BD/" >开发日志｜mock-reality-check：专治 AI 幻觉 Mock 与假绿灯单测的双层审计技能<i class="fa fa-chevron-right"></i></a>
+        </div>
+      
+    </div>
+      
+
+
+
+
+</article>
+
+
+    
+<a id="gotop" href="javascript:" title="返回顶部"><i class="fa fa-arrow-up"></i></a>
+    
+
+
+
+
+
+
+    <div id="bottom-outer">
+    <div id="bottom-inner">
+        © 2026 <i class="fa fa-heart" id="heart"></i> JeremyWard
+        <br>
+        由 <a target="_blank" rel="noopener" href="http://hexo.io">Hexo</a> 装订 · Theme 御猫手作 · Bug 已归档
+        
+    </div>  
+  </div>
+  
+<script src="https://cdn.jsdelivr.net/npm/layui-src@2.5.5/dist/layui.min.js"></script>
+
+
+
+  
+    <script src="/js/script.js"></script>
+  
+    <script src="https://cdn.jsdelivr.net/npm/jquery@latest/dist/jquery.min.js"></script>
+  
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+  
+
+ 
+
+
+
+
+
+  <script>
+    var images = $('img').not('.nav-logo img').not('.card img').not($('a>img')).not('.reward-content img')
+    images.each(function (i, o) {
+      var lazyloadSrc = $(o).attr('data-src') ? $(o).attr('data-src') : $(o).attr('src')
+      $(o).wrap(`<a href="${lazyloadSrc}" data-fancybox="group" data-caption="${$(o).attr('alt')}" class="fancybox"></a>`)
+    })
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.5.7/dist/jquery.fancybox.min.js"></script>
+  <script>
+        $().fancybox({
+      selector: '[data-fancybox]',
+      loop: true,
+      transitionEffect: 'slide',
+      protect: true,
+      buttons: ['slideShow', 'fullScreen', 'thumbs', 'close']
+    })
+  </script>   
+  
+
+
+
+
+
+
+
+
+
+
+  <script src="https://cdn.jsdelivr.net/npm/instant.page/instantpage.min.js" type="module" defer></script>
+  
+
+
+  <script src="/js/firework.js"></script>
+  
+
+
+  
+<script src="https://cdn.jsdelivr.net/npm/clipboard@2.0.4/dist/clipboard.min.js"></script>
+<script>
+!function (e, t, a) {
+  var initCopyCode = function(){
+    var copyHtml = '';
+    copyHtml += '<button class="btn-copy" data-clipboard-snippet="">';
+    copyHtml += '  <i class="fa fa-clipboard"></i><span>复制</span>';
+    copyHtml += '</button>';
+    $(".highlight .code pre").before(copyHtml);
+    new ClipboardJS('.btn-copy', {
+      target: function(trigger) {
+        return trigger.nextElementSibling;
+      }
+    });
+  }
+  initCopyCode();
+}(window, document);
+</script>  
+  
+
+<script>
+  var btntop = $('#gotop');
+  btntop.on('click', function (e) {
+    e.preventDefault();
+    $('html, body').animate({ scrollTop: 0 }, '300');
+  });
+
+  var $table = $('.content table').not($('figure.highlight > table'))
+$table.each(function () {
+  $(this).wrap('<div class="table-wrap"></div>')
+})
+</script>
+
+
+  </body>
+</html>
