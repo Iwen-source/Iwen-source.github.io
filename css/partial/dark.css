@@ -14,6 +14,9 @@
   --item: rgba(255,255,255,0.86);
   --meta: rgba(187,187,187,0.478);
   --cpyr: #252d38;
+  --scrollbar-track: rgba(255,255,255,0.06);
+  --scrollbar-thumb: rgba(174,214,241,0.38);
+  --scrollbar-thumb-hover: rgba(174,214,241,0.75);
 }
 [data-user-color-scheme="dark"] img {
   filter: brightness(50%);
