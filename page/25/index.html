@@ -220,6 +220,56 @@
     
       <div class="recent-post-item">
           <div class="post-title ">
+            <a href="/2024/12/02/2024-12-02-%E6%9C%80%E7%BB%88%E6%89%93%E7%A3%A8%EF%BD%9C%E7%BB%86%E8%8A%82%E5%AE%8C%E5%96%84%E4%B8%8E%E4%BD%93%E9%AA%8C%E4%BC%98%E5%8C%96/">最终打磨｜细节完善与体验优化</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2024.12.02"><i class="far fa-calendar-alt"></i> 2024.12.02</span>
+              </div>
+              
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/2D%E6%A8%AA%E7%89%88%E9%97%AF%E5%85%B3%E6%B8%B8%E6%88%8F/">2D横版闯关游戏</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">356 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+                  12月进入最终打磨期。今天按试玩反馈和中期建议逐项处理，目标：细节没有明显瑕疵。
+今日打磨清单：
+
+Boss 开场演出：进入 Boss 战前黑屏转场 + 角色从高处跳入 + Boss 名字大字显示（”石头巨人”从屏幕中央放大淡出）：
+
+123class CinematicManager &#123;    void playBossIntro();   // 2秒黑屏 → 大字 → 淡出 → 战斗开始&#125;;
+
+
+编辑器说明文档：docs&#x2F;08-关卡编辑器使用说明.md——...
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2024/12/02/2024-12-02-%E6%9C%80%E7%BB%88%E6%89%93%E7%A3%A8%EF%BD%9C%E7%BB%86%E8%8A%82%E5%AE%8C%E5%96%84%E4%B8%8E%E4%BD%93%E9%AA%8C%E4%BC%98%E5%8C%96/">阅读全文 »</a></div>   
+        
+    </div>
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
             <a href="/2024/11/18/2024-11-18-%E8%AF%BE%E7%A8%8B%E8%AE%BE%E8%AE%A1%E4%B8%AD%E6%9C%9F%E6%A3%80%E6%9F%A5%EF%BD%9C%E6%9D%90%E6%96%99%E4%B8%8E%E6%BC%94%E7%A4%BA/">课程设计中期检查｜材料与演示</a>
           </div>
           <div class="post-meta">
@@ -689,55 +739,6 @@ Boss 战过难（4人一致）：石头巨人阶段2的冲锋...
       <div class="post-footer">
         
         <div class="readmore"><a href="/2024/09/14/2024-09-14-%E6%93%8D%E4%BD%9C%E6%89%8B%E6%84%9F%E8%B0%83%E4%BC%98%EF%BD%9C%E8%B7%B3%E8%B7%83%E4%B8%8E%E7%A2%B0%E6%92%9E%E7%BB%86%E8%8A%82/">阅读全文 »</a></div>   
-        
-    </div>
-    
-      <div class="recent-post-item">
-          <div class="post-title ">
-            <a href="/2024/09/03/2024-09-03-%E5%85%B3%E5%8D%A1%E9%9A%BE%E5%BA%A6%E5%B9%B3%E8%A1%A1%EF%BD%9C%E6%95%B0%E6%8D%AE%E5%8C%96%E8%B0%83%E4%BC%98/">关卡难度平衡｜数据化调优</a>
-          </div>
-          <div class="post-meta">
-            
-            
-              <div class="post-meta-item date">
-                <span title="发表于 2024.09.03"><i class="far fa-calendar-alt"></i> 2024.09.03</span>
-              </div>
-              
-             
-            
-              <div class="post-meta-item categories">
-                
-                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/2D%E6%A8%AA%E7%89%88%E9%97%AF%E5%85%B3%E6%B8%B8%E6%88%8F/">2D横版闯关游戏</a>
-                
-              </div>
-             
-            
-             <div class="post-meta-item wordcount">
-                
-                  <i class="fas fa-pencil-alt"></i> <span class="post-count">508 字</span>
-                   
-                
-                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
-                                       
-              </div>
-             
-        </div>
-          <div class="content">
-            
-                  今天做关卡难度平衡，用数据驱动的方式调优（不靠感觉）。
-收集数据：给游戏加调试统计——每关记录：通关时间、死亡次数、死亡位置、金币获取率。成员每人玩 3 遍，导出数据。
-分析结果（以第三关为例）：
-12345死亡位置热区：- 尖刺区 A（2处）: 死亡 14 次 ← 过难- 追击怪群:       死亡 9 次  ← 略难- 平台跳跃区 B:   死亡 4 次  ← 正常- 前 1/4 教学段:  死亡 2 次  ← 正常
-
-调整策略：
-
-尖刺区 A：间距从 3 格改 4 格（留出反应时间...
-             
-          </div>
-        </div>
-      <div class="post-footer">
-        
-        <div class="readmore"><a href="/2024/09/03/2024-09-03-%E5%85%B3%E5%8D%A1%E9%9A%BE%E5%BA%A6%E5%B9%B3%E8%A1%A1%EF%BD%9C%E6%95%B0%E6%8D%AE%E5%8C%96%E8%B0%83%E4%BC%98/">阅读全文 »</a></div>   
         
     </div>
     

@@ -1,0 +1,586 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+  <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  
+    <link rel="icon" href="/img/avatar.png">
+  
+  
+      <meta name="author" content="JeremyWard">
+  
+  
+      <meta name="subtitle" content="AI Agent · FDE工程师 · 全栈开发工程师 · 软件工程">
+  
+  
+      <meta name="description" content="记录AI Agent、大模型应用、后端开发、项目实战，作为个人技术作品集，展示实习、课程项目与竞赛经历">
+  
+  
+      <meta name="keywords" content=",AI Agent,大模型应用,全栈开发,后端开发,软件工程,Python,PyTorch,Spring Cloud,Vue3,LangChain,FastAPI,C/C++,Linux,RAG,项目作品集">
+  
+  
+
+  
+
+  <title>开发日志｜DriveSentinel 五轮返工全记录：从盘符变 8 个到单机有条件放行 | JeremyWard✨ | 个人博客</title>
+
+  
+
+  
+
+  
+
+  <link rel="stylesheet" href="/css/style.css" >
+  <link rel="stylesheet" href="/css/partial/dark.css" >
+
+  
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin="">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;700&amp;display=swap"  media="print" onload="this.media='all'">
+  
+  
+  
+
+  
+    
+      <link rel="stylesheet" href="/css/partial/highlight/atom-one-light.css">
+    
+      <link rel="stylesheet" href="/css/about-projects.css">
+    
+      <link rel="stylesheet" href="/css/post-demos.css">
+    
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free/css/all.min.css">
+    
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@latest/dist/jquery.fancybox.min.css">
+    
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/a2396837/CDN@latest/css/iconfont.css">
+    
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css">
+    
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.5.7/dist/jquery.fancybox.min.css">
+    
+  
+
+  
+    <script src="/js/todark.js"></script>
+    
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+  <body>
+    
+<div class="nav index" style="height: 60px;">
+    <div class="title animated fadeInDown">
+        <div class="layui-container">
+                <div class="nav-title"><a href="/" title="JeremyWard✨ | 个人博客">JeremyWard✨ | 个人博客</a></div>
+            <div class="nav-list">
+                <button type="button" aria-label="站点导航" aria-controls="site-navigation" aria-expanded="false"><span></span><span></span><span></span></button>
+                <ul class="layui-nav" id="site-navigation" lay-filter="">
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/search/ ">
+                            <i class=" fas fa-search-plus " style="color: rgb(3 169 244);"></i>
+                            <span class="layui-nav-item-name">搜索</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/ ">
+                            <i class=" fab fa-fort-awesome " style="color: rgb(255 107 107);"></i>
+                            <span class="layui-nav-item-name">首页</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/archives/ ">
+                            <i class=" fas fa-archive " style="color: rgb(10 189 227);"></i>
+                            <span class="layui-nav-item-name">时间线</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/tags/ ">
+                            <i class=" fas fa-hashtag " style="color: rgb(254 202 87);"></i>
+                            <span class="layui-nav-item-name">标签</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/categories/ ">
+                            <i class=" far fa-folder-open " style="color: rgb(29 209 161);"></i>
+                            <span class="layui-nav-item-name">分类</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/about/ ">
+                            <i class=" fab fa-grav " style="color: rgb(154 106 247);"></i>
+                            <span class="layui-nav-item-name">关于</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/guestbook/ ">
+                            <i class=" fab fa-telegram " style="color: hsl(205deg 100% 50%);"></i>
+                            <span class="layui-nav-item-name">留言</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/link/ ">
+                            <i class=" fab fa-weixin " style="color: hsl(152deg 73% 45%);"></i>
+                            <span class="layui-nav-item-name">友链</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/shuoshuo/ ">
+                            <i class=" fas fa-coffee " style="color:#31c7c1;"></i>
+                            <span class="layui-nav-item-name">说说</span>
+                        </a>
+                    </li>
+                    
+                    
+                        <li class="layui-nav-item" id="btn-toggle-dark">🌙</li>
+                    
+                    <span class="layui-nav-bar" style="left: 342px; top: 78px; width: 0px; opacity: 0;"></span>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+    
+<header class="header">
+        
+            <div class="logo">
+                    <a href="/"><img src="/img/avatar.png" alt="JeremyWard✨ | 个人博客"></a>
+            </div>
+         
+     
+
+            <div class="motto">
+                <span>AI Agent · FDE工程师 · 全栈开发工程师 · 软件工程</span>
+            </div>
+    
+    
+            <div class="social">
+                
+                        <a class="social-icon" href="https://github.com/Iwen-source" target="_blank" rel="noopener" aria-label="GitHub" style="color:#1898ed">
+                            <i class="fab fa-github" aria-hidden="true"></i>
+                          </a>
+                 
+                        <a class="social-icon" href="mailto:dod98017@gmail.com" target="_blank" rel="noopener" aria-label="Email" style="color:#dc2685">
+                            <i class="far fa-envelope" aria-hidden="true"></i>
+                          </a>
+                 
+            </div>
+     
+</header>
+
+    
+<article id="post">
+  <div class="post-title">开发日志｜DriveSentinel 五轮返工全记录：从盘符变 8 个到单机有条件放行</div>
+  
+<div class="post-meta">
+    
+    
+      <div class="post-meta-item date">
+        <span title="发表于 2026.12.22"><i class="far fa-calendar-alt"></i> 2026.12.22</span>
+      </div>
+      
+     
+    
+      <div class="post-meta-item categories">
+        
+          <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/AI-Agent/">AI Agent</a>
+        
+      </div>
+     
+    
+     <div class="post-meta-item wordcount">
+        
+          <i class="fas fa-pencil-alt"></i> <span class="post-count">7.4k 字</span>
+           
+        
+          <i class="far fa-clock"></i> <span class="post-count">27 分钟</span>
+                               
+      </div>
+     
+</div>
+
+
+  
+  
+    <div id="toc" class="toc">
+          <h1>目录</h1>
+          <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E3%80%81%E7%B3%BB%E7%BB%9F%E6%9E%B6%E6%9E%84%EF%BC%88%E4%BA%94%E8%BD%AE%E5%90%8E%E7%9A%84%E5%BD%A2%E6%80%81%EF%BC%89"><span class="toc-number">1.</span> <span class="toc-text">一、系统架构（五轮后的形态）</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C%E3%80%81%E4%BA%94%E8%BD%AE%E6%80%BB%E8%A7%88"><span class="toc-number">2.</span> <span class="toc-text">二、五轮总览</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89%E3%80%81%E7%AC%AC%E4%B8%80%E8%BD%AE%EF%BC%9A%E6%96%B0%E5%8A%9F%E8%83%BD%E8%90%BD%E5%9C%B0%EF%BC%8C%E9%97%A8%E7%A6%81%E5%85%A8%E6%98%AF%E7%BA%B8%E7%B3%8A%E7%9A%84%EF%BC%8808a078c-%E2%86%92-bba9c20%EF%BC%89"><span class="toc-number">3.</span> <span class="toc-text">三、第一轮：新功能落地，门禁全是纸糊的（08a078c → bba9c20）</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#3-1-%E8%BF%99%E4%B8%80%E8%BD%AE%E5%81%9A%E4%BA%86%E4%BB%80%E4%B9%88"><span class="toc-number">3.1.</span> <span class="toc-text">3.1 这一轮做了什么</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-2-%E5%A4%8D%E5%AE%A1%E5%8F%91%E7%8E%B0%E7%9A%84-bug%EF%BC%9A%E4%B8%89%E4%B8%AA%E6%A0%B8%E5%BF%83%E5%AE%A3%E7%A7%B0%E5%85%A8%E5%8F%AF%E7%BB%95%E8%BF%87"><span class="toc-number">3.2.</span> <span class="toc-text">3.2 复审发现的 bug：三个核心宣称全可绕过</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-3-%E8%BF%99%E4%B8%80%E8%BD%AE%E7%9A%84%E5%BF%83%E5%BE%97"><span class="toc-number">3.3.</span> <span class="toc-text">3.3 这一轮的心得</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B%E3%80%81%E7%AC%AC%E4%BA%8C%E8%BD%AE%EF%BC%9APython-%E5%B1%82%E7%9C%9F%E4%BF%AE%EF%BC%8C%E6%A0%B8%E5%BF%83%E4%B8%89%E5%A4%84%E6%B2%A1%E9%97%AD%E7%8E%AF%EF%BC%88bba9c20-%E2%86%92-270f186%EF%BC%89"><span class="toc-number">4.</span> <span class="toc-text">四、第二轮：Python 层真修，核心三处没闭环（bba9c20 → 270f186）</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#4-1-%E8%BF%99%E4%B8%80%E8%BD%AE%E6%94%B9%E4%BA%86%E4%BB%80%E4%B9%88"><span class="toc-number">4.1.</span> <span class="toc-text">4.1 这一轮改了什么</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-2-%E6%96%B0%E5%8F%91%E7%8E%B0%E7%9A%84%E9%97%AE%E9%A2%98"><span class="toc-number">4.2.</span> <span class="toc-text">4.2 新发现的问题</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%94%E3%80%81%E7%AC%AC%E4%B8%89%E8%BD%AE%EF%BC%9A%E5%A3%B0%E7%A7%B0%E5%85%A8%E9%83%A8%E9%97%AD%E7%8E%AF%EF%BC%8C%E5%AE%9E%E6%B5%8B-0-%E6%9D%A1%E9%97%AD%E7%8E%AF%EF%BC%88270f186-%E2%86%92-f61c2d8%EF%BC%89"><span class="toc-number">5.</span> <span class="toc-text">五、第三轮：声称全部闭环，实测 0 条闭环（270f186 → f61c2d8）</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#5-1-%E8%BF%99%E4%B8%80%E8%BD%AE%E6%94%B9%E4%BA%86%E4%BB%80%E4%B9%88"><span class="toc-number">5.1.</span> <span class="toc-text">5.1 这一轮改了什么</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-2-%E6%96%B0%E5%8F%91%E7%8E%B0%E7%9A%84%E9%97%AE%E9%A2%98"><span class="toc-number">5.2.</span> <span class="toc-text">5.2 新发现的问题</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AD%E3%80%81%E7%AC%AC%E5%9B%9B%E8%BD%AE%EF%BC%9A%E5%A3%B0%E7%A7%B0%E4%B8%8E%E5%AE%9E%E6%B5%8B%E5%AF%B9%E9%BD%90%E6%9C%80%E5%A5%BD%E7%9A%84%E4%B8%80%E8%BD%AE%EF%BC%88f61c2d8-%E2%86%92-a6ce008%EF%BC%89"><span class="toc-number">6.</span> <span class="toc-text">六、第四轮：声称与实测对齐最好的一轮（f61c2d8 → a6ce008）</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#6-1-%E8%BF%99%E4%B8%80%E8%BD%AE%E6%94%B9%E4%BA%86%E4%BB%80%E4%B9%88"><span class="toc-number">6.1.</span> <span class="toc-text">6.1 这一轮改了什么</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-2-%E6%96%B0%E5%8F%91%E7%8E%B0%E7%9A%84%E9%97%AE%E9%A2%98"><span class="toc-number">6.2.</span> <span class="toc-text">6.2 新发现的问题</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%83%E3%80%81%E7%AC%AC%E4%BA%94%E8%BD%AE%EF%BC%9A%E7%9C%9F%E7%BC%BA%E9%99%B7%E4%BF%AE%E5%A4%8D%E4%B8%8E%E6%B5%8F%E8%A7%88%E5%99%A8%E5%AE%9E%E6%B5%8B%EF%BC%88a6ce008-%E2%86%92-5eb254e-%E2%86%92-2ead2bd%EF%BC%89"><span class="toc-number">7.</span> <span class="toc-text">七、第五轮：真缺陷修复与浏览器实测（a6ce008 → 5eb254e → 2ead2bd）</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#7-1-%E8%BF%99%E4%B8%80%E8%BD%AE%E6%94%B9%E4%BA%86%E4%BB%80%E4%B9%88"><span class="toc-number">7.1.</span> <span class="toc-text">7.1 这一轮改了什么</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#7-2-%E6%96%B0%E5%8F%91%E7%8E%B0%E7%9A%84%E9%97%AE%E9%A2%98"><span class="toc-number">7.2.</span> <span class="toc-text">7.2 新发现的问题</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AB%E3%80%81%E4%BA%94%E8%BD%AE%E4%B8%8B%E6%9D%A5%EF%BC%8C%E5%93%AA%E4%BA%9B%E6%9C%BA%E5%88%B6%E7%9C%9F%E6%AD%A3%E7%AB%8B%E4%BD%8F%E4%BA%86"><span class="toc-number">8.</span> <span class="toc-text">八、五轮下来，哪些机制真正立住了</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B9%9D%E3%80%81%E5%BF%83%E5%BE%97%EF%BC%9A%E4%BA%94%E8%BD%AE%E8%BF%94%E5%B7%A5%E6%95%99%E4%BC%9A%E6%88%91%E7%9A%84%E4%BA%8B"><span class="toc-number">9.</span> <span class="toc-text">九、心得：五轮返工教会我的事</span></a></li></ol>
+      </div>
+    
+  <div class="content">
+        <div><p>上一篇日志写到 DriveSentinel 首版推上 GitHub：2.85 亿条真实硬盘快照摄取完成，业务运维全链路跑通，但故障预测模型被自己定的放行门槛拦下，8 个任务全部 BLOCKED，CI 首跑必挂，盘符从 4 个变 8 个。那篇结尾我说：修完一轮再写下一篇，逐项对账。</p>
+<p>结果不是一轮，是五轮。从 2026-12-21 深夜首版 <code>08a078c</code>，到 2026-12-22 下午 <code>2ead2bd</code>，不到一天，仓库经历了五轮「修复 → 独立复审 → 发现新问题 → 再修复」。每一轮交付报告都写着接近全部完成，每一轮复审都能找到真洞。这篇把五轮逐轮摊开：改了什么、bug 是什么、怎么解决的、又冒出了什么新问题。核心代码片段随轮次展示，架构图放在前面。</p>
+<p>先说结论：<strong>单机可信操作者、单进程，有条件放行；对外、多人、多实例，仍不放行。</strong> 预测模型依然 BLOCKED，当前价值为零；数据恢复只适用于 128MB 以内小镜像；迁移引擎最扎实。五轮返工真正修好的，是一整套高危文件操作的门禁：路径白名单、符号链接与硬链接防御、目标锁、限流 fail-closed、Flyway 真迁移。还没修好的，也摆在明面上：工单绑定仍是回声校验、签名配额引入了新回归、V3 补列不全。</p>
+<p>这篇的价值不在「项目做完了」，而在记录一个系统如何被一轮轮审核逼着把声称和实测对齐。很多 bug 不是写的时候想不到，而是正常路径全对、异常路径全错——空源、链接、并发、老库、满表，每一个都是「演示时不会出现、真实使用时必然出现」的场景。</p>
+<h2 id="一、系统架构（五轮后的形态）"><a href="#一、系统架构（五轮后的形态）" class="headerlink" title="一、系统架构（五轮后的形态）"></a>一、系统架构（五轮后的形态）</h2><pre class="mermaid">flowchart TB
+    subgraph Client["前端控制台 apps/web · Vue 3 + TypeScript"]
+        WEB["舰队监控 / 历史回放 / 告警中心&lt;br/&gt;迁移工单 / 恢复与迁移 / 模型报告"]
+    end
+    subgraph Backend["Java 业务服务 · Spring Boot 3.5"]
+        API["Session + CSRF + 三角色鉴权&lt;br/&gt;登录限流 fail-closed"]
+        FLEET["FleetService&lt;br/&gt;工单状态机 / 空间预留 / 悲观锁"]
+        DISKOPS["DiskOpsController&lt;br/&gt;白名单前置 / junction 拦截 / 工单校验"]
+        SSE["EventStreamService&lt;br/&gt;SSE 推送 / 归属复查 / 游标补拉"]
+    end
+    subgraph Prediction["Python 数据与推理服务 · FastAPI"]
+        FAST["内部令牌鉴权"]
+        ENGINE["disk_ops 引擎&lt;br/&gt;雕刻恢复 / 校验迁移 / 目标锁&lt;br/&gt;O_NOFOLLOW / 硬链接拦截"]
+        ASSESS["LLM 迁移研判&lt;br/&gt;结构化生成 + 确定性校验"]
+        REG["模型注册表（空）&lt;br/&gt;8 任务全部 BLOCKED"]
+    end
+    subgraph Pipeline["离线管道 pipelines"]
+        FEAT["121 项因果特征"]
+        TRAIN["时间隔离训练&lt;br/&gt;预注册放行门槛"]
+    end
+    DB[("PostgreSQL 17&lt;br/&gt;Flyway V1→V2→V3&lt;br/&gt;ddl-auto=validate")]
+    COLLECTOR["采集器 smartctl 只读"]
+    WEB --&gt;|"REST + Session"| API
+    WEB --&gt; SSE
+    API --&gt; FLEET
+    API --&gt; DISKOPS
+    FLEET --&gt; DB
+    DISKOPS --&gt;|"白名单内路径"| ENGINE
+    FLEET --&gt;|"研判"| ASSESS
+    FAST --&gt; ENGINE
+    FAST --&gt; REG
+    COLLECTOR --&gt; API
+    FEAT --&gt; TRAIN
+    TRAIN --&gt;|"达标才写入（未达标）"| REG</pre>
+
+<p>和首版相比，架构骨架没变，变的是每一层的门禁密度：Java 层从「只验角色」变成白名单前置加全祖先链接检查；Python 引擎从「能跑」变成逐级 lstat、O_EXCL 随机临时名、祖先链目标锁；数据库从 Hibernate 自动改表变成 Flyway 版本化迁移加 validate。五轮返工，基本就是在给这张图上的每条边补校验。</p>
+<h2 id="二、五轮总览"><a href="#二、五轮总览" class="headerlink" title="二、五轮总览"></a>二、五轮总览</h2><table>
+<thead>
+<tr>
+<th>轮次</th>
+<th>HEAD</th>
+<th>声称</th>
+<th>复审结论</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>首版</td>
+<td><code>08a078c</code></td>
+<td>业务全链路跑通</td>
+<td>模型 BLOCKED、CI 必挂、盘符 4 变 8、安全短板一串</td>
+</tr>
+<tr>
+<td>第一轮</td>
+<td><code>bba9c20</code></td>
+<td>P0 6&#x2F;6、P1 15&#x2F;15、P2 12&#x2F;12、新功能落地</td>
+<td>不能收口，33 项真正干净约 4 项，新功能三宣称全可绕过</td>
+</tr>
+<tr>
+<td>第二轮</td>
+<td><code>270f186</code></td>
+<td>高危加固、Flyway 真迁移</td>
+<td>进步真实，工单绑对象、Flyway 改写 V1、Java 门禁三处未闭环</td>
+</tr>
+<tr>
+<td>第三轮</td>
+<td><code>f61c2d8</code></td>
+<td>6 条收口全部闭环</td>
+<td>0 条完全闭环，白名单根前缀链接仍可绕出</td>
+</tr>
+<tr>
+<td>第四轮</td>
+<td><code>a6ce008</code></td>
+<td>5 项全修</td>
+<td>声称与实测对齐最好一轮，单机有条件放行</td>
+</tr>
+<tr>
+<td>第五轮</td>
+<td><code>2ead2bd</code></td>
+<td>6 真缺陷修复 + 5 前端 bug</td>
+<td>基本属实，单机放行更实，新引入签名配额回归</td>
+</tr>
+</tbody></table>
+<p>一个贯穿五轮的规律：<strong>交付报告的完成度永远高于实测完成度</strong>。不是造假，根因定位大多准确、修复方向大多正确，而是「正常路径修好了」被写成了「全部修好了」。复审的价值就是专挑异常路径下手：空的、链接的、并发的、老版本的、满表的。下面逐轮展开。</p>
+<h2 id="三、第一轮：新功能落地，门禁全是纸糊的（08a078c-→-bba9c20）"><a href="#三、第一轮：新功能落地，门禁全是纸糊的（08a078c-→-bba9c20）" class="headerlink" title="三、第一轮：新功能落地，门禁全是纸糊的（08a078c → bba9c20）"></a>三、第一轮：新功能落地，门禁全是纸糊的（08a078c → bba9c20）</h2><h3 id="3-1-这一轮做了什么"><a href="#3-1-这一轮做了什么" class="headerlink" title="3.1 这一轮做了什么"></a>3.1 这一轮做了什么</h3><p>第一轮是改动最大的一轮，57 个文件（42 修改 + 15 新增）。两件事：一是修首版审核列出的 33 项问题（P0 6 项、P1 15 项、P2 12 项），二是新增数据恢复与数据迁移功能——就是上一篇计划的「预测风险 → 引导迁移 → 故障后抢救」后半段。恢复侧用文件雕刻（按 JPG&#x2F;PNG&#x2F;PDF 等魔数签名扫描镜像、切出候选文件），迁移侧做带 SHA-256 校验、断点续传、防覆盖的目录拷贝，工单从「记录人工操作」升级为真正执行并回填结果。许可证边界划清了：digler 是 MIT 只借鉴思路独立实现，osync 是 BSD-3 只借鉴同步思路，GPL 的 PhotoRec 只探测不并入代码，ntfsrecover 无许可证零抄入。</p>
+<p>修好的真东西不少。CI 必挂的根因找到了：<code>.gitignore</code> 里未锚定的 <code>tools/</code> 把 <code>tests/tools/</code> 一起吞了，13 个测试用例根本没进仓库，这就是 47 对 34 差 13 的来历。改成 <code>/tools/</code> 后 Python 50 项测试实跑通过。subst 盘符映射加了状态文件和删除前复查指向。恢复脚本缺 manifest 前置拦截、SHA 真算。登录限流、账号 tokenVersion 失效、SSE 分批补拉、LICENSE 补齐，都落地了。</p>
+<h3 id="3-2-复审发现的-bug：三个核心宣称全可绕过"><a href="#3-2-复审发现的-bug：三个核心宣称全可绕过" class="headerlink" title="3.2 复审发现的 bug：三个核心宣称全可绕过"></a>3.2 复审发现的 bug：三个核心宣称全可绕过</h3><p>新功能宣称三件事：强绑定工单、禁止回写源盘、防静默覆盖。复审用 PoC 逐个打穿：</p>
+<p><strong>工单只绑状态、没绑对象。</strong> 执行迁移时只验工单状态是 CONFIRMED，源目录、目标目录、是否覆盖全来自请求体，从未和工单上的源盘、目标盘、所需字节比对。后果是任一 OPERATOR 借一个已确认工单，可以把任意目录迁到任意目录并覆盖。更离谱的是空源：源目录 0 个文件，引擎照样返回 <code>checksum_verified=True</code>，工单变 COMPLETED，还按预留字节扣目标盘空间。一场什么都没迁的迁移，账面完全正常。</p>
+<p><strong>恢复和镜像绕过工单。</strong> scan、image、recover 三个接口没有工单、没有路径白名单。镜像目标已存在文件被静默覆盖，不问确认；恢复目标只禁止等于源的父目录，写进源的子目录、祖先目录全都成功——「禁止回写源盘」只挡了一种写法。OPERATOR 账号等于服务进程权限内的任意文件读写。</p>
+<p><strong>符号链接绕过防覆盖。</strong> 临时文件用可预测名字加普通 <code>open(&quot;wb&quot;)</code>，会跟随符号链接。预埋一个 <code>a.txt.ds-part</code> 链接指向受害文件，confirm_overwrite&#x3D;false 也照样写穿；目标中间目录放链接，文件写到目标目录外；源目录里放链接指向源外文件，secret 被顺带迁出。防覆盖门禁在这些路径上形同虚设。</p>
+<p>另外两个大问题：<strong>Flyway 是空转的</strong>。<code>V1__baseline.sql</code> 只有一句 <code>SELECT 1;</code>，<code>ddl-auto=update</code> 还开着。老库的列类型改不了、新 NOT NULL 列往非空老表加没默认值可能启动失败，而 CI「验证迁移通过」验的是一条 SELECT 1。<strong>限流引入新 DoS 面</strong>：尝试记录永不淘汰，随机用户名无限堆条目可以 OOM；按用户名锁定能锁死管理员；被锁尝试逐条写审计能刷爆审计表。</p>
+<p>33 项核实下来：真修复约 4 项，部分修复 24 项，只披露或夸大 4 项，未修复 1 项。数字方面 Python 50 实跑属实，凭据扫描声称 181 文件本地复算只有 126，且没有密钥文件时检查字段为 0 也报 PASS——零检查的通过，比不检查更危险。</p>
+<h3 id="3-3-这一轮的心得"><a href="#3-3-这一轮的心得" class="headerlink" title="3.3 这一轮的心得"></a>3.3 这一轮的心得</h3><p>高危文件操作的安全模型不能靠「接口参数里有个 confirmWrite 布尔」撑着。工单、路径、覆盖、链接，四件事必须每一件都有独立校验，且校验对象必须是服务端事实，不是请求体自报。还有一条：<strong>校验的默认值必须是 fail-closed</strong>。凭据扫描零字段 PASS、恢复脚本旧版真空通过，都是默认值选了放行。证据缺失就拒绝，这条后来贯穿了每一轮。</p>
+<h2 id="四、第二轮：Python-层真修，核心三处没闭环（bba9c20-→-270f186）"><a href="#四、第二轮：Python-层真修，核心三处没闭环（bba9c20-→-270f186）" class="headerlink" title="四、第二轮：Python 层真修，核心三处没闭环（bba9c20 → 270f186）"></a>四、第二轮：Python 层真修，核心三处没闭环（bba9c20 → 270f186）</h2><h3 id="4-1-这一轮改了什么"><a href="#4-1-这一轮改了什么" class="headerlink" title="4.1 这一轮改了什么"></a>4.1 这一轮改了什么</h3><p>第二轮 32 个文件，专攻第一轮的 Top 5。Python 层是真修：白名单根目录落地，白名单外路径 403；恢复禁止源同目录、子目录、祖先目录；镜像覆盖要确认；空候选拒绝（之前取消全选会变成全量恢复）；符号链接防御换成 O_EXCL 随机临时名加逐级 lstat 检查，源内链接跳过并报告。第一轮 PoC 全部复测被拦，受害文件零改动。</p>
+<p>脚本时序三件套也真修了：恢复脚本的 table_counts 检查挪到 DROP 之前（之前是先删库再发现校验不过）；备份改用 <code>pg_export_snapshot</code> 同事务快照，dump 和行数终于同一时刻；CI 的 windows 步骤从 grep 字符串改成真跑行为测试。隔离方面 null-owner 非管理员拒绝、选中场景复查归属、data-job 查 owner；限流加了双维度、上限和审计冷却。Flyway 这边 <code>ddl-auto</code> 改成 validate，V1 写了完整建表 DDL，V2 补默认值和列类型。</p>
+<p>核心代码是链接防御这一段，思路是「创建文件时不跟随链接、路径每一级都验」：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># disk_ops.py 链接防御核心（第二轮形态）</span></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">_open_excl_nofollow</span>(<span class="params">path</span>):</span><br><span class="line">    <span class="comment"># O_EXCL + 随机临时名：预埋链接也写不穿，名字不可预测</span></span><br><span class="line">    flags = os.O_WRONLY | os.O_CREAT | os.O_EXCL</span><br><span class="line">    <span class="keyword">if</span> <span class="built_in">hasattr</span>(os, <span class="string">&quot;O_NOFOLLOW&quot;</span>):</span><br><span class="line">        flags |= os.O_NOFOLLOW</span><br><span class="line">    <span class="keyword">return</span> os.fdopen(os.<span class="built_in">open</span>(path, flags, <span class="number">0o600</span>), <span class="string">&quot;wb&quot;</span>)</span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">_assert_no_symlink_chain</span>(<span class="params">path</span>):</span><br><span class="line">    <span class="comment"># 逐级 lstat：中间目录是链接同样拒绝，不只查末级</span></span><br><span class="line">    current = Path(path.anchor)</span><br><span class="line">    <span class="keyword">for</span> part <span class="keyword">in</span> Path(path).parts[<span class="number">1</span>:]:</span><br><span class="line">        current = current / part</span><br><span class="line">        <span class="keyword">if</span> current.is_symlink():</span><br><span class="line">            <span class="keyword">raise</span> PermissionError(<span class="string">f&quot;路径含符号链接：<span class="subst">&#123;current&#125;</span>&quot;</span>)</span><br></pre></td></tr></table></figure>
+
+<h3 id="4-2-新发现的问题"><a href="#4-2-新发现的问题" class="headerlink" title="4.2 新发现的问题"></a>4.2 新发现的问题</h3><p><strong>工单还是没绑住对象。</strong> 空源拒完成修好了，但源、目标目录仍全来自请求体，期望哈希可选、不传跳过、传了也能照抄工单字段——校验的是「你抄对了没有」，不是「目录在这块盘上」。字节不比对：传 required_bytes&#x3D;10^15 照样迁移成功，迁 1 字节能结算大工单。FAILED 重试绕过空间预留：失败时预留清零，重试直接转执行不重新预留，完成后按 0 结算。手工自报完成仍结算空间，只多了一个 SELF_REPORTED 标签。</p>
+<p><strong>Flyway 改写了已发布的 V1。</strong> 这是这一轮最值得记的教训：V1 从 <code>SELECT 1;</code> 改成完整 DDL，对新库没问题，但老库的 Flyway 历史里存着旧 V1 的 checksum，内容一改校验 mismatch，启动直接失败。<strong>已发布的迁移脚本是不可变的</strong>，改错了只能新增版本往前走，不能回头改。这条规则写在所有 Flyway 文档里，踩的时候才真懂。</p>
+<p><strong>Java 层门禁缺位。</strong> scan、image、recover 在 Java 层仍无工单、无白名单，纯靠 Python 白名单兜底。白名单根自身是链接时被 resolve 静默展开，等于白名单可以被预埋链接悄悄放大。另外 CI windows 步骤 pytest 和审计同在一个 pwsh 里不查退出码，pytest 失败可能被后一步成功掩盖——新假绿风险。subst 三个入口全传 -AllStale，会收养用户自建的同指向映射冒充自有，清理时误删。迁移报告和 checkpoint 强覆盖同名源文件，checksum 还报 true。雕刻候选整块入内存，90MB 候选 RSS 从 18MB 涨到 198MB。</p>
+<p>数字上 Python 展开 52 用例但 README 还写 50，Java 47 个测试。结论：进步真实，不能收口，单机可信操作者可用，对外不行。</p>
+<h2 id="五、第三轮：声称全部闭环，实测-0-条闭环（270f186-→-f61c2d8）"><a href="#五、第三轮：声称全部闭环，实测-0-条闭环（270f186-→-f61c2d8）" class="headerlink" title="五、第三轮：声称全部闭环，实测 0 条闭环（270f186 → f61c2d8）"></a>五、第三轮：声称全部闭环，实测 0 条闭环（270f186 → f61c2d8）</h2><h3 id="5-1-这一轮改了什么"><a href="#5-1-这一轮改了什么" class="headerlink" title="5.1 这一轮改了什么"></a>5.1 这一轮改了什么</h3><p>第三轮针对第二轮的收口清单：工单哈希改必填强比对，迁移字节必须大于等于 requiredBytes 才算完成，FAILED 重试行锁重新预留，手工自报不扣空间；Java 三个恢复接口加白名单前置 403 和场景归属；Python 硬链接跳过、candidate_ids 上限 2000、迁移报告隔离到 .ds-meta 目录不再覆盖业务文件；Flyway V1 恢复成 SELECT 1 与最初版本逐行相同，V2 对空库 15 表逐列对齐；CI windows 拆独立步骤查退出码；subst 默认不再全量清理；SSE 查归属；data-job 未知形状 fail-closed；XFF 从右向左取真 IP。</p>
+<p>这一轮还加了用户角度实测：真启动预测服务、自造镜像恢复、迁移大文件和中断续传、前端构建。实测结论很直白：预测价值为零（模型 BLOCKED、没配 LLM 时工单确认不了、整条迁移链用户点不到）；恢复小镜像可用、真实坏盘不可用（128MB 硬墙，gz 和 sqlite 无尾标一律截断估算 64KB 实质不可用，GIF87a 漏检）；迁移引擎最扎实，80MB 嵌套中文名 2.53 秒校验通过，真杀进程断点续传成立，但 3000 小文件要 34 秒，不保权限、时间和空目录。前端恢复示例路径照着填必失败——镜像放白名单根顶层时，任何恢复目标都被祖先禁令拒绝，报错还不提示。</p>
+<h3 id="5-2-新发现的问题"><a href="#5-2-新发现的问题" class="headerlink" title="5.2 新发现的问题"></a>5.2 新发现的问题</h3><p><strong>白名单根前缀链接仍可绕出。</strong> 只查路径末级是不是链接，根目录写成 <code>link_prefix/sub</code> 这种中间段是链接的形态，扫描成功、迁移真把文件写到白名单外，checksum 还报 true。链接检查必须全祖先链，少查一级就等于没查——第二轮 Python 层明明做了逐级检查，白名单根这条路径却漏了，说明校验要收口到一个入口，所有路径都过同一道门。</p>
+<p><strong>工单绑定是回声校验。</strong> 哈希必填了，但工单列表接口直接返回 serialHash，操作者照抄即可，目录在不在源盘上依然没证明。requiredBytes 源于操作者自报的空间证据，报 usedBytes&#x3D;1 甚至 0 就能建小工单，零字节时字节门禁直接放行。手工自报仍能关单，checksumVerified 自报落库。</p>
+<p><strong>Flyway 第二轮已部署库被抛弃。</strong> V1 恢复了，但第二轮发布过的 V1 全量 DDL 和 V2 本轮都被改写，在第二轮版本上部署过、跑过迁移的库，V1、V2 checksum 双 mismatch 启动失败，且没有 repair 说明。NULL 回填只有两列，其余基本类型列存量 NULL 不回填，残缺表缺列不补，升级后 validate 仍会失败，测试还没验升级后 validate。</p>
+<p>其余残口：不同工单同目标并发双跑、恢复与迁移锁命名空间不同可同时写同一目标；恢复报告仍写目标目录，第二批文件已写出后因报告不可覆盖整体抛错，用户以为失败其实已写；限流全锁定 10000 条时 map 仍无界增长；凭据扫描声称 224 文件，本地复算 164，远程仓总共 178 个文件，干净 checkout 扫不出 224。</p>
+<p>6 条收口声称逐条核，0 条完全闭环。这一轮的心得是：<strong>「全部闭环」这种话不能说</strong>。完成度表述要和证据对齐，部分修复就写部分修复，写满了，复审一打就穿，信任损耗比多修一轮大得多。</p>
+<h2 id="六、第四轮：声称与实测对齐最好的一轮（f61c2d8-→-a6ce008）"><a href="#六、第四轮：声称与实测对齐最好的一轮（f61c2d8-→-a6ce008）" class="headerlink" title="六、第四轮：声称与实测对齐最好的一轮（f61c2d8 → a6ce008）"></a>六、第四轮：声称与实测对齐最好的一轮（f61c2d8 → a6ce008）</h2><h3 id="6-1-这一轮改了什么"><a href="#6-1-这一轮改了什么" class="headerlink" title="6.1 这一轮改了什么"></a>6.1 这一轮改了什么</h3><p>第四轮 12 个文件，量不大，但每一项都打在要害上。白名单根前缀链接全链检查落地，核心是这个函数——对路径的每一个祖先做 lstat，任何一级是链接就拒绝，不 resolve、不展开：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># disk_ops.py:77-85 白名单根全祖先检查（第四轮）</span></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">_assert_not_symlink_raw</span>(<span class="params">path: Path</span>) -&gt; <span class="literal">None</span>:</span><br><span class="line">    <span class="string">&quot;&quot;&quot;路径任一祖先是符号链接即拒绝，不跟随、不展开。&quot;&quot;&quot;</span></span><br><span class="line">    current = Path(path.anchor)</span><br><span class="line">    <span class="keyword">for</span> part <span class="keyword">in</span> path.parts[<span class="number">1</span>:]:</span><br><span class="line">        current = current / part</span><br><span class="line">        <span class="keyword">try</span>:</span><br><span class="line">            st = os.lstat(current)</span><br><span class="line">        <span class="keyword">except</span> FileNotFoundError:</span><br><span class="line">            <span class="keyword">continue</span></span><br><span class="line">        <span class="keyword">if</span> stat.S_ISLNK(st.st_mode):</span><br><span class="line">            <span class="keyword">raise</span> PermissionError(<span class="string">f&quot;路径含符号链接：<span class="subst">&#123;current&#125;</span>&quot;</span>)</span><br></pre></td></tr></table></figure>
+
+<p>PoC 复测：根是链接前缀、默认 var 是链接、根内中间链接，scan、migrate、recover 全拒，白名单外零创建。第三轮的 P0 真闭环。Java 层同步全祖先 isSymbolicLink 并转发规范化路径。零字节三处硬拒：确认工单拒、执行拒、结算要求大于 0。统一目标锁让不同工单同目标、恢复与迁移互斥；恢复报告隔离到 .ds-meta&#x2F;recovery 不再覆盖用户文件；空目录重建，checksum 语义诚实；GIF87a 补齐恢复字节一致，gz 和 sqlite 明确标注 64KB 头部片段；UI 示例路径改兄弟目录并明示 128MB 上限。Flyway 不再改写 V1、V2，新增 V3 增量补列和基本类型 NULL 回填。恢复脚本退出码补齐，subst 停收养，限流加上限和 IP 审计冷却，凭据扫描补 .pem、.key、id_rsa。测试从 4 个扩到 8 个，Python 实跑 56 passed 属实。</p>
+<h3 id="6-2-新发现的问题"><a href="#6-2-新发现的问题" class="headerlink" title="6.2 新发现的问题"></a>6.2 新发现的问题</h3><p><strong>父子目标锁不互斥。</strong> 锁按精确路径互斥，dst 和 dst&#x2F;sub 两个目标可以并发写，子目录里的文件会被父任务的清理和校验搅乱。<strong>孤儿清理误删</strong>：按 .ds-tmp- 前缀删临时文件，用户自己的同前缀文件、甚至在途子任务的临时文件都被删，子任务因此失败。清理逻辑的权限必须收窄到「只删自己创建的、已过期的」，按前缀扫删是事故源。</p>
+<p><strong>硬链接和 TOCTOU。</strong> 镜像源是硬链接时能读出白名单外文件，scan、recover、create 三入口都不查 st_nlink。源文件在 walk 之后被换成链接指向外部 secret，迁入后同尺寸 checksum 还报 true——检查和使用的时机不一致，校验的是旧文件、拷贝的是新文件。<strong>Java 查不到 junction</strong>：isSymbolicLink 不认 Windows NTFS junction，靠 Python 兜底但没披露。<strong>限流满表 fail-open</strong>：10000 条满了之后新来源无限试密码，审计还能刷爆——上限设计时只想了防 OOM，没想满了之后怎么办，答案选了放行，正好选反。V3 补列不全、字符串状态列 NULL 不回填会 NPE、repair 说明不可执行。候选签名按顺序收集，2500 个 JPG 把尾部 PDF 挤到不可达。README 数字自相矛盾，50&#x2F;42 和 56&#x2F;48 并存。</p>
+<p>结论：单机可信、单进程有条件放行，对外多人多实例不放行。这一轮最大的进步不是修了多少，而是声称和实测基本对齐了——说修的真修了，没修的在报告里明说。</p>
+<h2 id="七、第五轮：真缺陷修复与浏览器实测（a6ce008-→-5eb254e-→-2ead2bd）"><a href="#七、第五轮：真缺陷修复与浏览器实测（a6ce008-→-5eb254e-→-2ead2bd）" class="headerlink" title="七、第五轮：真缺陷修复与浏览器实测（a6ce008 → 5eb254e → 2ead2bd）"></a>七、第五轮：真缺陷修复与浏览器实测（a6ce008 → 5eb254e → 2ead2bd）</h2><h3 id="7-1-这一轮改了什么"><a href="#7-1-这一轮改了什么" class="headerlink" title="7.1 这一轮改了什么"></a>7.1 这一轮改了什么</h3><p>第五轮分两步：先逐条核对第四轮报告，6 项确凿真缺陷全部修复推送；再在内置浏览器启动全栈服务逐模块实测，当场抓出 5 个前端 bug 并修复。两个提交，11 个唯一变更文件。</p>
+<p><strong>父子目标锁</strong>换成祖先链互斥，核心结构是这样：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># disk_ops.py:41-71 祖先链目标锁（第五轮）</span></span><br><span class="line"><span class="keyword">class</span> <span class="title class_">_TargetPathLock</span>:</span><br><span class="line">    <span class="string">&quot;&quot;&quot;同路径、父子路径互斥，兄弟路径放行。单进程锁。&quot;&quot;&quot;</span></span><br><span class="line">    _guard = threading.Lock()</span><br><span class="line">    _held: <span class="built_in">set</span>[<span class="built_in">str</span>] = <span class="built_in">set</span>()</span><br><span class="line"></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">__init__</span>(<span class="params">self, target: Path</span>):</span><br><span class="line">        <span class="variable language_">self</span>.key = os.path.normcase(os.path.abspath(target))</span><br><span class="line"></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">acquire</span>(<span class="params">self</span>) -&gt; <span class="built_in">bool</span>:</span><br><span class="line">        <span class="keyword">with</span> <span class="variable language_">self</span>._guard:</span><br><span class="line">            <span class="keyword">for</span> held <span class="keyword">in</span> <span class="variable language_">self</span>._held:</span><br><span class="line">                <span class="keyword">if</span> (<span class="variable language_">self</span>.key == held</span><br><span class="line">                        <span class="keyword">or</span> <span class="variable language_">self</span>.key.startswith(held + os.sep)</span><br><span class="line">                        <span class="keyword">or</span> held.startswith(<span class="variable language_">self</span>.key + os.sep)):</span><br><span class="line">                    <span class="keyword">return</span> <span class="literal">False</span></span><br><span class="line">            <span class="variable language_">self</span>._held.add(<span class="variable language_">self</span>.key)</span><br><span class="line">            <span class="keyword">return</span> <span class="literal">True</span></span><br></pre></td></tr></table></figure>
+
+<p>真线程 PoC：same、child、parent 全拦，兄弟放行。create_readonly_image 纳入锁，超过 128MB 返回 exceeds_builtin_scan_limit 警告，不再造出扫不了的镜像还不吭声。启动时全局删 .ds-tmp-* 移除，临时文件改名 .drivesentinel-tmp-*，用户文件保留。元数据按 ticket 加 target_hash 隔离，同工单异目标不再撞车。</p>
+<p><strong>硬链接与 TOCTOU</strong>：scan、create、recover 源 st_nlink 大于 1 全拒；迁移的哈希和拷贝统一走一个打开函数，O_NOFOLLOW 打开后 fstat 复核：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># disk_ops.py 统一只读打开（第五轮）</span></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">_open_regular_readonly_nofollow</span>(<span class="params">path: Path</span>):</span><br><span class="line">    <span class="string">&quot;&quot;&quot;O_NOFOLLOW 打开 + fstat 复核：链接、硬链接、非常规文件全拒。&quot;&quot;&quot;</span></span><br><span class="line">    flags = os.O_RDONLY</span><br><span class="line">    <span class="keyword">if</span> <span class="built_in">hasattr</span>(os, <span class="string">&quot;O_NOFOLLOW&quot;</span>):</span><br><span class="line">        flags |= os.O_NOFOLLOW</span><br><span class="line">    fd = os.<span class="built_in">open</span>(path, flags)</span><br><span class="line">    st = os.fstat(fd)</span><br><span class="line">    <span class="keyword">if</span> <span class="keyword">not</span> stat.S_ISREG(st.st_mode) <span class="keyword">or</span> st.st_nlink &gt; <span class="number">1</span>:</span><br><span class="line">        os.close(fd)</span><br><span class="line">        <span class="keyword">raise</span> PermissionError(<span class="string">f&quot;非常规文件或硬链接：<span class="subst">&#123;path&#125;</span>&quot;</span>)</span><br><span class="line">    <span class="keyword">return</span> os.fdopen(fd, <span class="string">&quot;rb&quot;</span>)</span><br></pre></td></tr></table></figure>
+
+<p>关键在 fstat 查的是已打开的文件描述符，不是路径——检查和使用指向同一个文件对象，TOCTOU 窗口基本关闭。迁移中遇到硬链接跳过且 checksum&#x3D;false，不冒充校验通过。</p>
+<p><strong>限流满表 fail-closed</strong>：满表且全锁定时未知来源直接返回 429，不再放行；recordFailure 满表不新增条目。<strong>Java junction</strong>：全祖先 isSymbolicLink 或 isOther，属性读失败 fail-closed，代码注释里「强绑定」改成诚实的「工单参数与字节下限核验」。<strong>签名公平配额</strong>：扫描按签名配额分配名额，尾部 PDF 不再被 JPG 挤掉，gif 重复签名去重。<strong>凭据扫描</strong>补大写后缀、ENCRYPTED 和 DSA 私钥头；V3 补字符串状态列 NULL 回填；README 数字统一 57&#x2F;48，flyway:repair 三步写成可执行步骤。</p>
+<p>3 项没改的，做了诚实降级并明示边界：OS 级物理盘挂载点真证明不做，非特权 Web 服务不该索取管理员权限查分区表，应用层白名单加工单参数校验是正确分工；V3 不为残缺表写上百条 ADD COLUMN，生产老库由旧版 Hibernate 完整建表，只缺演进新增列；多实例分布式锁不做，项目定位单机运维控制台，引入 Redis 得不偿失，README 明示单进程锁边界。这三项判断我认同——过度工程和门禁缺失一样是问题，关键是边界要写明、声称要降级到位。</p>
+<p><strong>浏览器实测抓的 5 个前端 bug</strong>很典型：告警规则依据显示 [object Object]，结构化对象没格式化；403 拦截原因被吞、提示在页面顶部不可见，改成就近错误横幅并清旧候选；迁移工单分页标签和审计混淆；表格横向溢出裁切操作列；可用引擎签名 gif&#x2F;gif 重复。修复后全模块真实交互 0 条 Console 报错，恢复全链路在浏览器里走通：只读扫描合成镜像检出候选、人工确认恢复、报告隔离写入、白名单外路径被 Java 门禁 403 并写审计。前端 format、类型检查、构建实跑通过，Python 57 passed 实跑属实。</p>
+<h3 id="7-2-新发现的问题"><a href="#7-2-新发现的问题" class="headerlink" title="7.2 新发现的问题"></a>7.2 新发现的问题</h3><p><strong>签名配额回归。</strong> 公平配额按 ceil(max&#x2F;9) 分给每种签名且不回填：纯 JPG 镜像默认 max&#x3D;200 只返回 23 个候选，之前能返回 100 个，还没有 truncated 提示告诉用户少给了。尾部 PDF 救回来了，恢复可用性被砍到九分之一。修法明确：先配额保底，再用剩余名额回填其他签名，并加截断提示。急用可把 max_candidates 调大到 2000 缓解。这是典型的「修一个边界、伤主路径」，测试只断言了扩展名存在，没测数量。</p>
+<p>其余残留：限流满表 fail-closed 时审计冷却对未知来源恒真，轮换用户名加 IP 可刷 LOGIN_BLOCKED 审计表；工单哈希照抄回声、usedBytes 自报结算未变；V3 补列仍只覆盖选定列且 README 未披露；凭据扫描 .ssh、keys 目录和 PGP 私钥头仍漏；junction 代码改了但 Windows 未实测。</p>
+<h2 id="八、五轮下来，哪些机制真正立住了"><a href="#八、五轮下来，哪些机制真正立住了" class="headerlink" title="八、五轮下来，哪些机制真正立住了"></a>八、五轮下来，哪些机制真正立住了</h2><p>把五轮的修复收拢成机制清单，这些是现在系统里真实成立的：</p>
+<ol>
+<li><strong>路径门禁</strong>：白名单根加全祖先 lstat，Java、Python 双层检查，链接、junction、硬链接三类绕过全拦，检查收口到统一入口。</li>
+<li><strong>文件创建安全</strong>：O_EXCL 随机临时名、O_NOFOLLOW 打开、fstat 复核，预埋链接写不穿，TOCTOU 窗口关闭。</li>
+<li><strong>目标锁</strong>：祖先链互斥覆盖同路径、父子路径，恢复、迁移、建镜像同一命名空间，单进程边界明示。</li>
+<li><strong>工单与空间账本</strong>：悲观锁固定加锁顺序防死锁、预留扣减防超卖、FAILED 重试重新预留、零字节三处硬拒、自报不扣空间。</li>
+<li><strong>限流 fail-closed</strong>：双维度、上限、满表拒绝、审计冷却，默认值一律拒绝。</li>
+<li><strong>数据库迁移</strong>：Flyway V1→V2→V3 增量演进，ddl-auto&#x3D;validate，已发布脚本不可变，repair 步骤可执行。</li>
+<li><strong>脚本时序</strong>：恢复先校验后 DROP、备份同快照、退出码全查、subst 只删自己记录的映射。</li>
+<li><strong>评估诚实</strong>：模型门槛预注册、双重判据、三态判定，BLOCKED 就明说，规则分不冒充概率。这条从首版到现在没动摇过。</li>
+</ol>
+<p>还没立住的也列清：工单绑对象是回声校验不是真证明，目录在不在盘上靠白名单和操作者可信兜底；签名配额要回填；满表审计冷却要补；V3 补列残留要披露；凭据扫描边缘要补；junction 要 Windows 实测证据；预测模型等数据积累，门槛不降。</p>
+<h2 id="九、心得：五轮返工教会我的事"><a href="#九、心得：五轮返工教会我的事" class="headerlink" title="九、心得：五轮返工教会我的事"></a>九、心得：五轮返工教会我的事</h2><p><strong>正常路径全对不等于系统成立。</strong> 五轮里几乎每个 bug 都在异常路径：空源、空候选、链接、硬链接、并发、老库、满表、残缺表。演示和自测天然覆盖正常路径，审核的价值就是系统性地枚举异常。以后写高危操作，先列异常清单再写代码：空的、链接的、并发的、旧版本的、满的、坏的，逐个想清楚应该拒绝还是降级。</p>
+<p><strong>声称必须和证据对齐。</strong> 「全部修复」「全部闭环」「强绑定」这类词，每一轮都被实测打穿。部分修复就写部分修复，边界降级就明示边界，数字写能复算的口径。信任是这样攒的：说的和测的一致，下次说的话才有人信。</p>
+<p><strong>默认值一律 fail-closed。</strong> 凭据扫描零字段 PASS、恢复真空通过、限流满表放行、属性读失败放行——五轮里反复出现的同一种错误。证据缺失、状态未知、容量满了，默认动作必须是拒绝。放行需要证据，拒绝不需要。</p>
+<p><strong>已发布的东西不可变。</strong> Flyway 迁移脚本改写了两轮，两次都让已部署库启动失败。迁移脚本、接口契约、数据格式，一旦发布就只能往前演进。改错了新增版本修，不能回头改历史。</p>
+<p><strong>修边界不能伤主路径。</strong> 签名配额救了尾部 PDF、砍了纯 JPG 候选。每个修复都要问一句：主路径的数量、性能、语义变了没有？测试要断言数量不只断言存在。</p>
+<p><strong>过度工程和门禁缺失都要拒绝。</strong> 物理盘挂载证明、分布式锁、上百条补列 DDL，这三项不做是对的，前提是定位说清、边界明示、声称降级。单机可信操作者就是这个系统的定位，按这个定位放行，不按多人平台的标准假装。</p>
+<p>最后对账上一篇的 P0 清单：CI 与数字对账完成，subst 清理完成，恢复校验完成，登录限流完成且迭代到 fail-closed，Q3 解封路径修复。数据恢复与迁移新功能落地并经过五轮门禁加固。LICENSE 已补。Docker 真跑和真实物理盘实测还没做，模型依然 BLOCKED。</p>
+<p>下一步顺序：签名配额回填加截断提示、满表审计冷却、V3 残留披露、凭据扫描补边缘、junction Windows 实测。模型继续等数据，门槛不降。修完再写下一篇，继续逐项对账。把做成的、没做成的、踩过的坑都写清楚，自己复盘，也给同行避坑——这就是写开发日志的意义。</p>
+</div>
+        
+          <div class="post-copyright">
+                  <div class="copyright-item">
+                      <span> 作者: JeremyWard</span>
+                  </div>
+                  <div class="copyright-item">
+                      <span> 链接: <a href="https://iwen-source.github.io/2026/12/22/2026-12-22-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9CDriveSentinel-%E4%BA%94%E8%BD%AE%E8%BF%94%E5%B7%A5%E5%85%A8%E8%AE%B0%E5%BD%95/">https://iwen-source.github.io/2026/12/22/2026-12-22-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9CDriveSentinel-%E4%BA%94%E8%BD%AE%E8%BF%94%E5%B7%A5%E5%85%A8%E8%AE%B0%E5%BD%95/</a></span>
+                  </div>
+                  <div class="copyright-item">
+                      <span> 声明: 本博客所有文章除特别声明外，均采用许可协议 <a target="_blank" rel="noopener" href="http://creativecommons.org/licenses/by-nc/4.0/">CC-BY-NC-4.0</a> 转载请注明出处！</span>
+                  </div>
+          </div>
+        
+  </div>
+
+    <div class="post_tags">
+      
+        <i class="fas fa-tag"></i> <a href="/tags/%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97/" class="tag">开发日志</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/Vue3/" class="tag">Vue3</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/Spring-Boot/" class="tag">Spring Boot</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/FastAPI/" class="tag">FastAPI</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/%E7%A1%AC%E7%9B%98%E6%95%85%E9%9A%9C%E9%A2%84%E6%B5%8B/" class="tag">硬盘故障预测</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/%E6%95%B0%E6%8D%AE%E6%81%A2%E5%A4%8D/" class="tag">数据恢复</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/%E6%95%B0%E6%8D%AE%E8%BF%81%E7%A7%BB/" class="tag">数据迁移</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/%E4%BB%A3%E7%A0%81%E5%AE%A1%E6%A0%B8/" class="tag">代码审核</a>
+      
+    </div>
+    <div class="post-nav">
+      
+      
+        <div class="post-nav-next post-nav-item">
+            <a href="/2026/12/22/2026-12-22-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9CDriveSentinel-%E9%A6%96%E7%89%88%E8%90%BD%E5%9C%B0/" >开发日志｜DriveSentinel 首版落地：2.85 亿条真实硬盘数据、模型被自己拦下、盘符从 4 个变 8 个<i class="fa fa-chevron-right"></i></a>
+        </div>
+      
+    </div>
+      
+
+
+
+
+</article>
+
+
+    
+<a id="gotop" href="javascript:" title="返回顶部"><i class="fa fa-arrow-up"></i></a>
+    
+
+
+
+
+
+
+    <div id="bottom-outer">
+    <div id="bottom-inner">
+        © 2026 <i class="fa fa-heart" id="heart"></i> JeremyWard
+        <br>
+        由 <a target="_blank" rel="noopener" href="http://hexo.io">Hexo</a> 装订 · Theme 御猫手作 · Bug 已归档
+        
+    </div>  
+  </div>
+  
+<script src="https://cdn.jsdelivr.net/npm/layui-src@2.5.5/dist/layui.min.js"></script>
+
+
+
+  
+    <script src="/js/script.js"></script>
+  
+    <script src="https://cdn.jsdelivr.net/npm/jquery@latest/dist/jquery.min.js"></script>
+  
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+  
+
+ 
+
+
+
+
+
+  <script>
+    var images = $('img').not('.nav-logo img').not('.card img').not($('a>img')).not('.reward-content img')
+    images.each(function (i, o) {
+      var lazyloadSrc = $(o).attr('data-src') ? $(o).attr('data-src') : $(o).attr('src')
+      $(o).wrap(`<a href="${lazyloadSrc}" data-fancybox="group" data-caption="${$(o).attr('alt')}" class="fancybox"></a>`)
+    })
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.5.7/dist/jquery.fancybox.min.js"></script>
+  <script>
+        $().fancybox({
+      selector: '[data-fancybox]',
+      loop: true,
+      transitionEffect: 'slide',
+      protect: true,
+      buttons: ['slideShow', 'fullScreen', 'thumbs', 'close']
+    })
+  </script>   
+  
+
+
+
+
+  
+<script>
+if (document.getElementsByClassName('mermaid').length) {
+    if (window.mermaidJsLoad) {
+      mermaid.run ? mermaid.run() : mermaid.init()
+    } else {
+      $.getScript("https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js", function () {
+        window.mermaidJsLoad = true
+        mermaid.initialize({
+          theme: "default",
+        })
+        mermaid.run ? mermaid.run() : mermaid.init()
+      })
+    }
+  }
+  </script>
+  
+
+
+
+
+
+
+  <script src="https://cdn.jsdelivr.net/npm/instant.page/instantpage.min.js" type="module" defer></script>
+  
+
+
+  <script src="/js/firework.js"></script>
+  
+
+
+  
+<script src="https://cdn.jsdelivr.net/npm/clipboard@2.0.4/dist/clipboard.min.js"></script>
+<script>
+!function (e, t, a) {
+  var initCopyCode = function(){
+    var copyHtml = '';
+    copyHtml += '<button class="btn-copy" data-clipboard-snippet="">';
+    copyHtml += '  <i class="fa fa-clipboard"></i><span>复制</span>';
+    copyHtml += '</button>';
+    $(".highlight .code pre").before(copyHtml);
+    new ClipboardJS('.btn-copy', {
+      target: function(trigger) {
+        return trigger.nextElementSibling;
+      }
+    });
+  }
+  initCopyCode();
+}(window, document);
+</script>  
+  
+
+<script>
+  var btntop = $('#gotop');
+  btntop.on('click', function (e) {
+    e.preventDefault();
+    $('html, body').animate({ scrollTop: 0 }, '300');
+  });
+
+  var $table = $('.content table').not($('figure.highlight > table'))
+$table.each(function () {
+  $(this).wrap('<div class="table-wrap"></div>')
+})
+</script>
+
+
+  </body>
+</html>

@@ -220,6 +220,50 @@
     
       <div class="recent-post-item">
           <div class="post-title ">
+            <a href="/2025/03/29/2025-03-29-%E5%AE%A2%E6%88%B7%E7%AB%AF%E6%B8%B2%E6%9F%93%EF%BD%9CSDL%E5%9B%BE%E5%BD%A2%E7%BB%98%E5%88%B6/">客户端渲染｜SDL图形绘制</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2025.03.29"><i class="far fa-calendar-alt"></i> 2025.03.29</span>
+              </div>
+              
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E5%A4%9A%E4%BA%BA%E8%81%94%E6%9C%BA%E5%AF%B9%E6%88%98/">多人联机对战</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">407 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+                  今天把客户端的画面从”方块”升级成”坦克”。
+资源准备：程序化生成坦克贴图（不依赖外部素材——竞赛项目自绘更保险）。用 SDL 画到纹理上：
+123456789SDL_Texture *create_tank_texture(SDL_Renderer *ren, SDL_Color body, SDL_Color track) &#123;    SDL_Texture *tex = SDL_CreateTexture(ren, SDL_PIXELFORMAT_RGBA8888,     ...
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2025/03/29/2025-03-29-%E5%AE%A2%E6%88%B7%E7%AB%AF%E6%B8%B2%E6%9F%93%EF%BD%9CSDL%E5%9B%BE%E5%BD%A2%E7%BB%98%E5%88%B6/">阅读全文 »</a></div>   
+        
+    </div>
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
             <a href="/2025/03/26/2025-03-26-%E5%AE%A2%E6%88%B7%E7%AB%AF%E6%9E%B6%E6%9E%84%EF%BD%9C%E7%BD%91%E7%BB%9C%E4%B8%8E%E6%B8%B2%E6%9F%93%E5%88%86%E5%B1%82/">客户端架构｜网络与渲染分层</a>
           </div>
           <div class="post-meta">
@@ -621,78 +665,6 @@
       <div class="post-footer">
         
         <div class="readmore"><a href="/2025/03/09/2025-03-09-%E6%9C%8D%E5%8A%A1%E5%99%A8%E5%8E%8B%E6%B5%8B%E5%88%9D%E7%89%88%EF%BD%9C%E5%B9%B6%E5%8F%91%E8%BF%9E%E6%8E%A5%E6%B5%8B%E8%AF%95/">阅读全文 »</a></div>   
-        
-    </div>
-    
-      <div class="recent-post-item">
-          <div class="post-title ">
-            <a href="/2025/03/06/2025-03-06-epoll%E8%B0%83%E7%A0%94%EF%BD%9CIO%E5%A4%9A%E8%B7%AF%E5%A4%8D%E7%94%A8%E9%80%89%E5%9E%8B%E9%AA%8C%E8%AF%81/">epoll调研｜IO多路复用选型验证</a>
-          </div>
-          <div class="post-meta">
-            
-            
-              <div class="post-meta-item date">
-                <span title="发表于 2025.03.06"><i class="far fa-calendar-alt"></i> 2025.03.06</span>
-              </div>
-              
-             
-            
-              <div class="post-meta-item categories">
-                
-                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E5%A4%9A%E4%BA%BA%E8%81%94%E6%9C%BA%E5%AF%B9%E6%88%98/">多人联机对战</a>
-                
-              </div>
-             
-            
-             <div class="post-meta-item wordcount">
-                
-                  <i class="fas fa-pencil-alt"></i> <span class="post-count">339 字</span>
-                   
-                
-                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
-                                       
-              </div>
-             
-        </div>
-          <div class="content">
-            
-                  今天调研 epoll，验证”每连接一线程”模型在大并发下是否够用，为压测做准备。
-对比：
-
-
-
-模型
-连接数
-代码复杂度
-适用场景
-
-
-
-每连接一线程
-&lt;100
-低
-我们（4人）
-
-
-select
-&lt;1024
-中
-已淘汰
-
-
-epoll 事件驱动
-万级
-高
-大型服务器
-
-
-结论：4 人对战用每连接一线程完全够（线程数 &lt;10，开销可忽略）。但为了压测 100 连接（NFR3），我做了个 epoll 原型验证：单线程 epoll 同时管理 1000 个连接的回显测试，CPU...
-             
-          </div>
-        </div>
-      <div class="post-footer">
-        
-        <div class="readmore"><a href="/2025/03/06/2025-03-06-epoll%E8%B0%83%E7%A0%94%EF%BD%9CIO%E5%A4%9A%E8%B7%AF%E5%A4%8D%E7%94%A8%E9%80%89%E5%9E%8B%E9%AA%8C%E8%AF%81/">阅读全文 »</a></div>   
         
     </div>
     

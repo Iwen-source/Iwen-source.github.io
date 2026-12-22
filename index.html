@@ -220,6 +220,49 @@
     
       <div class="recent-post-item">
           <div class="post-title ">
+            <a href="/2026/12/22/2026-12-22-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9CDriveSentinel-%E4%BA%94%E8%BD%AE%E8%BF%94%E5%B7%A5%E5%85%A8%E8%AE%B0%E5%BD%95/">开发日志｜DriveSentinel 五轮返工全记录：从盘符变 8 个到单机有条件放行</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2026.12.22"><i class="far fa-calendar-alt"></i> 2026.12.22</span>
+              </div>
+              
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/AI-Agent/">AI Agent</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">7.4k 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">27 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+                  上一篇日志写到 DriveSentinel 首版推上 GitHub：2.85 亿条真实硬盘快照摄取完成，业务运维全链路跑通，但故障预测模型被自己定的放行门槛拦下，8 个任务全部 BLOCKED，CI 首跑必挂，盘符从 4 个变 8 个。那篇结尾我说：修完一轮再写下一篇，逐项对账。
+结果不是一轮，是五轮。从 2026-12-21 深夜首版 08a078c，到 2026-12-22 下午 2ead2bd，不到一天，仓库经历了五轮「修复 → 独立复审 → 发现新问题 → 再修复」。每一轮交付报告...
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2026/12/22/2026-12-22-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9CDriveSentinel-%E4%BA%94%E8%BD%AE%E8%BF%94%E5%B7%A5%E5%85%A8%E8%AE%B0%E5%BD%95/">阅读全文 »</a></div>   
+        
+    </div>
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
             <a href="/2026/12/22/2026-12-22-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9CDriveSentinel-%E9%A6%96%E7%89%88%E8%90%BD%E5%9C%B0/">开发日志｜DriveSentinel 首版落地：2.85 亿条真实硬盘数据、模型被自己拦下、盘符从 4 个变 8 个</a>
           </div>
           <div class="post-meta">
@@ -607,52 +650,6 @@
       <div class="post-footer">
         
         <div class="readmore"><a href="/2026/12/07/bluffhouse-devlog-unity-multiplayer-character-pipeline/">阅读全文 »</a></div>   
-        
-    </div>
-    
-      <div class="recent-post-item">
-          <div class="post-title ">
-            <a href="/2026/12/03/2026-12-06-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9CDSH%E4%BB%A3%E7%90%86%E8%A1%8C%E4%B8%BA%E5%88%86%E6%9E%90%E5%B8%88-v0.4%E5%88%B0v0.5.12-%E4%BA%94%E7%AB%AF%E9%80%82%E9%85%8D%E4%B8%8E37%E6%9D%A1%E6%AC%A0%E8%B4%A6/">开发日志｜DSH 代理行为分析师 v0.4 → v0.5.12：五端适配、插件注册翻车与 37 条欠账</a>
-          </div>
-          <div class="post-meta">
-            
-            
-              <div class="post-meta-item date">
-                <span title="发表于 2026.12.03"><i class="far fa-calendar-alt"></i> 2026.12.03</span>
-              </div>
-              
-             
-            
-              <div class="post-meta-item categories">
-                
-                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/AI-Agent/">AI Agent</a>
-                
-              </div>
-             
-            
-             <div class="post-meta-item wordcount">
-                
-                  <i class="fas fa-pencil-alt"></i> <span class="post-count">9.8k 字</span>
-                   
-                
-                  <i class="far fa-clock"></i> <span class="post-count">41 分钟</span>
-                                       
-              </div>
-             
-        </div>
-          <div class="content">
-            
-              <blockquote>
-<p>12 月 2 日发 v0.5.0，12 月 6 日发 v0.5.12：<strong>55 次提交、43 个文件、+6965 &#x2F; −388 行，测试从 173 条涨到 319 条</strong>。同一套分析器从只认 DSH 一种日志，扩到五种 Agent 日志；期间把插件注册、字数口径、压缩识别、CI 门禁各翻了一次车。</p>
-<p>上一篇写的是 v0.2.0 → v0.3.6，讲 20 节报告怎么长出来。这一篇只写这四天：加了什么、哪儿想错了、怎么证伪的。</p>
-<p>仓库：<a target="_blank" rel="noopener" href="https://github.com/Iwen-source/dsh-agent-behavior-analyst">Iwen-source&#x2F;dsh-agent-behavior-analyst</a>（MIT）。</p>
-</blockquote>
-             
-          </div>
-        </div>
-      <div class="post-footer">
-        
-        <div class="readmore"><a href="/2026/12/03/2026-12-06-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9CDSH%E4%BB%A3%E7%90%86%E8%A1%8C%E4%B8%BA%E5%88%86%E6%9E%90%E5%B8%88-v0.4%E5%88%B0v0.5.12-%E4%BA%94%E7%AB%AF%E9%80%82%E9%85%8D%E4%B8%8E37%E6%9D%A1%E6%AC%A0%E8%B4%A6/">阅读全文 »</a></div>   
         
     </div>
     
