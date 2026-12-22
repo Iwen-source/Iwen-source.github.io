@@ -1,0 +1,610 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+  <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  
+    <link rel="icon" href="/img/avatar.png">
+  
+  
+      <meta name="author" content="JeremyWard">
+  
+  
+      <meta name="subtitle" content="AI Agent · FDE工程师 · 全栈开发工程师 · 软件工程">
+  
+  
+      <meta name="description" content="记录AI Agent、大模型应用、后端开发、项目实战，作为个人技术作品集，展示实习、课程项目与竞赛经历">
+  
+  
+      <meta name="keywords" content=",AI Agent,大模型应用,全栈开发,后端开发,软件工程,Python,PyTorch,Spring Cloud,Vue3,LangChain,FastAPI,C/C++,Linux,RAG,项目作品集">
+  
+  
+
+  
+
+  <title>开发日志｜DriveSentinel 首版落地：2.85 亿条真实硬盘数据、模型被自己拦下、盘符从 4 个变 8 个 | JeremyWard✨ | 个人博客</title>
+
+  
+
+  
+
+  
+
+  <link rel="stylesheet" href="/css/style.css" >
+  <link rel="stylesheet" href="/css/partial/dark.css" >
+
+  
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin="">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;700&amp;display=swap"  media="print" onload="this.media='all'">
+  
+  
+  
+
+  
+    
+      <link rel="stylesheet" href="/css/partial/highlight/atom-one-light.css">
+    
+      <link rel="stylesheet" href="/css/about-projects.css">
+    
+      <link rel="stylesheet" href="/css/post-demos.css">
+    
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free/css/all.min.css">
+    
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@latest/dist/jquery.fancybox.min.css">
+    
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/a2396837/CDN@latest/css/iconfont.css">
+    
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css">
+    
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.5.7/dist/jquery.fancybox.min.css">
+    
+  
+
+  
+    <script src="/js/todark.js"></script>
+    
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+  <body>
+    
+<div class="nav index" style="height: 60px;">
+    <div class="title animated fadeInDown">
+        <div class="layui-container">
+                <div class="nav-title"><a href="/" title="JeremyWard✨ | 个人博客">JeremyWard✨ | 个人博客</a></div>
+            <div class="nav-list">
+                <button type="button" aria-label="站点导航" aria-controls="site-navigation" aria-expanded="false"><span></span><span></span><span></span></button>
+                <ul class="layui-nav" id="site-navigation" lay-filter="">
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/search/ ">
+                            <i class=" fas fa-search-plus " style="color: rgb(3 169 244);"></i>
+                            <span class="layui-nav-item-name">搜索</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/ ">
+                            <i class=" fab fa-fort-awesome " style="color: rgb(255 107 107);"></i>
+                            <span class="layui-nav-item-name">首页</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/archives/ ">
+                            <i class=" fas fa-archive " style="color: rgb(10 189 227);"></i>
+                            <span class="layui-nav-item-name">时间线</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/tags/ ">
+                            <i class=" fas fa-hashtag " style="color: rgb(254 202 87);"></i>
+                            <span class="layui-nav-item-name">标签</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/categories/ ">
+                            <i class=" far fa-folder-open " style="color: rgb(29 209 161);"></i>
+                            <span class="layui-nav-item-name">分类</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/about/ ">
+                            <i class=" fab fa-grav " style="color: rgb(154 106 247);"></i>
+                            <span class="layui-nav-item-name">关于</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/guestbook/ ">
+                            <i class=" fab fa-telegram " style="color: hsl(205deg 100% 50%);"></i>
+                            <span class="layui-nav-item-name">留言</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/link/ ">
+                            <i class=" fab fa-weixin " style="color: hsl(152deg 73% 45%);"></i>
+                            <span class="layui-nav-item-name">友链</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/shuoshuo/ ">
+                            <i class=" fas fa-coffee " style="color:#31c7c1;"></i>
+                            <span class="layui-nav-item-name">说说</span>
+                        </a>
+                    </li>
+                    
+                    
+                        <li class="layui-nav-item" id="btn-toggle-dark">🌙</li>
+                    
+                    <span class="layui-nav-bar" style="left: 342px; top: 78px; width: 0px; opacity: 0;"></span>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+    
+<header class="header">
+        
+            <div class="logo">
+                    <a href="/"><img src="/img/avatar.png" alt="JeremyWard✨ | 个人博客"></a>
+            </div>
+         
+     
+
+            <div class="motto">
+                <span>AI Agent · FDE工程师 · 全栈开发工程师 · 软件工程</span>
+            </div>
+    
+    
+            <div class="social">
+                
+                        <a class="social-icon" href="https://github.com/Iwen-source" target="_blank" rel="noopener" aria-label="GitHub" style="color:#1898ed">
+                            <i class="fab fa-github" aria-hidden="true"></i>
+                          </a>
+                 
+                        <a class="social-icon" href="mailto:dod98017@gmail.com" target="_blank" rel="noopener" aria-label="Email" style="color:#dc2685">
+                            <i class="far fa-envelope" aria-hidden="true"></i>
+                          </a>
+                 
+            </div>
+     
+</header>
+
+    
+<article id="post">
+  <div class="post-title">开发日志｜DriveSentinel 首版落地：2.85 亿条真实硬盘数据、模型被自己拦下、盘符从 4 个变 8 个</div>
+  
+<div class="post-meta">
+    
+    
+      <div class="post-meta-item date">
+        <span title="发表于 2026.12.22"><i class="far fa-calendar-alt"></i> 2026.12.22</span>
+      </div>
+      
+     
+    
+      <div class="post-meta-item categories">
+        
+          <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/AI-Agent/">AI Agent</a>
+        
+      </div>
+     
+    
+     <div class="post-meta-item wordcount">
+        
+          <i class="fas fa-pencil-alt"></i> <span class="post-count">11.7k 字</span>
+           
+        
+          <i class="far fa-clock"></i> <span class="post-count">44 分钟</span>
+                               
+      </div>
+     
+</div>
+
+
+  
+  
+    <div id="toc" class="toc">
+          <h1>目录</h1>
+          <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E3%80%81%E4%B8%BA%E4%BB%80%E4%B9%88%E5%81%9A%E8%BF%99%E4%B8%AA%E9%A1%B9%E7%9B%AE%EF%BC%9A%E9%80%89%E9%A2%98%E7%9A%84%E5%87%A0%E6%9D%A1%E7%A1%AC%E6%A0%87%E5%87%86"><span class="toc-number">1.</span> <span class="toc-text">一、为什么做这个项目：选题的几条硬标准</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C%E3%80%81%E7%B3%BB%E7%BB%9F%E6%9E%B6%E6%9E%84"><span class="toc-number">2.</span> <span class="toc-text">二、系统架构</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#2-1-%E6%9E%B6%E6%9E%84%E5%9B%BE"><span class="toc-number">2.1.</span> <span class="toc-text">2.1 架构图</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-2-%E5%90%84%E5%B1%82%E8%81%8C%E8%B4%A3%E4%B8%8E%E5%8D%8F%E4%BD%9C%E6%96%B9%E5%BC%8F"><span class="toc-number">2.2.</span> <span class="toc-text">2.2 各层职责与协作方式</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89%E3%80%81%E5%B7%B2%E7%BB%8F%E5%AE%9E%E7%8E%B0%E7%9A%84%E5%8A%9F%E8%83%BD"><span class="toc-number">3.</span> <span class="toc-text">三、已经实现的功能</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#3-1-%E6%95%B0%E6%8D%AE%E5%B1%82%EF%BC%9A2-85-%E4%BA%BF%E6%9D%A1%E5%BF%AB%E7%85%A7%E7%9A%84%E6%91%84%E5%8F%96%E4%B8%8E%E5%B0%81%E5%AD%98"><span class="toc-number">3.1.</span> <span class="toc-text">3.1 数据层：2.85 亿条快照的摄取与封存</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-2-%E5%8E%86%E5%8F%B2%E5%9B%9E%E6%94%BE%EF%BC%9A%E6%8A%8A-912-%E5%A4%A9%E5%BD%93%E6%97%B6%E9%97%B4%E6%9C%BA%E5%99%A8"><span class="toc-number">3.2.</span> <span class="toc-text">3.2 历史回放：把 912 天当时间机器</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-3-%E8%88%B0%E9%98%9F%E7%9B%91%E6%8E%A7%E4%B8%8E%E5%AE%9E%E7%9B%98%E9%87%87%E9%9B%86%EF%BC%9A%E4%BB%8E%E5%8E%86%E5%8F%B2%E6%95%B0%E6%8D%AE%E5%88%B0%E7%9C%9F%E5%AE%9E%E7%A1%AC%E4%BB%B6"><span class="toc-number">3.3.</span> <span class="toc-text">3.3 舰队监控与实盘采集：从历史数据到真实硬件</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-4-%E5%91%8A%E8%AD%A6%E4%B8%AD%E5%BF%83%E4%B8%8E-SSE-%E5%AE%9E%E6%97%B6%E6%8E%A8%E9%80%81"><span class="toc-number">3.4.</span> <span class="toc-text">3.4 告警中心与 SSE 实时推送</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-5-LLM-%E8%BF%81%E7%A7%BB%E7%A0%94%E5%88%A4%E4%B8%8E%E5%B7%A5%E5%8D%95%E9%97%AD%E7%8E%AF%EF%BC%9AAgent-%E7%9A%84%E8%BE%B9%E7%95%8C%E5%9C%A8%E5%93%AA"><span class="toc-number">3.5.</span> <span class="toc-text">3.5 LLM 迁移研判与工单闭环：Agent 的边界在哪</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-6-%E6%9D%83%E9%99%90%E3%80%81%E5%AE%A1%E8%AE%A1%E4%B8%8E%E8%BF%90%E7%BB%B4%E5%9F%BA%E5%BB%BA"><span class="toc-number">3.6.</span> <span class="toc-text">3.6 权限、审计与运维基建</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B%E3%80%81%E6%A0%B8%E5%BF%83%E4%BB%A3%E7%A0%81%E5%89%96%E6%9E%90"><span class="toc-number">4.</span> <span class="toc-text">四、核心代码剖析</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#4-1-%E6%A8%A1%E5%9E%8B%E6%94%BE%E8%A1%8C%E9%97%A8%E6%A7%9B%EF%BC%9A%E9%A2%84%E6%B3%A8%E5%86%8C%E3%80%81%E5%8F%8C%E9%87%8D%E5%88%A4%E6%8D%AE%E3%80%81%E5%AE%81%E5%8F%AF-BLOCKED%EF%BC%88pipelines-v2-metrics-py%EF%BC%89"><span class="toc-number">4.1.</span> <span class="toc-text">4.1 模型放行门槛：预注册、双重判据、宁可 BLOCKED（pipelines&#x2F;v2_metrics.py）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-2-%E5%9B%A0%E6%9E%9C%E7%89%B9%E5%BE%81%E6%9E%84%E9%80%A0%EF%BC%9A%E7%BB%9D%E4%B8%8D%E8%AF%BB%E5%8F%96%E6%9C%AA%E6%9D%A5%EF%BC%88pipelines-features-py%EF%BC%89"><span class="toc-number">4.2.</span> <span class="toc-text">4.2 因果特征构造：绝不读取未来（pipelines&#x2F;features.py）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-3-LLM-%E7%A0%94%E5%88%A4%E7%9A%84%E7%A1%AE%E5%AE%9A%E6%80%A7%E6%A0%A1%E9%AA%8C%EF%BC%9A%E6%A8%A1%E5%9E%8B%E7%94%9F%E6%88%90%EF%BC%8C%E4%BB%A3%E7%A0%81%E5%90%A6%E5%86%B3%EF%BC%88services-prediction-app-assessment-py%EF%BC%89"><span class="toc-number">4.3.</span> <span class="toc-text">4.3 LLM 研判的确定性校验：模型生成，代码否决（services&#x2F;prediction&#x2F;app&#x2F;assessment.py）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-4-%E5%B7%A5%E5%8D%95%E7%A1%AE%E8%AE%A4%EF%BC%9A%E7%A9%BA%E9%97%B4%E8%AF%81%E6%8D%AE%E3%80%81%E6%82%B2%E8%A7%82%E9%94%81%E4%B8%8E%E5%B9%B6%E5%8F%91%E9%98%B2%E8%B6%85%E5%8D%96%EF%BC%88FleetService-java%EF%BC%89"><span class="toc-number">4.4.</span> <span class="toc-text">4.4 工单确认：空间证据、悲观锁与并发防超卖（FleetService.java）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-5-%E5%AE%9E%E7%9B%98%E8%A7%82%E6%B5%8B%E6%8E%A5%E5%85%A5%EF%BC%9A%E5%B9%82%E7%AD%89%E3%80%81%E9%98%B2%E4%B9%B1%E5%BA%8F%E4%B8%8E%E5%8E%9F%E5%A7%8B%E5%BD%92%E6%A1%A3%EF%BC%88LiveIngestService-java%EF%BC%89"><span class="toc-number">4.5.</span> <span class="toc-text">4.5 实盘观测接入：幂等、防乱序与原始归档（LiveIngestService.java）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-6-SSE-%E4%BA%8B%E4%BB%B6%E5%88%86%E5%8F%91%EF%BC%9A%E6%B8%B8%E6%A0%87%E8%A1%A5%E6%8B%89%E4%B8%8E%E7%A7%AF%E5%8E%8B%E9%87%8D%E7%BD%AE%EF%BC%88EventStreamService-java%EF%BC%89"><span class="toc-number">4.6.</span> <span class="toc-text">4.6 SSE 事件分发：游标补拉与积压重置（EventStreamService.java）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-7-%E5%8E%86%E5%8F%B2%E5%9B%9E%E6%94%BE%EF%BC%9A%E6%B8%B8%E6%A0%87%E7%BB%AD%E6%92%AD%E4%B8%8E%E8%BF%9B%E7%A8%8B%E4%B8%AD%E6%96%AD%E6%81%A2%E5%A4%8D%EF%BC%88ReplayManager-java%EF%BC%89"><span class="toc-number">4.7.</span> <span class="toc-text">4.7 历史回放：游标续播与进程中断恢复（ReplayManager.java）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-8-%E7%BF%BB%E8%BD%A6%E7%8E%B0%E5%9C%BA%EF%BC%9Asubst-%E7%9B%98%E7%AC%A6%E6%98%A0%E5%B0%84%E5%8F%AA%E5%BB%BA%E4%B8%8D%E5%88%A0%EF%BC%88scripts-private-config-ps1%EF%BC%89"><span class="toc-number">4.8.</span> <span class="toc-text">4.8 翻车现场：subst 盘符映射只建不删（scripts&#x2F;private-config.ps1）</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%94%E3%80%81%E4%BB%8A%E5%A4%A9%E9%81%87%E5%88%B0%E7%9A%84%E5%9B%B0%E9%9A%BE%E5%92%8C-bug"><span class="toc-number">5.</span> <span class="toc-text">五、今天遇到的困难和 bug</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#5-1-%E7%9B%98%E7%AC%A6%E4%BB%8E-4-%E4%B8%AA%E5%8F%98-8-%E4%B8%AA"><span class="toc-number">5.1.</span> <span class="toc-text">5.1 盘符从 4 个变 8 个</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-2-%E6%A8%A1%E5%9E%8B%E5%8F%AC%E5%9B%9E%E4%B8%8D%E8%BE%BE%E6%A0%87%EF%BC%9A%E6%95%B0%E6%8D%AE%E7%8E%B0%E5%AE%9E%EF%BC%8C%E4%B8%8D%E6%98%AF%E4%BB%A3%E7%A0%81-bug"><span class="toc-number">5.2.</span> <span class="toc-text">5.2 模型召回不达标：数据现实，不是代码 bug</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-3-CI-%E9%A6%96%E8%B7%91%E5%BF%85%E6%8C%82%E4%B8%8E%E6%B5%8B%E8%AF%95%E6%95%B0%E5%AD%97%E5%AF%B9%E4%B8%8D%E4%B8%8A"><span class="toc-number">5.3.</span> <span class="toc-text">5.3 CI 首跑必挂与测试数字对不上</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-4-%E6%81%A2%E5%A4%8D%E8%84%9A%E6%9C%AC%E7%9C%9F%E7%A9%BA%E9%80%9A%E8%BF%87"><span class="toc-number">5.4.</span> <span class="toc-text">5.4 恢复脚本真空通过</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-5-%E5%AE%89%E5%85%A8%E7%9F%AD%E6%9D%BF%E4%B8%80%E4%B8%B2"><span class="toc-number">5.5.</span> <span class="toc-text">5.5 安全短板一串</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-6-%E4%B8%80%E8%87%B4%E6%80%A7%E4%B8%8E%E8%BE%B9%E7%95%8C-bug"><span class="toc-number">5.6.</span> <span class="toc-text">5.6 一致性与边界 bug</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-7-%E4%BD%93%E9%AA%8C%E4%B8%8E%E6%80%A7%E8%83%BD%E9%97%AE%E9%A2%98"><span class="toc-number">5.7.</span> <span class="toc-text">5.7 体验与性能问题</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-8-%E5%B7%B2%E7%BB%8F%E8%A7%A3%E5%86%B3%E5%92%8C%E9%AA%8C%E8%AF%81%E8%BF%87%E7%9A%84"><span class="toc-number">5.8.</span> <span class="toc-text">5.8 已经解决和验证过的</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AD%E3%80%81%E8%BF%98%E6%B2%A1%E5%AE%9E%E7%8E%B0%E7%9A%84%E5%8A%9F%E8%83%BD%E4%B8%8E%E4%B8%8B%E4%B8%80%E6%AD%A5%E8%AE%BE%E8%AE%A1"><span class="toc-number">6.</span> <span class="toc-text">六、还没实现的功能与下一步设计</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%83%E3%80%81%E5%BF%83%E5%BE%97%E4%B8%8E%E6%80%BB%E7%BB%93"><span class="toc-number">7.</span> <span class="toc-text">七、心得与总结</span></a></li></ol>
+      </div>
+    
+  <div class="content">
+        <div><p>今晚把新项目 DriveSentinel（硬盘哨位）推上了 GitHub 私有仓，单 commit，161 个文件。这篇是技术分享和开发心得，记录一个全栈系统从数据管道到运维闭环的完整落地过程，包括选型取舍、核心机制、踩过的坑，以及哪些问题还没解决。</p>
+<p>先说结论：<strong>业务运维全链路在本机跑通了，但故障预测模型被我自己定的放行门槛拦下来了，8 个任务全部 BLOCKED，生产模型注册表是空的。</strong> 线上跑的是确定性 SMART 规则评分，不展示伪造概率。这个结果不好看，但它恰恰是这篇日志最想分享的一点：在机器学习系统里，评估诚实比指标好看重要得多。下面按为什么做、架构怎么搭、功能做到哪、核心代码怎么设计、踩了哪些坑、还差什么的顺序展开。</p>
+<h2 id="一、为什么做这个项目：选题的几条硬标准"><a href="#一、为什么做这个项目：选题的几条硬标准" class="headerlink" title="一、为什么做这个项目：选题的几条硬标准"></a>一、为什么做这个项目：选题的几条硬标准</h2><p>做一个新系统之前，我先给自己定了几条选题标准，之前否掉过好几个方向，都是卡在这几条上：</p>
+<ol>
+<li><strong>要有庞大的真实数据支撑。</strong> 没有真实数据，模型训练和系统验证都是自说自话。DriveSentinel 用的是 Backblaze Drive Stats 公开数据，真实数据中心硬盘的 SMART 快照，按季度发布，单日全舰队快照量级在数十万行。真实数据带来的脏数据、缺失值、型号分布倾斜、故障样本极度稀少，恰恰是合成数据模拟不出来的工程问题。</li>
+<li><strong>要涉及机器学习，且模型从零训练再接入 Agent。</strong> 不是调一个现成 API 就完事：特征工程怎么做才不泄漏未来、训练与评估怎么按时间隔离、放行门槛怎么预注册、模型输出怎么被确定性校验约束，这些都要自己做一遍，体会才完整。</li>
+<li><strong>全栈链路要完整。</strong> 数据摄取、离线管道、在线推理、业务后端、前端控制台、实时推送、权限审计，一条链走通。Java 后端加 Vue 前端是我的主栈，Python 负责数据与推理，两种语言的边界怎么划、服务之间怎么协作，是这次想沉淀的工程经验。</li>
+<li><strong>方向要有探索空间。</strong> 硬盘故障预测在开源社区的同类实现大多停留在 Notebook 实验或单机脚本层面，把真实大规模数据、故障预测、运维研判和工单闭环做成一个完整系统的尝试并不多，值得动手验证一遍这条链路到底通不通、难在哪。</li>
+</ol>
+<p>一句话概括这个系统：用真实大规模 SMART 数据训练故障预测模型，接入运维研判 Agent，做成一个能监控舰队、能告警、能生成并校验迁移工单的全栈系统。后续还计划把数据恢复与数据迁移接进来，形成”预测风险 → 引导迁移 → 故障后抢救”的完整链条。</p>
+<h2 id="二、系统架构"><a href="#二、系统架构" class="headerlink" title="二、系统架构"></a>二、系统架构</h2><h3 id="2-1-架构图"><a href="#2-1-架构图" class="headerlink" title="2.1 架构图"></a>2.1 架构图</h3><pre class="mermaid">flowchart TB
+    subgraph Client["前端控制台 apps/web"]
+        WEB["Vue 3 + TypeScript + Vite&lt;br/&gt;舰队监控 / 历史回放 / 告警中心&lt;br/&gt;迁移工单 / 数据资产 / 模型报告"]
+    end
+
+    subgraph Backend["Java 业务服务 services/backend"]
+        API["Spring Boot 3.5&lt;br/&gt;Session + CSRF + 三角色鉴权"]
+        FLEET["FleetService&lt;br/&gt;舰队查询 / 工单状态机 / 空间预留"]
+        REPLAY["ReplayManager&lt;br/&gt;历史回放调度 / 中断恢复"]
+        INGEST["LiveIngestService&lt;br/&gt;实盘观测幂等接入"]
+        SSE["EventStreamService&lt;br/&gt;SSE 事件推送 / 游标补拉"]
+    end
+
+    subgraph Prediction["Python 数据与推理服务 services/prediction"]
+        FAST["FastAPI&lt;br/&gt;内部令牌鉴权"]
+        DUCK["DuckDB + Polars&lt;br/&gt;Parquet 按日读取"]
+        CASE["同型号历史故障案例检索"]
+        ASSESS["LLM 迁移研判&lt;br/&gt;结构化生成 + 确定性校验"]
+        REG["模型注册表&lt;br/&gt;受控加载"]
+    end
+
+    subgraph Pipeline["离线管道 pipelines"]
+        DL["季度 ZIP 断点续传&lt;br/&gt;CRC / SHA-256 校验"]
+        CONV["流式转换每日 Parquet"]
+        FEAT["121 项因果特征构造"]
+        TRAIN["时间隔离训练与评估&lt;br/&gt;放行门槛 gate"]
+    end
+
+    DB[("PostgreSQL 17&lt;br/&gt;舰队快照 / 告警 / 工单 / 审计")]
+    COLLECTOR["采集器 scripts/collector.py&lt;br/&gt;smartctl 只读采集物理盘"]
+    LLM["阿里云百炼&lt;br/&gt;deepseek-v4.1-flash"]
+    BB["Backblaze Drive Stats&lt;br/&gt;季度公开数据"]
+
+    WEB --&gt;|"REST + Session Cookie"| API
+    WEB --&gt;|"SSE /api/events"| SSE
+    API --&gt; FLEET
+    API --&gt; REPLAY
+    API --&gt; INGEST
+    FLEET --&gt; DB
+    REPLAY --&gt;|"按日拉取快照"| FAST
+    INGEST --&gt; DB
+    SSE --&gt; DB
+    FLEET --&gt;|"案例检索 / 迁移研判"| FAST
+    FAST --&gt; DUCK
+    FAST --&gt; CASE
+    FAST --&gt; ASSESS
+    FAST --&gt; REG
+    ASSESS --&gt;|"兼容模式 API"| LLM
+    COLLECTOR --&gt;|"观测上报 observationId 幂等"| INGEST
+    BB --&gt; DL
+    DL --&gt; CONV
+    CONV --&gt; DUCK
+    CONV --&gt; FEAT
+    FEAT --&gt; TRAIN
+    TRAIN --&gt;|"达标才写入"| REG</pre>
+
+<h3 id="2-2-各层职责与协作方式"><a href="#2-2-各层职责与协作方式" class="headerlink" title="2.2 各层职责与协作方式"></a>2.2 各层职责与协作方式</h3><p><strong>前端控制台 <code>apps/web</code>（Vue 3 + TypeScript + Vite）</strong> 只做展示与交互，不持有业务规则：舰队监控、历史回放控制、告警中心、迁移工单、数据资产与任务管理、模型评估报告、三角色权限视图。实时性靠 SSE 长连接而不是轮询，断线后用游标补拉，避免漏事件。</p>
+<p><strong>Java 业务服务 <code>services/backend</code>（Java 17 + Spring Boot 3.5 + Spring Security + Spring Data JPA）</strong> 是系统的业务中枢，负责一切需要事务一致性的事情：服务端 Session 与 CSRF、三角色鉴权、舰队分页查询、回放调度、实盘观测幂等接入、SSE 事件推送、空间证据与并发预留的工单状态机、审计日志。选 Java 做这一层，是因为工单状态机、并发预留、悲观锁这类逻辑需要强类型和成熟的事务模型，Spring 生态在这块的表达最直接。</p>
+<p><strong>Python 数据与推理服务 <code>services/prediction</code>（FastAPI + DuckDB + Polars）</strong> 负责数据密集型工作：Parquet 按日读取、同型号历史故障案例检索、LLM 结构化迁移研判与确定性事实校验、模型注册表受控加载。DuckDB 直接查 Parquet 文件，不需要把 2.85 亿条快照灌进关系库；Polars 做列式特征计算。这一层只通过内部令牌对 Java 服务开放，不直接暴露给前端，边界清晰。</p>
+<p><strong>离线管道 <code>pipelines</code></strong> 与在线服务解耦：季度 ZIP 断点续传下载、CRC&#x2F;SHA-256 校验、流式每日 Parquet 转换、121 项因果特征构造、时间隔离实验。管道产出的模型只有通过放行门槛才写入注册表，在线服务只加载注册表里的模型，训练与推理的责任边界在注册表这一处收口。</p>
+<p><strong>持久化与采集。</strong> 本机用便携 PostgreSQL 17 存业务数据（舰队快照、告警、工单、审计）；采集器用项目内 smartmontools 只读读取物理盘 SMART 信息，上报给 Java 服务。采集器与业务服务之间用 observationId 做幂等键，网络重试不会产生重复观测。</p>
+<p>协作上有个刻意的设计：<strong>Java 服务不直接读 Parquet，Python 服务不直接写业务库</strong>。回放时 Java 按日向 Python 拉快照再落库，研判时 Java 把事实参数传给 Python、拿回结构化方案再做状态机流转。每个服务只碰自己那份存储，故障域和数据一致性的责任都好划清。代价是多一次内部调用和一套内部令牌管理，这个代价我认为值得。</p>
+<h2 id="三、已经实现的功能"><a href="#三、已经实现的功能" class="headerlink" title="三、已经实现的功能"></a>三、已经实现的功能</h2><p>先分清口径：下面数据规模数字是本机摄取和实测的结果，原始数据和实测收据不在仓库里，克隆仓库只能核到仓库内自洽，复核不了 2.85 亿这个数。这一点先说在前面，免得读者误以为数字可独立验证。</p>
+<h3 id="3-1-数据层：2-85-亿条快照的摄取与封存"><a href="#3-1-数据层：2-85-亿条快照的摄取与封存" class="headerlink" title="3.1 数据层：2.85 亿条快照的摄取与封存"></a>3.1 数据层：2.85 亿条快照的摄取与封存</h3><p>已摄取 2024-01-01 至 2026-06-30 共 10 个季度、912 天：285,339,435 条全舰队快照、397,843 块不同硬盘、98 种型号、11,543 条 failure&#x3D;1 记录。下载走断点续传加 CRC&#x2F;SHA-256 双校验，转换是流式的，单日 CSV 转 Parquet 不需要把整个季度装进内存。</p>
+<p>一个刻意的设计是<strong>最终测试集封存</strong>：2026-Q3 只保留原始 ZIP，没读标签、没摄取，摄取入口在前端、后端、管道三层全部禁用，绕过前端直接请求接口也返回 403。原因是机器学习评估里最隐蔽的自欺就是反复看测试集调参，封存就是把”不许偷看”从自律变成机制。当然，这个机制本身有个 bug，解封路径是死的，后文细说。</p>
+<p>网页端数据资产页能看季度校验清单（SHA-256、来源、字节数）、最近 10 日处理质量、导出 JSON 清单。下载与摄取任务支持创建、实时进度、进程互斥锁防并发冲突、取消保留续传数据、失败或中断后恢复。数据任务这类长耗时操作，最怕的是并发写坏文件和取消后状态不一致，互斥锁加可恢复状态机是这里的核心。</p>
+<h3 id="3-2-历史回放：把-912-天当时间机器"><a href="#3-2-历史回放：把-912-天当时间机器" class="headerlink" title="3.2 历史回放：把 912 天当时间机器"></a>3.2 历史回放：把 912 天当时间机器</h3><p>历史回放支持从 912 个已处理日期中任选区间、每日硬盘上限 1 到 10,000、回放速度可调，创建独立持久化场景并按登录用户保存选中场景。支持停止与续播、as-of 回退历史视图（不删原始数据，只改视图时间点）、新增&#x2F;更新&#x2F;跳过&#x2F;失败精确计数。</p>
+<p>实测验证过一个关键场景：Java 进程异常中断重启后，运行中的回放自动标为 INTERRUPTED，续播从游标下一天继续，不重复处理已落库的日期。回放的价值不只是演示，它是验证告警规则和评分逻辑的时光机：同一段历史可以反复重放，对比规则改动前后的告警差异。</p>
+<h3 id="3-3-舰队监控与实盘采集：从历史数据到真实硬件"><a href="#3-3-舰队监控与实盘采集：从历史数据到真实硬件" class="headerlink" title="3.3 舰队监控与实盘采集：从历史数据到真实硬件"></a>3.3 舰队监控与实盘采集：从历史数据到真实硬件</h3><p>舰队监控支持数据库 SQL 分页、精确型号&#x2F;风险等级&#x2F;关键字筛选、防乱序旧响应（快速切换筛选时旧请求回来不会覆盖新结果）、硬盘档案抽屉、SMART 历史 SVG 曲线，缺失值断开不补零——补零会把”没采到”伪装成”数值为零”，在健康判断里这是危险的误导。</p>
+<p>实盘采集是把系统接到真实硬件的一步：采集器只读调用 smartctl，稳定 observationId 防重试重复，observedAt 防乱序覆盖，同日正常转异常会更新快照并保留全部原始观测，读取失败或超过陈旧阈值标为 ERROR&#x2F;STALE，页面显式标注”采集已过期”或”最近采集失败”，不冒充健康。本机两块 NVMe SSD 在非管理员权限下采集成功，上传 2&#x2F;2 并与服务端返回逐项对账一致。手动上传或粘贴 smartctl JSON 也支持，校验序列号与退出状态，缺失健康信息保持 unknown，原始输入完整入库归档。</p>
+<p>这里的心得是：<strong>监控系统最危险的失败模式不是报错，而是把过期数据展示成正常</strong>。所以陈旧状态必须显式、unknown 必须保留、缺失不能补零，这几条贯穿了采集链路的设计。</p>
+<h3 id="3-4-告警中心与-SSE-实时推送"><a href="#3-4-告警中心与-SSE-实时推送" class="headerlink" title="3.4 告警中心与 SSE 实时推送"></a>3.4 告警中心与 SSE 实时推送</h3><p>告警支持分页筛选、确认、定时静默与到期恢复、手动恢复、解决与场景去重，依据列格式化成可读的中文规则说明，而不是把规则代码甩给用户。实时推送基于 <code>/api/events</code> 鉴权 SSE：按场景订阅、仅推送已提交的业务变化、心跳保活、断线重连、游标补拉。双浏览器实测一端触发异常告警，另一端无需刷新实时更新。</p>
+<p>选 SSE 不选 WebSocket 的理由很实际：这个场景是服务端单向推送，SSE 基于 HTTP、自带重连语义、过代理友好，复杂度低一截。事件先落库再推送、客户端带游标补拉，断线期间的事件不会丢，这是”推送只是通知、数据库才是事实源”的典型做法。</p>
+<h3 id="3-5-LLM-迁移研判与工单闭环：Agent-的边界在哪"><a href="#3-5-LLM-迁移研判与工单闭环：Agent-的边界在哪" class="headerlink" title="3.5 LLM 迁移研判与工单闭环：Agent 的边界在哪"></a>3.5 LLM 迁移研判与工单闭环：Agent 的边界在哪</h3><p>这是系统里 Agent 参与最深的一段，也是我体会最深的一段。接入的是阿里云百炼兼容模式 deepseek-v4.1-flash，密钥只保存在受限私有配置里。流程是四步：</p>
+<ol>
+<li><strong>空间证据先行</strong>：必须提供 24 小时内人工核实的源盘已用与目标盘可用字节，禁止以标称容量代替。证据缺失时接口返回 204 而不是 404，语义是”资源存在但暂无证据”。</li>
+<li><strong>案例检索</strong>：从历史数据里检索同型号真实故障案例，作为研判依据，而不是让模型凭空发挥。</li>
+<li><strong>LLM 结构化生成</strong>：模型输出结构化迁移方案，包含源&#x2F;目标、所需空间、优先级、步骤序列、案例引用。</li>
+<li><strong>确定性校验</strong>：后端逐项校验模型有没有改动硬盘标识和所需空间、优先级是否与确定性事实一致、引用的案例是否真在检索结果里、关键步骤是否齐全且顺序正确。任一环节失败或外部服务不可用，结论就是 BLOCKED 或 REJECTED，严禁确认工单。</li>
+</ol>
+<p>工单状态机是 DRAFT → CONFIRMED → IN_PROGRESS → COMPLETED&#x2F;FAILED&#x2F;CANCELLED，确认时校验并预留目标盘容量，并发超卖明确拒绝，完成必须提供校验和通过说明，取消或失败自动释放预留，全程审计留痕。</p>
+<p>这段设计的心得一句话：<strong>LLM 负责生成，确定性代码负责否决</strong>。模型可以提方案，但标识、数字、引用、步骤顺序这些可验证的事实，必须由代码逐项核对，核对不过就整单拒绝。Agent 的价值在研判和组织信息，不在替代校验。</p>
+<h3 id="3-6-权限、审计与运维基建"><a href="#3-6-权限、审计与运维基建" class="headerlink" title="3.6 权限、审计与运维基建"></a>3.6 权限、审计与运维基建</h3><p>服务端 Session 登录与退出、CSRF 防护、三角色 ADMIN&#x2F;OPERATOR&#x2F;VIEWER 隔离，管理员可在控制台创建账号，匿名访问受保护接口、VIEWER 写操作、OPERATOR 账号管理分别返回相应的拒绝状态。所有写操作与工单流转记录可信的服务端登录身份，前端伪造不了操作人。</p>
+<p>运维侧做了数据库备份与恢复演练、限定资源负载检查（4 并发乘 8 个核心只读接口乘 20 次共 160 请求全 200，核心接口 p95 在 24 到 28.5ms）、Docker Compose 与 CI 配置。但要实说：容器没有真正拉起验收过，CI 也没有绿过，这两项在未实现清单里。备份恢复演练的校验环节本身还有真空通过的 bug，见下文。</p>
+<h2 id="四、核心代码剖析"><a href="#四、核心代码剖析" class="headerlink" title="四、核心代码剖析"></a>四、核心代码剖析</h2><p>这一节挑 8 段最能代表系统设计思路的代码，全部是仓库原文摘录，标注了文件路径。每段讲清设计意图、关键机制和取舍边界。</p>
+<h3 id="4-1-模型放行门槛：预注册、双重判据、宁可-BLOCKED（pipelines-v2-metrics-py）"><a href="#4-1-模型放行门槛：预注册、双重判据、宁可-BLOCKED（pipelines-v2-metrics-py）" class="headerlink" title="4.1 模型放行门槛：预注册、双重判据、宁可 BLOCKED（pipelines&#x2F;v2_metrics.py）"></a>4.1 模型放行门槛：预注册、双重判据、宁可 BLOCKED（pipelines&#x2F;v2_metrics.py）</h3><p>这是整个项目我最在意的一段。门槛是预注册的，在看结果之前就定死：误报率 FPR 不高于 0.1%、召回率不低于 50%，而且点估计和 95% 整盘置信边界都要过；独立正故障盘不足 30 块直接 BLOCKED，不进入 PASS&#x2F;FAIL 判定。</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">def</span> <span class="title function_">gate</span>(<span class="params">evaluation</span>):</span><br><span class="line">    metrics = evaluation[<span class="string">&quot;snapshot_metrics&quot;</span>]</span><br><span class="line">    reasons, blocked = [], []</span><br><span class="line">    <span class="keyword">if</span> evaluation[<span class="string">&quot;drive_metrics&quot;</span>][<span class="string">&quot;positive_drives&quot;</span>] &lt; <span class="number">30</span>:</span><br><span class="line">        blocked.append(<span class="string">&quot;独立正故障盘不足30&quot;</span>)</span><br><span class="line">    <span class="keyword">for</span> key, value, maximum <span class="keyword">in</span> ((<span class="string">&quot;FPR&quot;</span>, metrics.get(<span class="string">&quot;FPR&quot;</span>), <span class="literal">True</span>),</span><br><span class="line">                                (<span class="string">&quot;recall&quot;</span>, metrics.get(<span class="string">&quot;recall&quot;</span>), <span class="literal">False</span>)):</span><br><span class="line">        target = <span class="number">.001</span> <span class="keyword">if</span> maximum <span class="keyword">else</span> <span class="number">.5</span></span><br><span class="line">        <span class="keyword">if</span> value <span class="keyword">is</span> <span class="literal">None</span> <span class="keyword">or</span> <span class="keyword">not</span> np.isfinite(value):</span><br><span class="line">            blocked.append(<span class="string">f&quot;<span class="subst">&#123;key&#125;</span>不可计算&quot;</span>)</span><br><span class="line">        <span class="keyword">elif</span> (value &gt; target <span class="keyword">if</span> maximum <span class="keyword">else</span> value &lt; target):</span><br><span class="line">            reasons.append(<span class="string">f&quot;<span class="subst">&#123;key&#125;</span>点估计未满足<span class="subst">&#123;<span class="string">&#x27;&lt;=&#x27;</span> <span class="keyword">if</span> maximum <span class="keyword">else</span> <span class="string">&#x27;&gt;=&#x27;</span>&#125;</span><span class="subst">&#123;target&#125;</span>&quot;</span>)</span><br><span class="line">        ci = metrics.get(<span class="string">&quot;confidence_intervals&quot;</span>, &#123;&#125;).get(key, &#123;&#125;)</span><br><span class="line">        boundary = ci.get(<span class="string">&quot;upper&quot;</span> <span class="keyword">if</span> maximum <span class="keyword">else</span> <span class="string">&quot;lower&quot;</span>)</span><br><span class="line">        <span class="keyword">if</span> boundary <span class="keyword">is</span> <span class="literal">None</span> <span class="keyword">or</span> <span class="keyword">not</span> np.isfinite(boundary):</span><br><span class="line">            blocked.append(<span class="string">f&quot;<span class="subst">&#123;key&#125;</span>置信边界不可计算&quot;</span>)</span><br><span class="line">        <span class="keyword">elif</span> (boundary &gt; target <span class="keyword">if</span> maximum <span class="keyword">else</span> boundary &lt; target):</span><br><span class="line">            reasons.append(<span class="string">f&quot;<span class="subst">&#123;key&#125;</span>的95%整盘置信边界未满足门槛&quot;</span>)</span><br><span class="line">    status = <span class="string">&quot;BLOCKED&quot;</span> <span class="keyword">if</span> blocked <span class="keyword">else</span> <span class="string">&quot;FAIL&quot;</span> <span class="keyword">if</span> reasons <span class="keyword">else</span> <span class="string">&quot;PASS&quot;</span></span><br><span class="line">    <span class="keyword">return</span> &#123;<span class="string">&quot;status&quot;</span>: status, <span class="string">&quot;reasons&quot;</span>: <span class="built_in">list</span>(<span class="built_in">dict</span>.fromkeys(blocked + reasons)), ...&#125;</span><br></pre></td></tr></table></figure>
+
+<p>几个设计点值得展开。第一，<strong>三态判定而不是二态</strong>：BLOCKED 表示”证据不足以判定”，FAIL 表示”判定了但不达标”，PASS 才是放行。把证据不足和不达标混为一谈，会掩盖真正的问题——样本不够时该做的是等数据，而不是调模型。第二，<strong>点估计与置信边界双重判据</strong>：故障样本极少时，点估计的召回率可能偶然好看，但整盘 bootstrap 置信下界会暴露不确定性；只看点估计就是自欺。第三，置信区间按<strong>整盘重采样</strong>而不是按快照行重采样，因为同一块盘的多日快照高度相关，按行重采样会低估方差。第四，不可计算的指标直接 BLOCKED 而不是跳过，指标算不出来本身就是证据不足。</p>
+<p>结果是 4 个目标型号乘 7&#x2F;30 天共 8 个任务全部 BLOCKED。根因很现实：2026 Q2 各型号独立故障盘只有 4 到 10 块，低于 30 块的门槛，召回率实际区间 0.00% 到 43.90%，置信下界也过不了 50%。模型不是没训练，是训练完被自己的门槛拦下了，注册表为空，线上只跑规则评分，不展示伪造概率。</p>
+<p>心得：门槛的价值恰恰在它拦下东西的时候才显现。如果每次不达标就调低门槛或换口径，门槛就只是装饰。预注册、双重判据、三态判定，这套组合是我这次在评估诚实上交的学费和收获。</p>
+<h3 id="4-2-因果特征构造：绝不读取未来（pipelines-features-py）"><a href="#4-2-因果特征构造：绝不读取未来（pipelines-features-py）" class="headerlink" title="4.2 因果特征构造：绝不读取未来（pipelines&#x2F;features.py）"></a>4.2 因果特征构造：绝不读取未来（pipelines&#x2F;features.py）</h3><p>特征工程是故障预测里最容易泄漏未来信息的地方：用故障发生之后的 SMART 变化去”预测”故障，离线指标会非常好看，上线立刻现形。这一层的设计原则写在模块 docstring 里：训练和在线推理共享同一套因果窗口特征，绝不读取未来或故障标签。</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br></pre></td><td class="code"><pre><span class="line"><span class="string">&quot;&quot;&quot;训练和在线推理共享的因果 SMART 窗口特征，绝不读取未来或故障标签。&quot;&quot;&quot;</span></span><br><span class="line">FEATURE_VERSION = <span class="string">&quot;causal-smart-v2&quot;</span></span><br><span class="line">WINDOWS = (<span class="number">7</span>, <span class="number">30</span>)</span><br><span class="line">KINDS = (<span class="string">&quot;delta&quot;</span>, <span class="string">&quot;slope&quot;</span>, <span class="string">&quot;max&quot;</span>, <span class="string">&quot;nonzero&quot;</span>, <span class="string">&quot;missing&quot;</span>)</span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">feature_columns</span>():</span><br><span class="line">    <span class="keyword">return</span> <span class="built_in">list</span>(SMART) + [<span class="string">f&quot;<span class="subst">&#123;column&#125;</span>_<span class="subst">&#123;days&#125;</span>d_<span class="subst">&#123;kind&#125;</span>&quot;</span></span><br><span class="line">                          <span class="keyword">for</span> days <span class="keyword">in</span> WINDOWS <span class="keyword">for</span> column <span class="keyword">in</span> SMART <span class="keyword">for</span> kind <span class="keyword">in</span> KINDS]</span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">build_features</span>(<span class="params">frame: pl.DataFrame</span>) -&gt; pl.DataFrame:</span><br><span class="line">    <span class="string">&quot;&quot;&quot;输入每盘每日一行，返回身份字段和固定有序121特征列；日期窗口含两端。</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">    slope 是当前值减窗口内最早非空值后除以真实相隔天数，不是按行数。</span></span><br><span class="line"><span class="string">    missing 是已收到快照中该属性的缺失比例，不把无快照天数假作0。</span></span><br><span class="line"><span class="string">    &quot;&quot;&quot;</span></span><br><span class="line">    required = &#123;<span class="string">&quot;serial_hash&quot;</span>, <span class="string">&quot;date&quot;</span>, <span class="string">&quot;model&quot;</span>, *SMART&#125;</span><br><span class="line">    <span class="keyword">if</span> required.difference(frame.columns):</span><br><span class="line">        <span class="keyword">raise</span> ValueError(<span class="string">f&quot;特征输入缺列：<span class="subst">&#123;<span class="built_in">sorted</span>(required.difference(frame.columns))&#125;</span>&quot;</span>)</span><br><span class="line">    frame = frame.select(<span class="string">&quot;serial_hash&quot;</span>, <span class="string">&quot;date&quot;</span>, <span class="string">&quot;model&quot;</span>, *SMART) \</span><br><span class="line">        .with_columns(pl.col(<span class="string">&quot;date&quot;</span>).cast(pl.Date)).sort([<span class="string">&quot;serial_hash&quot;</span>, <span class="string">&quot;date&quot;</span>])</span><br><span class="line">    <span class="keyword">if</span> frame.select(pl.struct(<span class="string">&quot;serial_hash&quot;</span>, <span class="string">&quot;date&quot;</span>).is_duplicated().<span class="built_in">any</span>()).item():</span><br><span class="line">        <span class="keyword">raise</span> ValueError(<span class="string">&quot;特征输入存在同盘同日重复快照&quot;</span>)</span><br><span class="line">    ...</span><br><span class="line">    rolling = frame.rolling(index_column=<span class="string">&quot;date&quot;</span>, period=<span class="string">f&quot;<span class="subst">&#123;days&#125;</span>d&quot;</span>,</span><br><span class="line">                            closed=<span class="string">&quot;both&quot;</span>, group_by=<span class="string">&quot;serial_hash&quot;</span>).agg(aggregates)</span><br></pre></td></tr></table></figure>
+
+<p>设计要点：每个 SMART 属性在 7 天和 30 天两个回望窗口上计算 delta（变化量）、slope（变化速率）、max（峰值）、nonzero（是否出现非零）、missing（缺失比例）五类统计，加上当前值，共 121 项特征，列顺序固定且带版本号，训练与推理共用同一份定义，杜绝训练-推理特征漂移。窗口是按日期的滚动窗口且只向过去看，<code>closed=&quot;both&quot;</code> 含当前日，这是因果性的关键：任一日的特征只由当日及之前的数据决定。slope 用真实相隔天数做分母而不是行数，因为快照会有缺日，按行数算速率会系统性高估。missing 单独成特征而不是填 0，因为”属性采不到”本身可能携带信息，且填 0 会和真实零值混淆。同盘同日重复快照直接报错而不是静默去重，数据质量问题要暴露在管道入口。</p>
+<p>取舍上，121 项手工特征不如端到端表示学习时髦，但在这个数据规模和样本稀缺程度下，可解释、可审计、不泄漏，比模型复杂度重要。特征版本字符串 <code>causal-smart-v2</code> 跟着模型走，换特征必须升版本，旧模型不会被新特征悄悄喂错。</p>
+<h3 id="4-3-LLM-研判的确定性校验：模型生成，代码否决（services-prediction-app-assessment-py）"><a href="#4-3-LLM-研判的确定性校验：模型生成，代码否决（services-prediction-app-assessment-py）" class="headerlink" title="4.3 LLM 研判的确定性校验：模型生成，代码否决（services&#x2F;prediction&#x2F;app&#x2F;assessment.py）"></a>4.3 LLM 研判的确定性校验：模型生成，代码否决（services&#x2F;prediction&#x2F;app&#x2F;assessment.py）</h3><p>上一节讲了研判流程，这一段是校验核心。LLM 输出结构化方案后，<code>validate_plan</code> 逐项核对可验证的事实，任何一项对不上，整单 REJECTED。</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">def</span> <span class="title function_">validate_plan</span>(<span class="params">plan: Plan, request: AssessmentRequest, references: <span class="built_in">list</span>[<span class="built_in">dict</span>]</span>) -&gt; <span class="built_in">list</span>[<span class="built_in">str</span>]:</span><br><span class="line">    errors = []</span><br><span class="line">    <span class="keyword">if</span> (plan.source_serial_hash != request.source.serial_hash</span><br><span class="line">            <span class="keyword">or</span> plan.target_serial_hash != request.target.serial_hash</span><br><span class="line">            <span class="keyword">or</span> plan.required_bytes != request.source.required_bytes):</span><br><span class="line">        errors.append(<span class="string">&quot;模型改变了硬盘标识或所需空间&quot;</span>)</span><br><span class="line">    <span class="keyword">if</span> plan.priority != expected_priority(request):</span><br><span class="line">        errors.append(<span class="string">&quot;模型优先级与确定性事实不一致&quot;</span>)</span><br><span class="line">    <span class="keyword">if</span> <span class="keyword">not</span> <span class="built_in">set</span>(plan.case_ids).issubset(&#123;<span class="keyword">case</span>[<span class="string">&quot;case_id&quot;</span>] <span class="keyword">for</span> <span class="keyword">case</span> <span class="keyword">in</span> references&#125;):</span><br><span class="line">        errors.append(<span class="string">&quot;模型引用了未检索到的案例&quot;</span>)</span><br><span class="line">    required = &#123;<span class="string">&quot;verify_backup&quot;</span>, <span class="string">&quot;copy_in_batches&quot;</span>, <span class="string">&quot;verify_checksums&quot;</span>, <span class="string">&quot;retain_source&quot;</span>&#125;</span><br><span class="line">    <span class="keyword">if</span> <span class="keyword">not</span> required.issubset(plan.steps) <span class="keyword">or</span> <span class="built_in">len</span>(<span class="built_in">set</span>(plan.steps)) != <span class="built_in">len</span>(plan.steps):</span><br><span class="line">        errors.append(<span class="string">&quot;缺少关键校验步骤或步骤重复&quot;</span>)</span><br><span class="line">    <span class="keyword">elif</span> <span class="keyword">not</span> (plan.steps.index(<span class="string">&quot;verify_backup&quot;</span>) &lt; plan.steps.index(<span class="string">&quot;copy_in_batches&quot;</span>)</span><br><span class="line">              &lt; plan.steps.index(<span class="string">&quot;verify_checksums&quot;</span>) &lt; plan.steps.index(<span class="string">&quot;retain_source&quot;</span>)):</span><br><span class="line">        errors.append(<span class="string">&quot;复制、校验和保留源盘的步骤顺序错误&quot;</span>)</span><br><span class="line">    <span class="keyword">return</span> errors</span><br></pre></td></tr></table></figure>
+
+<p>校验分四类。<strong>标识与数字不可篡改</strong>：源盘、目标盘、所需空间是输入事实，模型输出必须原样带回，改一个字节都拒绝——大模型在长上下文里改数字、串标识是已知失败模式，这类错误不能靠提示词约束，只能靠代码比对。<strong>优先级由确定性规则复算</strong>：<code>expected_priority</code> 按风险等级和空间事实算出期望优先级，模型给的不一致就拒绝，模型没有自由裁量权。<strong>引用必须真实存在</strong>：方案引用的案例 ID 必须是检索结果的子集，杜绝模型编造案例编号。<strong>关键步骤齐全且有序</strong>：验证备份、分批复制、校验和、保留源盘四步缺一不可，顺序必须是先验备份再复制、复制完校验、校验过才谈得上处理源盘，这是数据安全的操作次序，不能让模型自由发挥。</p>
+<p>上层 <code>assess</code> 的状态流转同样保守：事实校验先行，事实有误直接 REJECTED；提供商未配置或连接不可用是 BLOCKED；模型返回内容解析失败是 REJECTED。没有”模型没回话就默认通过”这条路径。心得是，Agent 系统的安全性不来自提示词写得多严，而来自确定性校验的覆盖面：凡是能用代码核对的，就不要指望模型自觉。</p>
+<h3 id="4-4-工单确认：空间证据、悲观锁与并发防超卖（FleetService-java）"><a href="#4-4-工单确认：空间证据、悲观锁与并发防超卖（FleetService-java）" class="headerlink" title="4.4 工单确认：空间证据、悲观锁与并发防超卖（FleetService.java）"></a>4.4 工单确认：空间证据、悲观锁与并发防超卖（FleetService.java）</h3><p>确认迁移工单是整个系统一致性要求最高的动作：它要同时保证空间证据新鲜、方案与当前事实一致、目标盘容量不被多个工单重复预留。实现上用悲观锁加固定加锁顺序。</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><span class="line"><span class="type">var</span> <span class="variable">keys</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">ArrayList</span>&lt;&gt;(List.of(sourceKey, targetKey));</span><br><span class="line">Collections.sort(keys);  <span class="comment">// 固定加锁顺序，防死锁</span></span><br><span class="line"><span class="type">var</span> <span class="variable">locked</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">HashMap</span>&lt;String, SpaceEvidence&gt;();</span><br><span class="line"><span class="keyword">for</span> (String key : keys)</span><br><span class="line">  locked.put(key, spaces.findForUpdate(key)</span><br><span class="line">      .orElseThrow(() -&gt; invalid(<span class="string">&quot;源盘已用/目标可用空间未知，拒绝确认&quot;</span>)));</span><br><span class="line"><span class="keyword">if</span> (Instant.parse(e.observedAt).isBefore(Instant.now().minusSeconds(<span class="number">86400</span>)) || ...)</span><br><span class="line">  <span class="keyword">throw</span> invalid(<span class="string">&quot;源盘或目标空间证据超过24小时，请重新核实&quot;</span>);</span><br><span class="line"><span class="type">long</span> <span class="variable">required</span> <span class="operator">=</span> sourceEvidence.usedBytes;</span><br><span class="line"><span class="keyword">if</span> (required != t.requiredBytes)</span><br><span class="line">  <span class="keyword">throw</span> invalid(<span class="string">&quot;源盘已用空间已变化，请重新研判，不能沿用旧LLM方案&quot;</span>);</span><br><span class="line"><span class="type">long</span> <span class="variable">reserved</span> <span class="operator">=</span> tickets.findByRunIdAndTargetSerialHashAndStatusIn(</span><br><span class="line">        t.runId, t.targetSerialHash, List.of(<span class="string">&quot;CONFIRMED&quot;</span>, <span class="string">&quot;IN_PROGRESS&quot;</span>))</span><br><span class="line">    .stream().mapToLong(x -&gt; x.reservedBytes).sum();</span><br><span class="line"><span class="keyword">if</span> (e.freeBytes - reserved &lt; required)</span><br><span class="line">  <span class="keyword">throw</span> invalid(<span class="string">&quot;目标可用空间扣除其他工单预留后不足&quot;</span>);</span><br></pre></td></tr></table></figure>
+
+<p>几个机制叠在一起。<strong>固定加锁顺序防死锁</strong>：源和目标两把锁按 key 排序后依次获取，两个工单交叉确认时不会互相等待。<strong>证据新鲜度</strong>：空间证据超过 24 小时拒绝确认，容量数据是会变的，旧证据支撑的方案不可信。<strong>方案与事实绑定</strong>：源盘已用空间和研判时不一致，说明事实变了，必须重新研判，不许沿用旧 LLM 方案——这是把 4.3 的校验思想延伸到时间维度，方案只对生成时的事实负责。<strong>预留扣减防超卖</strong>：目标盘可用空间要扣除所有 CONFIRMED 和 IN_PROGRESS 工单已预留的字节数，两个工单同时确认不会把同一块空间许诺两次；取消或失败释放预留，状态机流转和容量账本在同一事务里。</p>
+<p>这里的取舍是悲观锁而不是乐观锁：工单确认是低频、高一致性要求的动作，冲突概率低但冲突代价高，悲观锁的语义更直接。当然这一层还有已知短板，空间证据的 freeBytes 可被覆写从而绕过防超卖，见第五节，这正是下一轮要修的。</p>
+<h3 id="4-5-实盘观测接入：幂等、防乱序与原始归档（LiveIngestService-java）"><a href="#4-5-实盘观测接入：幂等、防乱序与原始归档（LiveIngestService-java）" class="headerlink" title="4.5 实盘观测接入：幂等、防乱序与原始归档（LiveIngestService.java）"></a>4.5 实盘观测接入：幂等、防乱序与原始归档（LiveIngestService.java）</h3><p>采集器上报观测的入口，要同时处理网络重试、乱序到达、时钟偏差和坏数据。核心是 observationId 幂等键加 observedAt 单调性检查。</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br></pre></td><td class="code"><pre><span class="line"><span class="type">String</span> <span class="variable">observationId</span> <span class="operator">=</span> envelope.path(<span class="string">&quot;observationId&quot;</span>).asText();</span><br><span class="line"><span class="keyword">if</span> (observationId.isBlank() || observationId.length() &gt; <span class="number">160</span>)</span><br><span class="line">  <span class="keyword">throw</span> FleetService.invalid(<span class="string">&quot;observationId缺失或过长&quot;</span>);</span><br><span class="line"><span class="type">var</span> <span class="variable">previous</span> <span class="operator">=</span> observations.findByCollectorIdAndObservationId(collectorId, observationId);</span><br><span class="line"><span class="keyword">if</span> (previous.isPresent()) &#123;</span><br><span class="line">  <span class="type">var</span> <span class="variable">saved</span> <span class="operator">=</span> rawImports.findById(previous.get().rawImportId).orElseThrow();</span><br><span class="line">  <span class="keyword">try</span> &#123;</span><br><span class="line">    <span class="keyword">if</span> (!mapper.readTree(saved.payload).equals(envelope))</span><br><span class="line">      <span class="keyword">throw</span> FleetService.invalid(<span class="string">&quot;observationId已被不同观测内容使用，拒绝覆盖&quot;</span>);</span><br><span class="line">  &#125; <span class="keyword">catch</span> (com.fasterxml.jackson.core.JsonProcessingException ex) &#123;</span><br><span class="line">    <span class="keyword">throw</span> <span class="keyword">new</span> <span class="title class_">IllegalStateException</span>(<span class="string">&quot;已归档观测损坏&quot;</span>, ex);</span><br><span class="line">  &#125;</span><br><span class="line">  <span class="keyword">return</span> result(c, previous.get(), <span class="string">&quot;DUPLICATE&quot;</span>, <span class="number">0</span>, <span class="number">0</span>, <span class="number">1</span>);</span><br><span class="line">&#125;</span><br><span class="line">...</span><br><span class="line"><span class="keyword">if</span> (at.isAfter(Instant.now().plusSeconds(<span class="number">300</span>))) <span class="keyword">throw</span> FleetService.invalid(<span class="string">&quot;观测时间超前超过5分钟&quot;</span>);</span><br><span class="line">...</span><br><span class="line"><span class="keyword">if</span> (device.observedAt != <span class="literal">null</span> &amp;&amp; !at.isAfter(Instant.parse(device.observedAt))) &#123;</span><br><span class="line">  observation.disposition = <span class="string">&quot;OUT_OF_ORDER&quot;</span>;</span><br><span class="line">  ...</span><br><span class="line">  <span class="keyword">return</span> result(c, observation, observation.disposition, <span class="number">0</span>, <span class="number">0</span>, <span class="number">1</span>);</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>设计上分三层。<strong>幂等且防篡改</strong>：同一 observationId 重复上报时，先和已归档的原始报文逐字比对，内容一致才算 DUPLICATE 直接返回，内容不一致直接拒绝——幂等键被复用去覆盖历史观测，是数据管道里必须堵死的口子。<strong>时钟 sanity</strong>：观测时间超前服务器 5 分钟以上拒绝，采集端时钟漂移不能污染时间线。<strong>乱序不覆盖</strong>：observedAt 不晚于设备当前状态时间的观测，标记 OUT_OF_ORDER 并归档留痕，但不更新设备状态，旧数据永远不能盖掉新状态；同日正常转异常这类合法更新则正常推进快照。</p>
+<p>采集器一侧与之配合：只读白名单调用 smartctl，只有 <code>-x --json</code> 查询命令，不接受额外参数、不走 shell，没有自检、开关、写入命令，退出状态按 smartctl 位掩码判断，缺序列号的输出直接记为错误。只读采集是底线，监控工具绝不能成为故障源。</p>
+<h3 id="4-6-SSE-事件分发：游标补拉与积压重置（EventStreamService-java）"><a href="#4-6-SSE-事件分发：游标补拉与积压重置（EventStreamService-java）" class="headerlink" title="4.6 SSE 事件分发：游标补拉与积压重置（EventStreamService.java）"></a>4.6 SSE 事件分发：游标补拉与积压重置（EventStreamService.java）</h3><p>实时推送的可靠性核心在分发循环：事件先落库，订阅者带游标拉取，积压过多时发重置信号让客户端全量刷新，而不是把几千条事件逐条推过去。</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">public</span> <span class="type">void</span> <span class="title function_">dispatch</span><span class="params">()</span> &#123;</span><br><span class="line">  <span class="keyword">for</span> (<span class="keyword">var</span> entry : connections.entrySet()) &#123;</span><br><span class="line">    <span class="type">var</span> <span class="variable">s</span> <span class="operator">=</span> entry.getValue();</span><br><span class="line">    <span class="keyword">try</span> &#123;</span><br><span class="line">      <span class="keyword">if</span> (!authorized(s)) &#123;</span><br><span class="line">        s.emitter.send(SseEmitter.event().name(<span class="string">&quot;session-changed&quot;</span>).data(Map.of(<span class="string">&quot;runId&quot;</span>, s.runId)));</span><br><span class="line">        s.emitter.complete();</span><br><span class="line">        connections.remove(entry.getKey());</span><br><span class="line">        <span class="keyword">continue</span>;</span><br><span class="line">      &#125;</span><br><span class="line">      <span class="type">var</span> <span class="variable">batch</span> <span class="operator">=</span></span><br><span class="line">          events.findByRunIdAndIdGreaterThanOrderByIdAsc(</span><br><span class="line">              s.runId, s.cursor.get(), PageRequest.of(<span class="number">0</span>, <span class="number">501</span>));</span><br><span class="line">      <span class="keyword">if</span> (batch.size() &gt; <span class="number">500</span>) &#123;</span><br><span class="line">        <span class="type">long</span> <span class="variable">latest</span> <span class="operator">=</span> events.latest(s.runId);</span><br><span class="line">        s.emitter.send(</span><br><span class="line">            SseEmitter.event()</span><br><span class="line">                .id(Long.toString(latest))</span><br><span class="line">                .name(<span class="string">&quot;reset&quot;</span>)</span><br><span class="line">                .data(Map.of(<span class="string">&quot;runId&quot;</span>, s.runId, <span class="string">&quot;cursor&quot;</span>, latest)));</span><br><span class="line">        s.cursor.set(latest);</span><br><span class="line">        <span class="keyword">continue</span>;</span><br><span class="line">      &#125;</span><br><span class="line">      <span class="keyword">for</span> (<span class="keyword">var</span> e : batch) &#123;</span><br><span class="line">        ...</span><br><span class="line">        s.emitter.send(SseEmitter.event().id(e.id.toString()).name(<span class="string">&quot;change&quot;</span>).data(payload(e)));</span><br><span class="line">        s.cursor.set(e.id);</span><br><span class="line">      &#125;</span><br><span class="line">      <span class="keyword">if</span> (batch.isEmpty()) s.emitter.send(SseEmitter.event().comment(<span class="string">&quot;heartbeat&quot;</span>));</span><br><span class="line">    &#125; <span class="keyword">catch</span> (Exception e) &#123;</span><br><span class="line">      s.emitter.complete();</span><br><span class="line">      connections.remove(entry.getKey());</span><br><span class="line">    &#125;</span><br><span class="line">  &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>机制要点：每条连接持有独立游标，分发时按游标增量拉取，断线重连带上次游标即可补拉，不漏事件；单批上限 500 条，超过就发 reset 事件并把游标跳到最新，客户端收到后全量刷新——长时间离线后逐条回放几千条变更既慢又没意义，重置是更诚实的选择；无事件时发心跳注释保活，过代理不被掐断；每次分发前复查会话授权，登出或会话变化立即断开推送，不让失效会话继续收数据。已知短板是场景订阅的授权模型：目前是选中关系而非归属授权，任意登录用户选中别人的 runId 就能订阅，见第五节。</p>
+<h3 id="4-7-历史回放：游标续播与进程中断恢复（ReplayManager-java）"><a href="#4-7-历史回放：游标续播与进程中断恢复（ReplayManager-java）" class="headerlink" title="4.7 历史回放：游标续播与进程中断恢复（ReplayManager.java）"></a>4.7 历史回放：游标续播与进程中断恢复（ReplayManager.java）</h3><p>回放的可靠性设计在游标持久化和启动恢复：处理进度按日落库，进程重启时把运行中会话标记为中断，续播从游标下一天继续。</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">@Bean</span></span><br><span class="line"><span class="type">ApplicationRunner</span> <span class="title function_">recoverReplays</span><span class="params">()</span> &#123;</span><br><span class="line">  <span class="keyword">return</span> args -&gt; fleet.interrupted();</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="keyword">synchronized</span> <span class="type">ReplaySession</span> <span class="title function_">resume</span><span class="params">()</span> &#123;</span><br><span class="line">  <span class="type">var</span> <span class="variable">s</span> <span class="operator">=</span> fleet.required();</span><br><span class="line">  <span class="keyword">if</span> (workers.containsKey(s.runId) || Set.of(<span class="string">&quot;RUNNING&quot;</span>, <span class="string">&quot;STOPPING&quot;</span>).contains(s.status))</span><br><span class="line">    <span class="keyword">throw</span> FleetService.invalid(<span class="string">&quot;任务正在运行&quot;</span>);</span><br><span class="line">  <span class="keyword">if</span> (s.source.startsWith(<span class="string">&quot;SMARTCTL&quot;</span>)) <span class="keyword">throw</span> FleetService.invalid(<span class="string">&quot;实盘接入会话不能历史续播&quot;</span>);</span><br><span class="line">  <span class="keyword">if</span> (s.cursor != <span class="literal">null</span> &amp;&amp; !LocalDate.parse(s.cursor).isBefore(LocalDate.parse(s.toDate)))</span><br><span class="line">    <span class="keyword">throw</span> FleetService.invalid(<span class="string">&quot;所有日期已处理完毕&quot;</span>);</span><br><span class="line">  <span class="keyword">if</span> (workers.size() &gt;= <span class="number">2</span>) <span class="keyword">throw</span> FleetService.invalid(<span class="string">&quot;最多同时运行两个会话&quot;</span>);</span><br><span class="line">  launch(s);</span><br><span class="line">  <span class="keyword">return</span> fleet.session(s.runId);</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="type">void</span> <span class="title function_">run</span><span class="params">(String run, AtomicBoolean stop)</span> &#123;</span><br><span class="line">  ...</span><br><span class="line">  <span class="type">LocalDate</span> <span class="variable">from</span> <span class="operator">=</span></span><br><span class="line">      s.cursor == <span class="literal">null</span> ? LocalDate.parse(s.fromDate) : LocalDate.parse(s.cursor).plusDays(<span class="number">1</span>);</span><br><span class="line">  <span class="keyword">for</span> (<span class="type">LocalDate</span> <span class="variable">day</span> <span class="operator">=</span> from;</span><br><span class="line">      !day.isAfter(LocalDate.parse(s.toDate)) &amp;&amp; !stop.get();</span><br><span class="line">      day = day.plusDays(<span class="number">1</span>)) &#123;</span><br><span class="line">    <span class="type">JsonNode</span> <span class="variable">result</span> <span class="operator">=</span> data.get(<span class="string">&quot;/internal/snapshots?date=&quot;</span> + day + <span class="string">&quot;&amp;limit=&quot;</span> + s.limitPerDay);</span><br><span class="line">    ...</span><br><span class="line">    fleet.ingestDay(run, day.toString(), rows);</span><br><span class="line">    ...</span><br><span class="line">  &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>要点：启动时 <code>recoverReplays</code> 把上次进程遗留的运行中会话统一标记中断，状态不悬空；续播前做四重检查，正在运行的不许重复启动、实盘会话不许历史续播、已处理完的不许空转、并发上限两个会话防资源打爆；续播起点是游标加一天，已落库日期不重复处理，计数口径保持精确。停止是协作式的，AtomicBoolean 标志加分片睡眠，停止响应在百毫秒级，又不会在落库中途硬杀出半批数据。</p>
+<h3 id="4-8-翻车现场：subst-盘符映射只建不删（scripts-private-config-ps1）"><a href="#4-8-翻车现场：subst-盘符映射只建不删（scripts-private-config-ps1）" class="headerlink" title="4.8 翻车现场：subst 盘符映射只建不删（scripts&#x2F;private-config.ps1）"></a>4.8 翻车现场：subst 盘符映射只建不删（scripts&#x2F;private-config.ps1）</h3><p>最后一段是今天的翻车代码，贴出来当反面教材。项目路径含中文，PostgreSQL 的 Windows 引导需要 ASCII 路径，脚本用 subst 把项目目录映射成一个新盘符，问题是只建不删。</p>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="keyword">function</span> <span class="title">Get-PostgresNativeRoot</span></span> &#123;</span><br><span class="line">    <span class="keyword">if</span> (<span class="variable">$projectRoot</span> <span class="operator">-cmatch</span> <span class="string">&#x27;^[\x00-\x7F]+$&#x27;</span>) &#123; <span class="keyword">return</span> <span class="variable">$projectRoot</span> &#125;</span><br><span class="line">    <span class="comment"># PostgreSQL 的 Windows 引导路径需要 ASCII；SUBST 只建立映射，不复制项目。</span></span><br><span class="line">    ...</span><br><span class="line">    <span class="keyword">foreach</span> (<span class="variable">$letter</span> <span class="keyword">in</span> <span class="variable">$letters</span>) &#123;</span><br><span class="line">        <span class="keyword">if</span> (!(<span class="built_in">Get-PSDrive</span> <span class="literal">-Name</span> <span class="variable">$letter</span> <span class="literal">-ErrorAction</span> SilentlyContinue) <span class="operator">-and</span></span><br><span class="line">            !(<span class="built_in">Test-Path</span> <span class="literal">-LiteralPath</span> <span class="string">&quot;<span class="variable">$</span>&#123;letter&#125;:\&quot;</span>)) &#123;</span><br><span class="line">            &amp; subst.exe <span class="string">&quot;<span class="variable">$</span>&#123;letter&#125;:&quot;</span> <span class="variable">$projectRoot</span></span><br><span class="line">            ...</span><br><span class="line">            <span class="keyword">return</span> <span class="string">&quot;<span class="variable">$</span>&#123;letter&#125;:\&quot;</span></span><br><span class="line">        &#125;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>机制本身没错：subst 只建立路径映射不复制文件，映射出的盘符内容就是项目目录本身。错在生命周期管理：全仓没有任何 <code>subst /D</code> 清理，停止脚本也不删，多轮迭代后旧映射累积、字母顺延，我的电脑盘符就从 4 个变成了 8 个。心得很朴素：<strong>任何创建系统级资源的操作，都必须有对应的清理路径</strong>，映射、临时文件、后台进程、防火墙规则都一样，创建时顺手写清理，别等用户发现盘符变多才想起来。根治办法是项目挪到纯英文路径，或者启停脚本成对管理映射。</p>
+<h2 id="五、今天遇到的困难和-bug"><a href="#五、今天遇到的困难和-bug" class="headerlink" title="五、今天遇到的困难和 bug"></a>五、今天遇到的困难和 bug</h2><p>这一节按发现过程写：现象是什么、怎么定位、根因在哪、解决没解决。分享踩坑比分享顺利更有参考价值。</p>
+<h3 id="5-1-盘符从-4-个变-8-个"><a href="#5-1-盘符从-4-个变-8-个" class="headerlink" title="5.1 盘符从 4 个变 8 个"></a>5.1 盘符从 4 个变 8 个</h3><p>实测运行后，我电脑多了 4 个盘符，内容和 E、F 盘一样。第一反应是怀疑动了我的 SSD，毕竟系统里有采集器和备份脚本，涉及磁盘的操作都值得警惕。排查顺序是先看磁盘管理确认物理磁盘数量没变，再逐行查仓库里所有可能创建盘符的代码：subst、net use、mountvol、diskpart、VHD 挂载，一个个过。最后定位到 4.8 那段 private-config.ps1，subst 映射只建不删。</p>
+<p>根因清楚了：设计只该多 1 个映射盘符，多轮迭代中目录搬家、旧映射未清理、字母顺延累积，变成了 4 个。不是病毒、没多分区，映射盘符删文件等于删源目录文件，这一点必须提醒读者：没确认性质之前，不要对多出来的盘符做删除或格式化。<code>subst</code> 无参数能列出全部映射及目标，<code>subst R: /D</code> 逐个删只删映射不删文件。此 bug 已定位、未修复，修复方向是启停成对清理加文档说明，根治是项目路径纯 ASCII。</p>
+<h3 id="5-2-模型召回不达标：数据现实，不是代码-bug"><a href="#5-2-模型召回不达标：数据现实，不是代码-bug" class="headerlink" title="5.2 模型召回不达标：数据现实，不是代码 bug"></a>5.2 模型召回不达标：数据现实，不是代码 bug</h3><p>模型 8 个任务全部 BLOCKED，根因在 4.1 已经讲了：单型号单季度独立故障盘只有 4 到 10 块，置信区间宽得过不了门槛。这是故障预测这个方向的固有难题：故障是稀有事件，按型号切分后正样本更少，评估的不确定性天然很大。常见的应对是放宽口径、合并型号、只看点估计，但每一种放宽都在稀释结论的可信度。</p>
+<p>我的处理是保持门槛、暂停优化：v3 实验做到 20&#x2F;24 拟合标记暂停，Q3 最终测试集继续封存，SHAP 归因、漂移监控、自动再训练全部暂缓。心得是，样本不足时最诚实的状态就是 BLOCKED，等数据积累或重新设计评估口径，而不是把数字凑过线。线上规则评分虽然简单，但行为可解释、边界清楚，在模型放行之前它是更负责任的选择。</p>
+<h3 id="5-3-CI-首跑必挂与测试数字对不上"><a href="#5-3-CI-首跑必挂与测试数字对不上" class="headerlink" title="5.3 CI 首跑必挂与测试数字对不上"></a>5.3 CI 首跑必挂与测试数字对不上</h3><p><code>.github/workflows/ci.yml</code> 和 README 的验证命令里写了 <code>pytest tests/pipelines tests/prediction tests/tools</code>，但仓库里根本没有 <code>tests/tools</code> 目录。实测按 CI 命令跑直接报错，0 个测试运行。去掉 tests&#x2F;tools 后 34 passed，不是报告里写的 47，差 13 项对不上账。顺带 <code>pip install -e .</code> 也装不上，pyproject 没声明包发现，setuptools 自动发现多包报错。</p>
+<p>这类问题的危害不在功能，在信任：新用户照 README 第一步就报错，分不清是自己的问题还是文档的问题；测试数字对不上，读者就有理由怀疑其他数字。根因大概率是本机未提交版本与推送版本不一致，数字写的是本机口径。教训是文档里的每个数字都要能在仓库里数出来，CI 命令要在干净环境实跑一遍再写进 README。未修复，下一轮先对账。</p>
+<h3 id="5-4-恢复脚本真空通过"><a href="#5-4-恢复脚本真空通过" class="headerlink" title="5.4 恢复脚本真空通过"></a>5.4 恢复脚本真空通过</h3><p><code>restore-postgres.ps1</code> 在无 manifest 时默认 matched&#x3D;true，sha256_verified 硬编码 true，校验通过是假的；非主库直接 DROP 不确认。备份恢复演练”14 张表行数一致”的结论因此含金量要打折——行数一致是实测的，但校验环节没有真正校验。</p>
+<p>这是典型的”校验代码写了个寂寞”：默认值选了通过而不是失败。安全相关的默认值应该是 fail-closed，证据缺失就拒绝，而不是默认放行。恢复操作本身是高危动作，DROP 前不确认、校验真空通过，两个问题叠加，演练结论就不可信。未修复，列在 P0。</p>
+<h3 id="5-5-安全短板一串"><a href="#5-5-安全短板一串" class="headerlink" title="5.5 安全短板一串"></a>5.5 安全短板一串</h3><p>逐行审核后列出的安全问题，按严重程度排：</p>
+<ul>
+<li><strong>登录无限流</strong>：没有失败次数限制和锁定，口令可在线爆破。本地单机部署时风险低，一旦上公网就是首要问题。</li>
+<li><strong>账号生命周期缺失</strong>：无改密、删号、改角色端点，角色撤销不生效，因为 Session 里是登录时的角色快照，不刷新。权限回收不生效等于权限管理只有一半。</li>
+<li><strong>场景订阅无归属授权</strong>：SSE 所谓”场景隔离”只是选中关系，任意登录用户选中别人的 runId 就能订阅其事件流，隔离是视图层面的，不是授权层面的。</li>
+<li><strong>审计有洞</strong>：登录登出不审计，部分审计记录 runId 为空永远查不到，审计日志的可追溯性打折。</li>
+<li><strong>原始序列号明文存库</strong>：硬盘序列号是硬件标识，数据库泄露即全量泄露，应该只存哈希，原始值不落库或加密存储。</li>
+</ul>
+<p>这些问题在单机自用阶段都不致命，但每一个都是系统走向多人使用时必须补的。心得是，安全机制要按”将来会上公网、会有多用户”的标准预埋，事后补授权模型比一开始设计贵得多。</p>
+<h3 id="5-6-一致性与边界-bug"><a href="#5-6-一致性与边界-bug" class="headerlink" title="5.6 一致性与边界 bug"></a>5.6 一致性与边界 bug</h3><ul>
+<li><strong>空间证据可覆写绕过防超卖</strong>：4.4 的预留扣减做得再严，证据里的 freeBytes 能被覆写改大，防超卖就绕过去了。证据写入应该走受控路径并留痕。</li>
+<li><strong>研判组合状态不校验</strong>：LLM 研判 PASS 但 provider UNAVAILABLE 的组合照样能确认工单，状态组合的合法性没有全覆盖校验。</li>
+<li><strong>完成校验和是自报布尔</strong>：工单完成时”校验和通过”只是操作者自报，没有系统侧复核，闭环的最后一环是软的。</li>
+<li><strong>IN_PROGRESS 工单不能取消</strong>：状态机少了这条边，执行中发现问题只能等失败或改库。</li>
+<li><strong>列长截断丢观测</strong>：varchar(255) 列使超长失败观测记不下来且事务回滚，失败观测恰恰是最该记录的。</li>
+<li><strong>Q3 解封路径是死的</strong>：解封逻辑先写 final-test-opened 标记再调 ingest，而 ingest 无条件拒绝 Q3，真到解封那天必然报错且标记已烧、不可重试。封存机制本身是对的，解封路径没测过就是埋雷。</li>
+<li><strong>评估选择集三重复用</strong>：阈值选择、候选排名、门槛评估全在同一 Q2 selection 集上做，有乐观偏差，Q2 数字不能当独立评估看。这条和 4.1 的诚实门槛放在一起看，说明评估诚实要贯穿全流程，门槛再严，选择过程污染了数据，结论照样偏。</li>
+</ul>
+<h3 id="5-7-体验与性能问题"><a href="#5-7-体验与性能问题" class="headerlink" title="5.7 体验与性能问题"></a>5.7 体验与性能问题</h3><p>采集过期状态与舰队主表不联动：采集器 STALE 了，采集设备页会标注过期，但舰队主表仍显示上次快照的”正常”，顶部也没有联动提醒——这正是 3.3 说的”过期数据展示成正常”，自己的系统也没完全躲开。回放日期下拉框一次渲染 912 个 option，三个下拉最多约 2737 个，应该换原生日期输入或带搜索的选择器。<code>/api/data</code> 每次全量解析约 5MB 清单文件，p95 331ms，其他核心接口只有 24 到 28.5ms，应该按文件修改时间做内存缓存或只返回摘要。数据库迁移依赖 Hibernate ddl-auto&#x3D;update，已经踩过老库加 NOT NULL 列缺默认值导致启动失败的坑，后续要引入 Flyway 或 Liquibase 做版本化迁移。阿里云直连依赖本机 Clash 控制器动态插规则，换环境或 Clash 重启就失效，研判会按设计阻塞，网络层需要长期方案。窄屏下宽表格横向滚动，操作列要滚过去才看得见。</p>
+<h3 id="5-8-已经解决和验证过的"><a href="#5-8-已经解决和验证过的" class="headerlink" title="5.8 已经解决和验证过的"></a>5.8 已经解决和验证过的</h3><p>凭据扫描全仓未发现真实密钥进仓库，内部令牌走环境变量且为空时 fail-closed；预测服务空数据状态处理诚实，dates 为空、cases 为 EMPTY、snapshots 返回 404 并提示先 ingest，不拿假数据填充界面；前端 npm ci、format:check、build 全过；Python 34 项测试、Java 36 个集成测试、Playwright 9 个端到端测试的数量与代码对得上，通过情况是本机实测口径。采集器只读白名单、观测幂等防乱序、工单防超卖、研判确定性校验这些核心机制，代码层面都立得住。</p>
+<h2 id="六、还没实现的功能与下一步设计"><a href="#六、还没实现的功能与下一步设计" class="headerlink" title="六、还没实现的功能与下一步设计"></a>六、还没实现的功能与下一步设计</h2><ul>
+<li><strong>真实数据迁移执行</strong>：工单目前只记录人工操作和校验和结果，不执行文件复制或块级克隆。下一步计划增加数据恢复与数据迁移功能，原则是拿来主义，站在开源社区现成引擎之上做平台层：恢复侧参考 digler（MIT，文件雕刻加取证报告）或调用 TestDisk&#x2F;PhotoRec（GPL，只调用不并入代码），迁移侧参考 osync（BSD-3，rsync 同步带校验与断点续传）；任务编排、进度推送、校验报告、Agent 研判由平台层自己做。目标是接成”预测风险 → 引导迁移 → 故障后抢救”一条线，现有工单从记录人工操作升级为真正执行并回填结果。许可证边界必须先划清：MIT&#x2F;BSD 可以 fork 并保留版权与许可证文本，GPL 只能作为外部工具调用。</li>
+<li><strong>模型放行</strong>：等数据积累或重新设计评估口径，门槛不降。放行之前线上保持规则评分。</li>
+<li><strong>外部告警通道</strong>：邮件、企业微信、钉钉、飞书、Webhook 都没接，只有控制台和 SSE。告警的价值在触达，通道不补，告警中心就只是一块屏。</li>
+<li><strong>多租户隔离</strong>：单组织共享舰队，只有角色区分。做之前先补 5.5 的归属授权。</li>
+<li><strong>采集器 Windows 服务化</strong>：现在是用户态后台进程，没做开机自启和 7×24 稳定性压测。</li>
+<li><strong>Docker 与 CI 验收</strong>：Compose 没真正拉起过，CI 没绿过，还要加 windows-latest job 验证 Windows 专属脚本——项目大量逻辑是 Windows 专属的，CI 却全是 Linux，专属逻辑从没在 CI 验证过。</li>
+<li><strong>LICENSE 与数据条款</strong>：全仓无许可证，开源前必须补；Backblaze 数据使用条款要存档官方原文核对再决定分发方式。</li>
+</ul>
+<h2 id="七、心得与总结"><a href="#七、心得与总结" class="headerlink" title="七、心得与总结"></a>七、心得与总结</h2><p>写到最后，把这次开发最值得分享的几条心得收拢一下。</p>
+<p><strong>评估诚实是机器学习系统的地基。</strong> 预注册门槛、置信边界双重判据、测试集封存、BLOCKED 三态判定，这些机制的共同点是把”不许自欺”从自律变成代码。模型被拦下不可怕，可怕的是为了好看把数字凑过线，上线后用真实故障来还债。当然也要看到反面：选择集三重复用的乐观偏差说明，诚实要贯穿评估全流程，任何一环松懈，结论都会偏。</p>
+<p><strong>Agent 的边界是生成与否决分工。</strong> LLM 适合研判、组织信息、生成方案，但标识、数字、引用、步骤顺序这些可验证事实必须由确定性代码逐项核对。能用公式和规则判定的，不要交给模型自觉；需要多角度判断的，才值得让 Agent 参与。这个分工在迁移研判里验证了一遍，效果是方案质量和安全性可以兼得。</p>
+<p><strong>监控系统的底线是不过期冒充正常。</strong> 陈旧显式标注、unknown 保留、缺失不补零、乱序不覆盖、幂等防篡改，这几条看起来琐碎，却是数据可信度的全部来源。自己的系统在主表联动上还没完全做到，恰好说明这条底线需要持续守。</p>
+<p><strong>系统级资源的生命周期要成对管理。</strong> subst 映射只建不删，一个小疏忽让盘符从 4 个变 8 个。创建和清理必须同生共死，这条对临时文件、后台进程、网络规则都成立。</p>
+<p><strong>文档数字要能对账。</strong> CI 命令含不存在的目录、测试数 47 对 34，这类问题不伤功能、专伤信任。写进文档的每个数字和命令，都应该在干净环境验证过。</p>
+<p>首版骨架是真的：2.85 亿条真实数据摄取、历史回放、舰队监控、实盘采集、SSE 告警、LLM 研判工单、权限审计都跑通了。短板也摆在明面上：模型被门槛拦下、CI 必挂、测试数字对不上、恢复校验真空通过、安全短板一串、盘符映射不清理。</p>
+<p>下一步顺序：先修 P0（CI 与数字对账、subst 清理、恢复校验、登录限流、Q3 解封路径），再加数据恢复与迁移新功能，最后补 LICENSE 和部署验收。修完一轮再写下一篇开发日志，逐项对账这一篇列的问题。技术分享的意义就在这里：把做成的、没做成的、踩过的坑都写清楚，自己复盘，也给同行避坑。</p>
+</div>
+        
+          <div class="post-copyright">
+                  <div class="copyright-item">
+                      <span> 作者: JeremyWard</span>
+                  </div>
+                  <div class="copyright-item">
+                      <span> 链接: <a href="https://iwen-source.github.io/2026/12/22/2026-12-22-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9CDriveSentinel-%E9%A6%96%E7%89%88%E8%90%BD%E5%9C%B0/">https://iwen-source.github.io/2026/12/22/2026-12-22-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9CDriveSentinel-%E9%A6%96%E7%89%88%E8%90%BD%E5%9C%B0/</a></span>
+                  </div>
+                  <div class="copyright-item">
+                      <span> 声明: 本博客所有文章除特别声明外，均采用许可协议 <a target="_blank" rel="noopener" href="http://creativecommons.org/licenses/by-nc/4.0/">CC-BY-NC-4.0</a> 转载请注明出处！</span>
+                  </div>
+          </div>
+        
+  </div>
+
+    <div class="post_tags">
+      
+        <i class="fas fa-tag"></i> <a href="/tags/%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97/" class="tag">开发日志</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/Vue3/" class="tag">Vue3</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/Spring-Boot/" class="tag">Spring Boot</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/FastAPI/" class="tag">FastAPI</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/%E5%85%A8%E6%A0%88%E5%BC%80%E5%8F%91/" class="tag">全栈开发</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/" class="tag">机器学习</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/%E7%A1%AC%E7%9B%98%E6%95%85%E9%9A%9C%E9%A2%84%E6%B5%8B/" class="tag">硬盘故障预测</a>
+      
+    </div>
+    <div class="post-nav">
+      
+      
+        <div class="post-nav-next post-nav-item">
+            <a href="/2026/12/20/2026-12-20-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9Cmock-reality-check-v0.1%E5%88%B0v0.2.1-%E4%B8%A4%E8%BD%AE%E5%AE%A1%E6%9F%A5%E5%8A%A0%E5%9B%BA%E4%B8%8E%E5%B8%82%E5%9C%BA%E7%BA%A7%E8%BE%BE%E6%A0%87/" >开发日志｜mock-reality-check v0.1.1 → v0.2.1：两轮审查加固、消灭工具自身假绿与市场级达标<i class="fa fa-chevron-right"></i></a>
+        </div>
+      
+    </div>
+      
+
+
+
+
+</article>
+
+
+    
+<a id="gotop" href="javascript:" title="返回顶部"><i class="fa fa-arrow-up"></i></a>
+    
+
+
+
+
+
+
+    <div id="bottom-outer">
+    <div id="bottom-inner">
+        © 2026 <i class="fa fa-heart" id="heart"></i> JeremyWard
+        <br>
+        由 <a target="_blank" rel="noopener" href="http://hexo.io">Hexo</a> 装订 · Theme 御猫手作 · Bug 已归档
+        
+    </div>  
+  </div>
+  
+<script src="https://cdn.jsdelivr.net/npm/layui-src@2.5.5/dist/layui.min.js"></script>
+
+
+
+  
+    <script src="/js/script.js"></script>
+  
+    <script src="https://cdn.jsdelivr.net/npm/jquery@latest/dist/jquery.min.js"></script>
+  
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+  
+
+ 
+
+
+
+
+
+  <script>
+    var images = $('img').not('.nav-logo img').not('.card img').not($('a>img')).not('.reward-content img')
+    images.each(function (i, o) {
+      var lazyloadSrc = $(o).attr('data-src') ? $(o).attr('data-src') : $(o).attr('src')
+      $(o).wrap(`<a href="${lazyloadSrc}" data-fancybox="group" data-caption="${$(o).attr('alt')}" class="fancybox"></a>`)
+    })
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.5.7/dist/jquery.fancybox.min.js"></script>
+  <script>
+        $().fancybox({
+      selector: '[data-fancybox]',
+      loop: true,
+      transitionEffect: 'slide',
+      protect: true,
+      buttons: ['slideShow', 'fullScreen', 'thumbs', 'close']
+    })
+  </script>   
+  
+
+
+
+
+  
+<script>
+if (document.getElementsByClassName('mermaid').length) {
+    if (window.mermaidJsLoad) {
+      mermaid.run ? mermaid.run() : mermaid.init()
+    } else {
+      $.getScript("https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js", function () {
+        window.mermaidJsLoad = true
+        mermaid.initialize({
+          theme: "default",
+        })
+        mermaid.run ? mermaid.run() : mermaid.init()
+      })
+    }
+  }
+  </script>
+  
+
+
+
+
+
+
+  <script src="https://cdn.jsdelivr.net/npm/instant.page/instantpage.min.js" type="module" defer></script>
+  
+
+
+  <script src="/js/firework.js"></script>
+  
+
+
+  
+<script src="https://cdn.jsdelivr.net/npm/clipboard@2.0.4/dist/clipboard.min.js"></script>
+<script>
+!function (e, t, a) {
+  var initCopyCode = function(){
+    var copyHtml = '';
+    copyHtml += '<button class="btn-copy" data-clipboard-snippet="">';
+    copyHtml += '  <i class="fa fa-clipboard"></i><span>复制</span>';
+    copyHtml += '</button>';
+    $(".highlight .code pre").before(copyHtml);
+    new ClipboardJS('.btn-copy', {
+      target: function(trigger) {
+        return trigger.nextElementSibling;
+      }
+    });
+  }
+  initCopyCode();
+}(window, document);
+</script>  
+  
+
+<script>
+  var btntop = $('#gotop');
+  btntop.on('click', function (e) {
+    e.preventDefault();
+    $('html, body').animate({ scrollTop: 0 }, '300');
+  });
+
+  var $table = $('.content table').not($('figure.highlight > table'))
+$table.each(function () {
+  $(this).wrap('<div class="table-wrap"></div>')
+})
+</script>
+
+
+  </body>
+</html>

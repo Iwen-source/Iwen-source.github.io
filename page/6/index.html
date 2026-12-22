@@ -12,7 +12,7 @@
       <meta name="author" content="JeremyWard">
   
   
-      <meta name="subtitle" content="AI Agent · FED工程师 · 全栈开发工程师 · 软件工程">
+      <meta name="subtitle" content="AI Agent · FDE工程师 · 全栈开发工程师 · 软件工程">
   
   
       <meta name="description" content="记录AI Agent、大模型应用、后端开发、项目实战，作为个人技术作品集，展示实习、课程项目与竞赛经历">
@@ -196,7 +196,7 @@
      
 
             <div class="motto">
-                <span>AI Agent · FED工程师 · 全栈开发工程师 · 软件工程</span>
+                <span>AI Agent · FDE工程师 · 全栈开发工程师 · 软件工程</span>
             </div>
     
     
@@ -217,6 +217,54 @@
     
 
   <div id="recent-posts">
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
+            <a href="/2026/06/10/2026-06-10-%E4%B8%B4%E5%BA%8A%E6%9C%8D%E5%8A%A1%EF%BD%9C%E5%A4%84%E6%96%B9%E7%AE%A1%E7%90%86/">临床服务｜处方管理</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2026.06.10"><i class="far fa-calendar-alt"></i> 2026.06.10</span>
+              </div>
+              
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E4%B8%9C%E8%BD%AF%E5%AE%9E%E4%B9%A0/">东软实习</a>
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E4%B8%9C%E8%BD%AF%E5%AE%9E%E4%B9%A0/%E5%A4%84%E6%96%B9/">处方</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">453 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">2 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+                  处方把“药品字典引用”和“开单快照”分开存：drug_id 关联字典，drug_name&#x2F;dosage&#x2F;frequency 是开单时的快照。这样药品调价或改名，历史处方不会变。
+
+源码：hospital-platform/backend/clinical-service/src/main/java/com/neusoft/service/PrescriptionService.java（PrescriptionService.java#L39-L81）
+
+1234567...
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2026/06/10/2026-06-10-%E4%B8%B4%E5%BA%8A%E6%9C%8D%E5%8A%A1%EF%BD%9C%E5%A4%84%E6%96%B9%E7%AE%A1%E7%90%86/">阅读全文 »</a></div>   
+        
+    </div>
     
       <div class="recent-post-item">
           <div class="post-title ">
@@ -646,49 +694,6 @@ Read timed out：Feign 默认 1s 读超时，用户查询这种接口要显式�
         
     </div>
     
-      <div class="recent-post-item">
-          <div class="post-title ">
-            <a href="/2026/05/31/2026-05-31-%E8%AE%A4%E8%AF%81%E6%9C%8D%E5%8A%A1%EF%BD%9C%E6%B5%8B%E8%AF%95%E9%AA%8C%E8%AF%81/">认证服务｜测试验证</a>
-          </div>
-          <div class="post-meta">
-            
-            
-              <div class="post-meta-item date">
-                <span title="发表于 2026.05.31"><i class="far fa-calendar-alt"></i> 2026.05.31</span>
-              </div>
-              
-             
-            
-              <div class="post-meta-item categories">
-                
-                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E4%B8%9C%E8%BD%AF%E5%AE%9E%E4%B9%A0/">东软实习</a>
-                
-              </div>
-             
-            
-             <div class="post-meta-item wordcount">
-                
-                  <i class="fas fa-pencil-alt"></i> <span class="post-count">282 字</span>
-                   
-                
-                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
-                                       
-              </div>
-             
-        </div>
-          <div class="content">
-            
-                  认证服务联调用 curl 过一遍，重点验四件事：注册、登录、带 Token 访问、登出后 Token 失效。
-123456789101112131415# 1. 注册curl -X POST http://localhost:8080/api/v1/auth-service/patient/register \  -H &quot;Content-Type: application/json&quot; \  -d &#x27;&#123;&quot;phone&quot;:&quot;1...
-             
-          </div>
-        </div>
-      <div class="post-footer">
-        
-        <div class="readmore"><a href="/2026/05/31/2026-05-31-%E8%AE%A4%E8%AF%81%E6%9C%8D%E5%8A%A1%EF%BD%9C%E6%B5%8B%E8%AF%95%E9%AA%8C%E8%AF%81/">阅读全文 »</a></div>   
-        
-    </div>
-    
   </div>
 
 
@@ -762,6 +767,23 @@ Read timed out：Feign 默认 1s 读超时，用户查询这种接口要显式�
 
 
 
+  
+<script>
+if (document.getElementsByClassName('mermaid').length) {
+    if (window.mermaidJsLoad) {
+      mermaid.run ? mermaid.run() : mermaid.init()
+    } else {
+      $.getScript("https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js", function () {
+        window.mermaidJsLoad = true
+        mermaid.initialize({
+          theme: "default",
+        })
+        mermaid.run ? mermaid.run() : mermaid.init()
+      })
+    }
+  }
+  </script>
+  
 
 
 

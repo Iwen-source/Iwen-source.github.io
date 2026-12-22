@@ -12,7 +12,7 @@
       <meta name="author" content="JeremyWard">
   
   
-      <meta name="subtitle" content="AI Agent · FED工程师 · 全栈开发工程师 · 软件工程">
+      <meta name="subtitle" content="AI Agent · FDE工程师 · 全栈开发工程师 · 软件工程">
   
   
       <meta name="description" content="记录AI Agent、大模型应用、后端开发、项目实战，作为个人技术作品集，展示实习、课程项目与竞赛经历">
@@ -196,7 +196,7 @@
      
 
             <div class="motto">
-                <span>AI Agent · FED工程师 · 全栈开发工程师 · 软件工程</span>
+                <span>AI Agent · FDE工程师 · 全栈开发工程师 · 软件工程</span>
             </div>
     
     
@@ -236,10 +236,10 @@
     
      <div class="post-meta-item wordcount">
         
-          <i class="fas fa-pencil-alt"></i> <span class="post-count">691 字</span>
+          <i class="fas fa-pencil-alt"></i> <span class="post-count">762 字</span>
            
         
-          <i class="far fa-clock"></i> <span class="post-count">2 分钟</span>
+          <i class="far fa-clock"></i> <span class="post-count">3 分钟</span>
                                
       </div>
      
@@ -256,13 +256,41 @@
 <blockquote>
 <p>源码：<code>docs/02-business-flows.md</code>（<a target="_blank" rel="noopener" href="https://github.com/Iwen-source/cloud-hospital-ct-workbench/blob/main/docs/02-business-flows.md#L1-L16">02-business-flows.md#L1-L16</a>）</p>
 </blockquote>
-<figure class="highlight markdown"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><span class="line"><span class="section"># 门诊主流程</span></span><br><span class="line"></span><br><span class="line">本文按<span class="strong">**角色**</span>拆解一次典型门诊就诊的完整链路，覆盖患者、挂号收费员、门诊医生、检查医生、检验医生、药房医生与管理员七个视角。每段先给出状态流转图，再列出关键动作。</span><br><span class="line"></span><br><span class="line">流程总览：</span><br><span class="line"></span><br><span class="line"><span class="code">```mermaid</span></span><br><span class="line"><span class="code">flowchart LR</span></span><br><span class="line"><span class="code">    A[&quot;患者端&lt;br/&gt;登录 · AI 问诊 · 线上挂号&quot;] --&gt; B[&quot;挂号收费员&lt;br/&gt;线下挂号 · 退号&quot;]</span></span><br><span class="line"><span class="code">    B --&gt; C[&quot;门诊医生&lt;br/&gt;叫号 · 主诉 · AI 诊断 · 开立医嘱&quot;]</span></span><br><span class="line"><span class="code">    C --&gt; D&#123;&quot;医嘱类型&quot;&#125;</span></span><br><span class="line"><span class="code">    D --&gt;|检查| E[&quot;检查医生&lt;br/&gt;影像采集 · AI 报告 · 审核&quot;]</span></span><br><span class="line"><span class="code">    D --&gt;|检验| F[&quot;检验医生&lt;br/&gt;样本检验 · AI 报告 · 审核&quot;]</span></span><br><span class="line"><span class="code">    E --&gt; G[&quot;收费结算&quot;]</span></span><br><span class="line"><span class="code">    F --&gt; G</span></span><br><span class="line"><span class="code">    C --&gt; H[&quot;AI 辅助开立处方&quot;]</span></span><br></pre></td></tr></table></figure>
+<pre><code class="language-markdown"># 门诊主流程
 
-<p>角色与权限单独成文，因为“谁能看哪张单子”是这类系统最容易出安全问题的地方：前端隐藏菜单只是体验，真正的边界在网关 JWT 声明 + 各服务拦截器。</p>
-<blockquote>
-<p>源码：<code>docs/03-roles-and-permissions.md</code>（<a target="_blank" rel="noopener" href="https://github.com/Iwen-source/cloud-hospital-ct-workbench/blob/main/docs/03-roles-and-permissions.md#L1-L14">03-roles-and-permissions.md#L1-L14</a>）</p>
-</blockquote>
-<figure class="highlight markdown"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line"><span class="section"># 角色与权限</span></span><br><span class="line"></span><br><span class="line">系统按<span class="strong">**岗位**</span>划分 8 类使用者，权限边界即菜单边界：每个角色只看到自己职责范围内的入口，跨角色的数据访问由网关的 JWT 声明与服务层校验共同约束。</span><br><span class="line"></span><br><span class="line"><span class="code">```mermaid</span></span><br><span class="line"><span class="code">flowchart TB</span></span><br><span class="line"><span class="code">    P[&quot;患者&lt;br/&gt;自助服务&quot;]</span></span><br><span class="line"><span class="code">    C[&quot;挂号收费员&lt;br/&gt;号源与结算&quot;]</span></span><br><span class="line"><span class="code">    M[&quot;门诊医生&lt;br/&gt;诊疗核心&quot;]</span></span><br><span class="line"><span class="code">    E[&quot;检查医生&lt;br/&gt;影像&quot;]</span></span><br><span class="line"><span class="code">    L[&quot;检验医生&lt;br/&gt;样本&quot;]</span></span><br><span class="line"><span class="code">    D[&quot;处置医生&lt;br/&gt;治疗操作&quot;]</span></span><br><span class="line"><span class="code">    H[&quot;药库管理员&lt;br/&gt;药品与库存&quot;]</span></span><br><span class="line"><span class="code">    S[&quot;排班管理员&lt;br/&gt;出诊与号源&quot;]</span></span><br></pre></td></tr></table></figure>
+本文按**角色**拆解一次典型门诊就诊的完整链路，覆盖患者、挂号收费员、门诊医生、检查医生、检验医生、药房医生与管理员七个视角。每段先给出状态流转图，再列出关键动作。
+
+流程总览：
+
+&lt;pre class=&quot;mermaid&quot;&gt;flowchart LR
+    A[&quot;患者端&amp;lt;br/&amp;gt;登录 · AI 问诊 · 线上挂号&quot;] --&amp;gt; B[&quot;挂号收费员&amp;lt;br/&amp;gt;线下挂号 · 退号&quot;]
+    B --&amp;gt; C[&quot;门诊医生&amp;lt;br/&amp;gt;叫号 · 主诉 · AI 诊断 · 开立医嘱&quot;]
+    C --&amp;gt; D{&quot;医嘱类型&quot;}
+    D --&amp;gt;|检查| E[&quot;检查医生&amp;lt;br/&amp;gt;影像采集 · AI 报告 · 审核&quot;]
+    D --&amp;gt;|检验| F[&quot;检验医生&amp;lt;br/&amp;gt;样本检验 · AI 报告 · 审核&quot;]
+    E --&amp;gt; G[&quot;收费结算&quot;]
+    F --&amp;gt; G
+    C --&amp;gt; H[&quot;AI 辅助开立处方&quot;]&lt;/pre&gt;
+
+角色与权限单独成文，因为“谁能看哪张单子”是这类系统最容易出安全问题的地方：前端隐藏菜单只是体验，真正的边界在网关 JWT 声明 + 各服务拦截器。
+
+&gt; 源码：`docs/03-roles-and-permissions.md`（[03-roles-and-permissions.md#L1-L14](https://github.com/Iwen-source/cloud-hospital-ct-workbench/blob/main/docs/03-roles-and-permissions.md#L1-L14)）
+
+```markdown
+# 角色与权限
+
+系统按**岗位**划分 8 类使用者，权限边界即菜单边界：每个角色只看到自己职责范围内的入口，跨角色的数据访问由网关的 JWT 声明与服务层校验共同约束。
+
+&lt;pre class=&quot;mermaid&quot;&gt;flowchart TB
+    P[&quot;患者&amp;lt;br/&amp;gt;自助服务&quot;]
+    C[&quot;挂号收费员&amp;lt;br/&amp;gt;号源与结算&quot;]
+    M[&quot;门诊医生&amp;lt;br/&amp;gt;诊疗核心&quot;]
+    E[&quot;检查医生&amp;lt;br/&amp;gt;影像&quot;]
+    L[&quot;检验医生&amp;lt;br/&amp;gt;样本&quot;]
+    D[&quot;处置医生&amp;lt;br/&amp;gt;治疗操作&quot;]
+    H[&quot;药库管理员&amp;lt;br/&amp;gt;药品与库存&quot;]
+    S[&quot;排班管理员&amp;lt;br/&amp;gt;出诊与号源&quot;]&lt;/pre&gt;
+</code></pre>
 </div>
         
           <div class="post-copyright">
@@ -366,6 +394,23 @@
 
 
 
+  
+<script>
+if (document.getElementsByClassName('mermaid').length) {
+    if (window.mermaidJsLoad) {
+      mermaid.run ? mermaid.run() : mermaid.init()
+    } else {
+      $.getScript("https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js", function () {
+        window.mermaidJsLoad = true
+        mermaid.initialize({
+          theme: "default",
+        })
+        mermaid.run ? mermaid.run() : mermaid.init()
+      })
+    }
+  }
+  </script>
+  
 
 
 

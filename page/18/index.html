@@ -12,7 +12,7 @@
       <meta name="author" content="JeremyWard">
   
   
-      <meta name="subtitle" content="AI Agent · FED工程师 · 全栈开发工程师 · 软件工程">
+      <meta name="subtitle" content="AI Agent · FDE工程师 · 全栈开发工程师 · 软件工程">
   
   
       <meta name="description" content="记录AI Agent、大模型应用、后端开发、项目实战，作为个人技术作品集，展示实习、课程项目与竞赛经历">
@@ -196,7 +196,7 @@
      
 
             <div class="motto">
-                <span>AI Agent · FED工程师 · 全栈开发工程师 · 软件工程</span>
+                <span>AI Agent · FDE工程师 · 全栈开发工程师 · 软件工程</span>
             </div>
     
     
@@ -217,6 +217,58 @@
     
 
   <div id="recent-posts">
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
+            <a href="/2025/06/01/2025-06-01-%E5%85%AC%E5%85%B1%E5%9F%BA%E7%A1%80%EF%BD%9C%E7%BB%9F%E4%B8%80%E5%93%8D%E5%BA%94%E4%B8%8E%E5%BC%82%E5%B8%B8%E5%A4%84%E7%90%86/">公共基础｜统一响应与异常处理</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2025.06.01"><i class="far fa-calendar-alt"></i> 2025.06.01</span>
+              </div>
+              
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E4%B8%87%E8%B1%A1%E6%99%BA%E6%9E%A2%E9%A1%B9%E7%9B%AE/">万象智枢项目</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">308 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+                  今天写公共基础类：
+
+ApiResponse：统一响应格式{code,message,data}，静态方法ok()&#x2F;error()
+
+BusinessException：自定义业务异常
+
+GlobalExceptionHandler：@RestControllerAdvice全局异常处理，捕获参数校验异常、业务异常、未知异常
+
+
+这样Controller层不用try-catch，业务代码直接throw。
+核心实现（真实代码，来自仓库 backend/src/main/java/c...
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2025/06/01/2025-06-01-%E5%85%AC%E5%85%B1%E5%9F%BA%E7%A1%80%EF%BD%9C%E7%BB%9F%E4%B8%80%E5%93%8D%E5%BA%94%E4%B8%8E%E5%BC%82%E5%B8%B8%E5%A4%84%E7%90%86/">阅读全文 »</a></div>   
+        
+    </div>
     
       <div class="recent-post-item">
           <div class="post-title ">
@@ -698,62 +750,6 @@ UI组件库选Element Plus，后台管理系统成熟
         
     </div>
     
-      <div class="recent-post-item">
-          <div class="post-title ">
-            <a href="/2025/05/10/2025-05-10-%E6%BC%94%E7%A4%BA%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA%EF%BD%9C%E7%AB%9E%E8%B5%9B%E7%8E%B0%E5%9C%BA%E9%A2%84%E6%A1%88/">演示环境搭建｜竞赛现场预案</a>
-          </div>
-          <div class="post-meta">
-            
-            
-              <div class="post-meta-item date">
-                <span title="发表于 2025.05.10"><i class="far fa-calendar-alt"></i> 2025.05.10</span>
-              </div>
-              
-             
-            
-              <div class="post-meta-item categories">
-                
-                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E5%A4%9A%E4%BA%BA%E8%81%94%E6%9C%BA%E5%AF%B9%E6%88%98/">多人联机对战</a>
-                
-              </div>
-             
-            
-             <div class="post-meta-item wordcount">
-                
-                  <i class="fas fa-pencil-alt"></i> <span class="post-count">328 字</span>
-                   
-                
-                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
-                                       
-              </div>
-             
-        </div>
-          <div class="content">
-            
-                  今天准备竞赛演示环境，做好现场预案——竞赛最怕环境出问题。
-演示拓扑：
-123[演示服务器笔记本] ←局域网→ [3台客户端笔记本]       ↑  路由器（自带热点备用）
-
-硬件预案：
-
-服务器：2 台备用机器（配置好环境 + 代码，万一主力机故障秒换）；
-网络：主用现场路由器；备用手机热点（服务器开热点让客户端连）；
-电源：全部接电（现场插座数量提前踩点）。
-
-软件预案：
-
-一键启动脚本 start_demo.sh：
-
-123456#!/bin/bash# 用法: ./start_d...
-             
-          </div>
-        </div>
-      <div class="post-footer">
-        
-        <div class="readmore"><a href="/2025/05/10/2025-05-10-%E6%BC%94%E7%A4%BA%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA%EF%BD%9C%E7%AB%9E%E8%B5%9B%E7%8E%B0%E5%9C%BA%E9%A2%84%E6%A1%88/">阅读全文 »</a></div>   
-        
-    </div>
-    
   </div>
 
 
@@ -827,6 +823,23 @@ UI组件库选Element Plus，后台管理系统成熟
 
 
 
+  
+<script>
+if (document.getElementsByClassName('mermaid').length) {
+    if (window.mermaidJsLoad) {
+      mermaid.run ? mermaid.run() : mermaid.init()
+    } else {
+      $.getScript("https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js", function () {
+        window.mermaidJsLoad = true
+        mermaid.initialize({
+          theme: "default",
+        })
+        mermaid.run ? mermaid.run() : mermaid.init()
+      })
+    }
+  }
+  </script>
+  
 
 
 
