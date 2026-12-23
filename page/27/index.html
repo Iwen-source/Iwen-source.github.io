@@ -220,6 +220,54 @@
     
       <div class="recent-post-item">
           <div class="post-title ">
+            <a href="/2024/08/21/2024-08-21-%E5%86%85%E5%AD%98%E6%B3%84%E6%BC%8F%E6%8E%92%E6%9F%A5%EF%BD%9CValgrind%E5%85%A8%E9%9D%A2%E6%A3%80%E6%B5%8B/">内存泄漏排查｜Valgrind全面检测</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2024.08.21"><i class="far fa-calendar-alt"></i> 2024.08.21</span>
+              </div>
+              
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/2D%E6%A8%AA%E7%89%88%E9%97%AF%E5%85%B3%E6%B8%B8%E6%88%8F/">2D横版闯关游戏</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">346 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+                  今天用 Valgrind 全面排查内存泄漏，这是验收硬指标（泄漏率 &lt;0.5%）的关键一步。
+1valgrind --leak-check=full --show-leak-kinds=definite ./game
+
+跑一局完整游戏（进关卡 → 打敌人 → 过关 → 结算 → 退出），分析报告。
+发现的问题：
+
+纹理泄漏：切换场景时 ResourceManager 的纹理没有释放 → 每次切关 definitely lost 增加。修复：Scene::exit() 时调用 Reso...
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2024/08/21/2024-08-21-%E5%86%85%E5%AD%98%E6%B3%84%E6%BC%8F%E6%8E%92%E6%9F%A5%EF%BD%9CValgrind%E5%85%A8%E9%9D%A2%E6%A3%80%E6%B5%8B/">阅读全文 »</a></div>   
+        
+    </div>
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
             <a href="/2024/08/20/2024-08-20-%E6%80%A7%E8%83%BD%E5%88%86%E6%9E%90%EF%BD%9C%E5%B8%A7%E7%8E%87%E7%93%B6%E9%A2%88%E5%AE%9A%E4%BD%8D/">性能分析｜帧率瓶颈定位</a>
           </div>
           <div class="post-meta">
@@ -644,50 +692,6 @@ Boss 状态机：
       <div class="post-footer">
         
         <div class="readmore"><a href="/2024/08/08/2024-08-08-%E7%AC%AC%E4%B8%89%E5%85%B3%EF%BD%9C%E6%95%8C%E4%BA%BA%E5%AF%86%E9%9B%86%E4%B8%8E%E6%88%98%E6%96%97%E5%BC%BA%E5%8C%96/">阅读全文 »</a></div>   
-        
-    </div>
-    
-      <div class="recent-post-item">
-          <div class="post-title ">
-            <a href="/2024/08/06/2024-08-06-%E7%AC%AC%E4%BA%8C%E5%85%B3%EF%BD%9C%E5%B9%B3%E5%8F%B0%E8%B7%B3%E8%B7%83%E4%B8%8E%E7%A7%BB%E5%8A%A8%E6%9C%BA%E5%85%B3/">第二关｜平台跳跃与移动机关</a>
-          </div>
-          <div class="post-meta">
-            
-            
-              <div class="post-meta-item date">
-                <span title="发表于 2024.08.06"><i class="far fa-calendar-alt"></i> 2024.08.06</span>
-              </div>
-              
-             
-            
-              <div class="post-meta-item categories">
-                
-                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/2D%E6%A8%AA%E7%89%88%E9%97%AF%E5%85%B3%E6%B8%B8%E6%88%8F/">2D横版闯关游戏</a>
-                
-              </div>
-             
-            
-             <div class="post-meta-item wordcount">
-                
-                  <i class="fas fa-pencil-alt"></i> <span class="post-count">451 字</span>
-                   
-                
-                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
-                                       
-              </div>
-             
-        </div>
-          <div class="content">
-            
-                  今天设计第二关”浮空遗迹”，主题是平台跳跃 + 移动平台。
-新增移动平台实体（MovingPlatform）：
-12345678910class MovingPlatform : public Entity &#123;public:    void init(const Vec2&amp; start, const Vec2&amp; end, float speed);    void update(float dt) override;    void onPlayerStand(P...
-             
-          </div>
-        </div>
-      <div class="post-footer">
-        
-        <div class="readmore"><a href="/2024/08/06/2024-08-06-%E7%AC%AC%E4%BA%8C%E5%85%B3%EF%BD%9C%E5%B9%B3%E5%8F%B0%E8%B7%B3%E8%B7%83%E4%B8%8E%E7%A7%BB%E5%8A%A8%E6%9C%BA%E5%85%B3/">阅读全文 »</a></div>   
         
     </div>
     

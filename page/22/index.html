@@ -220,6 +220,50 @@
     
       <div class="recent-post-item">
           <div class="post-title ">
+            <a href="/2025/03/09/2025-03-09-%E6%9C%8D%E5%8A%A1%E5%99%A8%E5%8E%8B%E6%B5%8B%E5%88%9D%E7%89%88%EF%BD%9C%E5%B9%B6%E5%8F%91%E8%BF%9E%E6%8E%A5%E6%B5%8B%E8%AF%95/">服务器压测初版｜并发连接测试</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2025.03.09"><i class="far fa-calendar-alt"></i> 2025.03.09</span>
+              </div>
+              
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E5%A4%9A%E4%BA%BA%E8%81%94%E6%9C%BA%E5%AF%B9%E6%88%98/">多人联机对战</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">334 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+                  今天写压测工具，给服务器做第一轮并发测试。
+压测工具（tests/stress_client.c）：模拟大量客户端并发连接 + 发消息。
+123456789/* 用法: ./stress 100  → 并发100连接 */int main(int argc, char **argv) &#123;    int n = atoi(argv[1]);    pthread_t threads[200];    for (int i = 0; i &lt; n; i++)        pth...
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2025/03/09/2025-03-09-%E6%9C%8D%E5%8A%A1%E5%99%A8%E5%8E%8B%E6%B5%8B%E5%88%9D%E7%89%88%EF%BD%9C%E5%B9%B6%E5%8F%91%E8%BF%9E%E6%8E%A5%E6%B5%8B%E8%AF%95/">阅读全文 »</a></div>   
+        
+    </div>
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
             <a href="/2025/03/06/2025-03-06-epoll%E8%B0%83%E7%A0%94%EF%BD%9CIO%E5%A4%9A%E8%B7%AF%E5%A4%8D%E7%94%A8%E9%80%89%E5%9E%8B%E9%AA%8C%E8%AF%81/">epoll调研｜IO多路复用选型验证</a>
           </div>
           <div class="post-meta">
@@ -660,59 +704,6 @@ src/common/net.h 接口：
       <div class="post-footer">
         
         <div class="readmore"><a href="/2025/02/17/2025-02-17-%E7%BD%91%E7%BB%9C%E5%B1%82%E6%8A%BD%E8%B1%A1%EF%BD%9C%E6%9C%8D%E5%8A%A1%E5%99%A8%E5%AE%A2%E6%88%B7%E7%AB%AF%E5%85%B1%E7%94%A8%E5%B0%81%E8%A3%85/">阅读全文 »</a></div>   
-        
-    </div>
-    
-      <div class="recent-post-item">
-          <div class="post-title ">
-            <a href="/2025/02/14/2025-02-14-%E5%B1%80%E5%9F%9F%E7%BD%91%E7%8E%AF%E5%A2%83%E6%B5%8B%E8%AF%95%EF%BD%9C%E5%8F%8C%E6%9C%BA%E8%81%94%E8%B0%83/">局域网环境测试｜双机联调</a>
-          </div>
-          <div class="post-meta">
-            
-            
-              <div class="post-meta-item date">
-                <span title="发表于 2025.02.14"><i class="far fa-calendar-alt"></i> 2025.02.14</span>
-              </div>
-              
-             
-            
-              <div class="post-meta-item categories">
-                
-                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E5%A4%9A%E4%BA%BA%E8%81%94%E6%9C%BA%E5%AF%B9%E6%88%98/">多人联机对战</a>
-                
-              </div>
-             
-            
-             <div class="post-meta-item wordcount">
-                
-                  <i class="fas fa-pencil-alt"></i> <span class="post-count">340 字</span>
-                   
-                
-                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
-                                       
-              </div>
-             
-        </div>
-          <div class="content">
-            
-                  今天做第一次真实局域网双机联调：两台笔记本通过路由器组网，跑通”多客户端连接 + 收发消息”。
-测试场景：
-
-机器A：Ubuntu 服务器（IP 192.168.1.10，端口 9527）；
-机器B：Windows + 虚拟机 Ubuntu 客户端（IP 192.168.1.20）；
-再加一个本机回环客户端凑 3 个连接。
-
-步骤与结果：
-
-服务器打印本机 IP（192.168.1.10）✓；
-客户端 ./client 192.168.1.10 9527 连接成功 ✓；
-3 个客户端同时连...
-             
-          </div>
-        </div>
-      <div class="post-footer">
-        
-        <div class="readmore"><a href="/2025/02/14/2025-02-14-%E5%B1%80%E5%9F%9F%E7%BD%91%E7%8E%AF%E5%A2%83%E6%B5%8B%E8%AF%95%EF%BD%9C%E5%8F%8C%E6%9C%BA%E8%81%94%E8%B0%83/">阅读全文 »</a></div>   
         
     </div>
     

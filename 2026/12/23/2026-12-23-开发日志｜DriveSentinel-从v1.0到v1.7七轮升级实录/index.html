@@ -1,0 +1,601 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+  <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  
+    <link rel="icon" href="/img/avatar.png">
+  
+  
+      <meta name="author" content="JeremyWard">
+  
+  
+      <meta name="subtitle" content="AI Agent · FDE工程师 · 全栈开发工程师 · 软件工程">
+  
+  
+      <meta name="description" content="记录AI Agent、大模型应用、后端开发、项目实战，作为个人技术作品集，展示实习、课程项目与竞赛经历">
+  
+  
+      <meta name="keywords" content=",AI Agent,大模型应用,全栈开发,后端开发,软件工程,Python,PyTorch,Spring Cloud,Vue3,LangChain,FastAPI,C/C++,Linux,RAG,项目作品集">
+  
+  
+
+  
+
+  <title>开发日志｜DriveSentinel 从 v1.0 到 v1.7 七轮升级实录：10GB 流式迁移恢复、安全 PoC 攻防与 AI 解释层 | JeremyWard✨ | 个人博客</title>
+
+  
+
+  
+
+  
+
+  <link rel="stylesheet" href="/css/style.css" >
+  <link rel="stylesheet" href="/css/partial/dark.css" >
+
+  
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin="">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;700&amp;display=swap"  media="print" onload="this.media='all'">
+  
+  
+  
+
+  
+    
+      <link rel="stylesheet" href="/css/partial/highlight/atom-one-light.css">
+    
+      <link rel="stylesheet" href="/css/about-projects.css">
+    
+      <link rel="stylesheet" href="/css/post-demos.css">
+    
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free/css/all.min.css">
+    
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@latest/dist/jquery.fancybox.min.css">
+    
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/a2396837/CDN@latest/css/iconfont.css">
+    
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css">
+    
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.5.7/dist/jquery.fancybox.min.css">
+    
+  
+
+  
+    <script src="/js/todark.js"></script>
+    
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+  <body>
+    
+<div class="nav index" style="height: 60px;">
+    <div class="title animated fadeInDown">
+        <div class="layui-container">
+                <div class="nav-title"><a href="/" title="JeremyWard✨ | 个人博客">JeremyWard✨ | 个人博客</a></div>
+            <div class="nav-list">
+                <button type="button" aria-label="站点导航" aria-controls="site-navigation" aria-expanded="false"><span></span><span></span><span></span></button>
+                <ul class="layui-nav" id="site-navigation" lay-filter="">
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/search/ ">
+                            <i class=" fas fa-search-plus " style="color: rgb(3 169 244);"></i>
+                            <span class="layui-nav-item-name">搜索</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/ ">
+                            <i class=" fab fa-fort-awesome " style="color: rgb(255 107 107);"></i>
+                            <span class="layui-nav-item-name">首页</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/archives/ ">
+                            <i class=" fas fa-archive " style="color: rgb(10 189 227);"></i>
+                            <span class="layui-nav-item-name">时间线</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/tags/ ">
+                            <i class=" fas fa-hashtag " style="color: rgb(254 202 87);"></i>
+                            <span class="layui-nav-item-name">标签</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/categories/ ">
+                            <i class=" far fa-folder-open " style="color: rgb(29 209 161);"></i>
+                            <span class="layui-nav-item-name">分类</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/about/ ">
+                            <i class=" fab fa-grav " style="color: rgb(154 106 247);"></i>
+                            <span class="layui-nav-item-name">关于</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/guestbook/ ">
+                            <i class=" fab fa-telegram " style="color: hsl(205deg 100% 50%);"></i>
+                            <span class="layui-nav-item-name">留言</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/link/ ">
+                            <i class=" fab fa-weixin " style="color: hsl(152deg 73% 45%);"></i>
+                            <span class="layui-nav-item-name">友链</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/shuoshuo/ ">
+                            <i class=" fas fa-coffee " style="color:#31c7c1;"></i>
+                            <span class="layui-nav-item-name">说说</span>
+                        </a>
+                    </li>
+                    
+                    
+                        <li class="layui-nav-item" id="btn-toggle-dark">🌙</li>
+                    
+                    <span class="layui-nav-bar" style="left: 342px; top: 78px; width: 0px; opacity: 0;"></span>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+    
+<header class="header">
+        
+            <div class="logo">
+                    <a href="/"><img src="/img/avatar.png" alt="JeremyWard✨ | 个人博客"></a>
+            </div>
+         
+     
+
+            <div class="motto">
+                <span>AI Agent · FDE工程师 · 全栈开发工程师 · 软件工程</span>
+            </div>
+    
+    
+            <div class="social">
+                
+                        <a class="social-icon" href="https://github.com/Iwen-source" target="_blank" rel="noopener" aria-label="GitHub" style="color:#1898ed">
+                            <i class="fab fa-github" aria-hidden="true"></i>
+                          </a>
+                 
+                        <a class="social-icon" href="mailto:dod98017@gmail.com" target="_blank" rel="noopener" aria-label="Email" style="color:#dc2685">
+                            <i class="far fa-envelope" aria-hidden="true"></i>
+                          </a>
+                 
+            </div>
+     
+</header>
+
+    
+<article id="post">
+  <div class="post-title">开发日志｜DriveSentinel 从 v1.0 到 v1.7 七轮升级实录：10GB 流式迁移恢复、安全 PoC 攻防与 AI 解释层</div>
+  
+<div class="post-meta">
+    
+    
+      <div class="post-meta-item date">
+        <span title="发表于 2026.12.23"><i class="far fa-calendar-alt"></i> 2026.12.23</span>
+      </div>
+      
+     
+    
+      <div class="post-meta-item categories">
+        
+          <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/AI-Agent/">AI Agent</a>
+        
+      </div>
+     
+    
+     <div class="post-meta-item wordcount">
+        
+          <i class="fas fa-pencil-alt"></i> <span class="post-count">4.1k 字</span>
+           
+        
+          <i class="far fa-clock"></i> <span class="post-count">17 分钟</span>
+                               
+      </div>
+     
+</div>
+
+
+  
+  
+    <div id="toc" class="toc">
+          <h1>目录</h1>
+          <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E3%80%81%E4%B8%83%E4%B8%AA%E9%87%8C%E7%A8%8B%E7%A2%91%E6%BC%94%E8%BF%9B%E6%80%BB%E8%A7%88"><span class="toc-number">1.</span> <span class="toc-text">一、七个里程碑演进总览</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C%E3%80%81%E6%96%B0%E7%9A%84%E7%B3%BB%E7%BB%9F%E6%9E%B6%E6%9E%84%E5%9B%BE%EF%BC%88v1-7-%E5%BD%A2%E6%80%81%EF%BC%89"><span class="toc-number">2.</span> <span class="toc-text">二、新的系统架构图（v1.7 形态）</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89%E3%80%81%E6%A0%B8%E5%BF%83%E4%BB%A3%E7%A0%81%E5%89%96%E6%9E%90"><span class="toc-number">3.</span> <span class="toc-text">三、核心代码剖析</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E5%90%8C%E6%97%B6%E6%8B%A6%E6%88%AA-POSIX-%E8%BD%AF%E9%93%BE%E4%B8%8E-Windows-NTFS-Junction%EF%BC%88services-prediction-app-path-guard-py%EF%BC%89"><span class="toc-number">3.1.</span> <span class="toc-text">1. 同时拦截 POSIX 软链与 Windows NTFS Junction（services&#x2F;prediction&#x2F;app&#x2F;path_guard.py）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-PhotoRec-%E5%8F%AF%E6%89%A7%E8%A1%8C%E6%96%87%E4%BB%B6%E4%BB%A3%E7%A0%81%E9%94%81%E5%AE%9A%E5%93%88%E5%B8%8C%E4%BC%98%E5%85%88%EF%BC%88services-prediction-app-recovery-engine-py%EF%BC%89"><span class="toc-number">3.2.</span> <span class="toc-text">2. PhotoRec 可执行文件代码锁定哈希优先（services&#x2F;prediction&#x2F;app&#x2F;recovery_engine.py）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-Java-%E5%85%88%E8%90%BD%E5%BA%93-PENDING-%E5%90%8E%E5%90%AF%E5%8A%A8%E5%AD%90%E8%BF%9B%E7%A8%8B%EF%BC%8C%E6%B6%88%E9%99%A4%E5%AD%A4%E5%84%BF%E4%BB%BB%E5%8A%A1%EF%BC%88RecoveryJobService-java%EF%BC%89"><span class="toc-number">3.3.</span> <span class="toc-text">3. Java 先落库 PENDING 后启动子进程，消除孤儿任务（RecoveryJobService.java）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-AI-%E8%A7%A3%E9%87%8A%E5%B1%82%E4%B8%A5%E6%A0%BC%E7%99%BD%E5%90%8D%E5%8D%95%E4%B8%8E%E8%A3%B8%E6%96%87%E4%BB%B6%E5%90%8D-%E5%BA%8F%E5%88%97%E5%8F%B7%E8%84%B1%E6%95%8F%EF%BC%88services-prediction-app-ai-insight-py%EF%BC%89"><span class="toc-number">3.4.</span> <span class="toc-text">4. AI 解释层严格白名单与裸文件名&#x2F;序列号脱敏（services&#x2F;prediction&#x2F;app&#x2F;ai_insight.py）</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B%E3%80%81%E8%B8%A9%E8%BF%87%E7%9A%84-9-%E4%B8%AA%E7%9C%9F%E5%AE%9E%E5%A4%A7%E5%9D%91%E4%B8%8E%E6%8E%92%E6%9F%A5%E8%A7%A3%E5%86%B3"><span class="toc-number">4.</span> <span class="toc-text">四、踩过的 9 个真实大坑与排查解决</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%94%E3%80%81%E5%81%A5%E5%A3%AE%E6%80%A7%E5%88%B0%E5%BA%95%E4%BD%93%E7%8E%B0%E5%9C%A8%E5%93%AA%EF%BC%9F"><span class="toc-number">5.</span> <span class="toc-text">五、健壮性到底体现在哪？</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AD%E3%80%81%E8%BF%98%E6%B2%A1%E5%85%B3%E9%97%AD%E7%9A%84%E6%8C%82%E8%B4%A6%E4%B8%8E%E5%B7%B2%E7%9F%A5%E9%99%90%E5%88%B6"><span class="toc-number">6.</span> <span class="toc-text">六、还没关闭的挂账与已知限制</span></a></li></ol>
+      </div>
+    
+  <div class="content">
+        <div><p>上一篇日志写到五轮返工后，DriveSentinel 在 <code>v1.0-single-machine</code>（<code>113896a</code>）基线上拿到「单机可信操作者有条件放行」。那时候账面还摆得很清楚：数据恢复卡死在 128MB 内存雕刻上限，迁移还是单文件整读整写、强杀即重来，安全防线靠环境变量静态白名单，预测模型 8 项任务全部 BLOCKED。</p>
+<p>从 2026-12-22 晚到 2026-12-23 下午，我们在不碰 <code>v1.0-single-machine</code> 冻结基线的前提下，按特性分支一轮一验，连续推进了七个里程碑版本（<code>v1.1-migration</code> → <code>v1.7-real-use</code>，最终合入 <code>main</code> <code>58b1bef</code>）。每一轮都经历「先核实再动手 → 全量回归 → 独立复审 → 打回修洞 → 再验收」。这篇把这七轮的新架构、核心代码、踩过的真坑和健壮性落地证据逐项摊开。</p>
+<p>先说结论：<strong>系统依然严格保持单机可信操作者定位，当前仓库仍为私有仓（<code>private=true</code>）；生产预测模型依然 <code>BLOCKED</code> 不出假概率，消费级 NVMe 仅走只读规则提示；物理盘只读直扫默认关闭。</strong> 真正脱胎换骨的是四块硬能力：10GB 级跨盘流式迁移与分块断点续传、GPL-2.0 PhotoRec 7.2 大镜像流式恢复、从授权根到 Windows NTFS Junction 的全链路 fail-closed 安全防线，以及带白名单脱敏和二次确认的阿里云百炼 <code>deepseek-v4.1-flash</code> AI 解释层。</p>
+<hr>
+<h2 id="一、七个里程碑演进总览"><a href="#一、七个里程碑演进总览" class="headerlink" title="一、七个里程碑演进总览"></a>一、七个里程碑演进总览</h2><table>
+<thead>
+<tr>
+<th align="left">里程碑 Tag</th>
+<th align="left">Merge Commit</th>
+<th align="left">核心目标与交付结果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><code>v1.1-migration</code></td>
+<td align="left"><code>37a995f</code></td>
+<td align="left">跨盘流式迁移：8–64MB 分块、SQLite WAL + DB 双持久化状态机、&gt;1GB 分块续传、落盘回读 SHA-256 自动重拷一次、HMAC 授权根注册表</td>
+</tr>
+<tr>
+<td align="left"><code>v1.2-recovery</code></td>
+<td align="left"><code>bceaf8a</code></td>
+<td align="left">切换 GPL-2.0 许可证，独立子进程编排 <strong>PhotoRec 7.2</strong> 去除 128MB 上限，支持 ≥2GB 大镜像流式恢复、前后源哈希核验、<code>report.xml</code> 分页过滤</td>
+</tr>
+<tr>
+<td align="left"><code>v1.3-prediction</code></td>
+<td align="left"><code>fc2ac78</code></td>
+<td align="left">基于 Backblaze 11 季度真实 ZIP 的严格时间切分基线对比、企业级 HDD 与消费级 NVMe 适用范围硬隔离；顺手修掉两项 M2 挂账</td>
+</tr>
+<tr>
+<td align="left"><code>v1.4-release-prep</code></td>
+<td align="left"><code>660710a</code></td>
+<td align="left">M0 三项真机复验脚本、物理盘只读直扫三重门禁（默认关闭）、M3 预测明细导出与同规则 FPR 公平增益、Windows 便携包打包</td>
+</tr>
+<tr>
+<td align="left"><code>v1.5-hardening</code></td>
+<td align="left"><code>b8118e2</code></td>
+<td align="left">陌生人干净目录便携包端到端实测（连修 5 处阻塞）、PoC 抓出并修复 Windows NTFS Junction 绕过、10.00 GiB 跨盘迁移与恢复真机实测</td>
+</tr>
+<tr>
+<td align="left"><code>v1.6-ai-insight</code></td>
+<td align="left"><code>78eb4ea</code></td>
+<td align="left">注册表与 HMAC 密钥文件统一查 Junction；接入阿里云百炼 <code>deepseek-v4.1-flash</code> 脱敏确认式 AI 解释层（健康&#x2F;迁移恢复&#x2F;预测三处）</td>
+</tr>
+<tr>
+<td align="left"><code>v1.7-real-use</code></td>
+<td align="left"><code>58b1bef</code></td>
+<td align="left">百炼本地隐藏输入配置向导与一键自检、新手 3 步引导与快捷入口、任务报告 Markdown&#x2F;PDF 导出、数据安全 5 场景一键复跑脚本</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="二、新的系统架构图（v1-7-形态）"><a href="#二、新的系统架构图（v1-7-形态）" class="headerlink" title="二、新的系统架构图（v1.7 形态）"></a>二、新的系统架构图（<code>v1.7</code> 形态）</h2><p>和 <code>v1.0</code> 相比，这一轮升级把原来的单块 <code>disk_ops</code> 拆成了独立职责的流式迁移引擎、PhotoRec 恢复编排器、预测适用范围总览与脱敏 AI 解释层，并在 Java &#x2F; Python 两侧统一了 HMAC 授权根与重解析点门禁：</p>
+<pre class="mermaid">flowchart LR
+  User["操作者浏览器 (127.0.0.1:4173)"] --&gt; Web["Vue 3 控制台 / 便携包 scripts/serve-web.py"]
+  Web --&gt;|"/api/* (Session + CSRF)"| Java["Spring Boot 3.5 业务服务 (8080)"]
+  Java --&gt; PG["PostgreSQL 17 (Flyway V1–V6)"]
+  Java --&gt;|"X-Internal-Token"| Py["FastAPI 引擎与数据服务 (8000)"]
+
+  subgraph SafetyLayer["双层安全门禁 (Java + Python 同口径)"]
+    Guard["path_guard.py / AuthorizedRootService.java&lt;br/&gt;HMAC-SHA256 授权根 · 卷序列号 · NTFS Junction 拦截"]
+  end
+
+  Py --&gt; Guard
+  Guard --&gt; Mig["migration_engine.py&lt;br/&gt;8–64MB 流式拷贝 · 分块续传 · 回读校验"]
+  Guard --&gt; Rec["recovery_engine.py&lt;br/&gt;PhotoRec 7.2 子进程 · 只读哈希 · 物理盘门禁"]
+  Py --&gt; Pred["model_registry.py&lt;br/&gt;M3 公平对比 · BLOCKED 门禁 · HDD/NVMe 边界"]
+  Py --&gt; AI["ai_insight.py&lt;br/&gt;百炼 deepseek-v4.1-flash · 白名单脱敏 · 预览确认"]
+
+  Offline["pipelines/m3_baseline.py&lt;br/&gt;Backblaze 11 季度 ZIP (Q3 封存)"] --&gt;|"baseline-report.json"| Pred</pre>
+
+<p>高危磁盘写入与恢复在进入引擎之前，必须走完下面四道硬门禁，任一环节不确定均按 fail-closed 拒绝：</p>
+<pre class="mermaid">flowchart TD
+  Req["写入 / 恢复请求"] --&gt; G1{"confirmWrite=true&lt;br/&gt;人工高危确认?"}
+  G1 -- "否" --&gt; Deny1["400 / 403 拒绝"]
+  G1 -- "是" --&gt; G2{"HMAC-SHA256 验签&lt;br/&gt;授权根注册表 + 卷序核对"}
+  G2 -- "篡改 / 漂移 / UNKNOWN" --&gt; Deny2["403 Fail-Closed 拒绝"]
+  G2 -- "通过" --&gt; G3{"系统目录 / 同卷回写 /&lt;br/&gt;NTFS Junction 重解析点检查"}
+  G3 -- "命中危险目标" --&gt; Deny3["403 拦截并留审计"]
+  G3 -- "通过" --&gt; G4["Java 先落库 PENDING&lt;br/&gt;再启动 Python 引擎"]
+  G4 --&gt; G5["流式执行 + 前后/回读 SHA-256 核验"]</pre>
+
+<hr>
+<h2 id="三、核心代码剖析"><a href="#三、核心代码剖析" class="headerlink" title="三、核心代码剖析"></a>三、核心代码剖析</h2><h3 id="1-同时拦截-POSIX-软链与-Windows-NTFS-Junction（services-prediction-app-path-guard-py）"><a href="#1-同时拦截-POSIX-软链与-Windows-NTFS-Junction（services-prediction-app-path-guard-py）" class="headerlink" title="1. 同时拦截 POSIX 软链与 Windows NTFS Junction（services/prediction/app/path_guard.py）"></a>1. 同时拦截 POSIX 软链与 Windows NTFS Junction（<code>services/prediction/app/path_guard.py</code>）</h3><p>Windows 普通用户不需要管理员权限就能执行 <code>cmd /c mklink /J</code> 创建目录联接点（NTFS Junction），而 Python 3.10 在 Windows 上对 Junction 调用 <code>stat.S_ISLNK()</code> 返回 <code>False</code>。修复方式是在逐级 <code>lstat</code> 时检查 <code>FILE_ATTRIBUTE_REPARSE_POINT (0x400)</code>，并把同一校验统一应用到授权根目录、目标路径、<code>authorized-roots.json</code> 与 <code>roots-hmac.key</code>：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">def</span> <span class="title function_">_is_link_or_reparse_point</span>(<span class="params">st: os.stat_result</span>) -&gt; <span class="built_in">bool</span>:</span><br><span class="line">    <span class="string">&quot;&quot;&quot;同时识别 POSIX/Windows 符号链接与 Windows NTFS Junction/重解析点（FILE_ATTRIBUTE_REPARSE_POINT）。&quot;&quot;&quot;</span></span><br><span class="line">    <span class="keyword">if</span> stat.S_ISLNK(st.st_mode):</span><br><span class="line">        <span class="keyword">return</span> <span class="literal">True</span></span><br><span class="line">    attrs = <span class="built_in">getattr</span>(st, <span class="string">&quot;st_file_attributes&quot;</span>, <span class="number">0</span>)</span><br><span class="line">    reparse_flag = <span class="built_in">getattr</span>(stat, <span class="string">&quot;FILE_ATTRIBUTE_REPARSE_POINT&quot;</span>, <span class="number">0x400</span>)</span><br><span class="line">    <span class="keyword">return</span> <span class="built_in">bool</span>(attrs &amp; reparse_flag)</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">assert_not_symlink_raw</span>(<span class="params">path: Path, label: <span class="built_in">str</span></span>) -&gt; <span class="literal">None</span>:</span><br><span class="line">    <span class="string">&quot;&quot;&quot;不调用 resolve()，从根前缀逐级 lstat 检查所有祖先目录与目标本身，兼容 Windows 长路径与重解析点。&quot;&quot;&quot;</span></span><br><span class="line">    abs_p = Path(strip_win_long_prefix(os.path.abspath(<span class="built_in">str</span>(path))))</span><br><span class="line">    cur = Path(abs_p.anchor) <span class="keyword">if</span> abs_p.anchor <span class="keyword">else</span> Path(<span class="string">&quot;/&quot;</span>)</span><br><span class="line">    <span class="keyword">for</span> part <span class="keyword">in</span> abs_p.parts[<span class="number">1</span>:] <span class="keyword">if</span> abs_p.anchor <span class="keyword">else</span> abs_p.parts:</span><br><span class="line">        cur = cur / part</span><br><span class="line">        os_cur = to_os_path(cur)</span><br><span class="line">        <span class="keyword">if</span> os.path.lexists(os_cur) <span class="keyword">and</span> _is_link_or_reparse_point(os.lstat(os_cur)):</span><br><span class="line">            <span class="keyword">raise</span> PermissionError(<span class="string">f&quot;安全门禁：<span class="subst">&#123;label&#125;</span> 或其父级前缀不允许为符号链接或重解析点 (<span class="subst">&#123;part&#125;</span>)&quot;</span>)</span><br></pre></td></tr></table></figure>
+
+<h3 id="2-PhotoRec-可执行文件代码锁定哈希优先（services-prediction-app-recovery-engine-py）"><a href="#2-PhotoRec-可执行文件代码锁定哈希优先（services-prediction-app-recovery-engine-py）" class="headerlink" title="2. PhotoRec 可执行文件代码锁定哈希优先（services/prediction/app/recovery_engine.py）"></a>2. PhotoRec 可执行文件代码锁定哈希优先（<code>services/prediction/app/recovery_engine.py</code>）</h3><p>早期版本先读 <code>tools/testdisk/source.json</code> 中的 <code>photorec_sha256</code>，缺失时才回退代码常量。复审指出同用户可写 <code>source.json</code>，外部 JSON 会覆盖代码锁定值。收紧后对 <code>photorec_win.exe</code> 始终锚定代码常量 <code>LOCKED_PHOTOREC_WIN_SHA256</code>，外部 JSON 与代码锁定值不一致直接拒绝：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">def</span> <span class="title function_">verify_photorec_binary_hash</span>(<span class="params">exe_path: Path, receipt: <span class="built_in">dict</span>[<span class="built_in">str</span>, <span class="type">Any</span>]</span>) -&gt; <span class="built_in">str</span>:</span><br><span class="line">    <span class="string">&quot;&quot;&quot;强制校验 PhotoRec 可执行文件 SHA-256，代码锁定值优先于外部 source.json（fail-closed）。&quot;&quot;&quot;</span></span><br><span class="line">    actual_sha = stream_sha256(exe_path).lower()</span><br><span class="line">    receipt_sha = <span class="built_in">str</span>(receipt.get(<span class="string">&quot;photorec_sha256&quot;</span>) <span class="keyword">or</span> <span class="string">&quot;&quot;</span>).strip().lower()</span><br><span class="line">    <span class="keyword">if</span> exe_path.name.lower() == <span class="string">&quot;photorec_win.exe&quot;</span>:</span><br><span class="line">        expected_sha = LOCKED_PHOTOREC_WIN_SHA256</span><br><span class="line">        <span class="keyword">if</span> receipt_sha <span class="keyword">and</span> <span class="keyword">not</span> hmac.compare_digest(receipt_sha, expected_sha):</span><br><span class="line">            <span class="keyword">raise</span> PermissionError(</span><br><span class="line">                <span class="string">&quot;安全门禁：tools/testdisk/source.json 中的 photorec_sha256 与代码锁定值不一致，已拒绝执行&quot;</span></span><br><span class="line">            )</span><br><span class="line">    <span class="keyword">else</span>:</span><br><span class="line">        expected_sha = receipt_sha</span><br><span class="line">    <span class="keyword">if</span> <span class="keyword">not</span> expected_sha:</span><br><span class="line">        <span class="keyword">raise</span> PermissionError(<span class="string">&quot;安全门禁：缺少 PhotoRec 可执行文件锁定 SHA-256 校验值，已拒绝执行&quot;</span>)</span><br><span class="line">    <span class="keyword">if</span> <span class="keyword">not</span> hmac.compare_digest(actual_sha, expected_sha):</span><br><span class="line">        <span class="keyword">raise</span> PermissionError(</span><br><span class="line">            <span class="string">f&quot;安全门禁：PhotoRec 可执行文件 SHA-256 校验不匹配（期望=<span class="subst">&#123;expected_sha[:<span class="number">16</span>]&#125;</span>...，实际=<span class="subst">&#123;actual_sha[:<span class="number">16</span>]&#125;</span>...），已拒绝执行&quot;</span></span><br><span class="line">        )</span><br><span class="line">    <span class="keyword">return</span> actual_sha</span><br></pre></td></tr></table></figure>
+
+<h3 id="3-Java-先落库-PENDING-后启动子进程，消除孤儿任务（RecoveryJobService-java）"><a href="#3-Java-先落库-PENDING-后启动子进程，消除孤儿任务（RecoveryJobService-java）" class="headerlink" title="3. Java 先落库 PENDING 后启动子进程，消除孤儿任务（RecoveryJobService.java）"></a>3. Java 先落库 <code>PENDING</code> 后启动子进程，消除孤儿任务（<code>RecoveryJobService.java</code>）</h3><p>原实现先调用 Python 启动恢复子进程、拿到 <code>job_id</code> 后再写数据库；若中间数据库失败或进程崩溃，Python 侧已启动的 PhotoRec 子进程就会成为孤儿任务。改造后由 Java 预分配 <code>jobId</code> 先落库 <code>PENDING</code>，再透传给 Python，调用失败立即在 <code>catch</code> 块将记录置 <code>FAILED</code>：</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><span class="line"><span class="type">String</span> <span class="variable">jobId</span> <span class="operator">=</span> <span class="string">&quot;rec-&quot;</span> + UUID.randomUUID().toString().replace(<span class="string">&quot;-&quot;</span>, <span class="string">&quot;&quot;</span>).substring(<span class="number">0</span>, <span class="number">16</span>);</span><br><span class="line">entity.jobId = jobId;</span><br><span class="line">entity.status = <span class="string">&quot;PENDING&quot;</span>;</span><br><span class="line">repo.saveAndFlush(entity);</span><br><span class="line"></span><br><span class="line">JsonNode summary;</span><br><span class="line"><span class="keyword">try</span> &#123;</span><br><span class="line">  summary = data.postInternal(<span class="string">&quot;/internal/disk-ops/recovery/jobs&quot;</span>, req, <span class="string">&quot;流式大镜像恢复&quot;</span>);</span><br><span class="line">&#125; <span class="keyword">catch</span> (RuntimeException ex) &#123;</span><br><span class="line">  <span class="type">String</span> <span class="variable">failedAt</span> <span class="operator">=</span> Instant.now().toString();</span><br><span class="line">  entity.status = <span class="string">&quot;FAILED&quot;</span>;</span><br><span class="line">  entity.errorMessage = ex.getMessage() != <span class="literal">null</span> ? ex.getMessage() : ex.getClass().getSimpleName();</span><br><span class="line">  entity.updatedAt = failedAt;</span><br><span class="line">  repo.saveAndFlush(entity);</span><br><span class="line">  <span class="keyword">throw</span> ex;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<h3 id="4-AI-解释层严格白名单与裸文件名-序列号脱敏（services-prediction-app-ai-insight-py）"><a href="#4-AI-解释层严格白名单与裸文件名-序列号脱敏（services-prediction-app-ai-insight-py）" class="headerlink" title="4. AI 解释层严格白名单与裸文件名&#x2F;序列号脱敏（services/prediction/app/ai_insight.py）"></a>4. AI 解释层严格白名单与裸文件名&#x2F;序列号脱敏（<code>services/prediction/app/ai_insight.py</code>）</h3><p>为了确保调用阿里云百炼 <code>deepseek-v4.1-flash</code> 时绝不泄露硬盘序列号、文件路径和文件名，后端除了按场景做字段白名单投影外，还对所有自由文本字段跑多轮正则清洗，同时对 <code>model</code> 字段保留 <code>redact_serial_tokens=False</code> 防止误伤 <code>ST12000NM0008</code>、<code>HGST HUH721212ALN604</code> 等合法型号名：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">def</span> <span class="title function_">_scrub_text</span>(<span class="params">value: <span class="type">Any</span>, max_len: <span class="built_in">int</span> = <span class="number">240</span>, *, redact_serial_tokens: <span class="built_in">bool</span> = <span class="literal">True</span></span>) -&gt; <span class="built_in">str</span>:</span><br><span class="line">    text = <span class="built_in">str</span>(value <span class="keyword">or</span> <span class="string">&quot;&quot;</span>).strip()</span><br><span class="line">    text = _RAW_DEV_RE.sub(<span class="string">&quot;[REDACTED_DEVICE]&quot;</span>, text)</span><br><span class="line">    text = _WIN_PATH_RE.sub(<span class="string">&quot;[REDACTED_PATH]&quot;</span>, text)</span><br><span class="line">    text = _UNIX_PATH_RE.sub(<span class="string">&quot;[REDACTED_PATH]&quot;</span>, text)</span><br><span class="line">    text = _BARE_FILENAME_RE.sub(<span class="string">&quot;[REDACTED_FILE]&quot;</span>, text)</span><br><span class="line">    text = _SERIAL_LABEL_RE.sub(<span class="string">&quot;[REDACTED_SERIAL]&quot;</span>, text)</span><br><span class="line">    text = _VENDOR_SERIAL_RE.sub(<span class="string">&quot;[REDACTED_SERIAL]&quot;</span>, text)</span><br><span class="line">    text = _HEX_HASH_RE.sub(<span class="string">&quot;[REDACTED_HASH]&quot;</span>, text)</span><br><span class="line">    <span class="keyword">if</span> redact_serial_tokens:</span><br><span class="line">        text = _ALNUM_SERIAL_TOKEN_RE.sub(<span class="string">&quot;[REDACTED_SERIAL]&quot;</span>, text)</span><br><span class="line">    <span class="keyword">return</span> text[:max_len]</span><br></pre></td></tr></table></figure>
+
+<hr>
+<h2 id="四、踩过的-9-个真实大坑与排查解决"><a href="#四、踩过的-9-个真实大坑与排查解决" class="headerlink" title="四、踩过的 9 个真实大坑与排查解决"></a>四、踩过的 9 个真实大坑与排查解决</h2><ol>
+<li>**Java 17 处理 Windows 长路径 <code>\\?\</code> 抛 <code>InvalidPathException</code>（<code>v1.1</code>）**：Python 必须加 <code>\\?\</code> 才能读写超 260 字符路径，但 Java <code>Paths.get(&quot;\\\\?\\E:\\...&quot;)</code> 会直接抛异常。改为在 <code>AuthorizedRootService.toFsPath()</code> 入口剥离 <code>\\?\</code>，依赖 Java 17 <code>WindowsPath</code> 在 Win32 系统调用层自动附加长路径前缀，随后用 &gt;265 字符真实目录实测通过。</li>
+<li><strong>Spring AOP 同类内部调用导致 <code>@Transactional</code> 失效（<code>v1.1</code>）</strong>：<code>MigrationJobService</code> 同类调用 <code>persistReport()</code> 时代理被绕过，状态表与文件表落库不具原子性。改为注入 <code>TransactionTemplate</code> 显式包裹事务。</li>
+<li><strong>PhotoRec 7.2 在 Windows 非管理员下触发 UAC 报 <code>WinError 740</code>（<code>v1.2</code>）</strong>：官方 <code>photorec_win.exe</code> 内嵌 <code>requireAdministrator</code> manifest，普通权限子进程拉起直接报错。在普通镜像模式下注入环境变量 <code>__COMPAT_LAYER=RunAsInvoker</code> 强制降权执行，既不弹 UAC，又靠 OS 权限天然封死越权写物理盘的可能。</li>
+<li><strong>PhotoRec 官方下载页返回 21KB HTML 伪装成 ZIP（<code>v1.2</code>）</strong>：<code>Download_and_donate.php/testdisk-7.2.win64.zip</code> 实际下下来是捐助跳转页 HTML，被 <code>setup-photorec.ps1</code> 的 SHA-256 校验当场拦下。切换官方直链 <code>https://www.cgsecurity.org/testdisk-7.2.win64.zip</code> 并双锁定 ZIP 与 <code>photorec_win.exe</code> 的 SHA-256。</li>
+<li><strong>Windows NTFS Junction 真实绕过漏洞被 PoC 当场抓出（<code>v1.5</code> → <code>v1.6</code>）</strong>：写安全 PoC 用普通用户 <code>cmd /c mklink /J</code> 建联接点指向授权根外部目录，<code>path_guard.resolve_allowed_path</code> 居然放行了。查明是 <code>stat.S_ISLNK()</code> 不认 NTFS Junction，改为检测 <code>FILE_ATTRIBUTE_REPARSE_POINT (0x400)</code> 并同步收紧到 <code>authorized-roots.json</code> 和 <code>roots-hmac.key</code>，实机 PoC 全部返回 <code>PermissionError</code>。</li>
+<li><strong>陌生人干净目录解压便携包连踩 5 个阻塞（<code>v1.5</code>）</strong>：在全新目录 <code>var/tmp/stranger-install</code> 解压便携包并执行 <code>start-portable.ps1</code>，连续暴露五个问题：① <code>start.ps1</code> 只找 <code>services/backend/target/*.jar</code> 不认便携包 <code>bin/drivesentinel-backend.jar</code>；② 便携包无 <code>node_modules/vite</code> 起不来前端；③ 首次运行缺 <code>.venv</code> 与 <code>var/postgres-data/PG_VERSION</code>；④ 缺 <code>artifacts/v2/development-report.json</code>；⑤ 角色引导误用 <code>local-bootstrap.json</code> 存在性做判断导致跳过。新增零外部依赖标准库代理 <code>scripts/serve-web.py</code> 托管前端并反代 <code>/api/*</code> 与 SSE，补齐自动 <code>.venv</code>（缓存重定向 <code>var/cache/uv</code> 不写 C 盘）与 <code>initdb</code> 判断，最终 102.13s 一键起服跑通登录、导入盘与迁移&#x2F;恢复&#x2F;预测全页面。</li>
+<li><strong>M3 规则基线对比口径不公平（<code>v1.4</code>）</strong>：早期把模型在 <code>1% FPR</code> 的召回减去 <code>smart_5_raw &gt; 0</code> 在 <code>6.6% FPR</code> 的召回，结果增益全是负数。改为在严格匹配规则实际 FPR 的预算下计算 <code>recall_at_rule_fpr</code> 与 <code>fair_recall_gain_at_rule_fpr</code>（<code>HGST HUH721212ALE604</code> LightGBM 达到 <code>+16.04%</code>，4 型号汇总达到 <code>+7.92%</code>），同时导出测试集预测明细 Parquet 并通过 <code>scripts/verify_m3_predictions.py</code> 独立复算 10&#x2F;10 项误差 <code>&lt; 1e-6</code>。</li>
+<li><strong>AI 解释层漏脱裸文件名与裸序列号（<code>v1.6</code>）</strong>：独立复审指出 <code>_scrub_text</code> 只脱了带盘符&#x2F;根目录的路径，自由文本里的 <code>salary_list.xlsx</code>、<code>SN: Z1Z2A3B4</code>、<code>S5GXNX0R123456A</code> 会原样发出去。当场补齐裸文件名、序列号、十六进制哈希正则清洗并补回归测试。</li>
+<li><strong>物理盘路径末尾反斜杠陷阱（<code>v1.4</code>）</strong>：Windows 下 <code>Path(r&quot;\\.\PhysicalDrive1&quot;)</code> 转字符串会自动补一个尾部 <code>\</code> 变成 <code>\\.\PhysicalDrive1\</code>，导致 <code>open()</code> 打开物理设备失败。单测抓出后在打开设备与传参给 PhotoRec 前统一 <code>rstrip(&quot;\\&quot;)</code>。</li>
+</ol>
+<hr>
+<h2 id="五、健壮性到底体现在哪？"><a href="#五、健壮性到底体现在哪？" class="headerlink" title="五、健壮性到底体现在哪？"></a>五、健壮性到底体现在哪？</h2><p>从 <code>v1.0</code> 到 <code>v1.7</code>，健壮性拆成五层硬指标，每一项都有本机实跑或自动化回归证据：</p>
+<ol>
+<li><strong>门禁默认 Fail-Closed</strong>：HMAC 密钥缺失&#x2F;签名不符直接拒绝；卷序列号为 <code>UNKNOWN</code> 拒绝跨卷恢复；物理盘直扫默认关闭，开启需管理员 + 双重确认 + <code>IOCTL_STORAGE_GET_DEVICE_NUMBER</code> 核验目标不在同一物理盘；彻底删掉 <code>DRIVESENTINEL_DISK_OPS_ROOTS</code> 环境变量旁路。</li>
+<li><strong>大文件内存解耦与断电可恢复</strong>：8–64MB 分块流式拷贝把 10GB 迁移堆峰值锁在 <strong>64.19 MB</strong>；未校验完成的临时文件只以 <code>.ds-part-*</code> 存在；落盘强制回读 SHA-256 二次校验（失败自动重拷一次，仍失败不落最终名）；&gt;1GB 文件支持分块断点续传；PhotoRec 恢复前后强制流式比对源镜像 SHA-256。</li>
+<li><strong>诚实边界与抗虚标</strong>：4 个企业级 HDD 型号在 Q2 选择集单型号独立正故障盘仅 6–10 块（&lt;30）且 2026 Q3 封存未解封，生产注册表严格保持空态 <code>BLOCKED</code>，绝不输出假概率；消费级 NVMe 在推理层和前端全部硬隔离为只读规则提示。</li>
+<li><strong>异常路径不静默失败，外围故障不拖垮主链路</strong>：目标盘拔出报 <code>COMPLETED_WITH_ISSUES</code> 记入失败清单；1.05x 空间不足预检直接报缺口字节；占用文件（<code>WinError 32</code>）记 <code>LOCKED_IN_USE</code> 跳过，其余文件照常完成；AI 解释层无 Key 自动禁用，遇 401&#x2F;429&#x2F;超时&#x2F;断网全部返回结构化 <code>DEGRADED</code> 与可照做修复建议，核心迁移&#x2F;恢复&#x2F;预测零受影响。</li>
+<li><strong>可复现的实测与回归数据</strong>：</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th align="left">实测 &#x2F; 回归项</th>
+<th align="left">真实结果</th>
+<th align="left">复现命令</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>10.00 GiB 跨盘迁移（E: → F:）</strong></td>
+<td align="left">耗时 <strong>31.23 s</strong> · 吞吐 <strong>327.89 MB&#x2F;s</strong> · 堆峰值 <strong>64.19 MB</strong> · <code>checksum_verified = True</code></td>
+<td align="left"><code>uv run --frozen python scripts/bench_hardening_10gb.py</code></td>
+</tr>
+<tr>
+<td align="left"><strong>10.00 GiB 跨盘恢复（PhotoRec 7.2）</strong></td>
+<td align="left">耗时 <strong>122.73 s</strong> · 吞吐 <strong>83.44 MB&#x2F;s</strong> · 堆峰值 <strong>369.84 MB</strong>（130,560 条 <code>report.xml</code> 解析）· <code>source_integrity_verified = True</code></td>
+<td align="left"><code>uv run --frozen python scripts/bench_hardening_10gb.py</code></td>
+</tr>
+<tr>
+<td align="left"><strong>2.051 GB 多格式恢复（E: → F:）</strong></td>
+<td align="left">耗时 <strong>25.19 s</strong> · 堆峰值 <strong>76.23 MB</strong> · 14 种嵌入格式全覆盖 · 源前后 SHA-256 一致</td>
+<td align="left">M2 <code>acceptance-v1.2-recovery.md</code></td>
+</tr>
+<tr>
+<td align="left"><strong>陌生人干净目录便携包全链路</strong></td>
+<td align="left">解压 <strong>26.66 s</strong> · 一键启动（全新 <code>.venv</code> + <code>initdb</code> PG + 3 角色）<strong>102.13 s</strong> · 全链路 <strong>1.05 s</strong> · 停服清盘符 <strong>2.97 s</strong></td>
+<td align="left"><code>pwsh -File scripts/package-portable.ps1</code></td>
+</tr>
+<tr>
+<td align="left"><strong>数据安全 5 场景复跑</strong></td>
+<td align="left">空间不足拦截 &#x2F; 拔盘报错 &#x2F; 占用跳过 &#x2F; 断电重启续传 &#x2F; 恢复强杀保源哈希 <strong>5&#x2F;5 PASS</strong></td>
+<td align="left"><code>uv run --frozen python scripts/verify_data_safety_faults.py</code></td>
+</tr>
+<tr>
+<td align="left"><strong>M3 预测明细独立复算</strong></td>
+<td align="left">4 企业级 HDD 型号 + 汇总 <strong>10&#x2F;10 PASS</strong>（误差 <code>&lt; 1e-6</code>）</td>
+<td align="left"><code>uv run --frozen python scripts/verify_m3_predictions.py</code></td>
+</tr>
+<tr>
+<td align="left"><strong>全量自动化测试 + 凭据审计</strong></td>
+<td align="left">Python <strong>91 passed, 2 skipped</strong> · Java <strong>56 passed</strong> · Web <strong>10 passed + build PASS</strong> · 凭据审计 <strong>277 文件 0 命中 PASS</strong></td>
+<td align="left"><code>pytest</code> &#x2F; <code>mvn test</code> &#x2F; <code>node --test</code> &#x2F; <code>audit_credentials.py</code></td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="六、还没关闭的挂账与已知限制"><a href="#六、还没关闭的挂账与已知限制" class="headerlink" title="六、还没关闭的挂账与已知限制"></a>六、还没关闭的挂账与已知限制</h2><p>照惯例，把没做完和不能吹的都摆在最后：</p>
+<ol>
+<li><strong>M0 项 1 仍挂账</strong>：<code>scripts/verify-m0-real-machine.ps1</code> 中项 2（<code>subst</code> 盘符复用不累积）与项 3（<code>stop.ps1</code> 无红字）已自动 PASS，项 1（NVMe 实盘数值对照图吧工具箱）已采到本机 <code>38°C / used 2% / spare 100%</code>，待人工对照图吧读数传参签字闭环。</li>
+<li><strong>真实百炼在线联调仍挂账</strong>：本地隐藏输入配置向导（<code>scripts/setup-ai-insight.ps1</code>）、一键自检与三处脱敏冒烟脚本已就绪并通过 Mock 回归；实跑命中本机 <code>var/secrets/llm-provider.json</code> 时因当前网络不可达返回 <code>NETWORK_UNAVAILABLE</code>，待网络连通且填入有效百炼 Key 后一键复验闭环。</li>
+<li><strong>预测模型继续 <code>BLOCKED</code></strong>：未达准入门槛前不出假概率；消费级 NVMe 仅走只读规则提示。</li>
+<li><strong>物理盘只读直扫默认关闭</strong>：需管理员 + 双重确认 + 不同物理盘才放行。</li>
+<li><strong>私有仓口径不变</strong>：当前仓库为私有仓（<code>private=true</code>），便携包仅限内部验证；对外分发任何二进制包前须公开仓库或按 GPL-2.0 随包提供完整对应源码。</li>
+</ol>
+</div>
+        
+          <div class="post-copyright">
+                  <div class="copyright-item">
+                      <span> 作者: JeremyWard</span>
+                  </div>
+                  <div class="copyright-item">
+                      <span> 链接: <a href="https://iwen-source.github.io/2026/12/23/2026-12-23-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9CDriveSentinel-%E4%BB%8Ev1.0%E5%88%B0v1.7%E4%B8%83%E8%BD%AE%E5%8D%87%E7%BA%A7%E5%AE%9E%E5%BD%95/">https://iwen-source.github.io/2026/12/23/2026-12-23-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9CDriveSentinel-%E4%BB%8Ev1.0%E5%88%B0v1.7%E4%B8%83%E8%BD%AE%E5%8D%87%E7%BA%A7%E5%AE%9E%E5%BD%95/</a></span>
+                  </div>
+                  <div class="copyright-item">
+                      <span> 声明: 本博客所有文章除特别声明外，均采用许可协议 <a target="_blank" rel="noopener" href="http://creativecommons.org/licenses/by-nc/4.0/">CC-BY-NC-4.0</a> 转载请注明出处！</span>
+                  </div>
+          </div>
+        
+  </div>
+
+    <div class="post_tags">
+      
+        <i class="fas fa-tag"></i> <a href="/tags/%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97/" class="tag">开发日志</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/Vue3/" class="tag">Vue3</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/Spring-Boot/" class="tag">Spring Boot</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/FastAPI/" class="tag">FastAPI</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/%E5%AE%89%E5%85%A8%E5%8A%A0%E5%9B%BA/" class="tag">安全加固</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/%E7%A1%AC%E7%9B%98%E6%95%85%E9%9A%9C%E9%A2%84%E6%B5%8B/" class="tag">硬盘故障预测</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/%E6%95%B0%E6%8D%AE%E6%81%A2%E5%A4%8D/" class="tag">数据恢复</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/%E6%95%B0%E6%8D%AE%E8%BF%81%E7%A7%BB/" class="tag">数据迁移</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/PhotoRec/" class="tag">PhotoRec</a>
+      
+    </div>
+    <div class="post-nav">
+      
+      
+        <div class="post-nav-next post-nav-item">
+            <a href="/2026/12/22/2026-12-22-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9CDriveSentinel-%E4%BA%94%E8%BD%AE%E8%BF%94%E5%B7%A5%E5%85%A8%E8%AE%B0%E5%BD%95/" >开发日志｜DriveSentinel 五轮返工全记录：从盘符变 8 个到单机有条件放行<i class="fa fa-chevron-right"></i></a>
+        </div>
+      
+    </div>
+      
+
+
+
+
+</article>
+
+
+    
+<a id="gotop" href="javascript:" title="返回顶部"><i class="fa fa-arrow-up"></i></a>
+    
+
+
+
+
+
+
+    <div id="bottom-outer">
+    <div id="bottom-inner">
+        © 2026 <i class="fa fa-heart" id="heart"></i> JeremyWard
+        <br>
+        由 <a target="_blank" rel="noopener" href="http://hexo.io">Hexo</a> 装订 · Theme 御猫手作 · Bug 已归档
+        
+    </div>  
+  </div>
+  
+<script src="https://cdn.jsdelivr.net/npm/layui-src@2.5.5/dist/layui.min.js"></script>
+
+
+
+  
+    <script src="/js/script.js"></script>
+  
+    <script src="https://cdn.jsdelivr.net/npm/jquery@latest/dist/jquery.min.js"></script>
+  
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+  
+
+ 
+
+
+
+
+
+  <script>
+    var images = $('img').not('.nav-logo img').not('.card img').not($('a>img')).not('.reward-content img')
+    images.each(function (i, o) {
+      var lazyloadSrc = $(o).attr('data-src') ? $(o).attr('data-src') : $(o).attr('src')
+      $(o).wrap(`<a href="${lazyloadSrc}" data-fancybox="group" data-caption="${$(o).attr('alt')}" class="fancybox"></a>`)
+    })
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.5.7/dist/jquery.fancybox.min.js"></script>
+  <script>
+        $().fancybox({
+      selector: '[data-fancybox]',
+      loop: true,
+      transitionEffect: 'slide',
+      protect: true,
+      buttons: ['slideShow', 'fullScreen', 'thumbs', 'close']
+    })
+  </script>   
+  
+
+
+
+
+  
+<script>
+if (document.getElementsByClassName('mermaid').length) {
+    if (window.mermaidJsLoad) {
+      mermaid.run ? mermaid.run() : mermaid.init()
+    } else {
+      $.getScript("https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js", function () {
+        window.mermaidJsLoad = true
+        mermaid.initialize({
+          theme: "default",
+        })
+        mermaid.run ? mermaid.run() : mermaid.init()
+      })
+    }
+  }
+  </script>
+  
+
+
+
+
+
+
+  <script src="https://cdn.jsdelivr.net/npm/instant.page/instantpage.min.js" type="module" defer></script>
+  
+
+
+  <script src="/js/firework.js"></script>
+  
+
+
+  
+<script src="https://cdn.jsdelivr.net/npm/clipboard@2.0.4/dist/clipboard.min.js"></script>
+<script>
+!function (e, t, a) {
+  var initCopyCode = function(){
+    var copyHtml = '';
+    copyHtml += '<button class="btn-copy" data-clipboard-snippet="">';
+    copyHtml += '  <i class="fa fa-clipboard"></i><span>复制</span>';
+    copyHtml += '</button>';
+    $(".highlight .code pre").before(copyHtml);
+    new ClipboardJS('.btn-copy', {
+      target: function(trigger) {
+        return trigger.nextElementSibling;
+      }
+    });
+  }
+  initCopyCode();
+}(window, document);
+</script>  
+  
+
+<script>
+  var btntop = $('#gotop');
+  btntop.on('click', function (e) {
+    e.preventDefault();
+    $('html, body').animate({ scrollTop: 0 }, '300');
+  });
+
+  var $table = $('.content table').not($('figure.highlight > table'))
+$table.each(function () {
+  $(this).wrap('<div class="table-wrap"></div>')
+})
+</script>
+
+
+  </body>
+</html>

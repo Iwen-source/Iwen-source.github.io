@@ -220,6 +220,49 @@
     
       <div class="recent-post-item">
           <div class="post-title ">
+            <a href="/2026/12/23/2026-12-23-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9CDriveSentinel-%E4%BB%8Ev1.0%E5%88%B0v1.7%E4%B8%83%E8%BD%AE%E5%8D%87%E7%BA%A7%E5%AE%9E%E5%BD%95/">开发日志｜DriveSentinel 从 v1.0 到 v1.7 七轮升级实录：10GB 流式迁移恢复、安全 PoC 攻防与 AI 解释层</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2026.12.23"><i class="far fa-calendar-alt"></i> 2026.12.23</span>
+              </div>
+              
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/AI-Agent/">AI Agent</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">4.1k 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">17 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+                  上一篇日志写到五轮返工后，DriveSentinel 在 v1.0-single-machine（113896a）基线上拿到「单机可信操作者有条件放行」。那时候账面还摆得很清楚：数据恢复卡死在 128MB 内存雕刻上限，迁移还是单文件整读整写、强杀即重来，安全防线靠环境变量静态白名单，预测模型 8 项任务全部 BLOCKED。
+从 2026-12-22 晚到 2026-12-23 下午，我们在不碰 v1.0-single-machine 冻结基线的前提下，按特性分支一轮一验，连续推进了七个...
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2026/12/23/2026-12-23-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9CDriveSentinel-%E4%BB%8Ev1.0%E5%88%B0v1.7%E4%B8%83%E8%BD%AE%E5%8D%87%E7%BA%A7%E5%AE%9E%E5%BD%95/">阅读全文 »</a></div>   
+        
+    </div>
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
             <a href="/2026/12/22/2026-12-22-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9CDriveSentinel-%E4%BA%94%E8%BD%AE%E8%BF%94%E5%B7%A5%E5%85%A8%E8%AE%B0%E5%BD%95/">开发日志｜DriveSentinel 五轮返工全记录：从盘符变 8 个到单机有条件放行</a>
           </div>
           <div class="post-meta">
@@ -607,49 +650,6 @@
       <div class="post-footer">
         
         <div class="readmore"><a href="/2026/12/10/2026-12-13-%E4%B8%89%E4%B8%AA%E6%A8%A1%E5%9E%8B%E7%94%BB%E9%B9%88%E9%B9%95%E9%AA%91%E8%BD%A6-SVG%E5%8A%A8%E7%94%BB%E6%A8%AA%E5%90%91%E5%AF%B9%E6%AF%94/">阅读全文 »</a></div>   
-        
-    </div>
-    
-      <div class="recent-post-item">
-          <div class="post-title ">
-            <a href="/2026/12/07/bluffhouse-devlog-unity-multiplayer-character-pipeline/">BluffHouse 开发日志｜从 Unity 联机牌桌到 Steam 语音与 Blender 角色管线</a>
-          </div>
-          <div class="post-meta">
-            
-            
-              <div class="post-meta-item date">
-                <span title="发表于 2026.12.07"><i class="far fa-calendar-alt"></i> 2026.12.07</span>
-              </div>
-              
-             
-            
-              <div class="post-meta-item categories">
-                
-                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E9%A1%B9%E7%9B%AE%E5%AE%9E%E6%88%98/">项目实战</a>
-                
-              </div>
-             
-            
-             <div class="post-meta-item wordcount">
-                
-                  <i class="fas fa-pencil-alt"></i> <span class="post-count">10.1k 字</span>
-                   
-                
-                  <i class="far fa-clock"></i> <span class="post-count">47 分钟</span>
-                                       
-              </div>
-             
-        </div>
-          <div class="content">
-            
-              <p>BluffHouse（吹牛酒馆）是一款四人第一人称在线桌游。我在这段开发里做了规则内核、AI 补位、FishNet 联机、Steam 大厅和语音，也把座位相机、3D 手牌、回合演出、本地存档、Windows 试玩包和 Blender 角色资源串进了同一个 Unity 工程。</p>
-<p>最费时间的是几处在单机演示里不容易暴露的问题。客户端知道多少信息，应该由协议控制。玩家断线再回来，系统要同时恢复席位、牌面和当前回合。服务器也必须等轮盘演出结束后再开放下一回合，给玩家留足操作时间。这篇按问题拆开，代码摘自工程，关键测试同时标出运行条件。</p>
-             
-          </div>
-        </div>
-      <div class="post-footer">
-        
-        <div class="readmore"><a href="/2026/12/07/bluffhouse-devlog-unity-multiplayer-character-pipeline/">阅读全文 »</a></div>   
         
     </div>
     

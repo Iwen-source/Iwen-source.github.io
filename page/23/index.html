@@ -220,6 +220,59 @@
     
       <div class="recent-post-item">
           <div class="post-title ">
+            <a href="/2025/02/14/2025-02-14-%E5%B1%80%E5%9F%9F%E7%BD%91%E7%8E%AF%E5%A2%83%E6%B5%8B%E8%AF%95%EF%BD%9C%E5%8F%8C%E6%9C%BA%E8%81%94%E8%B0%83/">局域网环境测试｜双机联调</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2025.02.14"><i class="far fa-calendar-alt"></i> 2025.02.14</span>
+              </div>
+              
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E5%A4%9A%E4%BA%BA%E8%81%94%E6%9C%BA%E5%AF%B9%E6%88%98/">多人联机对战</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">340 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+                  今天做第一次真实局域网双机联调：两台笔记本通过路由器组网，跑通”多客户端连接 + 收发消息”。
+测试场景：
+
+机器A：Ubuntu 服务器（IP 192.168.1.10，端口 9527）；
+机器B：Windows + 虚拟机 Ubuntu 客户端（IP 192.168.1.20）；
+再加一个本机回环客户端凑 3 个连接。
+
+步骤与结果：
+
+服务器打印本机 IP（192.168.1.10）✓；
+客户端 ./client 192.168.1.10 9527 连接成功 ✓；
+3 个客户端同时连...
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2025/02/14/2025-02-14-%E5%B1%80%E5%9F%9F%E7%BD%91%E7%8E%AF%E5%A2%83%E6%B5%8B%E8%AF%95%EF%BD%9C%E5%8F%8C%E6%9C%BA%E8%81%94%E8%B0%83/">阅读全文 »</a></div>   
+        
+    </div>
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
             <a href="/2025/02/12/2025-02-12-%E9%94%99%E8%AF%AF%E5%A4%84%E7%90%86%E4%B8%8E%E6%97%A5%E5%BF%97%EF%BD%9C%E6%9C%8D%E5%8A%A1%E5%99%A8%E5%81%A5%E5%A3%AE%E6%80%A7%E5%9F%BA%E7%A1%80/">错误处理与日志｜服务器健壮性基础</a>
           </div>
           <div class="post-meta">
@@ -632,57 +685,6 @@
       <div class="post-footer">
         
         <div class="readmore"><a href="/2025/01/25/2025-01-25-%E5%BC%80%E5%8F%91%E8%A7%84%E8%8C%83%EF%BD%9C%E4%BB%A3%E7%A0%81%E4%B8%8EGit%E7%BA%A6%E5%AE%9A/">阅读全文 »</a></div>   
-        
-    </div>
-    
-      <div class="recent-post-item">
-          <div class="post-title ">
-            <a href="/2025/01/23/2025-01-23-%E9%A3%8E%E9%99%A9%E5%88%86%E6%9E%90%EF%BD%9C%E5%BB%B6%E8%BF%9F%E4%B8%A2%E5%8C%85%E5%90%8C%E6%AD%A5%E4%B8%89%E5%BA%A7%E5%A4%A7%E5%B1%B1/">风险分析｜延迟丢包同步三座大山</a>
-          </div>
-          <div class="post-meta">
-            
-            
-              <div class="post-meta-item date">
-                <span title="发表于 2025.01.23"><i class="far fa-calendar-alt"></i> 2025.01.23</span>
-              </div>
-              
-             
-            
-              <div class="post-meta-item categories">
-                
-                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E5%A4%9A%E4%BA%BA%E8%81%94%E6%9C%BA%E5%AF%B9%E6%88%98/">多人联机对战</a>
-                
-              </div>
-             
-            
-             <div class="post-meta-item wordcount">
-                
-                  <i class="fas fa-pencil-alt"></i> <span class="post-count">415 字</span>
-                   
-                
-                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
-                                       
-              </div>
-             
-        </div>
-          <div class="content">
-            
-                  今天开风险分析会，重点针对用户需求里点名的三大问题：延迟、丢包、同步错乱。
-风险1：延迟超标
-
-场景：状态广播频率过高&#x2F;序列化慢&#x2F;线程调度抖动；
-对策：广播频率可配置（20~30Hz）；序列化用 memcpy 级拷贝（不用 sprintf）；网络线程设高优先级；每帧广播耗时打点监控；
-目标：服务器单帧广播耗时 &lt; 1ms。
-
-风险2：丢包
-
-对策：TCP 本身可靠（不丢不重），但要注意粘包&#x2F;半包——TCP 是字节流，消息边界要自己切（定长头+长度字段）；...
-             
-          </div>
-        </div>
-      <div class="post-footer">
-        
-        <div class="readmore"><a href="/2025/01/23/2025-01-23-%E9%A3%8E%E9%99%A9%E5%88%86%E6%9E%90%EF%BD%9C%E5%BB%B6%E8%BF%9F%E4%B8%A2%E5%8C%85%E5%90%8C%E6%AD%A5%E4%B8%89%E5%BA%A7%E5%A4%A7%E5%B1%B1/">阅读全文 »</a></div>   
         
     </div>
     
