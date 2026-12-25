@@ -114,3 +114,32 @@
 @media (max-width: 760px) {
   .content h3::after { display: none; }
 }
+
+/* Note / Folding / Mermaid 在 Font Awesome 6 与暗黑模式下的可读性兜底 */
+.content .note::before {
+  font-family: "Font Awesome 6 Free", "Font Awesome 5 Free", sans-serif;
+}
+[data-user-color-scheme="dark"] .content .note {
+  filter: none;
+  background-color: #162231;
+  color: #e2e8f0;
+}
+[data-user-color-scheme="dark"] .content .note p,
+[data-user-color-scheme="dark"] .content .note li {
+  color: #e2e8f0;
+}
+[data-user-color-scheme="dark"] .content details {
+  border-color: rgba(148, 163, 184, 0.28);
+  background: rgba(15, 23, 42, 0.55);
+}
+[data-user-color-scheme="dark"] .content details > summary,
+[data-user-color-scheme="dark"] .content details > summary p {
+  background: #1e293b;
+  color: #e2e8f0;
+}
+[data-user-color-scheme="dark"] .content pre.mermaid {
+  background: #f8fafc;
+  border-radius: 10px;
+  padding: 14px;
+  border: 1px solid #334155;
+}

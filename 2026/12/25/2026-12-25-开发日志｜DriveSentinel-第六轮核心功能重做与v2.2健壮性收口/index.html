@@ -1,0 +1,702 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+  <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  
+    <link rel="icon" href="/img/avatar.png">
+  
+  
+      <meta name="author" content="JeremyWard">
+  
+  
+      <meta name="subtitle" content="AI Agent · FDE工程师 · 全栈开发工程师 · 软件工程">
+  
+  
+      <meta name="description" content="记录AI Agent、大模型应用、后端开发、项目实战，作为个人技术作品集，展示实习、课程项目与竞赛经历">
+  
+  
+      <meta name="keywords" content=",AI Agent,大模型应用,全栈开发,后端开发,软件工程,Python,PyTorch,Spring Cloud,Vue3,LangChain,FastAPI,C/C++,Linux,RAG,项目作品集">
+  
+  
+
+  
+
+  <title>开发日志｜DriveSentinel 第六轮核心功能重做（v1.1 → v2.2）：从「门禁严密的玩具」到核心闭环与健壮性收口 | JeremyWard✨ | 个人博客</title>
+
+  
+
+  
+
+  
+
+  <link rel="stylesheet" href="/css/style.css" >
+  <link rel="stylesheet" href="/css/partial/dark.css" >
+
+  
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin="">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;700&amp;display=swap"  media="print" onload="this.media='all'">
+  
+  
+  
+
+  
+    
+      <link rel="stylesheet" href="/css/partial/highlight/atom-one-light.css">
+    
+      <link rel="stylesheet" href="/css/about-projects.css">
+    
+      <link rel="stylesheet" href="/css/post-demos.css">
+    
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free/css/all.min.css">
+    
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@latest/dist/jquery.fancybox.min.css">
+    
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/a2396837/CDN@latest/css/iconfont.css">
+    
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css">
+    
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.5.7/dist/jquery.fancybox.min.css">
+    
+  
+
+  
+    <script src="/js/todark.js"></script>
+    
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+  <body>
+    
+<div class="nav index" style="height: 60px;">
+    <div class="title animated fadeInDown">
+        <div class="layui-container">
+                <div class="nav-title"><a href="/" title="JeremyWard✨ | 个人博客">JeremyWard✨ | 个人博客</a></div>
+            <div class="nav-list">
+                <button type="button" aria-label="站点导航" aria-controls="site-navigation" aria-expanded="false"><span></span><span></span><span></span></button>
+                <ul class="layui-nav" id="site-navigation" lay-filter="">
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/search/ ">
+                            <i class=" fas fa-search-plus " style="color: rgb(3 169 244);"></i>
+                            <span class="layui-nav-item-name">搜索</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/ ">
+                            <i class=" fab fa-fort-awesome " style="color: rgb(255 107 107);"></i>
+                            <span class="layui-nav-item-name">首页</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/archives/ ">
+                            <i class=" fas fa-archive " style="color: rgb(10 189 227);"></i>
+                            <span class="layui-nav-item-name">时间线</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/tags/ ">
+                            <i class=" fas fa-hashtag " style="color: rgb(254 202 87);"></i>
+                            <span class="layui-nav-item-name">标签</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/categories/ ">
+                            <i class=" far fa-folder-open " style="color: rgb(29 209 161);"></i>
+                            <span class="layui-nav-item-name">分类</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/about/ ">
+                            <i class=" fab fa-grav " style="color: rgb(154 106 247);"></i>
+                            <span class="layui-nav-item-name">关于</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/guestbook/ ">
+                            <i class=" fab fa-telegram " style="color: hsl(205deg 100% 50%);"></i>
+                            <span class="layui-nav-item-name">留言</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/link/ ">
+                            <i class=" fab fa-weixin " style="color: hsl(152deg 73% 45%);"></i>
+                            <span class="layui-nav-item-name">友链</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/shuoshuo/ ">
+                            <i class=" fas fa-coffee " style="color:#31c7c1;"></i>
+                            <span class="layui-nav-item-name">说说</span>
+                        </a>
+                    </li>
+                    
+                    
+                        <li class="layui-nav-item" id="btn-toggle-dark">🌙</li>
+                    
+                    <span class="layui-nav-bar" style="left: 342px; top: 78px; width: 0px; opacity: 0;"></span>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+    
+<header class="header">
+        
+            <div class="logo">
+                    <a href="/"><img src="/img/avatar.png" alt="JeremyWard✨ | 个人博客"></a>
+            </div>
+         
+     
+
+            <div class="motto">
+                <span>AI Agent · FDE工程师 · 全栈开发工程师 · 软件工程</span>
+            </div>
+    
+    
+            <div class="social">
+                
+                        <a class="social-icon" href="https://github.com/Iwen-source" target="_blank" rel="noopener" aria-label="GitHub" style="color:#1898ed">
+                            <i class="fab fa-github" aria-hidden="true"></i>
+                          </a>
+                 
+                        <a class="social-icon" href="mailto:dod98017@gmail.com" target="_blank" rel="noopener" aria-label="Email" style="color:#dc2685">
+                            <i class="far fa-envelope" aria-hidden="true"></i>
+                          </a>
+                 
+            </div>
+     
+</header>
+
+    
+<article id="post">
+  <div class="post-title">开发日志｜DriveSentinel 第六轮核心功能重做（v1.1 → v2.2）：从「门禁严密的玩具」到核心闭环与健壮性收口</div>
+  
+<div class="post-meta">
+    
+    
+      <div class="post-meta-item date">
+        <span title="发表于 2026.12.25"><i class="far fa-calendar-alt"></i> 2026.12.25</span>
+      </div>
+      
+     
+    
+      <div class="post-meta-item categories">
+        
+          <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/AI-Agent/">AI Agent</a>
+        
+      </div>
+     
+    
+     <div class="post-meta-item wordcount">
+        
+          <i class="fas fa-pencil-alt"></i> <span class="post-count">5.9k 字</span>
+           
+        
+          <i class="far fa-clock"></i> <span class="post-count">22 分钟</span>
+                               
+      </div>
+     
+</div>
+
+
+  
+  
+    <div id="toc" class="toc">
+          <h1>目录</h1>
+          <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E3%80%81%E4%B8%BA%E4%BB%80%E4%B9%88%E9%87%8D%E5%81%9A%EF%BC%9A%E4%BB%8E%E3%80%8C%E9%94%81%E4%BD%8F%E7%8E%A9%E5%85%B7%E3%80%8D%E5%88%B0%E4%B8%89%E6%AD%A5%E5%8D%87%E7%BA%A7%EF%BC%88v1-1-%E2%86%92-v2-2%EF%BC%89"><span class="toc-number">1.</span> <span class="toc-text">一、为什么重做：从「锁住玩具」到三步升级（v1.1 → v2.2）</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C%E3%80%81v2-2-%E5%BD%A2%E6%80%81%E7%9A%84%E7%B3%BB%E7%BB%9F%E6%9E%B6%E6%9E%84"><span class="toc-number">2.</span> <span class="toc-text">二、v2.2 形态的系统架构</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89%E3%80%81M1%E2%80%93M3-%E6%A0%B8%E5%BF%83%E9%87%8D%E5%81%9A%E4%B8%8E%E6%97%A9%E6%9C%9F%E5%8A%A0%E5%9B%BA%EF%BC%88v1-1-%E2%86%92-v1-7%EF%BC%89"><span class="toc-number">3.</span> <span class="toc-text">三、M1–M3 核心重做与早期加固（v1.1 → v1.7）</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#3-1-M1-%E8%BF%81%E7%A7%BB%E5%81%9A%E5%AE%9E%EF%BC%88v1-1%EF%BC%89%EF%BC%9A%E5%85%88%E8%AE%A9%E6%A0%B8%E5%BF%83%E5%8A%9F%E8%83%BD%E6%88%90%E7%AB%8B"><span class="toc-number">3.1.</span> <span class="toc-text">3.1 M1 迁移做实（v1.1）：先让核心功能成立</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-2-M2-%E6%81%A2%E5%A4%8D%E6%8A%AC%E4%B8%8A%E9%99%90%EF%BC%88v1-2%EF%BC%89%EF%BC%9A%E6%8E%A5%E5%85%A5-GPL-PhotoRec-7-2"><span class="toc-number">3.2.</span> <span class="toc-text">3.2 M2 恢复抬上限（v1.2）：接入 GPL PhotoRec 7.2</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-3-M3-%E9%A2%84%E6%B5%8B%E5%9F%BA%E7%BA%BF%EF%BC%88v1-3%EF%BC%89%EF%BC%9ABLOCKED-%E6%98%AF%E7%BB%93%E8%AE%BA%EF%BC%8C%E4%B8%8D%E6%98%AF%E5%A4%B1%E8%B4%A5"><span class="toc-number">3.3.</span> <span class="toc-text">3.3 M3 预测基线（v1.3）：BLOCKED 是结论，不是失败</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-4-%E5%8F%91%E5%B8%83%E5%87%86%E5%A4%87%E3%80%81Junction-%E5%8A%A0%E5%9B%BA%E4%B8%8E-AI-%E8%A7%A3%E9%87%8A%E5%B1%82%EF%BC%88v1-4-%E2%86%92-v1-7%EF%BC%89"><span class="toc-number">3.4.</span> <span class="toc-text">3.4 发布准备、Junction 加固与 AI 解释层（v1.4 → v1.7）</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B%E3%80%81v1-8-%E2%86%92-v1-9%EF%BC%9A%E7%9C%9F%E6%9C%BA%E8%81%94%E8%B0%83%E4%B8%8E%E5%8F%AF%E9%9D%A0%E6%80%A7%E6%94%B6%E5%8F%A3"><span class="toc-number">4.</span> <span class="toc-text">四、v1.8 → v1.9：真机联调与可靠性收口</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%94%E3%80%81v2-0-VSS-%E5%8D%A0%E7%94%A8%E6%96%87%E4%BB%B6%E8%BF%81%E7%A7%BB%EF%BC%9A%E4%B8%80%E4%B8%AA%E9%9A%90%E8%97%8F%E7%9A%84%E9%94%99%E8%AF%AF%E7%A0%81-Bug"><span class="toc-number">5.</span> <span class="toc-text">五、v2.0 VSS 占用文件迁移：一个隐藏的错误码 Bug</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#5-1-%E5%AE%89%E5%85%A8%E8%BE%B9%E7%95%8C%E4%B8%8E%E4%B8%80%E8%87%B4%E6%80%A7%E5%8F%A3%E5%BE%84"><span class="toc-number">5.1.</span> <span class="toc-text">5.1 安全边界与一致性口径</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-2-%E9%9A%90%E8%94%BD%E7%9A%84%E8%B7%A8%E8%AF%AD%E8%A8%80%E9%94%99%E8%AF%AF%E7%A0%81%E9%99%B7%E9%98%B1"><span class="toc-number">5.2.</span> <span class="toc-text">5.2 隐蔽的跨语言错误码陷阱</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AD%E3%80%81v2-1-%E5%A2%9E%E9%87%8F%E8%BF%81%E7%A7%BB%E4%B8%8E%E5%AE%9A%E6%97%B6%E4%BB%BB%E5%8A%A1%EF%BC%9A%E5%88%A0%E9%99%A4%E4%BF%9D%E6%8A%A4%E6%98%AF%E6%A0%B8%E5%BF%83%E8%AE%BE%E8%AE%A1"><span class="toc-number">6.</span> <span class="toc-text">六、v2.1 增量迁移与定时任务：删除保护是核心设计</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#6-1-%E7%9B%98%E5%8D%B7%E7%BB%91%E5%AE%9A%E4%B8%8E%E5%9F%BA%E7%BA%BF%E5%8E%9F%E5%AD%90%E5%86%99"><span class="toc-number">6.1.</span> <span class="toc-text">6.1 盘卷绑定与基线原子写</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-2-%E4%BA%94%E7%B1%BB%E5%A2%9E%E9%87%8F%E5%88%A4%E5%AE%9A%E4%B8%8E%E5%88%A0%E9%99%A4%E4%BF%9D%E6%8A%A4"><span class="toc-number">6.2.</span> <span class="toc-text">6.2 五类增量判定与删除保护</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-3-Windows-%E4%BB%BB%E5%8A%A1%E8%AE%A1%E5%88%92%E7%A8%8B%E5%BA%8F%E7%A6%BB%E7%BA%BF%E8%A7%A6%E5%8F%91"><span class="toc-number">6.3.</span> <span class="toc-text">6.3 Windows 任务计划程序离线触发</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%83%E3%80%81v2-2-%E5%81%A5%E5%A3%AE%E6%80%A7%E5%A4%A7%E5%8C%85%EF%BC%9A%E6%80%A7%E8%83%BD%E9%A3%9E%E8%B7%83%E3%80%81%E5%AD%A4%E5%84%BF%E5%9B%9E%E6%BB%9A%E4%B8%8E-9-%E9%A1%B9%E6%94%B6%E5%8F%A3"><span class="toc-number">7.</span> <span class="toc-text">七、v2.2 健壮性大包：性能飞跃、孤儿回滚与 9 项收口</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#7-1-VSS-%E5%AD%98%E6%B4%BB%E6%A3%80%E6%9F%A5%E6%80%A7%E8%83%BD%EF%BC%9A%E4%BB%8E-41-s-%E4%BC%B0%E7%AE%97%E9%99%8D%E5%88%B0-3-94-ms"><span class="toc-number">7.1.</span> <span class="toc-text">7.1 VSS 存活检查性能：从 ~41 s 估算降到 3.94 ms</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#7-2-%E6%B6%88%E9%99%A4%E3%80%8C%E5%B7%B2%E5%BB%BA%E5%BF%AB%E7%85%A7%E4%BD%86%E7%99%BB%E8%AE%B0%E5%A4%B1%E8%B4%A5%E3%80%8D%E5%AD%A4%E5%84%BF%E7%AA%97%E5%8F%A3"><span class="toc-number">7.2.</span> <span class="toc-text">7.2 消除「已建快照但登记失败」孤儿窗口</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#7-3-%E5%85%B6%E4%BD%99%E4%B9%9D%E9%A1%B9%E5%81%A5%E5%A3%AE%E6%80%A7%E6%89%93%E5%8C%85%E6%94%B6%E5%8F%A3"><span class="toc-number">7.3.</span> <span class="toc-text">7.3 其余九项健壮性打包收口</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AB%E3%80%81%E5%8D%8F%E4%BD%9C%E6%96%B9%E6%B3%95%E8%AE%BA%E4%B8%8E%E6%9C%80%E7%BB%88%E6%94%B6%E5%8F%A3%E5%AF%B9%E8%B4%A6"><span class="toc-number">8.</span> <span class="toc-text">八、协作方法论与最终收口对账</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#8-1-%E6%89%A7%E8%A1%8C%E4%B8%8E%E5%AE%A1%E6%A0%B8%E5%88%86%E5%B7%A5%EF%BC%9A%E4%BA%94%E6%9D%A1%E8%A2%AB%E5%8F%8D%E5%A4%8D%E9%AA%8C%E8%AF%81%E6%9C%89%E6%95%88%E7%9A%84%E6%96%B9%E6%B3%95"><span class="toc-number">8.1.</span> <span class="toc-text">8.1 执行与审核分工：五条被反复验证有效的方法</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#8-2-%E6%97%A7%E6%B8%85%E5%8D%95%E6%A0%B8%E5%AF%B9%E4%B8%8E%E5%BD%93%E5%89%8D%E6%8C%82%E8%B4%A6%EF%BC%88%E5%9B%9B%E9%A1%B9%E6%98%8E%E8%AF%B4%EF%BC%89"><span class="toc-number">8.2.</span> <span class="toc-text">8.2 旧清单核对与当前挂账（四项明说）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#8-3-%E5%86%99%E5%9C%A8%E6%9C%80%E5%90%8E"><span class="toc-number">8.3.</span> <span class="toc-text">8.3 写在最后</span></a></li></ol></li></ol>
+      </div>
+    
+  <div class="content">
+        <div><p>前两篇日志记录了 DriveSentinel 从首版落地到五轮返工拿到 <code>v1.0</code>「单机可信操作者有条件放行」（见<a href="/2026/12/22/2026-12-22-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9CDriveSentinel-%E4%BA%94%E8%BD%AE%E8%BF%94%E5%B7%A5%E5%85%A8%E8%AE%B0%E5%BD%95/">《五轮返工全记录》</a>），以及随后向 <code>v1.1 → v1.7</code> 推进的迁移、恢复与 AI 解释层落地（见<a href="/2026/12/23/2026-12-23-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9CDriveSentinel-%E4%BB%8Ev1.0%E5%88%B0v1.7%E4%B8%83%E8%BD%AE%E5%8D%87%E7%BA%A7%E5%AE%9E%E5%BD%95/">《从 v1.0 到 v1.7 七轮升级实录》</a>）。</p>
+<p>这篇从全局视角收口 <strong>2026-12-22 晚至 12-25（<code>v1.1 → v2.2</code>）第六轮核心功能重做与健壮性加固</strong>：为什么推翻重做迁移与恢复引擎、<code>v2.0</code> Windows VSS 占用文件快照、<code>v2.1</code> 原子增量基线与删除保护、<code>v2.2</code> 十二项健壮性收口，以及最后摆在台面上的四项挂账。</p>
+<span id="more"></span>
+
+<div class="note note-info">
+            <p><strong>v2.2 收口结论速览（单机可信操作者 · 单进程）</strong></p><ul><li><strong>核心能力成立</strong>：跨盘流式迁移（53.7GB 真机验收）、PhotoRec 7.2 无 128MB 上限流式恢复、VSS 占用文件快照迁移、源&#x2F;目标&#x2F;盘卷绑定增量迁移与 <code>.ds-quarantine</code> 删除隔离区、Windows 任务计划程序离线触发、脱敏 AI 解释层均有真机或 CI 证据。</li><li><strong>评估与安全红线不变</strong>：生产故障预测模型继续保持 <code>BLOCKED</code> 不出假概率（<code>2026 Q3</code> 封存未解封）；物理盘直扫默认关闭；尚余 <strong>4 项明说挂账</strong>。</li></ul>
+          </div>
+
+<h2 id="一、为什么重做：从「锁住玩具」到三步升级（v1-1-→-v2-2）"><a href="#一、为什么重做：从「锁住玩具」到三步升级（v1-1-→-v2-2）" class="headerlink" title="一、为什么重做：从「锁住玩具」到三步升级（v1.1 → v2.2）"></a>一、为什么重做：从「锁住玩具」到三步升级（v1.1 → v2.2）</h2><p>第五轮结束时，系统拿到了单机有条件放行。但那天晚上重新审视整个系统，得出一个不舒服却必须承认的判断：</p>
+<blockquote>
+<p><strong>门禁修得再好，核心功能达不到宣称，就是失败。</strong></p>
+</blockquote>
+<p>当时的迁移被路径白名单锁在项目自己的目录里，用户选不了真正的盘；恢复卡死在 128MB 上限，稍微大一点的镜像就无能为力。一个叫「硬盘数据迁移与恢复」的系统，迁不了整盘、恢复不了大镜像，门禁再严密也只是把一个玩具锁得很安全。</p>
+<p>于是定下三步升级：<strong>M1 迁移做实、M2 恢复抬上限、M3 预测基线重做</strong>。随后三天，系统从 <code>v1.1</code> 一路迭代到 <code>v2.2</code>：</p>
+<table>
+<thead>
+<tr>
+<th align="left">阶段 &#x2F; 版本</th>
+<th align="left">核心目标</th>
+<th align="left">关键突破与验证状态</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong><code>v1.1</code>（M1）</strong></td>
+<td align="left">迁移做实</td>
+<td align="left">授权根 + 卷序列号绑定、流式分块、TB 级断点续传、SHA-256 回读校验；53.7GB 跨盘 100 文件真机全 <code>DONE</code></td>
+</tr>
+<tr>
+<td align="left"><strong><code>v1.2</code>（M2）</strong></td>
+<td align="left">恢复抬上限</td>
+<td align="left">接入 GPL <strong>PhotoRec 7.2</strong> 流式雕刻，去掉 128MB 上限；物理盘只读直扫默认关闭，多重确认 + 管理员才可开</td>
+</tr>
+<tr>
+<td align="left"><strong><code>v1.3</code>（M3）</strong></td>
+<td align="left">预测基线重做</td>
+<td align="left">Backblaze 公开数据时间切分 + 序列号哈希零重叠 + NVMe 硬拦截；维持 <code>BLOCKED</code>，Q3 留出集继续封存</td>
+</tr>
+<tr>
+<td align="left"><strong><code>v1.4 → v1.7</code></strong></td>
+<td align="left">加固与 AI 解释</td>
+<td align="left">补齐 Windows Junction 重解析点全链路拦截；接入脱敏确认式大模型解释层（密钥仅存本机受限目录）</td>
+</tr>
+<tr>
+<td align="left"><strong><code>v1.8 → v1.9</code></strong></td>
+<td align="left">真机联调收口</td>
+<td align="left">全局代理域名直连分流与状态自愈、AI 空响应重试降级、M0 两块 NVMe 真机复验签字关闭</td>
+</tr>
+<tr>
+<td align="left"><strong><code>v2.0</code></strong></td>
+<td align="left">VSS 占用文件迁移</td>
+<td align="left">显式开启崩溃一致性快照 + 所有权登记簿；用 <code>CreateFileW</code> 探针绕过 Python 吞掉 Win32 错误码 32 的陷阱</td>
+</tr>
+<tr>
+<td align="left"><strong><code>v2.1</code></strong></td>
+<td align="left">增量迁移与定时任务</td>
+<td align="left">源&#x2F;目标&#x2F;盘卷绑定原子基线、五类变更判定与 <code>.ds-quarantine</code> 删除隔离区、Windows 任务计划程序离线执行</td>
+</tr>
+<tr>
+<td align="left"><strong><code>v2.2</code></strong></td>
+<td align="left">健壮性大包（12 项）</td>
+<td align="left">内核态 VSS 存活探测（估算 ~41s → 实测 <code>3.94 ms</code>）、登记失败回滚防孤儿、Linux CI 111 passed、便携包冷启动 8&#x2F;8</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="二、v2-2-形态的系统架构"><a href="#二、v2-2-形态的系统架构" class="headerlink" title="二、v2.2 形态的系统架构"></a>二、v2.2 形态的系统架构</h2><pre class="mermaid">flowchart TB
+    subgraph Client["前端控制台 · Vue 3 + TypeScript"]
+        WEB["舰队监控 / 迁移工作台 / 定时计划&lt;br/&gt;恢复 / AI 解释 / 模型报告"]
+    end
+    subgraph Backend["Java 业务服务 · Spring Boot"]
+        API["Session + CSRF + 三角色鉴权"]
+        FLEET["工单状态机 / 空间预留 / 悲观锁"]
+        SCHED["定时计划服务&lt;br/&gt;连续失败自动暂停"]
+    end
+    subgraph Engine["Python 引擎 · FastAPI"]
+        MIG["迁移引擎&lt;br/&gt;流式分块 / 断点续传 / SHA-256 回读"]
+        VSS["VSS 占用文件迁移&lt;br/&gt;快照登记簿 / 所有权隔离"]
+        INC["增量基线&lt;br/&gt;源·目标·盘卷绑定 / 原子写"]
+        REC["恢复引擎&lt;br/&gt;PhotoRec 流式雕刻"]
+        AI["AI 解释层&lt;br/&gt;脱敏后调用大模型"]
+        REG["模型注册表&lt;br/&gt;生产模型 BLOCKED"]
+    end
+    TASK["Windows 任务计划程序&lt;br/&gt;离线触发 / HMAC 授权复验"]
+    DB[("PostgreSQL · Flyway V1→V9")]
+    WEB --&gt; API --&gt; FLEET --&gt; DB
+    API --&gt; SCHED --&gt; TASK
+    TASK --&gt;|"只传 plan-id"| INC
+    FLEET --&gt; MIG
+    MIG --&gt; VSS
+    MIG --&gt; INC
+    FLEET --&gt; REC
+    FLEET --&gt; AI
+    FLEET --&gt; REG</pre>
+
+<p>和五轮后的架构图相比，系统骨架没变，变化在引擎内部：<strong>原来笼统的 <code>disk_ops</code> 拆成了迁移、VSS、增量、恢复、AI 解释五个职责清晰的模块</strong>，并增加了不经过应用主进程的离线定时执行路径（任务计划只传 <code>plan-id</code>，执行侧独立复验授权与门禁）。</p>
+<hr>
+<h2 id="三、M1–M3-核心重做与早期加固（v1-1-→-v1-7）"><a href="#三、M1–M3-核心重做与早期加固（v1-1-→-v1-7）" class="headerlink" title="三、M1–M3 核心重做与早期加固（v1.1 → v1.7）"></a>三、M1–M3 核心重做与早期加固（v1.1 → v1.7）</h2><h3 id="3-1-M1-迁移做实（v1-1）：先让核心功能成立"><a href="#3-1-M1-迁移做实（v1-1）：先让核心功能成立" class="headerlink" title="3.1 M1 迁移做实（v1.1）：先让核心功能成立"></a>3.1 M1 迁移做实（v1.1）：先让核心功能成立</h3><p>迁移重做围绕「真机能安全迁一块盘」展开：</p>
+<ul>
+<li><strong>授权根 + 卷序列号绑定</strong>：不是放开白名单了事，而是把用户授权根与物理盘卷绑定。</li>
+<li><strong>大文件流式与续传</strong>：流式分块拷贝、支持 TB 级断点续传，占用文件跳过并逐文件报告。</li>
+<li><strong>落盘回读校验</strong>：每个文件写完必须回读算 SHA-256，校验一致才标 <code>DONE</code>。</li>
+<li><strong>真机验收</strong>：53.7GB 跨盘迁移，100 个文件全部 <code>DONE</code>，哈希回读一致；强杀进程后重跑，成功复用已完成的 4 个分块。</li>
+</ul>
+<div class="note note-success">
+            <p><strong>这一轮的心得：顺序不能反——先证明核心功能成立，再谈门禁密度。</strong><br>前五轮把大量精力花在路径防御上，却没人先问一句「用户到底能不能用它迁一块盘」。审核清单里应该有一条置顶项：<strong>宣称的核心场景，端到端真跑过没有</strong>。</p>
+          </div>
+
+<h3 id="3-2-M2-恢复抬上限（v1-2）：接入-GPL-PhotoRec-7-2"><a href="#3-2-M2-恢复抬上限（v1-2）：接入-GPL-PhotoRec-7-2" class="headerlink" title="3.2 M2 恢复抬上限（v1.2）：接入 GPL PhotoRec 7.2"></a>3.2 M2 恢复抬上限（v1.2）：接入 GPL PhotoRec 7.2</h3><p>恢复引擎不再自己手写魔数雕刻，而是接入成熟的 <strong>PhotoRec 7.2</strong> 并改为流式处理，彻底去掉 128MB 内存上限：</p>
+<ul>
+<li><strong>许可证边界明示</strong>：PhotoRec 采用 GPL 协议，项目随之按 GPL 开源，分发二进制包必须附带完整对应源码。</li>
+<li><strong>物理盘直扫强门禁</strong>：默认关闭，仅在多重确认加管理员权限下才允许开启，且源盘绝不回写。</li>
+</ul>
+<p>取舍的逻辑很简单：文件雕刻是积累了二十年的工程，自己重写一遍只会得到一个更差的版本。选成熟组件、接受它的协议约束、把合规要求写进分发清单，比维护一个玩具引擎诚实。</p>
+<h3 id="3-3-M3-预测基线（v1-3）：BLOCKED-是结论，不是失败"><a href="#3-3-M3-预测基线（v1-3）：BLOCKED-是结论，不是失败" class="headerlink" title="3.3 M3 预测基线（v1.3）：BLOCKED 是结论，不是失败"></a>3.3 M3 预测基线（v1.3）：BLOCKED 是结论，不是失败</h3><p>预测模块基于 Backblaze 公开数据重做基线：按时间切分训练与评估、按硬盘序列号哈希做零重叠划分防数据泄漏，并对消费级 NVMe 型号做硬拦截（训练数据为机械硬盘，拿来预测消费级 NVMe 属于口径错误）。</p>
+<p>最终结论维持 <strong><code>BLOCKED</code></strong>：单型号独立正故障样本不足、部分型号校准与召回未达预注册门槛、<code>2026 Q3</code> 最终留出集继续封存不解封。生产模型不出假概率，界面明说无准入模型。</p>
+<div class="note note-info">
+            <p><strong>评估红线：门槛先定、数据说话、达不到就明说。</strong><br>一个诚实的 <code>BLOCKED</code>，比一个看起来能用的假概率有价值得多——后者会让用户基于虚假的确定性去做高风险的数据处置决定。</p>
+          </div>
+
+<h3 id="3-4-发布准备、Junction-加固与-AI-解释层（v1-4-→-v1-7）"><a href="#3-4-发布准备、Junction-加固与-AI-解释层（v1-4-→-v1-7）" class="headerlink" title="3.4 发布准备、Junction 加固与 AI 解释层（v1.4 → v1.7）"></a>3.4 发布准备、Junction 加固与 AI 解释层（v1.4 → v1.7）</h3><ul>
+<li><strong>NTFS Junction 重解析点修复</strong>：<code>release-prep</code> 与 <code>hardening</code> 两轮集中清理陌生人安装阻塞项时，抓住一个真安全缺陷——Windows Junction（目录联接）属于重解析点，早期只检查符号链接会漏放绕出授权根的路径。修复后统一走重解析点检查，Java 与 Python 双层保持同口径，注册表与密钥等敏感文件采用同一套逻辑。</li>
+<li><strong>脱敏确认式 AI 解释层</strong>：接入大模型把硬盘健康、运维汇总与预测 <code>BLOCKED</code> 原因翻译成人话。<strong>边界先于功能</strong>：只发送脱敏后的聚合数据；自由文本里的裸文件名和序列号曾被审核发现可绕过脱敏，打回小修后才放行。配置向导把密钥写入本机受限目录，不回显、不进日志、不进便携包。AI 在系统里只是解释器而非决策者，任何写操作依然走原有硬门禁。</li>
+</ul>
+<hr>
+<h2 id="四、v1-8-→-v1-9：真机联调与可靠性收口"><a href="#四、v1-8-→-v1-9：真机联调与可靠性收口" class="headerlink" title="四、v1.8 → v1.9：真机联调与可靠性收口"></a>四、v1.8 → v1.9：真机联调与可靠性收口</h2><p>这一阶段最有记录价值的不是新功能，而是两个在真实环境里才会撞上的「环境与外围可靠性」问题，外加 M0 真机复验签字闭环：</p>
+<ol>
+<li><strong>全局代理下的 TLS 分流与状态自愈</strong>：真实密钥联调时，系统代理处于全局模式导致大模型接口 TLS 握手失败。解法不是粗暴关闭代理（日常工具依赖它），而是仅给该域名加一条直连分流规则，其余流量不变，联调完自动恢复原配置。随后又发现分流状态文件会过期——配置已恢复而状态仍标 <code>ACTIVE</code>，导致下一次操作误判冲突。<code>v1.9</code> 补上<strong>安全自愈</strong>：仅当当前配置指纹与原始配置一致、源规则与生效规则一致时才备份旧状态并清理；条件不满足一律 <code>fail-closed</code> 报错，绝不猜测。</li>
+<li><strong>大模型偶发空响应吸收</strong>：外围接口偶发返回空内容属于常态。系统改为自动重试一次，两次仍空才降级为确定性文案，并将诊断信息结构化记录（不含敏感内容），不把偶发抖动直接甩给用户。</li>
+<li><strong>M0 真机复验闭环与多盘合并</strong>：两块本机 NVMe 的温度、已用寿命、备用空间与第三方工具对照一致，签字关闭。同时修掉采集脚本「每跑一块盘就覆盖上一块报告」的缺陷，<code>v1.9</code> 改为按设备合并、兼容旧格式、损坏文件备份后报错。</li>
+</ol>
+<hr>
+<h2 id="五、v2-0-VSS-占用文件迁移：一个隐藏的错误码-Bug"><a href="#五、v2-0-VSS-占用文件迁移：一个隐藏的错误码-Bug" class="headerlink" title="五、v2.0 VSS 占用文件迁移：一个隐藏的错误码 Bug"></a>五、v2.0 VSS 占用文件迁移：一个隐藏的错误码 Bug</h2><p>被其他程序独占打开的文件，普通文件拷贝必然失败。Windows 卷影复制（VSS）可以对卷建立快照，从而安全读取被占用文件。</p>
+<h3 id="5-1-安全边界与一致性口径"><a href="#5-1-安全边界与一致性口径" class="headerlink" title="5.1 安全边界与一致性口径"></a>5.1 安全边界与一致性口径</h3><ul>
+<li><strong>默认关闭 + 显式确认</strong>：需用户显式开启，并受管理员权限门禁约束。</li>
+<li><strong>快照所有权登记簿</strong>：只记录并清理自己创建的快照，不碰系统或他人已有快照。</li>
+<li><strong>禁止跨快照混拼续传</strong>：新旧快照混拼出的文件必然损坏，宁可重来也不拼坏文件。</li>
+<li><strong>透明标注与口径声明</strong>：逐文件标注 <code>direct</code> 还是 <code>vss</code> 读取，明确说明这是<strong>崩溃一致性快照</strong>，无应用级一致性承诺。</li>
+</ul>
+<h3 id="5-2-隐蔽的跨语言错误码陷阱"><a href="#5-2-隐蔽的跨语言错误码陷阱" class="headerlink" title="5.2 隐蔽的跨语言错误码陷阱"></a>5.2 隐蔽的跨语言错误码陷阱</h3><p>真机调试时抓到一个极隐蔽的 bug：<strong>Python 的 Windows 运行时把共享冲突错误码 <code>32</code> 吞成了 <code>errno 13</code>（权限拒绝）</strong>，导致独占锁文件被误判成权限不足，VSS 快照路径根本触发不了。</p>
+<p>修复方式是绕开运行时映射，直接用 Win32 <code>CreateFileW</code> 探针区分错误码 <code>32 / 33</code>（共享&#x2F;锁定冲突）与 <code>5</code>（真权限拒绝）。修改后在管理员终端完成六项真机验收：独占锁文件经快照拷贝哈希一致、快照后修改源文件目标仍保留快照版本、清理过程不误删已有快照。</p>
+<div class="note note-danger">
+            <p><strong>教训：跨语言运行时会吃掉平台错误细节。</strong><br>凡是依赖操作系统错误码做分支决策的地方，要么用平台原生 API 探针直接读取，要么用一条真机用例把错误码映射关系钉死——单元测试里 mock 出来的错误码不算数。</p>
+          </div>
+
+<hr>
+<h2 id="六、v2-1-增量迁移与定时任务：删除保护是核心设计"><a href="#六、v2-1-增量迁移与定时任务：删除保护是核心设计" class="headerlink" title="六、v2.1 增量迁移与定时任务：删除保护是核心设计"></a>六、v2.1 增量迁移与定时任务：删除保护是核心设计</h2><h3 id="6-1-盘卷绑定与基线原子写"><a href="#6-1-盘卷绑定与基线原子写" class="headerlink" title="6.1 盘卷绑定与基线原子写"></a>6.1 盘卷绑定与基线原子写</h3><p>增量迁移要解决「同一对源和目标重复迁移时，如何只同步变化」。设计上，基线清单同时绑定<strong>源根、目标根与双盘卷序列号</strong>，只要换了目录或换了盘，旧基线立刻拒绝套用；只有 SHA-256 回读校验通过的文件才会写入基线；且基线文件采用临时独占创建 + <code>fsync</code> + <code>os.replace</code> 原子写入，防止强杀进程把状态写坏一半：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># services/prediction/app/incremental_baseline.py（v2.2 真实代码，节选）</span></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">compute_pair_key</span>(<span class="params">source_dir: Path | <span class="built_in">str</span>, target_dir: Path | <span class="built_in">str</span></span>) -&gt; <span class="built_in">str</span>:</span><br><span class="line">    src_k = path_guard.normalize_key(source_dir)</span><br><span class="line">    dst_k = path_guard.normalize_key(target_dir)</span><br><span class="line">    <span class="keyword">return</span> hashlib.sha256(<span class="string">f&quot;<span class="subst">&#123;src_k&#125;</span>|<span class="subst">&#123;dst_k&#125;</span>&quot;</span>.encode(<span class="string">&quot;utf-8&quot;</span>)).hexdigest()[:<span class="number">24</span>]</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">_atomic_write_json</span>(<span class="params">path: Path, payload: <span class="built_in">dict</span>[<span class="built_in">str</span>, <span class="type">Any</span>]</span>) -&gt; <span class="literal">None</span>:</span><br><span class="line">    os_dir = path_guard.to_os_path(path.parent)</span><br><span class="line">    os.makedirs(os_dir, exist_ok=<span class="literal">True</span>)</span><br><span class="line">    tmp_path = path.parent / <span class="string">f&quot;.<span class="subst">&#123;path.name&#125;</span>.tmp-<span class="subst">&#123;os.getpid()&#125;</span>-<span class="subst">&#123;uuid.uuid4().<span class="built_in">hex</span>[:<span class="number">8</span>]&#125;</span>&quot;</span></span><br><span class="line">    os_tmp = path_guard.to_os_path(tmp_path)</span><br><span class="line">    os_dst = path_guard.to_os_path(path)</span><br><span class="line">    data = json.dumps(payload, ensure_ascii=<span class="literal">False</span>, indent=<span class="number">2</span>).encode(<span class="string">&quot;utf-8&quot;</span>)</span><br><span class="line">    flags = os.O_CREAT | os.O_EXCL | os.O_WRONLY</span><br><span class="line">    fd = os.<span class="built_in">open</span>(os_tmp, flags, <span class="number">0o600</span>)</span><br><span class="line">    <span class="keyword">try</span>:</span><br><span class="line">        <span class="keyword">with</span> os.fdopen(fd, <span class="string">&quot;wb&quot;</span>) <span class="keyword">as</span> f:</span><br><span class="line">            f.write(data)</span><br><span class="line">            f.flush()</span><br><span class="line">            os.fsync(f.fileno())</span><br><span class="line">        os.replace(os_tmp, os_dst)</span><br><span class="line">    <span class="keyword">except</span> Exception:</span><br><span class="line">        <span class="keyword">if</span> os.path.lexists(os_tmp):</span><br><span class="line">            <span class="keyword">try</span>:</span><br><span class="line">                os.unlink(os_tmp)</span><br><span class="line">            <span class="keyword">except</span> OSError:</span><br><span class="line">                <span class="keyword">pass</span></span><br><span class="line">        <span class="keyword">raise</span></span><br></pre></td></tr></table></figure>
+
+<h3 id="6-2-五类增量判定与删除保护"><a href="#6-2-五类增量判定与删除保护" class="headerlink" title="6.2 五类增量判定与删除保护"></a>6.2 五类增量判定与删除保护</h3><table>
+<thead>
+<tr>
+<th align="left">判定类别</th>
+<th align="left">识别依据与盲区说明</th>
+<th align="left">默认处置策略</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>新增</strong></td>
+<td align="left">目标端无对应条目且源端存在</td>
+<td align="left">增量拷贝并回读 SHA-256 校验，通过后入基线</td>
+</tr>
+<tr>
+<td align="left"><strong>变化</strong></td>
+<td align="left">快速模式比对大小 + <code>mtime</code>（同大小同时间戳改内容属盲区，严格模式用 SHA-256 可捕获，已真机验证）</td>
+<td align="left">重拷并回读校验更新基线</td>
+</tr>
+<tr>
+<td align="left"><strong>未变化</strong></td>
+<td align="left">大小与修改时间（或严格哈希）一致</td>
+<td align="left">跳过拷贝，零写入</td>
+</tr>
+<tr>
+<td align="left"><strong>源已删除</strong></td>
+<td align="left">仅存于基线&#x2F;目标，源端已消失</td>
+<td align="left"><strong>默认只报告、不删目标</strong>；开启镜像删除须显式启用 + 二次确认，文件先移入带清单可恢复的隔离区，<strong>系统无永久删除路径</strong></td>
+</tr>
+<tr>
+<td align="left"><strong>目标被外部修改</strong></td>
+<td align="left">目标实际哈希&#x2F;状态偏离基线记录</td>
+<td align="left"><strong>默认不覆盖</strong>，避免误毁目标端人工改动</td>
+</tr>
+</tbody></table>
+<h3 id="6-3-Windows-任务计划程序离线触发"><a href="#6-3-Windows-任务计划程序离线触发" class="headerlink" title="6.3 Windows 任务计划程序离线触发"></a>6.3 Windows 任务计划程序离线触发</h3><p>定时增量计划接入 Windows 任务计划程序，应用关闭状态下也能到点触发：</p>
+<ul>
+<li><strong>最小权限入参</strong>：系统计划任务只传 <code>plan-id</code>，命令行与计划参数里不放任何凭据。</li>
+<li><strong>离线独立复验</strong>：离线执行进程独立复验 HMAC 授权根、盘卷序列号与双确认门禁。</li>
+<li><strong>并发与补偿</strong>：重入锁防止同计划并发执行，同目标任务串行排队，错过执行时间默认补跑一次。</li>
+</ul>
+<div class="note note-warning">
+            <p><strong>增量同步类功能，危险不在拷贝，在删除。</strong><br>拷贝错了可以重拷，删错了没有后悔药。<strong>默认只报告、删除进隔离区、永久删除不存在</strong>，这三条底线比拷贝速度重要得多。</p>
+          </div>
+
+<hr>
+<h2 id="七、v2-2-健壮性大包：性能飞跃、孤儿回滚与-9-项收口"><a href="#七、v2-2-健壮性大包：性能飞跃、孤儿回滚与-9-项收口" class="headerlink" title="七、v2.2 健壮性大包：性能飞跃、孤儿回滚与 9 项收口"></a>七、v2.2 健壮性大包：性能飞跃、孤儿回滚与 9 项收口</h2><p><code>v2.2</code> 是把前面几轮已知工程取舍一次性打包清理的大版本，共 12 项改进。重点挑两处核心改造和代码展开，其余收口清单折叠备查。</p>
+<h3 id="7-1-VSS-存活检查性能：从-41-s-估算降到-3-94-ms"><a href="#7-1-VSS-存活检查性能：从-41-s-估算降到-3-94-ms" class="headerlink" title="7.1 VSS 存活检查性能：从 ~41 s 估算降到 3.94 ms"></a>7.1 VSS 存活检查性能：从 ~41 s 估算降到 3.94 ms</h3><table>
+<thead>
+<tr>
+<th align="left">方案</th>
+<th align="left">单次检查开销</th>
+<th align="left">1GB 文件（64 分块）耗时与开销</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>旧实现</strong>（每块起 PowerShell 调 WMI）</td>
+<td align="left">实测约 <code>645 ms</code></td>
+<td align="left">估算约 <code>41 s</code>（单次实测乘分块数，已如实标注估算口径）· 64 次子进程</td>
+</tr>
+<tr>
+<td align="left"><strong><code>v2.2</code> 优化</strong>（内核设备根探测 + 15s WMI 缓存）</td>
+<td align="left">亚毫秒级</td>
+<td align="left"><strong>64 次实测 <code>3.94 ms</code> · 0 次子进程</strong></td>
+</tr>
+</tbody></table>
+<p>修复思路是先用 <code>os.lstat</code> 做内核级设备根存在性探测，并用 15 秒节流缓存兜底 WMI 查询：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># services/prediction/app/vss_manager.py（v2.2 真实代码，节选）</span></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">_fast_device_probe</span>(<span class="params">self, device_object: <span class="built_in">str</span></span>) -&gt; <span class="built_in">bool</span> | <span class="literal">None</span>:</span><br><span class="line">    <span class="string">&quot;&quot;&quot;毫秒级内核探测快照设备根是否存在，避免大文件每块拷贝启动 PowerShell。&quot;&quot;&quot;</span></span><br><span class="line">    dev = normalize_shadow_device_object(device_object)</span><br><span class="line">    probe_path = dev <span class="keyword">if</span> _is_posix_device_root(dev) <span class="keyword">else</span> (dev + <span class="string">&quot;\\&quot;</span>)</span><br><span class="line">    <span class="variable language_">self</span>.fast_liveness_calls += <span class="number">1</span></span><br><span class="line">    <span class="keyword">try</span>:</span><br><span class="line">        os.lstat(probe_path)</span><br><span class="line">        <span class="keyword">return</span> <span class="literal">True</span></span><br><span class="line">    <span class="keyword">except</span> FileNotFoundError:</span><br><span class="line">        <span class="keyword">return</span> <span class="literal">False</span></span><br><span class="line">    <span class="keyword">except</span> OSError <span class="keyword">as</span> exc:</span><br><span class="line">        winerr = <span class="built_in">getattr</span>(exc, <span class="string">&quot;winerror&quot;</span>, <span class="literal">None</span>)</span><br><span class="line">        <span class="keyword">if</span> winerr <span class="keyword">in</span> (<span class="number">2</span>, <span class="number">3</span>, <span class="number">21</span>, <span class="number">55</span>, <span class="number">1167</span>):</span><br><span class="line">            <span class="keyword">return</span> <span class="literal">False</span></span><br><span class="line">        <span class="keyword">return</span> <span class="literal">None</span></span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">snapshot_exists</span>(<span class="params">self, shadow_id: <span class="built_in">str</span>, device_object: <span class="built_in">str</span></span>) -&gt; <span class="built_in">bool</span>:</span><br><span class="line">    <span class="keyword">if</span> <span class="keyword">not</span> _SHADOW_ID_RE.<span class="keyword">match</span>(shadow_id):</span><br><span class="line">        <span class="keyword">return</span> <span class="literal">False</span></span><br><span class="line">    key = shadow_id.lower()</span><br><span class="line">    now = time.monotonic()</span><br><span class="line"></span><br><span class="line">    <span class="comment"># 1. 先走毫秒级内核设备根探测：若快照已消失立刻返回 False</span></span><br><span class="line">    fast = <span class="variable language_">self</span>._fast_device_probe(device_object)</span><br><span class="line">    <span class="keyword">if</span> fast <span class="keyword">is</span> <span class="literal">False</span>:</span><br><span class="line">        <span class="variable language_">self</span>._liveness_cache[key] = (now, <span class="literal">False</span>)</span><br><span class="line">        <span class="keyword">return</span> <span class="literal">False</span></span><br><span class="line"></span><br><span class="line">    <span class="comment"># 2. 缓存窗口内直接返回，避免每块拷贝启动 PowerShell</span></span><br><span class="line">    cached = <span class="variable language_">self</span>._liveness_cache.get(key)</span><br><span class="line">    <span class="keyword">if</span> cached <span class="keyword">is</span> <span class="keyword">not</span> <span class="literal">None</span>:</span><br><span class="line">        ts, alive = cached</span><br><span class="line">        <span class="keyword">if</span> (now - ts) &lt; <span class="variable language_">self</span>.wmi_recheck_interval_sec:</span><br><span class="line">            <span class="keyword">return</span> alive <span class="keyword">if</span> fast <span class="keyword">is</span> <span class="literal">None</span> <span class="keyword">else</span> <span class="built_in">bool</span>(alive <span class="keyword">and</span> fast)</span><br><span class="line"></span><br><span class="line">    <span class="keyword">if</span> fast <span class="keyword">is</span> <span class="literal">True</span>:</span><br><span class="line">        <span class="variable language_">self</span>._liveness_cache[key] = (now, <span class="literal">True</span>)</span><br><span class="line">        <span class="keyword">return</span> <span class="literal">True</span></span><br><span class="line"></span><br><span class="line">    alive = <span class="variable language_">self</span>._wmi_snapshot_exists(shadow_id)</span><br><span class="line">    <span class="variable language_">self</span>._liveness_cache[key] = (now, alive)</span><br><span class="line">    <span class="keyword">return</span> alive</span><br></pre></td></tr></table></figure>
+
+<h3 id="7-2-消除「已建快照但登记失败」孤儿窗口"><a href="#7-2-消除「已建快照但登记失败」孤儿窗口" class="headerlink" title="7.2 消除「已建快照但登记失败」孤儿窗口"></a>7.2 消除「已建快照但登记失败」孤儿窗口</h3><p>创建 VSS 快照与写入所有权登记簿原本是两步操作，一旦第二步失败，就会留下一份无人认领的快照，长期占着磁盘空间却没人敢删。<code>v2.2</code> 在登记失败分支加入立即回滚删除与双态审计，回滚本身失败时也显式抛出带快照 ID 的人工清理指引，绝不静默吞掉：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># services/prediction/app/vss_manager.py（v2.2 真实代码，节选）</span></span><br><span class="line"><span class="comment"># 消除“快照已创建但登记失败”孤儿窗口：登记失败立刻回滚删除刚创建的快照</span></span><br><span class="line"><span class="keyword">try</span>:</span><br><span class="line">    <span class="variable language_">self</span>.registry.register(rec)</span><br><span class="line"><span class="keyword">except</span> Exception <span class="keyword">as</span> reg_exc:</span><br><span class="line">    rollback_err: <span class="built_in">str</span> | <span class="literal">None</span> = <span class="literal">None</span></span><br><span class="line">    <span class="keyword">try</span>:</span><br><span class="line">        <span class="variable language_">self</span>.backend.delete_snapshot(shadow_id)</span><br><span class="line">        audit_events.append(</span><br><span class="line">            &#123;</span><br><span class="line">                <span class="string">&quot;action&quot;</span>: <span class="string">&quot;VSS_REGISTER_FAILED_ROLLBACK_DELETED&quot;</span>,</span><br><span class="line">                <span class="string">&quot;job_id&quot;</span>: job_id,</span><br><span class="line">                <span class="string">&quot;shadow_id&quot;</span>: shadow_id,</span><br><span class="line">                <span class="string">&quot;volume&quot;</span>: src_vol,</span><br><span class="line">                <span class="string">&quot;status&quot;</span>: <span class="string">&quot;ROLLED_BACK&quot;</span>,</span><br><span class="line">                <span class="string">&quot;at&quot;</span>: _now_iso(),</span><br><span class="line">            &#125;</span><br><span class="line">        )</span><br><span class="line">    <span class="keyword">except</span> Exception <span class="keyword">as</span> del_exc:</span><br><span class="line">        rollback_err = <span class="built_in">str</span>(del_exc)</span><br><span class="line">        audit_events.append(</span><br><span class="line">            &#123;</span><br><span class="line">                <span class="string">&quot;action&quot;</span>: <span class="string">&quot;VSS_REGISTER_FAILED_ROLLBACK_ERROR&quot;</span>,</span><br><span class="line">                <span class="string">&quot;job_id&quot;</span>: job_id,</span><br><span class="line">                <span class="string">&quot;shadow_id&quot;</span>: shadow_id,</span><br><span class="line">                <span class="string">&quot;volume&quot;</span>: src_vol,</span><br><span class="line">                <span class="string">&quot;status&quot;</span>: <span class="string">&quot;FAILED&quot;</span>,</span><br><span class="line">                <span class="string">&quot;error_code&quot;</span>: <span class="string">&quot;VSS_ROLLBACK_DELETE_FAILED&quot;</span>,</span><br><span class="line">                <span class="string">&quot;at&quot;</span>: _now_iso(),</span><br><span class="line">            &#125;</span><br><span class="line">        )</span><br><span class="line">    <span class="keyword">if</span> rollback_err:</span><br><span class="line">        <span class="keyword">raise</span> VssError(</span><br><span class="line">            <span class="string">f&quot;VSS 快照登记失败（<span class="subst">&#123;reg_exc&#125;</span>），且回滚删除快照 <span class="subst">&#123;shadow_id&#125;</span> 失败（<span class="subst">&#123;rollback_err&#125;</span>），&quot;</span></span><br><span class="line">            <span class="string">&quot;请以管理员身份核查并手动清理该快照&quot;</span>,</span><br><span class="line">            error_code=<span class="string">&quot;VSS_REGISTER_AND_ROLLBACK_FAILED&quot;</span>,</span><br><span class="line">        ) <span class="keyword">from</span> reg_exc</span><br><span class="line">    <span class="keyword">raise</span> VssError(</span><br><span class="line">        <span class="string">f&quot;VSS 快照登记失败（<span class="subst">&#123;reg_exc&#125;</span>），已自动回滚删除刚创建的快照 <span class="subst">&#123;shadow_id&#125;</span>，未遗留无主快照&quot;</span>,</span><br><span class="line">        error_code=<span class="string">&quot;VSS_REGISTER_FAILED_ROLLED_BACK&quot;</span>,</span><br><span class="line">    ) <span class="keyword">from</span> reg_exc</span><br></pre></td></tr></table></figure>
+
+<h3 id="7-3-其余九项健壮性打包收口"><a href="#7-3-其余九项健壮性打包收口" class="headerlink" title="7.3 其余九项健壮性打包收口"></a>7.3 其余九项健壮性打包收口</h3><details blue><summary> <p>点击展开：v2.2 健壮性大包其余九项收口详情</p> </summary>
+              <div class='content'>
+              <ul><li><strong>按需建快照</strong>：无占用文件不建 VSS 快照（先扫描判定存在锁定文件再按需创建）。</li><li><strong>登记簿损坏保护</strong>：结构损坏时原子备份原文件并抛错附带恢复步骤，不再静默当成空登记簿继续。</li><li><strong>Linux CI 全绿</strong>：<code>111 passed</code>，Windows 专属用例正确标注跳过原因（不靠把失败改 skip 掩盖问题）。</li><li><strong>隔离区保留策略</strong>：默认 30 天加容量上限自动清理，空间占用可见，手动清理须双确认，且只动带清单的隔离文件。</li><li><strong>定时计划故障自停</strong>：连续失败 3 次自动暂停并置顶原因，防止后台无休止报错空转。</li><li><strong>便携包冷启动验证</strong>：全新干净目录冷启动全链路 <strong>8&#x2F;8</strong> 通过。</li><li><strong>路径漂移检测与刷新</strong>：便携包移动目录后自动检出任务计划路径漂移，支持界面一键刷新。</li><li><strong>验收文档索引页</strong>：统一梳理 <code>v1.0 → v2.2</code> 每版一句话结论与验收文档链接。</li></ul>
+              </div>
+            </details>
+
+<hr>
+<h2 id="八、协作方法论与最终收口对账"><a href="#八、协作方法论与最终收口对账" class="headerlink" title="八、协作方法论与最终收口对账"></a>八、协作方法论与最终收口对账</h2><h3 id="8-1-执行与审核分工：五条被反复验证有效的方法"><a href="#8-1-执行与审核分工：五条被反复验证有效的方法" class="headerlink" title="8.1 执行与审核分工：五条被反复验证有效的方法"></a>8.1 执行与审核分工：五条被反复验证有效的方法</h3><p>这三天的迭代速度来自明确的双角色分工：<strong>执行方负责实现，审核方负责独立验收，互不替代</strong>。反复验证有效的五条实践如下：</p>
+<ol>
+<li><strong>验证优先，属实才修。</strong> 任务书列出的问题先逐项核实，属实才改；不属实则用代码和测试证据反驳说明，避免照单全收引发盲改。</li>
+<li><strong>声称与实测对齐，证据分级标注。</strong> 本地真机声称、CI 结果、云端可复现三种强度分开写；估算标明估算（如 41 秒那笔账），未实测绝不写 <code>PASS</code>。</li>
+<li><strong>任务打包成大轮次。</strong> 相邻事项一轮给足减少来回，但验收标准逐项写清——范围大不等于标准松。</li>
+<li><strong>上下文满了就新开会话加交接段。</strong> 长会话耗尽时不要指望压缩续命：新开空会话，第一条消息给足当前状态、挂账、红线与协作规则，并要求先读仓库文档核对状态再动手；仓库里的验收索引和文档就是跨会话的记忆载体。</li>
+<li><strong>审核专挑异常路径。</strong> 空的、链接的、并发的、损坏的、过期的、跨平台的——前五轮总结的规律在第六轮继续精准应验：错误码被运行时吞掉、状态文件过期、登记失败留孤儿，全集中在异常路径上。</li>
+</ol>
+<h3 id="8-2-旧清单核对与当前挂账（四项明说）"><a href="#8-2-旧清单核对与当前挂账（四项明说）" class="headerlink" title="8.2 旧清单核对与当前挂账（四项明说）"></a>8.2 旧清单核对与当前挂账（四项明说）</h3><p>上一篇结尾清单中的 <strong>NTFS Junction 重解析点</strong> 已在 <code>hardening</code> 轮真修并取得真机证据；其余细项随引擎重构逐项复核，不在本文逐条笼统宣称关闭。</p>
+<p>目前仍未完成、明说挂账的四项：</p>
+<table>
+<thead>
+<tr>
+<th align="left">挂账项</th>
+<th align="left">当前状态与诚实边界</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>Docker 全栈真跑</strong></td>
+<td align="left">Compose 配置只过校验，尚未真实拉起全栈；当前验证过的主交付形态是 Windows 便携包</td>
+</tr>
+<tr>
+<td align="left"><strong>管理员 VSS 定时组合补跑</strong></td>
+<td align="left">VSS 核心（<code>v2.0</code>）与定时触发（<code>v2.1</code>）已分别真机验证，组合场景一键补测脚本已备好，待管理员终端实跑</td>
+</tr>
+<tr>
+<td align="left"><strong>故障预测模型</strong></td>
+<td align="left">继续保持 <strong><code>BLOCKED</code></strong>，数据条件未满足、门槛不降、<code>2026 Q3</code> 留出集继续封存</td>
+</tr>
+<tr>
+<td align="left"><strong>Linux 桌面&#x2F;系统版</strong></td>
+<td align="left">引擎层已有跨平台基础（Linux CI 全绿），VSS 与任务计划等平台能力待对应实现</td>
+</tr>
+</tbody></table>
+<h3 id="8-3-写在最后"><a href="#8-3-写在最后" class="headerlink" title="8.3 写在最后"></a>8.3 写在最后</h3><p>从「门禁严密的玩具」到「核心功能成立、边界明说」的系统，第六轮真正改变的是工程判断顺序：<strong>先问核心场景端到端成立没有，再问门禁密度；先问删除会不会误删，再问拷贝快不快；先问证据是什么强度，再看结论写得多漂亮。</strong></p>
+<p>系统目前处于<strong>单机可信操作者</strong>定位：迁移、增量、定时、VSS、恢复、AI 解释均有真机或 CI 证据，预测诚实 <code>BLOCKED</code>，挂账四项明说。下一步顺序清晰：管理员 VSS 定时组合补跑 → Docker 全栈真跑 → Linux 版规划与实现 → 预测模型继续等数据积累，博客随版本继续逐项对账。把做成的、没做成的、踩过的坑都摊开写清楚，自己复盘，也给同行避坑——这仍然是写开发日志的意义。</p>
+</div>
+        
+          <div class="post-copyright">
+                  <div class="copyright-item">
+                      <span> 作者: JeremyWard</span>
+                  </div>
+                  <div class="copyright-item">
+                      <span> 链接: <a href="https://iwen-source.github.io/2026/12/25/2026-12-25-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9CDriveSentinel-%E7%AC%AC%E5%85%AD%E8%BD%AE%E6%A0%B8%E5%BF%83%E5%8A%9F%E8%83%BD%E9%87%8D%E5%81%9A%E4%B8%8Ev2.2%E5%81%A5%E5%A3%AE%E6%80%A7%E6%94%B6%E5%8F%A3/">https://iwen-source.github.io/2026/12/25/2026-12-25-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9CDriveSentinel-%E7%AC%AC%E5%85%AD%E8%BD%AE%E6%A0%B8%E5%BF%83%E5%8A%9F%E8%83%BD%E9%87%8D%E5%81%9A%E4%B8%8Ev2.2%E5%81%A5%E5%A3%AE%E6%80%A7%E6%94%B6%E5%8F%A3/</a></span>
+                  </div>
+                  <div class="copyright-item">
+                      <span> 声明: 本博客所有文章除特别声明外，均采用许可协议 <a target="_blank" rel="noopener" href="http://creativecommons.org/licenses/by-nc/4.0/">CC-BY-NC-4.0</a> 转载请注明出处！</span>
+                  </div>
+          </div>
+        
+  </div>
+
+    <div class="post_tags">
+      
+        <i class="fas fa-tag"></i> <a href="/tags/%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97/" class="tag">开发日志</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/Vue3/" class="tag">Vue3</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/Spring-Boot/" class="tag">Spring Boot</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/FastAPI/" class="tag">FastAPI</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/%E5%AE%89%E5%85%A8%E5%8A%A0%E5%9B%BA/" class="tag">安全加固</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/%E7%A1%AC%E7%9B%98%E6%95%85%E9%9A%9C%E9%A2%84%E6%B5%8B/" class="tag">硬盘故障预测</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/%E6%95%B0%E6%8D%AE%E6%81%A2%E5%A4%8D/" class="tag">数据恢复</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/%E6%95%B0%E6%8D%AE%E8%BF%81%E7%A7%BB/" class="tag">数据迁移</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/%E4%BB%A3%E7%A0%81%E5%AE%A1%E6%A0%B8/" class="tag">代码审核</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/PhotoRec/" class="tag">PhotoRec</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/Windows-VSS/" class="tag">Windows VSS</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/%E5%A2%9E%E9%87%8F%E8%BF%81%E7%A7%BB/" class="tag">增量迁移</a>
+      
+    </div>
+    <div class="post-nav">
+      
+      
+        <div class="post-nav-next post-nav-item">
+            <a href="/2026/12/23/2026-12-23-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9CDriveSentinel-%E4%BB%8Ev1.0%E5%88%B0v1.7%E4%B8%83%E8%BD%AE%E5%8D%87%E7%BA%A7%E5%AE%9E%E5%BD%95/" >开发日志｜DriveSentinel 从 v1.0 到 v1.7 七轮升级实录：10GB 流式迁移恢复、安全 PoC 攻防与 AI 解释层<i class="fa fa-chevron-right"></i></a>
+        </div>
+      
+    </div>
+      
+
+
+
+
+</article>
+
+
+    
+<a id="gotop" href="javascript:" title="返回顶部"><i class="fa fa-arrow-up"></i></a>
+    
+
+
+
+
+
+
+    <div id="bottom-outer">
+    <div id="bottom-inner">
+        © 2026 <i class="fa fa-heart" id="heart"></i> JeremyWard
+        <br>
+        由 <a target="_blank" rel="noopener" href="http://hexo.io">Hexo</a> 装订 · Theme 御猫手作 · Bug 已归档
+        
+    </div>  
+  </div>
+  
+<script src="https://cdn.jsdelivr.net/npm/layui-src@2.5.5/dist/layui.min.js"></script>
+
+
+
+  
+    <script src="/js/script.js"></script>
+  
+    <script src="https://cdn.jsdelivr.net/npm/jquery@latest/dist/jquery.min.js"></script>
+  
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+  
+
+ 
+
+
+
+
+
+  <script>
+    var images = $('img').not('.nav-logo img').not('.card img').not($('a>img')).not('.reward-content img')
+    images.each(function (i, o) {
+      var lazyloadSrc = $(o).attr('data-src') ? $(o).attr('data-src') : $(o).attr('src')
+      $(o).wrap(`<a href="${lazyloadSrc}" data-fancybox="group" data-caption="${$(o).attr('alt')}" class="fancybox"></a>`)
+    })
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.5.7/dist/jquery.fancybox.min.js"></script>
+  <script>
+        $().fancybox({
+      selector: '[data-fancybox]',
+      loop: true,
+      transitionEffect: 'slide',
+      protect: true,
+      buttons: ['slideShow', 'fullScreen', 'thumbs', 'close']
+    })
+  </script>   
+  
+
+
+
+
+  
+<script>
+if (document.getElementsByClassName('mermaid').length) {
+    if (window.mermaidJsLoad) {
+      mermaid.run ? mermaid.run() : mermaid.init()
+    } else {
+      $.getScript("https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js", function () {
+        window.mermaidJsLoad = true
+        mermaid.initialize({
+          theme: "default",
+        })
+        mermaid.run ? mermaid.run() : mermaid.init()
+      })
+    }
+  }
+  </script>
+  
+
+
+
+
+
+
+  <script src="https://cdn.jsdelivr.net/npm/instant.page/instantpage.min.js" type="module" defer></script>
+  
+
+
+  <script src="/js/firework.js"></script>
+  
+
+
+  
+<script src="https://cdn.jsdelivr.net/npm/clipboard@2.0.4/dist/clipboard.min.js"></script>
+<script>
+!function (e, t, a) {
+  var initCopyCode = function(){
+    var copyHtml = '';
+    copyHtml += '<button class="btn-copy" data-clipboard-snippet="">';
+    copyHtml += '  <i class="fa fa-clipboard"></i><span>复制</span>';
+    copyHtml += '</button>';
+    $(".highlight .code pre").before(copyHtml);
+    new ClipboardJS('.btn-copy', {
+      target: function(trigger) {
+        return trigger.nextElementSibling;
+      }
+    });
+  }
+  initCopyCode();
+}(window, document);
+</script>  
+  
+
+<script>
+  var btntop = $('#gotop');
+  btntop.on('click', function (e) {
+    e.preventDefault();
+    $('html, body').animate({ scrollTop: 0 }, '300');
+  });
+
+  var $table = $('.content table').not($('figure.highlight > table'))
+$table.each(function () {
+  $(this).wrap('<div class="table-wrap"></div>')
+})
+</script>
+
+
+  </body>
+</html>

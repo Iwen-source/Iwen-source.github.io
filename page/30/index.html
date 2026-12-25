@@ -220,6 +220,50 @@
     
       <div class="recent-post-item">
           <div class="post-title ">
+            <a href="/2024/07/09/2024-07-09-%E5%AE%9E%E4%BD%93%E7%BB%84%E4%BB%B6%E8%AE%BE%E8%AE%A1%EF%BD%9CEntity%E5%9F%BA%E7%B1%BB%E4%B8%8E%E7%BB%84%E4%BB%B6%E5%8C%96/">实体组件设计｜Entity基类与组件化</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2024.07.09"><i class="far fa-calendar-alt"></i> 2024.07.09</span>
+              </div>
+              
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/2D%E6%A8%AA%E7%89%88%E9%97%AF%E5%85%B3%E6%B8%B8%E6%88%8F/">2D横版闯关游戏</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">367 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+                  今天定实体系统的架构。早期方案是”继承树”：Player : Entity、Enemy : Entity……但后来发现玩家和敌人有很多公共能力（移动、受击、碰撞），继承会让代码越改越乱。
+改用**组合（组件化）**思路：
+12345678910111213141516class Entity &#123;public:    void update(float dt);    void render(Renderer&amp; r);    void addComponent(std::s...
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2024/07/09/2024-07-09-%E5%AE%9E%E4%BD%93%E7%BB%84%E4%BB%B6%E8%AE%BE%E8%AE%A1%EF%BD%9CEntity%E5%9F%BA%E7%B1%BB%E4%B8%8E%E7%BB%84%E4%BB%B6%E5%8C%96/">阅读全文 »</a></div>   
+        
+    </div>
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
             <a href="/2024/07/08/2024-07-08-%E8%B5%84%E6%BA%90%E7%AE%A1%E7%90%86%E5%99%A8%EF%BD%9C%E7%BA%B9%E7%90%86%E5%AD%97%E4%BD%93%E9%9F%B3%E9%A2%91%E7%BB%9F%E4%B8%80%E7%AE%A1%E7%90%86/">资源管理器｜纹理字体音频统一管理</a>
           </div>
           <div class="post-meta">
@@ -609,56 +653,6 @@ ctest：...
       <div class="post-footer">
         
         <div class="readmore"><a href="/2024/06/26/2024-06-26-%E6%B8%B2%E6%9F%93%E5%99%A8%E5%88%9D%E5%A7%8B%E5%8C%96%EF%BD%9CSDL_Renderer%E5%B0%81%E8%A3%85/">阅读全文 »</a></div>   
-        
-    </div>
-    
-      <div class="recent-post-item">
-          <div class="post-title ">
-            <a href="/2024/06/25/2024-06-25-Git%E4%BB%93%E5%BA%93%E5%88%9D%E5%A7%8B%E5%8C%96%E4%B8%8E%E5%88%86%E6%94%AF%E7%AD%96%E7%95%A5/">Git仓库初始化与分支策略</a>
-          </div>
-          <div class="post-meta">
-            
-            
-              <div class="post-meta-item date">
-                <span title="发表于 2024.06.25"><i class="far fa-calendar-alt"></i> 2024.06.25</span>
-              </div>
-              
-             
-            
-              <div class="post-meta-item categories">
-                
-                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/2D%E6%A8%AA%E7%89%88%E9%97%AF%E5%85%B3%E6%B8%B8%E6%88%8F/">2D横版闯关游戏</a>
-                
-              </div>
-             
-            
-             <div class="post-meta-item wordcount">
-                
-                  <i class="fas fa-pencil-alt"></i> <span class="post-count">317 字</span>
-                   
-                
-                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
-                                       
-              </div>
-             
-        </div>
-          <div class="content">
-            
-                  今天把 Git 工作流正式跑起来。之前两天大家各自在本地写，今天统一初始化仓库并推到 GitHub 私有仓库。
-分支策略定成：
-
-main：始终可运行的稳定版本；
-develop：日常开发集成分支；
-feature/*：功能分支，命名如 feature/player-control、feature/enemy-ai；
-fix/*：Bug 修复分支。
-
-流程：从 develop 拉 feature 分支 → 开发 → 提 Pull Request → 至少1人 Review → 合并回 de...
-             
-          </div>
-        </div>
-      <div class="post-footer">
-        
-        <div class="readmore"><a href="/2024/06/25/2024-06-25-Git%E4%BB%93%E5%BA%93%E5%88%9D%E5%A7%8B%E5%8C%96%E4%B8%8E%E5%88%86%E6%94%AF%E7%AD%96%E7%95%A5/">阅读全文 »</a></div>   
         
     </div>
     

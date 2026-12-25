@@ -220,6 +220,50 @@
     
       <div class="recent-post-item">
           <div class="post-title ">
+            <a href="/2024/07/24/2024-07-24-%E7%93%A6%E7%89%87%E5%9C%B0%E5%9B%BE%EF%BD%9CTMX%E8%A7%A3%E6%9E%90%E4%B8%8E%E6%B8%B2%E6%9F%93/">瓦片地图｜TMX解析与渲染</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2024.07.24"><i class="far fa-calendar-alt"></i> 2024.07.24</span>
+              </div>
+              
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/2D%E6%A8%AA%E7%89%88%E9%97%AF%E5%85%B3%E6%B8%B8%E6%88%8F/">2D横版闯关游戏</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">399 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+                  今天实现瓦片地图加载与渲染，这是关卡的基础。地图用 Tiled 编辑器制作，导出 TMX（XML 格式）。
+解析：写了个轻量 TMX 解析器（不引第三方库，用 tinyxml2）：
+1234567891011121314class TileMap &#123;public:    bool load(const std::string&amp; tmxPath);    int  tileAt(int tx, int ty) const;       // 取格子ID（0=空）    bo...
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2024/07/24/2024-07-24-%E7%93%A6%E7%89%87%E5%9C%B0%E5%9B%BE%EF%BD%9CTMX%E8%A7%A3%E6%9E%90%E4%B8%8E%E6%B8%B2%E6%9F%93/">阅读全文 »</a></div>   
+        
+    </div>
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
             <a href="/2024/07/23/2024-07-23-%E7%A2%B0%E6%92%9E%E6%A3%80%E6%B5%8B%EF%BD%9CAABB%E4%B8%8E%E7%B2%BE%E7%A1%AE%E5%88%A4%E5%AE%9A/">碰撞检测｜AABB与精确判定</a>
           </div>
           <div class="post-meta">
@@ -623,50 +667,6 @@ changeTo 触发 → 进入 Loading 状态；
       <div class="post-footer">
         
         <div class="readmore"><a href="/2024/07/11/2024-07-11-%E5%9C%BA%E6%99%AF%E7%AE%A1%E7%90%86%EF%BD%9C%E5%9C%BA%E6%99%AF%E5%88%87%E6%8D%A2%E4%B8%8E%E8%B5%84%E6%BA%90%E9%A2%84%E5%8A%A0%E8%BD%BD/">阅读全文 »</a></div>   
-        
-    </div>
-    
-      <div class="recent-post-item">
-          <div class="post-title ">
-            <a href="/2024/07/09/2024-07-09-%E5%AE%9E%E4%BD%93%E7%BB%84%E4%BB%B6%E8%AE%BE%E8%AE%A1%EF%BD%9CEntity%E5%9F%BA%E7%B1%BB%E4%B8%8E%E7%BB%84%E4%BB%B6%E5%8C%96/">实体组件设计｜Entity基类与组件化</a>
-          </div>
-          <div class="post-meta">
-            
-            
-              <div class="post-meta-item date">
-                <span title="发表于 2024.07.09"><i class="far fa-calendar-alt"></i> 2024.07.09</span>
-              </div>
-              
-             
-            
-              <div class="post-meta-item categories">
-                
-                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/2D%E6%A8%AA%E7%89%88%E9%97%AF%E5%85%B3%E6%B8%B8%E6%88%8F/">2D横版闯关游戏</a>
-                
-              </div>
-             
-            
-             <div class="post-meta-item wordcount">
-                
-                  <i class="fas fa-pencil-alt"></i> <span class="post-count">367 字</span>
-                   
-                
-                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
-                                       
-              </div>
-             
-        </div>
-          <div class="content">
-            
-                  今天定实体系统的架构。早期方案是”继承树”：Player : Entity、Enemy : Entity……但后来发现玩家和敌人有很多公共能力（移动、受击、碰撞），继承会让代码越改越乱。
-改用**组合（组件化）**思路：
-12345678910111213141516class Entity &#123;public:    void update(float dt);    void render(Renderer&amp; r);    void addComponent(std::s...
-             
-          </div>
-        </div>
-      <div class="post-footer">
-        
-        <div class="readmore"><a href="/2024/07/09/2024-07-09-%E5%AE%9E%E4%BD%93%E7%BB%84%E4%BB%B6%E8%AE%BE%E8%AE%A1%EF%BD%9CEntity%E5%9F%BA%E7%B1%BB%E4%B8%8E%E7%BB%84%E4%BB%B6%E5%8C%96/">阅读全文 »</a></div>   
         
     </div>
     
