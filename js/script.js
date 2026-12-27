@@ -2,8 +2,7 @@
   'use strict';
 
   const nav = document.querySelector('.nav');
-  const button = nav?.querySelector('.nav-list button');
-  if (!nav || !button) return;
+  const button = nav.querySelector('.nav-list button');
   const links = document.getElementById('site-navigation');
   const bars = button.querySelectorAll('span');
   const top = document.getElementById('gotop');
