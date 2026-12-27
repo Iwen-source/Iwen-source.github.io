@@ -4,7 +4,7 @@
   const input = document.getElementById('local-search-input');
   const results = document.getElementById('local-search-result');
   const button = document.querySelector('.search-btn');
-  if (!input || !results) return;
+  if (!input || !results || !input.dataset.index) return;
 
   let posts = [];
   let failed = false;
@@ -22,23 +22,23 @@
     const list = document.createElement('ul');
     list.className = 'search-result-list';
     for (const post of posts) {
-      const title = post.title.toLowerCase();
-      const content = post.content.toLowerCase();
+      const title = String(post.title || '').toLowerCase();
+      const content = String(post.content || '').toLowerCase();
       if (!tokens.every((token) => title.includes(token) || content.includes(token))) continue;
 
       const item = document.createElement('li');
       const link = document.createElement('a');
       link.className = 'search-result-title';
-      link.href = new URL(post.path.replace(/^\//, ''), base);
+      link.href = new URL(String(post.path || '').replace(/^\//, ''), base);
       link.textContent = post.title;
 
       const snippet = document.createElement('p');
       snippet.className = 'search-result';
       const match = Math.max(0, content.indexOf(tokens[0]));
       const start = Math.max(0, match - 20);
-      const end = Math.min(post.content.length, start + 100);
+      const end = Math.min(String(post.content || '').length, start + 100);
       if (start > 0) snippet.append('…');
-      const sample = post.content.slice(start, end);
+      const sample = String(post.content || '').slice(start, end);
       const offset = sample.toLowerCase().indexOf(tokens[0]);
       if (offset >= 0) {
         const mark = document.createElement('em');
@@ -48,7 +48,7 @@
       } else {
         snippet.append(sample);
       }
-      if (end < post.content.length) snippet.append('…');
+      if (end < String(post.content || '').length) snippet.append('…');
       item.append(link, snippet);
       list.append(item);
     }
