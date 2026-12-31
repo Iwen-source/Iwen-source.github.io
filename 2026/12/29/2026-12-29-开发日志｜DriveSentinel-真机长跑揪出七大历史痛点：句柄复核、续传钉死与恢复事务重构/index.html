@@ -1,0 +1,504 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+  <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  
+    <link rel="icon" href="/img/avatar.png">
+  
+  
+      <meta name="author" content="JeremyWard">
+  
+  
+      <meta name="subtitle" content="AI Agent · FDE工程师 · 全栈开发工程师 · 软件工程">
+  
+  
+      <meta name="description" content="记录AI Agent、大模型应用、后端开发、项目实战，作为个人技术作品集，展示实习、课程项目与竞赛经历">
+  
+  
+      <meta name="keywords" content=",AI Agent,大模型应用,全栈开发,后端开发,软件工程,Python,PyTorch,Spring Cloud,Vue3,LangChain,FastAPI,C/C++,Linux,RAG,项目作品集">
+  
+  
+
+  
+
+  <title>开发日志｜DriveSentinel 真机长跑揪出七大历史痛点：句柄复核、续传钉死与恢复事务重构 | JeremyWard✨ | 个人博客</title>
+
+  
+
+  
+
+  
+
+  <link rel="stylesheet" href="/css/style.css" >
+  <link rel="stylesheet" href="/css/partial/dark.css" >
+
+  
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin="">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;700&amp;display=swap"  media="print" onload="this.media='all'">
+  
+  
+  
+
+  
+    
+      <link rel="stylesheet" href="/css/partial/highlight/atom-one-light.css">
+    
+      <link rel="stylesheet" href="/css/about-projects.css">
+    
+      <link rel="stylesheet" href="/css/post-demos.css">
+    
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free/css/all.min.css">
+    
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@latest/dist/jquery.fancybox.min.css">
+    
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/a2396837/CDN@latest/css/iconfont.css">
+    
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css">
+    
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.5.7/dist/jquery.fancybox.min.css">
+    
+  
+
+  
+    <script src="/js/todark.js"></script>
+    
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+  <body>
+    
+<div class="nav index" style="height: 60px;">
+    <div class="title animated fadeInDown">
+        <div class="layui-container">
+                <div class="nav-title"><a href="/" title="JeremyWard✨ | 个人博客">JeremyWard✨ | 个人博客</a></div>
+            <div class="nav-list">
+                <button type="button" aria-label="站点导航" aria-controls="site-navigation" aria-expanded="false"><span></span><span></span><span></span></button>
+                <ul class="layui-nav" id="site-navigation" lay-filter="">
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/search/ ">
+                            <i class=" fas fa-search-plus " style="color: rgb(3 169 244);"></i>
+                            <span class="layui-nav-item-name">搜索</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/ ">
+                            <i class=" fab fa-fort-awesome " style="color: rgb(255 107 107);"></i>
+                            <span class="layui-nav-item-name">首页</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/archives/ ">
+                            <i class=" fas fa-archive " style="color: rgb(10 189 227);"></i>
+                            <span class="layui-nav-item-name">时间线</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/tags/ ">
+                            <i class=" fas fa-hashtag " style="color: rgb(254 202 87);"></i>
+                            <span class="layui-nav-item-name">标签</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/categories/ ">
+                            <i class=" far fa-folder-open " style="color: rgb(29 209 161);"></i>
+                            <span class="layui-nav-item-name">分类</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/about/ ">
+                            <i class=" fab fa-grav " style="color: rgb(154 106 247);"></i>
+                            <span class="layui-nav-item-name">关于</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/guestbook/ ">
+                            <i class=" fab fa-telegram " style="color: hsl(205deg 100% 50%);"></i>
+                            <span class="layui-nav-item-name">留言</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/link/ ">
+                            <i class=" fab fa-weixin " style="color: hsl(152deg 73% 45%);"></i>
+                            <span class="layui-nav-item-name">友链</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/shuoshuo/ ">
+                            <i class=" fas fa-coffee " style="color:#31c7c1;"></i>
+                            <span class="layui-nav-item-name">说说</span>
+                        </a>
+                    </li>
+                    
+                    
+                        <li class="layui-nav-item" id="btn-toggle-dark">🌙</li>
+                    
+                    <span class="layui-nav-bar" style="left: 342px; top: 78px; width: 0px; opacity: 0;"></span>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+    
+<header class="header">
+        
+            <div class="logo">
+                    <a href="/"><img src="/img/avatar.png" alt="JeremyWard✨ | 个人博客"></a>
+            </div>
+         
+     
+
+            <div class="motto">
+                <span>AI Agent · FDE工程师 · 全栈开发工程师 · 软件工程</span>
+            </div>
+    
+    
+            <div class="social">
+                
+                        <a class="social-icon" href="https://github.com/Iwen-source" target="_blank" rel="noopener" aria-label="GitHub" style="color:#1898ed">
+                            <i class="fab fa-github" aria-hidden="true"></i>
+                          </a>
+                 
+                        <a class="social-icon" href="mailto:dod98017@gmail.com" target="_blank" rel="noopener" aria-label="Email" style="color:#dc2685">
+                            <i class="far fa-envelope" aria-hidden="true"></i>
+                          </a>
+                 
+            </div>
+     
+</header>
+
+    
+<article id="post">
+  <div class="post-title">开发日志｜DriveSentinel 真机长跑揪出七大历史痛点：句柄复核、续传钉死与恢复事务重构</div>
+  
+<div class="post-meta">
+    
+    
+      <div class="post-meta-item date">
+        <span title="发表于 2026.12.29"><i class="far fa-calendar-alt"></i> 2026.12.29</span>
+      </div>
+      
+     
+    
+      <div class="post-meta-item categories">
+        
+          <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/AI-Agent/">AI Agent</a>
+        
+      </div>
+     
+    
+     <div class="post-meta-item wordcount">
+        
+          <i class="fas fa-pencil-alt"></i> <span class="post-count">3.3k 字</span>
+           
+        
+          <i class="far fa-clock"></i> <span class="post-count">13 分钟</span>
+                               
+      </div>
+     
+</div>
+
+
+  
+  
+    <div id="toc" class="toc">
+          <h1>目录</h1>
+          <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E3%80%81%E7%97%9B%E7%82%B9-1%EF%BC%9A%E6%8B%B7%E8%B4%9D%E6%9C%9F%E9%97%B4%E6%BA%90%E6%96%87%E4%BB%B6%E5%8F%98%E5%8C%96%E8%AF%AF%E6%8A%A5%E6%88%90%E5%8A%9F%EF%BC%8C%E4%BB%A5%E5%8F%8A-Windows-%E7%9A%84-lstat-vs-fstat-%E9%99%B7%E9%98%B1%EF%BC%8833d4ed8%E3%80%81635ac18%EF%BC%89"><span class="toc-number">1.</span> <span class="toc-text">一、痛点 1：拷贝期间源文件变化误报成功，以及 Windows 的 lstat vs fstat 陷阱（33d4ed8、635ac18）</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C%E3%80%81%E7%97%9B%E7%82%B9-2%EF%BC%9A%E6%96%AD%E7%82%B9%E7%BB%AD%E4%BC%A0%E9%80%89%E9%A1%B9%E6%B2%A1%E9%92%89%E6%AD%BB%EF%BC%8C%E5%8D%8A%E8%B7%AF%E6%94%B9%E5%8F%82%E6%95%B0%E4%BC%9A%E6%8A%8A%E5%8E%9F%E4%BB%BB%E5%8A%A1%E8%AF%AD%E4%B9%89%E6%94%B9%E6%AD%AA%EF%BC%88e997c8c%EF%BC%89"><span class="toc-number">2.</span> <span class="toc-text">二、痛点 2：断点续传选项没钉死，半路改参数会把原任务语义改歪（e997c8c）</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89%E3%80%81%E7%97%9B%E7%82%B9-3-4%EF%BC%9A%E5%AE%9A%E6%97%B6%E9%98%9F%E5%88%97%E5%BF%BD%E7%95%A5%E6%9A%82%E5%81%9C-%E5%88%A0%E9%99%A4%E3%80%81%E8%BF%81%E7%A7%BB%E4%B8%8E%E5%AE%9A%E6%97%B6%E5%86%99%E5%85%A5%E7%AB%9E%E6%80%81%EF%BC%8833d4ed8%EF%BC%89"><span class="toc-number">3.</span> <span class="toc-text">三、痛点 3 &amp; 4：定时队列忽略暂停&#x2F;删除、迁移与定时写入竞态（33d4ed8）</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B%E3%80%81%E7%97%9B%E7%82%B9-5%EF%BC%9APhotoRec-%E5%BC%82%E5%B8%B8%E9%80%80%E5%87%BA%E6%AE%8B%E7%95%99%E4%B8%8E-stderr-%E6%8E%92%E7%A9%BA%E7%BA%BF%E7%A8%8B%E6%B0%B8%E4%B9%85%E5%8D%A1%E6%AD%BB%EF%BC%8833d4ed8%E3%80%8103f9214%EF%BC%89"><span class="toc-number">4.</span> <span class="toc-text">四、痛点 5：PhotoRec 异常退出残留与 stderr 排空线程永久卡死（33d4ed8、03f9214）</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%94%E3%80%81%E7%97%9B%E7%82%B9-6%EF%BC%9APostgreSQL-%E8%A6%86%E7%9B%96%E6%81%A2%E5%A4%8D%E4%B8%A2%E5%8E%9F%E5%BA%93%E7%AA%97%E5%8F%A3%E4%B8%8E%E6%97%A7%E5%BA%93%E8%A3%81%E5%89%AA%E6%8E%92%E5%BA%8F%E9%94%99%EF%BC%88caed1f3%E3%80%81060ee76%EF%BC%89"><span class="toc-number">5.</span> <span class="toc-text">五、痛点 6：PostgreSQL 覆盖恢复丢原库窗口与旧库裁剪排序错（caed1f3、060ee76）</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#5-1-%E6%98%BE%E5%BC%8F%E4%BA%8B%E5%8A%A1-%E5%92%A8%E8%AF%A2%E9%94%81-OID-%E9%98%B2%E5%B9%B6%E5%8F%91-%E5%BC%82%E5%B8%B8%E8%87%AA%E5%8A%A8%E5%9B%9E%E6%BB%9A%EF%BC%88caed1f3%EF%BC%89"><span class="toc-number">5.1.</span> <span class="toc-text">5.1 显式事务 + 咨询锁 + OID 防并发 + 异常自动回滚（caed1f3）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-2-%E6%97%A7%E5%BA%93%E8%A3%81%E5%89%AA%E6%8E%92%E5%BA%8F-Bug-%E4%BF%AE%E5%A4%8D%EF%BC%88060ee76%EF%BC%89"><span class="toc-number">5.2.</span> <span class="toc-text">5.2 旧库裁剪排序 Bug 修复（060ee76）</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AD%E3%80%81%E7%97%9B%E7%82%B9-7%EF%BC%9A%E4%BE%BF%E6%90%BA%E5%8C%85%E4%B8%AD%E6%96%AD%E8%87%AA%E6%84%88%E3%80%81%E8%84%8F%E5%B7%A5%E4%BD%9C%E5%8C%BA%E6%8B%92%E6%89%93%E4%B8%8E%E6%89%93%E5%8C%85%E5%AE%8C%E6%95%B4%E6%80%A7%E6%A0%A1%E9%AA%8C%EF%BC%8833d4ed8%E3%80%818a68501%E3%80%8170983b5%EF%BC%89"><span class="toc-number">6.</span> <span class="toc-text">六、痛点 7：便携包中断自愈、脏工作区拒打与打包完整性校验（33d4ed8、8a68501、70983b5）</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%83%E3%80%8112-29-%E6%94%B6%E5%B0%BE%E5%B0%8F%E7%BB%93"><span class="toc-number">7.</span> <span class="toc-text">七、12-29 收尾小结</span></a></li></ol>
+      </div>
+    
+  <div class="content">
+        <div><p>昨天把 <code>bf0fe96</code> 18 项审计、HMAC v2 和 Docker 四服务闭环推上去了（见<a href="/2026/12/28/2026-12-28-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9CDriveSentinel-bf0fe96%E5%8D%81%E5%85%AB%E9%A1%B9%E5%8F%AA%E8%AF%BB%E5%AE%A1%E8%AE%A1%E3%80%81HMAC-v2%E5%8D%8F%E8%AE%AE%E4%B8%8EDocker%E5%9B%9B%E6%9C%8D%E5%8A%A1%E9%97%AD%E7%8E%AF/">《bf0fe96 十八项只读审计、HMAC v2 协议与 Docker 四服务闭环》</a>）。<code>12 月 29 日</code> 把精力全部放到真机高强度折腾上——在真实 Windows 硬盘上反复拉长迁移、中途改源文件、半路断点续传改选项、排队时暂停&#x2F;删除定时计划、强杀 PhotoRec、连续覆盖恢复 PostgreSQL、以及在干净目录中途掐断便携包初始化。</p>
+<p>一轮真机压测直接撞出了 <strong>7 个历史级痛点 + 1 项旧库裁剪排序残余</strong>。当天拉出 <code>fix/v2.3-real-machine-findings</code>，一口气打了 <strong>8 个高密度修复提交</strong>（<code>33d4ed8</code>、<code>8a68501</code>、<code>635ac18</code>、<code>caed1f3</code>、<code>e997c8c</code>、<code>70983b5</code>、<code>03f9214</code>、<code>060ee76</code>），合计改动 <strong>+2,168 &#x2F; -704 行</strong>。这篇把 7 个真机痛点逐个拆开看原代码盲区和核心修复代码。</p>
+<span id="more"></span>
+
+<div class="note note-info">
+            <p><strong>12-29 八个真机修复提交清单（分支 <code>fix/v2.3-real-machine-findings</code>）</strong></p><ul><li><code>33d4ed8</code>（<code>20:51</code>，21 文件 <code>+1,316 / -554</code>）：集中重构迁移与定时写入竞态、队列暂停&#x2F;删除二次检查、恢复数据保护与便携包完整性校验。</li><li><code>8a68501</code>（<code>20:53</code>，1 文件）：便携包初始化中途断电&#x2F;中断后自动重试 <code>.venv</code> 依赖和 PostgreSQL 引导。</li><li><code>635ac18</code>（<code>21:41</code>，2 文件）：源文件改用统一只读句柄 <code>fstat</code> 复核（加小文件 SHA-256 再验），解决 Windows 下 <code>lstat</code>&#x2F;<code>fstat</code> <code>ctime</code> 差异误判并清理变化临时副本。</li><li><code>caed1f3</code>（<code>21:56</code>，1 文件 <code>+91 / -9</code>）：PostgreSQL 覆盖恢复改为显式事务 + 咨询锁 + OID 校验 + 前置活跃连接拦截，原库改名保留不丢库。</li><li><code>e997c8c</code>（<code>22:01</code>，10 文件 <code>+498 / -60</code>）：Flyway <code>V11__migration_vss_fallback.sql</code> + 断点续传后端强制钉死全部 12 项执行选项。</li><li><code>70983b5</code>（<code>22:06</code>，1 文件 <code>+34 / -3</code>）：便携包打包默认拒绝脏工作区、告警缺失模型注册表并记录旧暂存目录。</li><li><code>03f9214</code>（<code>22:08</code>，2 文件 <code>+88 / -7</code>）：PhotoRec stderr 排空线程 <code>join</code> 加超时保护，防孙进程占住管道写端导致任务永不终态。</li><li><code>060ee76</code>（<code>22:36</code>，2 文件 <code>+59 / -4</code>）：旧库裁剪优先按名称内 UTC 时间戳排序，避免旧 GUID 命名排在最新回退库前面被误删。</li></ul>
+          </div>
+
+<hr>
+<h2 id="一、痛点-1：拷贝期间源文件变化误报成功，以及-Windows-的-lstat-vs-fstat-陷阱（33d4ed8、635ac18）"><a href="#一、痛点-1：拷贝期间源文件变化误报成功，以及-Windows-的-lstat-vs-fstat-陷阱（33d4ed8、635ac18）" class="headerlink" title="一、痛点 1：拷贝期间源文件变化误报成功，以及 Windows 的 lstat vs fstat 陷阱（33d4ed8、635ac18）"></a>一、痛点 1：拷贝期间源文件变化误报成功，以及 Windows 的 <code>lstat</code> vs <code>fstat</code> 陷阱（<code>33d4ed8</code>、<code>635ac18</code>）</h2><p>真机测试时，如果在拷贝一个文件并做目标回读校验的间隙，源文件被外部进程悄悄改写甚至删掉重建，旧代码可能因为没在最终原子提交前复核源文件，把已经过期的临时文件提交成 <code>COMPLETED</code>。</p>
+<p>在 <code>33d4ed8</code> 加上提交前复核后，Windows 真机又立刻撞出第二个坑：<strong>在 Windows 上，对路径调 <code>os.lstat(path)</code> 和对已打开句柄调 <code>os.fstat(fd)</code> 返回的 <code>st_ctime</code> 精度&#x2F;来源并不总是完全一致</strong>，导致文件根本没变也被误判成 <code>SourceChangedError</code>；反过来，如果是小文件被同大小改写后再人为还原 <code>mtime</code>，光看 <code>stat</code> 又抓不住。</p>
+<p><code>635ac18</code> 把两个问题一次解决：提交前用 <code>_open_readonly_nofollow(src_file)</code> 重开实际读取路径（兼容 VSS 快照路径），<strong>统一用同一句柄来源的 <code>os.fstat(current.fileno())</code> 对比 revision</strong>，并对小文件（<code>&lt;= DEFAULT_CHUNK_BYTES</code>）额外重算一次内容 SHA-256；一旦发现变化，立刻 <code>discard_part()</code> 删掉已经变化的 <code>.ds-part</code> 临时文件并抛 <code>SourceChangedError</code>：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># services/prediction/app/migration_engine.py（635ac18：统一句柄复核源文件 + 清理变化临时副本）</span></span><br><span class="line"><span class="keyword">try</span>:</span><br><span class="line">    <span class="comment"># Windows 的 lstat 与 fstat 可能返回不同的 ctime。重开实际读取路径</span></span><br><span class="line">    <span class="comment"># （含 VSS 快照），用同来源的句柄信息复核，并检测路径被替换的情况。</span></span><br><span class="line">    <span class="keyword">with</span> _open_readonly_nofollow(src_file) <span class="keyword">as</span> current:</span><br><span class="line">        <span class="comment"># 小文件额外复核内容，防止同大小改写后还原 mtime。大文件避免整盘重读。</span></span><br><span class="line">        <span class="keyword">if</span> file_size &lt;= DEFAULT_CHUNK_BYTES:</span><br><span class="line">            <span class="keyword">if</span> hashlib.sha256(current.read(file_size + <span class="number">1</span>)).hexdigest() != src_sha:</span><br><span class="line">                <span class="keyword">raise</span> SourceChangedError(<span class="string">&quot;源文件在目标校验期间内容已变化，请重新迁移&quot;</span>)</span><br><span class="line">        <span class="keyword">if</span> _source_revision(os.fstat(current.fileno())) != source_revision:</span><br><span class="line">            <span class="keyword">raise</span> SourceChangedError(<span class="string">&quot;源文件在目标校验期间已变化，请重新迁移&quot;</span>)</span><br><span class="line"><span class="keyword">except</span> OSError <span class="keyword">as</span> exc:</span><br><span class="line">    discard_part()</span><br><span class="line">    <span class="keyword">if</span> snapshot_valid_check <span class="keyword">is</span> <span class="keyword">not</span> <span class="literal">None</span> <span class="keyword">and</span> <span class="keyword">not</span> snapshot_valid_check():</span><br><span class="line">        <span class="keyword">raise</span> vss_manager.VssSnapshotInvalidError(<span class="string">&quot;VSS 快照在目标校验期间失效&quot;</span>) <span class="keyword">from</span> exc</span><br><span class="line">    <span class="keyword">if</span> <span class="built_in">isinstance</span>(exc, FileNotFoundError):</span><br><span class="line">        <span class="keyword">raise</span> SourceChangedError(<span class="string">&quot;源文件在目标校验期间已移除，请重新迁移&quot;</span>) <span class="keyword">from</span> exc</span><br><span class="line">    <span class="keyword">raise</span></span><br></pre></td></tr></table></figure>
+
+<hr>
+<h2 id="二、痛点-2：断点续传选项没钉死，半路改参数会把原任务语义改歪（e997c8c）"><a href="#二、痛点-2：断点续传选项没钉死，半路改参数会把原任务语义改歪（e997c8c）" class="headerlink" title="二、痛点 2：断点续传选项没钉死，半路改参数会把原任务语义改歪（e997c8c）"></a>二、痛点 2：断点续传选项没钉死，半路改参数会把原任务语义改歪（<code>e997c8c</code>）</h2><p>真机复现了一个很危险的交互问题：任务 A 最初配置的是「严格增量 + 冲突跳过 + 开启 VSS 但不可用时 fail-closed」，跑到一半中断；用户点续传时，请求里如果带了不同的参数（比如把 <code>confirm_overwrite</code> 或 <code>vss_fallback_on_unavailable</code> 改掉了），原后端直接按新请求参数继续跑，等于同一个 <code>jobId</code> 前半段和后半段用了两套完全不同的安全策略。</p>
+<p><code>e997c8c</code> 从数据库、Java、Python 和 Vue 四层全链路钉死了续传语义：</p>
+<ol>
+<li><strong>数据库新增 Flyway <code>V11__migration_vss_fallback.sql</code></strong>：把原任务的 <code>vss_fallback_on_unavailable</code> 持久化进 PostgreSQL；</li>
+<li><strong>Python 后端硬钉死 12 项执行选项</strong>：在 <code>migration_jobs.py</code> 声明 <code>_RESUME_PINNED_OPTIONS</code>，续传分支强制从原任务 <code>existing[&quot;request&quot;]</code> 回填这 12 项，无视外部传入的修改；<strong>同时刻意把三道人工确认门禁（<code>confirm_write</code>、<code>confirm_vss</code>、<code>confirm_mirror_delete</code>）排除在自动继承之外</strong>，强制每次续传仍须操作者重新显式勾选确认；</li>
+<li><strong>前端同步锁定</strong>：<code>apps/web/src/migrationFormat.ts</code> 抽出 <code>buildMigrationModalOptions</code>，续传弹窗自动锁定并回显原任务的 <code>vssFallbackOnUnavailable</code> 等选项。</li>
+</ol>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># services/prediction/app/migration_jobs.py（e997c8c：断点续传强制钉死 12 项执行选项）</span></span><br><span class="line"><span class="comment"># 断点续传不重新配置任务：以下全部执行选项强制沿用原任务 request，新请求传入不同值一律忽略并以原值为准。</span></span><br><span class="line"><span class="comment"># 人工确认门禁（confirm_write / confirm_vss / confirm_mirror_delete）不在此列，续传仍须由本次请求重新显式确认。</span></span><br><span class="line">_RESUME_PINNED_OPTIONS = (</span><br><span class="line">    <span class="string">&quot;confirm_overwrite&quot;</span>,</span><br><span class="line">    <span class="string">&quot;chunk_size_bytes&quot;</span>,</span><br><span class="line">    <span class="string">&quot;required_bytes&quot;</span>,</span><br><span class="line">    <span class="string">&quot;enable_vss&quot;</span>,</span><br><span class="line">    <span class="string">&quot;vss_fallback_on_unavailable&quot;</span>,</span><br><span class="line">    <span class="string">&quot;incremental&quot;</span>,</span><br><span class="line">    <span class="string">&quot;strict_verify&quot;</span>,</span><br><span class="line">    <span class="string">&quot;mirror_delete&quot;</span>,</span><br><span class="line">    <span class="string">&quot;conflict_policy&quot;</span>,</span><br><span class="line">    <span class="string">&quot;rebuild_baseline&quot;</span>,</span><br><span class="line">    <span class="string">&quot;quarantine_retention_days&quot;</span>,</span><br><span class="line">    <span class="string">&quot;quarantine_max_bytes&quot;</span>,</span><br><span class="line">)</span><br><span class="line"></span><br><span class="line"><span class="comment"># start() 内部续传分支：</span></span><br><span class="line"><span class="keyword">if</span> existing <span class="keyword">and</span> options.get(<span class="string">&quot;resume&quot;</span>):</span><br><span class="line">    orig_req = existing[<span class="string">&quot;request&quot;</span>]</span><br><span class="line">    <span class="keyword">for</span> name <span class="keyword">in</span> _RESUME_PINNED_OPTIONS:</span><br><span class="line">        <span class="keyword">if</span> name <span class="keyword">in</span> orig_req:</span><br><span class="line">            options[name] = orig_req[name]</span><br><span class="line">        <span class="keyword">else</span>:</span><br><span class="line">            options.pop(name, <span class="literal">None</span>)</span><br></pre></td></tr></table></figure>
+
+<hr>
+<h2 id="三、痛点-3-4：定时队列忽略暂停-删除、迁移与定时写入竞态（33d4ed8）"><a href="#三、痛点-3-4：定时队列忽略暂停-删除、迁移与定时写入竞态（33d4ed8）" class="headerlink" title="三、痛点 3 &amp; 4：定时队列忽略暂停&#x2F;删除、迁移与定时写入竞态（33d4ed8）"></a>三、痛点 3 &amp; 4：定时队列忽略暂停&#x2F;删除、迁移与定时写入竞态（<code>33d4ed8</code>）</h2><p><code>33d4ed8</code>（21 个文件 <code>+1,316 / -554</code> 行）是 12-29 体积最大的一个提交，专门清扫定时计划和迁移并发下的状态撕裂：</p>
+<ul>
+<li><strong>排队等锁期间计划被暂停或删除</strong>：定时任务 A 触发时如果同目标目录正在跑迁移，A 会进入等锁排队；如果操作者趁排队期间把计划 A 暂停甚至删掉了，旧实现拿到锁后不做二次复核，照样开始拷贝。改造后 <code>schedule_manager.py</code> 在<strong>拿到目标锁之后立刻重新从 SQLite 读取计划记录</strong>：计划已删除或 <code>enabled=False</code>（且非手动强制触发）直接中止执行并写审计；</li>
+<li><strong>前后端定时状态与迁移状态同步</strong>：<code>MigrationScheduleService.java</code>、<code>ScheduleManager.vue</code> 和 <code>MigrationWorkbench.vue</code> 统一了运行态对账、失败次数清零条件和告警刷新逻辑；</li>
+<li><strong>长迁移取消&#x2F;锁交接竞态</strong>：补齐锁释放前的交接短暂等待（防上一次终态刚写完但 <code>finally</code> 还没释锁就被续传误判冲突）和协作取消检查点。</li>
+</ul>
+<hr>
+<h2 id="四、痛点-5：PhotoRec-异常退出残留与-stderr-排空线程永久卡死（33d4ed8、03f9214）"><a href="#四、痛点-5：PhotoRec-异常退出残留与-stderr-排空线程永久卡死（33d4ed8、03f9214）" class="headerlink" title="四、痛点 5：PhotoRec 异常退出残留与 stderr 排空线程永久卡死（33d4ed8、03f9214）"></a>四、痛点 5：PhotoRec 异常退出残留与 stderr 排空线程永久卡死（<code>33d4ed8</code>、<code>03f9214</code>）</h2><p>PhotoRec 作为独立子进程运行，为了拿到报错信息，Python 会开一个后台 <code>reader</code> 线程持续从 <code>proc.stderr</code> 读错误流。真机测试中暴露了一个极隐蔽的进程管理坑：</p>
+<ol>
+<li><strong>进程残留</strong>：异常退出或取消分支需要严格的 <code>terminate() → wait(timeout=5) → kill() → wait()</code> 清理链；</li>
+<li><strong>孙进程占管导致 <code>reader.join()</code> 无限阻塞（<code>03f9214</code>）</strong>：即使 PhotoRec 主进程已经退出，如果系统里某个子&#x2F;孙进程继承了 stderr 管道写端，管道 EOF 永远不会到来，不带超时的 <code>reader.join()</code> 会把整个恢复 worker 线程永久钉死在 <code>finally</code> 里，任务永远进不了终态；</li>
+<li><strong>Windows CRT 死锁禁忌</strong>：在 Windows 上，千万不能在主线程强行 <code>proc.stderr.close()</code> 去打断正在 <code>read()</code> 的子线程，因为 Windows C Runtime 对文件描述符有内部锁，跨线程关闭正在阻塞读的管道会直接死锁。</li>
+</ol>
+<p>最终 <code>03f9214</code> 的修法干净利落：把 <code>reader</code> 设为 <code>daemon=True</code>，在 <code>finally</code> 中 <code>reader.join(timeout=_STDERR_JOIN_TIMEOUT_SEC)</code>；超时后主线程直接继续发布终态报告，不跨线程关闭管道，由 daemon 线程自行收尾：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># services/prediction/app/recovery_engine.py（03f9214：stderr 排空线程 join 超时防阻塞）</span></span><br><span class="line"><span class="keyword">finally</span>:</span><br><span class="line">    <span class="keyword">if</span> proc.poll() <span class="keyword">is</span> <span class="literal">None</span>:</span><br><span class="line">        <span class="keyword">try</span>:</span><br><span class="line">            proc.terminate()</span><br><span class="line">            proc.wait(timeout=<span class="number">5</span>)</span><br><span class="line">        <span class="keyword">except</span> (OSError, subprocess.TimeoutExpired):</span><br><span class="line">            <span class="keyword">if</span> proc.poll() <span class="keyword">is</span> <span class="literal">None</span>:</span><br><span class="line">                proc.kill()</span><br><span class="line">            proc.wait()</span><br><span class="line">    <span class="keyword">if</span> reader <span class="keyword">is</span> <span class="keyword">not</span> <span class="literal">None</span> <span class="keyword">and</span> reader.ident <span class="keyword">is</span> <span class="keyword">not</span> <span class="literal">None</span>:</span><br><span class="line">        <span class="comment"># 加超时等待排空线程结束；若孙进程占住管道写端导致 EOF 不到达，不再无限期阻塞终态发布。</span></span><br><span class="line">        <span class="comment"># Windows CRT 跨线程关闭正在 read() 的管道会死锁，因此交由 daemon 线程自行收尾。</span></span><br><span class="line">        reader.join(timeout=_STDERR_JOIN_TIMEOUT_SEC)</span><br></pre></td></tr></table></figure>
+
+<hr>
+<h2 id="五、痛点-6：PostgreSQL-覆盖恢复丢原库窗口与旧库裁剪排序错（caed1f3、060ee76）"><a href="#五、痛点-6：PostgreSQL-覆盖恢复丢原库窗口与旧库裁剪排序错（caed1f3、060ee76）" class="headerlink" title="五、痛点 6：PostgreSQL 覆盖恢复丢原库窗口与旧库裁剪排序错（caed1f3、060ee76）"></a>五、痛点 6：PostgreSQL 覆盖恢复丢原库窗口与旧库裁剪排序错（<code>caed1f3</code>、<code>060ee76</code>）</h2><p>数据库覆盖恢复最怕两件事：<strong>切换中途报错把原库搞丢</strong>，以及<strong>清理旧库时把最新的回退点删掉</strong>。12-29 连续两个提交彻底重做了 <code>scripts/restore-postgres.ps1</code> 的切换和裁剪逻辑：</p>
+<h3 id="5-1-显式事务-咨询锁-OID-防并发-异常自动回滚（caed1f3）"><a href="#5-1-显式事务-咨询锁-OID-防并发-异常自动回滚（caed1f3）" class="headerlink" title="5.1 显式事务 + 咨询锁 + OID 防并发 + 异常自动回滚（caed1f3）"></a>5.1 显式事务 + 咨询锁 + OID 防并发 + 异常自动回滚（<code>caed1f3</code>）</h3><p>不再直接 <code>DROP</code> 原库，而是先把备份恢复到独立暂存库 <code>$stagingDatabase</code>，校验 <code>table_counts</code> 完全匹配后：</p>
+<ol>
+<li>先查 <code>pg_stat_activity</code>，如果目标库还有活跃会话（例如后端还没停），直接报错并列出 <code>pid:app:state</code>，原库一字节不动；</li>
+<li>利用 PostgreSQL 支持在<strong>显式事务</strong>内原子执行 <code>ALTER DATABASE RENAME</code> 的特性，加上事务级咨询锁 <code>pg_advisory_xact_lock</code> 和目标库 <code>oid</code> 复核，把原库改名为带 UTC 时间戳的 <code>ds_restore_prev_*</code> 保留、把暂存库切换为目标库；</li>
+<li>即使极端异常跳出事务，失败分支还会自动检测「目标库不在但旧库在」并执行回滚改回原名，同时给出明确的人工恢复 SQL：</li>
+</ol>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># scripts/restore-postgres.ps1（caed1f3：显式事务原子切换恢复库，原库改名保留不丢库）</span></span><br><span class="line"><span class="variable">$promoteSql</span> = <span class="string">@&quot;</span></span><br><span class="line"><span class="string">BEGIN;</span></span><br><span class="line"><span class="string">SELECT pg_advisory_xact_lock(hashtext(&#x27;drivesentinel_restore_<span class="variable">$TargetDatabase</span>&#x27;));</span></span><br><span class="line"><span class="string">DO `$`$</span></span><br><span class="line"><span class="string">BEGIN</span></span><br><span class="line"><span class="string">    IF NOT EXISTS (SELECT 1 FROM pg_database WHERE datname = &#x27;<span class="variable">$TargetDatabase</span>&#x27; AND oid = &#x27;<span class="variable">$targetOid</span>&#x27;::oid) THEN</span></span><br><span class="line"><span class="string">        RAISE EXCEPTION &#x27;Target database changed during restore&#x27;;</span></span><br><span class="line"><span class="string">    END IF;</span></span><br><span class="line"><span class="string">END</span></span><br><span class="line"><span class="string">`$`$;</span></span><br><span class="line"><span class="string">ALTER DATABASE &quot;<span class="variable">$TargetDatabase</span>&quot; RENAME TO &quot;<span class="variable">$previousName</span>&quot;;</span></span><br><span class="line"><span class="string">ALTER DATABASE &quot;<span class="variable">$stagingDatabase</span>&quot; RENAME TO &quot;<span class="variable">$TargetDatabase</span>&quot;;</span></span><br><span class="line"><span class="string">COMMIT;</span></span><br><span class="line"><span class="string">&quot;@</span></span><br></pre></td></tr></table></figure>
+
+<h3 id="5-2-旧库裁剪排序-Bug-修复（060ee76）"><a href="#5-2-旧库裁剪排序-Bug-修复（060ee76）" class="headerlink" title="5.2 旧库裁剪排序 Bug 修复（060ee76）"></a>5.2 旧库裁剪排序 Bug 修复（<code>060ee76</code>）</h3><p>刚写完保留旧库裁剪逻辑，紧接着就发现一个按字母排序的坑：早期版本留下的旧库命名是 <code>ds_restore_prev_&lt;guid&gt;</code>（例如 <code>ds_restore_prev_abcdef...</code>），而新命名带 UTC 时间戳（<code>ds_restore_prev_20261229T...</code>）。按 ASCII 字典序倒排时，字母 <code>a–f</code> 排在数字 <code>2</code> 前面！如果按字母序保留最新 N 个，脚本会把<strong>老掉牙的 GUID 旧库排在最前面保留下来，反而把今天刚切出来的最新回退库删掉</strong>。</p>
+<p><code>060ee76</code> 新增 <code>Sort-PreviousRestoreDatabases</code> 排序函数：解析库名中的 <code>YYYYMMDDTHHMMSSZ</code> 时间戳，<strong>有时间戳的永远排在无时间戳旧 GUID 前面、按时间戳降序排列</strong>，并同步把这条排序校验加进了 <code>.github/workflows/ci.yml</code> 的 Windows CI 门禁。</p>
+<hr>
+<h2 id="六、痛点-7：便携包中断自愈、脏工作区拒打与打包完整性校验（33d4ed8、8a68501、70983b5）"><a href="#六、痛点-7：便携包中断自愈、脏工作区拒打与打包完整性校验（33d4ed8、8a68501、70983b5）" class="headerlink" title="六、痛点 7：便携包中断自愈、脏工作区拒打与打包完整性校验（33d4ed8、8a68501、70983b5）"></a>六、痛点 7：便携包中断自愈、脏工作区拒打与打包完整性校验（<code>33d4ed8</code>、<code>8a68501</code>、<code>70983b5</code>）</h2><p>最后把便携包在真实陌生机器上的三条常见翻车点一次堵死：</p>
+<ol>
+<li><strong>初始化中途打断后能自愈重跑（<code>8a68501</code>）</strong>：以前 <code>start-portable.ps1</code> 只检查 <code>.venv</code> 目录存不存在；如果用户首次初始化到一半断网或 Ctrl+C，留下一个残缺的 <code>.venv</code> 或空 <code>var/postgres-data</code>，下次启动直接跳过了初始化并报错。改为校验关键可执行文件与初始化完成标记，残缺时自动重试依赖安装和数据库引导；</li>
+<li><strong>默认拒绝脏工作区打包（<code>70983b5</code>）</strong>：<code>scripts/package-portable.ps1</code> 默认执行 <code>git status --porcelain</code> 检查，有未提交改动直接拒绝打包（除非显式传允许覆盖开关），防止把临时调试代码打进交付 ZIP；</li>
+<li><strong>缺失模型注册表告警与旧暂存目录提示</strong>：构建产物清点时明确记录模型注册表空态告警，并在发现历史遗留暂存目录时给出清理提示，不静默混打。</li>
+</ol>
+<hr>
+<h2 id="七、12-29-收尾小结"><a href="#七、12-29-收尾小结" class="headerlink" title="七、12-29 收尾小结"></a>七、12-29 收尾小结</h2><p>12 月 29 日这一天把真机长跑炸出来的 <strong>7 大痛点</strong> 全部修进了 <code>fix/v2.3-real-machine-findings</code>，8 个提交全都是从真机报错里反推出来的硬修法（Windows <code>lstat/fstat</code> 差异、Windows CRT 跨线程关管道死锁、PostgreSQL 显式事务切库、GUID 与时间戳字典序倒挂）。接下来 12-30 就该进场跑完整的 <strong>6 项真机补测</strong>、重排 Dockerfile 缓存层、顺手把 Docker 数据盘从系统盘彻底迁出去。</p>
+<blockquote>
+<p>上一篇：<a href="/2026/12/28/2026-12-28-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9CDriveSentinel-bf0fe96%E5%8D%81%E5%85%AB%E9%A1%B9%E5%8F%AA%E8%AF%BB%E5%AE%A1%E8%AE%A1%E3%80%81HMAC-v2%E5%8D%8F%E8%AE%AE%E4%B8%8EDocker%E5%9B%9B%E6%9C%8D%E5%8A%A1%E9%97%AD%E7%8E%AF/">2026-12-28｜bf0fe96 十八项只读审计、HMAC v2 协议与 Docker 四服务闭环</a><br>下一篇：<a href="/2026/12/30/2026-12-30-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9CDriveSentinel-%E5%85%AD%E9%A1%B9%E7%9C%9F%E6%9C%BA%E8%A1%A5%E6%B5%8B%E5%85%A8%E8%BF%87%E3%80%81Dockerfile%E7%BC%93%E5%AD%981.66%E7%A7%92%E4%B8%8EDocker%E6%95%B0%E6%8D%AE%E7%9B%98%E8%BF%81%E7%A7%BB/">2026-12-30｜六项真机补测全过、Dockerfile 缓存 1.66 秒与 Docker 数据盘迁移</a></p>
+</blockquote>
+</div>
+        
+          <div class="post-copyright">
+                  <div class="copyright-item">
+                      <span> 作者: JeremyWard</span>
+                  </div>
+                  <div class="copyright-item">
+                      <span> 链接: <a href="https://iwen-source.github.io/2026/12/29/2026-12-29-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9CDriveSentinel-%E7%9C%9F%E6%9C%BA%E9%95%BF%E8%B7%91%E6%8F%AA%E5%87%BA%E4%B8%83%E5%A4%A7%E5%8E%86%E5%8F%B2%E7%97%9B%E7%82%B9%EF%BC%9A%E5%8F%A5%E6%9F%84%E5%A4%8D%E6%A0%B8%E3%80%81%E7%BB%AD%E4%BC%A0%E9%92%89%E6%AD%BB%E4%B8%8E%E6%81%A2%E5%A4%8D%E4%BA%8B%E5%8A%A1%E9%87%8D%E6%9E%84/">https://iwen-source.github.io/2026/12/29/2026-12-29-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9CDriveSentinel-%E7%9C%9F%E6%9C%BA%E9%95%BF%E8%B7%91%E6%8F%AA%E5%87%BA%E4%B8%83%E5%A4%A7%E5%8E%86%E5%8F%B2%E7%97%9B%E7%82%B9%EF%BC%9A%E5%8F%A5%E6%9F%84%E5%A4%8D%E6%A0%B8%E3%80%81%E7%BB%AD%E4%BC%A0%E9%92%89%E6%AD%BB%E4%B8%8E%E6%81%A2%E5%A4%8D%E4%BA%8B%E5%8A%A1%E9%87%8D%E6%9E%84/</a></span>
+                  </div>
+                  <div class="copyright-item">
+                      <span> 声明: 本博客所有文章除特别声明外，均采用许可协议 <a target="_blank" rel="noopener" href="http://creativecommons.org/licenses/by-nc/4.0/">CC-BY-NC-4.0</a> 转载请注明出处！</span>
+                  </div>
+          </div>
+        
+  </div>
+
+    <div class="post_tags">
+      
+        <i class="fas fa-tag"></i> <a href="/tags/%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97/" class="tag">开发日志</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/PostgreSQL/" class="tag">PostgreSQL</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/Windows/" class="tag">Windows</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/%E6%95%B0%E6%8D%AE%E6%81%A2%E5%A4%8D/" class="tag">数据恢复</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/%E6%95%B0%E6%8D%AE%E8%BF%81%E7%A7%BB/" class="tag">数据迁移</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/PhotoRec/" class="tag">PhotoRec</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/%E5%B9%B6%E5%8F%91%E6%8E%A7%E5%88%B6/" class="tag">并发控制</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/%E6%96%AD%E7%82%B9%E7%BB%AD%E4%BC%A0/" class="tag">断点续传</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/%E4%BE%BF%E6%90%BA%E5%8C%85/" class="tag">便携包</a>
+      
+    </div>
+    <div class="post-nav">
+      
+        <div class="post-nav-prev post-nav-item">
+            <a href="/2026/12/30/2026-12-30-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9CDriveSentinel-%E5%85%AD%E9%A1%B9%E7%9C%9F%E6%9C%BA%E8%A1%A5%E6%B5%8B%E5%85%A8%E8%BF%87%E3%80%81Dockerfile%E7%BC%93%E5%AD%981.66%E7%A7%92%E4%B8%8EDocker%E6%95%B0%E6%8D%AE%E7%9B%98%E8%BF%81%E7%A7%BB/" >开发日志｜DriveSentinel 六项真机补测全过、Dockerfile 缓存 1.66 秒与 Docker 数据盘迁移<i class="fa fa-chevron-left"></i></a>
+        </div>
+      
+      
+        <div class="post-nav-next post-nav-item">
+            <a href="/2026/12/28/2026-12-28-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9CDriveSentinel-bf0fe96%E5%8D%81%E5%85%AB%E9%A1%B9%E5%8F%AA%E8%AF%BB%E5%AE%A1%E8%AE%A1%E3%80%81HMAC-v2%E5%8D%8F%E8%AE%AE%E4%B8%8EDocker%E5%9B%9B%E6%9C%8D%E5%8A%A1%E9%97%AD%E7%8E%AF/" >开发日志｜DriveSentinel bf0fe96 十八项只读审计、HMAC v2 协议与 Docker 四服务闭环<i class="fa fa-chevron-right"></i></a>
+        </div>
+      
+    </div>
+      
+
+
+
+
+</article>
+
+
+    
+<a id="gotop" href="javascript:" title="返回顶部"><i class="fa fa-arrow-up"></i></a>
+    
+
+
+
+
+
+
+    <div id="bottom-outer">
+    <div id="bottom-inner">
+        © 2026 <i class="fa fa-heart" id="heart"></i> JeremyWard
+        <br>
+        由 <a target="_blank" rel="noopener" href="http://hexo.io">Hexo</a> 装订 · Theme 御猫手作 · Bug 已归档
+        
+    </div>  
+  </div>
+  
+<script src="https://cdn.jsdelivr.net/npm/layui-src@2.5.5/dist/layui.min.js"></script>
+
+
+
+  
+    <script src="/js/script.js"></script>
+  
+    <script src="https://cdn.jsdelivr.net/npm/jquery@latest/dist/jquery.min.js"></script>
+  
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+  
+
+ 
+
+
+
+
+
+  <script>
+    var images = $('img').not('.nav-logo img').not('.card img').not($('a>img')).not('.reward-content img')
+    images.each(function (i, o) {
+      var lazyloadSrc = $(o).attr('data-src') ? $(o).attr('data-src') : $(o).attr('src')
+      $(o).wrap(`<a href="${lazyloadSrc}" data-fancybox="group" data-caption="${$(o).attr('alt')}" class="fancybox"></a>`)
+    })
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.5.7/dist/jquery.fancybox.min.js"></script>
+  <script>
+        $().fancybox({
+      selector: '[data-fancybox]',
+      loop: true,
+      transitionEffect: 'slide',
+      protect: true,
+      buttons: ['slideShow', 'fullScreen', 'thumbs', 'close']
+    })
+  </script>   
+  
+
+
+
+
+  
+<script>
+if (document.getElementsByClassName('mermaid').length) {
+    if (window.mermaidJsLoad) {
+      mermaid.run ? mermaid.run() : mermaid.init()
+    } else {
+      $.getScript("https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js", function () {
+        window.mermaidJsLoad = true
+        mermaid.initialize({
+          theme: "default",
+        })
+        mermaid.run ? mermaid.run() : mermaid.init()
+      })
+    }
+  }
+  </script>
+  
+
+
+
+
+
+
+  <script src="https://cdn.jsdelivr.net/npm/instant.page/instantpage.min.js" type="module" defer></script>
+  
+
+
+  <script src="/js/firework.js"></script>
+  
+
+
+  
+<script src="https://cdn.jsdelivr.net/npm/clipboard@2.0.4/dist/clipboard.min.js"></script>
+<script>
+!function (e, t, a) {
+  var initCopyCode = function(){
+    var copyHtml = '';
+    copyHtml += '<button class="btn-copy" data-clipboard-snippet="">';
+    copyHtml += '  <i class="fa fa-clipboard"></i><span>复制</span>';
+    copyHtml += '</button>';
+    $(".highlight .code pre").before(copyHtml);
+    new ClipboardJS('.btn-copy', {
+      target: function(trigger) {
+        return trigger.nextElementSibling;
+      }
+    });
+  }
+  initCopyCode();
+}(window, document);
+</script>  
+  
+
+<script>
+  var btntop = $('#gotop');
+  btntop.on('click', function (e) {
+    e.preventDefault();
+    $('html, body').animate({ scrollTop: 0 }, '300');
+  });
+
+  var $table = $('.content table').not($('figure.highlight > table'))
+$table.each(function () {
+  $(this).wrap('<div class="table-wrap"></div>')
+})
+</script>
+
+
+  </body>
+</html>

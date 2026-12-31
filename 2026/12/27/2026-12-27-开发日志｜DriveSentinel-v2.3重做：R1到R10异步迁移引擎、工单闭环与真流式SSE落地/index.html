@@ -1,0 +1,501 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+  <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  
+    <link rel="icon" href="/img/avatar.png">
+  
+  
+      <meta name="author" content="JeremyWard">
+  
+  
+      <meta name="subtitle" content="AI Agent · FDE工程师 · 全栈开发工程师 · 软件工程">
+  
+  
+      <meta name="description" content="记录AI Agent、大模型应用、后端开发、项目实战，作为个人技术作品集，展示实习、课程项目与竞赛经历">
+  
+  
+      <meta name="keywords" content=",AI Agent,大模型应用,全栈开发,后端开发,软件工程,Python,PyTorch,Spring Cloud,Vue3,LangChain,FastAPI,C/C++,Linux,RAG,项目作品集">
+  
+  
+
+  
+
+  <title>开发日志｜DriveSentinel v2.3 重做：R1 到 R10 异步迁移引擎、工单闭环与真流式 SSE 落地 | JeremyWard✨ | 个人博客</title>
+
+  
+
+  
+
+  
+
+  <link rel="stylesheet" href="/css/style.css" >
+  <link rel="stylesheet" href="/css/partial/dark.css" >
+
+  
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin="">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;700&amp;display=swap"  media="print" onload="this.media='all'">
+  
+  
+  
+
+  
+    
+      <link rel="stylesheet" href="/css/partial/highlight/atom-one-light.css">
+    
+      <link rel="stylesheet" href="/css/about-projects.css">
+    
+      <link rel="stylesheet" href="/css/post-demos.css">
+    
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free/css/all.min.css">
+    
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@latest/dist/jquery.fancybox.min.css">
+    
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/a2396837/CDN@latest/css/iconfont.css">
+    
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css">
+    
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.5.7/dist/jquery.fancybox.min.css">
+    
+  
+
+  
+    <script src="/js/todark.js"></script>
+    
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+  <body>
+    
+<div class="nav index" style="height: 60px;">
+    <div class="title animated fadeInDown">
+        <div class="layui-container">
+                <div class="nav-title"><a href="/" title="JeremyWard✨ | 个人博客">JeremyWard✨ | 个人博客</a></div>
+            <div class="nav-list">
+                <button type="button" aria-label="站点导航" aria-controls="site-navigation" aria-expanded="false"><span></span><span></span><span></span></button>
+                <ul class="layui-nav" id="site-navigation" lay-filter="">
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/search/ ">
+                            <i class=" fas fa-search-plus " style="color: rgb(3 169 244);"></i>
+                            <span class="layui-nav-item-name">搜索</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/ ">
+                            <i class=" fab fa-fort-awesome " style="color: rgb(255 107 107);"></i>
+                            <span class="layui-nav-item-name">首页</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/archives/ ">
+                            <i class=" fas fa-archive " style="color: rgb(10 189 227);"></i>
+                            <span class="layui-nav-item-name">时间线</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/tags/ ">
+                            <i class=" fas fa-hashtag " style="color: rgb(254 202 87);"></i>
+                            <span class="layui-nav-item-name">标签</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/categories/ ">
+                            <i class=" far fa-folder-open " style="color: rgb(29 209 161);"></i>
+                            <span class="layui-nav-item-name">分类</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/about/ ">
+                            <i class=" fab fa-grav " style="color: rgb(154 106 247);"></i>
+                            <span class="layui-nav-item-name">关于</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/guestbook/ ">
+                            <i class=" fab fa-telegram " style="color: hsl(205deg 100% 50%);"></i>
+                            <span class="layui-nav-item-name">留言</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/link/ ">
+                            <i class=" fab fa-weixin " style="color: hsl(152deg 73% 45%);"></i>
+                            <span class="layui-nav-item-name">友链</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/shuoshuo/ ">
+                            <i class=" fas fa-coffee " style="color:#31c7c1;"></i>
+                            <span class="layui-nav-item-name">说说</span>
+                        </a>
+                    </li>
+                    
+                    
+                        <li class="layui-nav-item" id="btn-toggle-dark">🌙</li>
+                    
+                    <span class="layui-nav-bar" style="left: 342px; top: 78px; width: 0px; opacity: 0;"></span>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+    
+<header class="header">
+        
+            <div class="logo">
+                    <a href="/"><img src="/img/avatar.png" alt="JeremyWard✨ | 个人博客"></a>
+            </div>
+         
+     
+
+            <div class="motto">
+                <span>AI Agent · FDE工程师 · 全栈开发工程师 · 软件工程</span>
+            </div>
+    
+    
+            <div class="social">
+                
+                        <a class="social-icon" href="https://github.com/Iwen-source" target="_blank" rel="noopener" aria-label="GitHub" style="color:#1898ed">
+                            <i class="fab fa-github" aria-hidden="true"></i>
+                          </a>
+                 
+                        <a class="social-icon" href="mailto:dod98017@gmail.com" target="_blank" rel="noopener" aria-label="Email" style="color:#dc2685">
+                            <i class="far fa-envelope" aria-hidden="true"></i>
+                          </a>
+                 
+            </div>
+     
+</header>
+
+    
+<article id="post">
+  <div class="post-title">开发日志｜DriveSentinel v2.3 重做：R1 到 R10 异步迁移引擎、工单闭环与真流式 SSE 落地</div>
+  
+<div class="post-meta">
+    
+    
+      <div class="post-meta-item date">
+        <span title="发表于 2026.12.27"><i class="far fa-calendar-alt"></i> 2026.12.27</span>
+      </div>
+      
+     
+    
+      <div class="post-meta-item categories">
+        
+          <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/AI-Agent/">AI Agent</a>
+        
+      </div>
+     
+    
+     <div class="post-meta-item wordcount">
+        
+          <i class="fas fa-pencil-alt"></i> <span class="post-count">3.6k 字</span>
+           
+        
+          <i class="far fa-clock"></i> <span class="post-count">15 分钟</span>
+                               
+      </div>
+     
+</div>
+
+
+  
+  
+    <div id="toc" class="toc">
+          <h1>目录</h1>
+          <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E3%80%81R1-R2-R3%EF%BC%9A%E5%85%88%E5%A0%B5%E6%AD%BB%E4%B8%89%E5%A4%84%E4%BC%9A%E4%BC%A4%E6%95%B0%E6%8D%AE%E7%9A%84%E8%BF%81%E7%A7%BB%E6%AD%A3%E7%A1%AE%E6%80%A7%E6%BC%8F%E6%B4%9E%EF%BC%88663e8db%EF%BC%89"><span class="toc-number">1.</span> <span class="toc-text">一、R1 &#x2F; R2 &#x2F; R3：先堵死三处会伤数据的迁移正确性漏洞（663e8db）</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-1-R3%EF%BC%9A%E7%BB%AD%E4%BC%A0%E5%A4%8D%E7%94%A8-DONE-%E5%BF%85%E9%A1%BB%E4%B8%A4%E7%AB%AF%E5%AE%9E%E6%97%B6%E7%AE%97%E5%93%88%E5%B8%8C"><span class="toc-number">1.1.</span> <span class="toc-text">1.1 R3：续传复用 DONE 必须两端实时算哈希</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#1-2-R1-R2%EF%BC%9A%E6%9D%83%E9%99%90%E7%BC%BA%E5%8F%A3%E4%BF%9D%E5%AE%88%E7%A6%81%E5%88%A0-%E6%BA%90%E9%87%8D%E7%8E%B0%E4%BF%9D%E6%8A%A4-%E5%88%A0%E9%99%A4%E5%88%86%E6%94%AF%E5%A4%8D%E6%A0%B8%E7%9B%AE%E6%A0%87%E5%86%B2%E7%AA%81"><span class="toc-number">1.2.</span> <span class="toc-text">1.2 R1 + R2：权限缺口保守禁删 + 源重现保护 + 删除分支复核目标冲突</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C%E3%80%81R4%EF%BC%9A%E4%B8%8D%E5%BC%95%E5%85%A5-Redis-Celery%EF%BC%8C%E8%90%BD%E5%9C%B0%E6%8C%81%E4%B9%85%E5%8C%96%E5%BC%82%E6%AD%A5%E8%BF%81%E7%A7%BB%E4%BB%BB%E5%8A%A1%EF%BC%88migration-jobs-py%EF%BC%89"><span class="toc-number">2.</span> <span class="toc-text">二、R4：不引入 Redis&#x2F;Celery，落地持久化异步迁移任务（migration_jobs.py）</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89%E3%80%81R5%E2%80%93R10-%E4%B8%8E-O1%E2%80%93O2-%E4%B8%80%E6%B0%94%E5%91%B5%E6%88%90%E8%90%BD%E5%9C%B0%EF%BC%884ffa280%E3%80%81c6a2720%EF%BC%89"><span class="toc-number">3.</span> <span class="toc-text">三、R5–R10 与 O1–O2 一气呵成落地（4ffa280、c6a2720）</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#3-1-R5-%E5%B7%A5%E5%8D%95%E9%97%AD%E7%8E%AF%E4%B8%8E-R6-PhotoRec-%E6%81%A2%E5%A4%8D%E6%8C%81%E4%B9%85%E5%8C%96"><span class="toc-number">3.1.</span> <span class="toc-text">3.1 R5 工单闭环与 R6 PhotoRec 恢复持久化</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-2-R7-PostgreSQL-%E6%81%A2%E5%A4%8D%E6%89%80%E6%9C%89%E6%9D%83%E4%B8%8E%E7%9C%9F%E5%AE%9E-PG-17-%E5%AE%9E%E6%B5%8B"><span class="toc-number">3.2.</span> <span class="toc-text">3.2 R7 PostgreSQL 恢复所有权与真实 PG 17 实测</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-3-%E6%A0%B8%E5%BF%83%E4%BB%A3%E7%A0%81%EF%BC%9AR8-%E7%9C%9F%E6%B5%81%E5%BC%8F-SSE-%E4%BB%A3%E7%90%86%EF%BC%88serve-web-py%EF%BC%89"><span class="toc-number">3.3.</span> <span class="toc-text">3.3 核心代码：R8 真流式 SSE 代理（serve-web.py）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-4-%E6%A0%B8%E5%BF%83%E4%BB%A3%E7%A0%81%EF%BC%9AO1-%E9%87%87%E9%9B%86%E5%81%9C%E6%8A%A5%E8%87%AA%E5%8A%A8-COLLECTOR-STALE-SSE%EF%BC%88LiveIngestService-java%EF%BC%89"><span class="toc-number">3.4.</span> <span class="toc-text">3.4 核心代码：O1 采集停报自动 COLLECTOR_STALE SSE（LiveIngestService.java）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-5-O2-%E9%9B%B6%E7%B3%BB%E7%BB%9F%E7%9B%98%E5%86%99%E5%85%A5%EF%BC%88project-env-ps1%EF%BC%89%E4%B8%8E-R9-R10"><span class="toc-number">3.5.</span> <span class="toc-text">3.5 O2 零系统盘写入（project-env.ps1）与 R9 &#x2F; R10</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B%E3%80%81%E5%BD%93%E5%A4%A9%E6%94%B6%E5%B0%BE%E5%B0%8F%E7%BB%93"><span class="toc-number">4.</span> <span class="toc-text">四、当天收尾小结</span></a></li></ol>
+      </div>
+    
+  <div class="content">
+        <div><p>前一天把 <code>v2.2</code>（<code>bf0fe96</code>）的故障树拆透、定下了 <strong>R1–R10 + O1–O2</strong> 十二项健壮性蓝图（见<a href="/2026/12/26/2026-12-26-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9CDriveSentinel-v2.2%E6%94%B6%E5%8F%A3%E5%90%8E%E6%95%85%E9%9A%9C%E6%A0%91%E5%A4%8D%E7%9B%98%E4%B8%8Ev2.3%E5%8D%81%E4%BA%8C%E9%A1%B9%E5%81%A5%E5%A3%AE%E6%80%A7%E6%9E%B6%E6%9E%84%E8%AE%BE%E8%AE%A1/">《v2.2 收口后故障树复盘与 v2.3 十二项健壮性架构设计》</a>）。<code>12 月 27 日</code> 正式拉出特性分支 <code>fix/migration-reliability-v2.3</code>，连续推进三个大提交（<code>663e8db</code>、<code>4ffa280</code>、<code>c6a2720</code>），一天内落地 <strong>+3,296 &#x2F; -332 行</strong>代码，把十二项改造从头到尾做成真实可测的实现，并在当晚完成一轮针对 R1&#x2F;R5&#x2F;R6&#x2F;R8&#x2F;R9 与 O1&#x2F;O2 的复审打回修复。</p>
+<span id="more"></span>
+
+<div class="note note-info">
+            <p><strong>12-27 提交与交付总览（分支 <code>fix/migration-reliability-v2.3</code>）</strong></p><ul><li><code>663e8db</code>（<code>22:19</code>，14 文件 <code>+1,205 / -72</code>）：落地 <strong>R1–R4</strong>——修复迁移删除误隔离、目标冲突绕过、续传仅验旧目标三项数据正确性漏洞，新增持久化后台任务编排 <code>migration_jobs.py</code> 并打通 Java 202 异步提交与前端轮询取消。</li><li><code>4ffa280</code>（<code>22:51</code>，32 文件 <code>+1,548 / -180</code>）：落地 <strong>R5–R10 + O1–O2</strong>——工单强绑定闭环、PhotoRec 持久化索引突破 200 条、PostgreSQL 恢复所有权转移、<code>serve-web.py</code> 真流式 SSE、Docker 权限与共享卷对齐、CI 前端单测、O1 采集停报自动 <code>STALE</code>、O2 <code>project-env.ps1</code> 零系统盘写入。</li><li><code>c6a2720</code>（<code>23:12</code>，22 文件 <code>+543 / -80</code>）：当晚首轮独立复审补修——收紧 R1 扫描缺口与源重现报告字段、R5 启动补偿与同事务建任务、R6 <code>DataClient</code> 真实 HTTP 4xx&#x2F;404 透传、R8 去重 <code>Content-Length</code>、O1 Playwright 真实便携代理浏览器实测通过。</li></ul>
+          </div>
+
+<hr>
+<h2 id="一、R1-R2-R3：先堵死三处会伤数据的迁移正确性漏洞（663e8db）"><a href="#一、R1-R2-R3：先堵死三处会伤数据的迁移正确性漏洞（663e8db）" class="headerlink" title="一、R1 &#x2F; R2 &#x2F; R3：先堵死三处会伤数据的迁移正确性漏洞（663e8db）"></a>一、R1 &#x2F; R2 &#x2F; R3：先堵死三处会伤数据的迁移正确性漏洞（<code>663e8db</code>）</h2><p>按前一天定好的顺序，先写三个会稳定打红的隔离测试（硬链接&#x2F;无权限目录误删、源删除绕过目标修改保护、同字节数改写源后续传直接跳过），再改 <code>services/prediction/app/migration_engine.py</code>。</p>
+<h3 id="1-1-R3：续传复用-DONE-必须两端实时算哈希"><a href="#1-1-R3：续传复用-DONE-必须两端实时算哈希" class="headerlink" title="1.1 R3：续传复用 DONE 必须两端实时算哈希"></a>1.1 R3：续传复用 <code>DONE</code> 必须两端实时算哈希</h3><p>原来续传遇到 SQLite 里的 <code>DONE</code> 行，只检查目标文件是否还匹配旧 <code>target_sha256</code>。如果源文件在两次执行之间被改成了<strong>同样字节数甚至同样 <code>mtime</code> 的新内容</strong>，旧逻辑直接跳过并报 <code>COMPLETED</code>，导致目标留的是过期旧数据。</p>
+<p>修复后，<code>_completed_file_matches</code> 强制对<strong>当前源文件</strong>和<strong>当前目标文件</strong>双端流式计算 SHA-256；一旦不匹配，<code>_reset_changed_done_file</code> 清除旧完成态与分块缓存，强制重新走冲突判定和拷贝：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># services/prediction/app/migration_engine.py（R3 续传双端核验）</span></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">_completed_file_matches</span>(<span class="params"></span></span><br><span class="line"><span class="params">    src_file: Path, dst_file: Path, previous: <span class="built_in">dict</span>[<span class="built_in">str</span>, <span class="type">Any</span>], chunk_size: <span class="built_in">int</span></span></span><br><span class="line"><span class="params"></span>) -&gt; <span class="built_in">bool</span>:</span><br><span class="line">    <span class="string">&quot;&quot;&quot;复用完成项前同时验证当前源与目标，禁止只验证旧副本。&quot;&quot;&quot;</span></span><br><span class="line">    <span class="keyword">if</span> previous[<span class="string">&quot;state&quot;</span>] != <span class="string">&quot;DONE&quot;</span> <span class="keyword">or</span> <span class="keyword">not</span> previous.get(<span class="string">&quot;source_sha256&quot;</span>) <span class="keyword">or</span> <span class="keyword">not</span> previous.get(<span class="string">&quot;target_sha256&quot;</span>):</span><br><span class="line">        <span class="keyword">return</span> <span class="literal">False</span></span><br><span class="line">    <span class="keyword">try</span>:</span><br><span class="line">        source_stat = os.lstat(path_guard.to_os_path(src_file))</span><br><span class="line">        target_stat = os.lstat(path_guard.to_os_path(dst_file))</span><br><span class="line">        <span class="keyword">return</span> (</span><br><span class="line">            stat.S_ISREG(source_stat.st_mode) <span class="keyword">and</span> stat.S_ISREG(target_stat.st_mode)</span><br><span class="line">            <span class="keyword">and</span> source_stat.st_size == target_stat.st_size</span><br><span class="line">            <span class="keyword">and</span> _sha256_file_stream(src_file, chunk_size) == previous[<span class="string">&quot;source_sha256&quot;</span>]</span><br><span class="line">            <span class="keyword">and</span> _sha256_file_stream(dst_file, chunk_size) == previous[<span class="string">&quot;target_sha256&quot;</span>]</span><br><span class="line">        )</span><br><span class="line">    <span class="keyword">except</span> (OSError, ValueError):</span><br><span class="line">        <span class="keyword">return</span> <span class="literal">False</span></span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">_reset_changed_done_file</span>(<span class="params">store: JobStateStore, rel: <span class="built_in">str</span>, previous: <span class="built_in">dict</span>[<span class="built_in">str</span>, <span class="type">Any</span>]</span>) -&gt; <span class="built_in">dict</span>[<span class="built_in">str</span>, <span class="type">Any</span>]:</span><br><span class="line">    <span class="keyword">if</span> previous[<span class="string">&quot;state&quot;</span>] == <span class="string">&quot;DONE&quot;</span>:</span><br><span class="line">        store.update_file(</span><br><span class="line">            rel, state=<span class="string">&quot;PENDING&quot;</span>, source_sha256=<span class="string">&quot;&quot;</span>, target_sha256=<span class="string">&quot;&quot;</span>,</span><br><span class="line">            bytes_copied=<span class="number">0</span>, completed_chunks=<span class="number">0</span>, chunk_hashes=[], skip_reason=<span class="string">&quot;&quot;</span>,</span><br><span class="line">            detail=<span class="string">&quot;源或目标与上次完成结果不同，重新执行冲突检查与复制&quot;</span>,</span><br><span class="line">        )</span><br><span class="line">        <span class="keyword">return</span> previous | &#123;<span class="string">&quot;state&quot;</span>: <span class="string">&quot;PENDING&quot;</span>, <span class="string">&quot;chunk_hashes_json&quot;</span>: <span class="literal">None</span>&#125;</span><br><span class="line">    <span class="keyword">return</span> previous</span><br></pre></td></tr></table></figure>
+
+<h3 id="1-2-R1-R2：权限缺口保守禁删-源重现保护-删除分支复核目标冲突"><a href="#1-2-R1-R2：权限缺口保守禁删-源重现保护-删除分支复核目标冲突" class="headerlink" title="1.2 R1 + R2：权限缺口保守禁删 + 源重现保护 + 删除分支复核目标冲突"></a>1.2 R1 + R2：权限缺口保守禁删 + 源重现保护 + 删除分支复核目标冲突</h3><p><code>_confirmed_source_deletions</code> 彻底抛弃了「用扫描集合做减法」的做法：只要本次目录遍历存在任何 <code>permission_issues</code>，直接返回空列表 <code>[]</code> 阻止本次全部镜像删除，并在报告里输出 <code>blocked_deletions_count</code> 同时把任务降级为 <code>COMPLETED_WITH_ISSUES</code>；即便零权限缺口，也要逐项 <code>os.lstat(src / rel)</code> 明确拿到 <code>FileNotFoundError</code> 才判删除——硬链接跳过、<code>PermissionError</code> 或其他 <code>OSError</code> 一律不判删。</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># services/prediction/app/migration_engine.py（R1 扫描缺口与逐项确认源不存在）</span></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">_confirmed_source_deletions</span>(<span class="params"></span></span><br><span class="line"><span class="params">    src: Path, baseline_rels: Iterable[<span class="built_in">str</span>], scan: <span class="built_in">dict</span>[<span class="built_in">str</span>, <span class="type">Any</span>]</span></span><br><span class="line"><span class="params"></span>) -&gt; <span class="built_in">list</span>[<span class="built_in">str</span>]:</span><br><span class="line">    <span class="string">&quot;&quot;&quot;扫描有缺口时不推断删除；逐项确认源不存在，保留跳过文件的旧基线。&quot;&quot;&quot;</span></span><br><span class="line">    <span class="keyword">if</span> scan[<span class="string">&quot;permission_issues&quot;</span>]:</span><br><span class="line">        <span class="keyword">return</span> []</span><br><span class="line">    deleted = []</span><br><span class="line">    <span class="keyword">for</span> rel <span class="keyword">in</span> <span class="built_in">sorted</span>(baseline_rels):</span><br><span class="line">        source_file = src / rel</span><br><span class="line">        <span class="keyword">try</span>:</span><br><span class="line">            os.lstat(path_guard.to_os_path(source_file))</span><br><span class="line">        <span class="keyword">except</span> FileNotFoundError:</span><br><span class="line">            deleted.append(rel)</span><br><span class="line">        <span class="keyword">except</span> OSError:</span><br><span class="line">            <span class="keyword">continue</span></span><br><span class="line">    <span class="keyword">return</span> deleted</span><br></pre></td></tr></table></figure>
+
+<p>在真正把目标移入 <code>.ds-quarantine</code> 之前，额外叠加两道实时校验（在 <code>c6a2720</code> 复审补强中收紧）：</p>
+<ol>
+<li><strong>R1 执行期源重现拦截</strong>：移入隔离区前再次探测源文件；如果扫描后源文件又被重建，保留目标原位，记录 <code>SOURCE_REAPPEARED_DURING_EXECUTION</code> 与 <code>reappeared_sources</code>；</li>
+<li><strong>R2 目标冲突保护</strong>：一律将当前目标与基线记录做内容哈希核对；默认 <code>SKIP_CONFLICT</code> 下只要目标被外部改过，立刻原地保留、标记 <code>TARGET_MODIFIED_CONFLICT</code> 并计入冲突数，绝不删基线证据。</li>
+</ol>
+<hr>
+<h2 id="二、R4：不引入-Redis-Celery，落地持久化异步迁移任务（migration-jobs-py）"><a href="#二、R4：不引入-Redis-Celery，落地持久化异步迁移任务（migration-jobs-py）" class="headerlink" title="二、R4：不引入 Redis&#x2F;Celery，落地持久化异步迁移任务（migration_jobs.py）"></a>二、R4：不引入 Redis&#x2F;Celery，落地持久化异步迁移任务（<code>migration_jobs.py</code>）</h2><p>新增 <code>services/prediction/app/migration_jobs.py</code>，把原先同步卡死 HTTP 请求的 <code>execute_streaming_migration</code> 包装成轻量持久化异步编排层：</p>
+<ul>
+<li><strong>提交立即返回 202</strong>：<code>POST /internal/disk-ops/migration/jobs</code> 校验完人工确认、授权根与源&#x2F;目标防误删对后，原子写入 <code>var/migration-jobs/&lt;jobId&gt;.json</code>（<code>QUEUED</code>），把任务锁交给后台线程后立即返回；</li>
+<li><strong>进度双口径聚合</strong>：不靠重写 JSON 记进度，而是直接用只读 URI（<code>?mode=ro</code>）查询引擎自有的 <code>state.sqlite3</code>，同时返回 <code>bytes_copied</code>（已写入字节）和 <code>done_bytes</code>（已回读校验字节）；</li>
+<li><strong>OS 文件锁防误判重启</strong>：查询活跃任务时尝试 <code>lock.acquire()</code>，拿到锁后<strong>重读一次 JSON</strong>（防工作线程刚落盘终态的瞬间竞态），确认仍处于活跃态才标记 <code>INTERRUPTED</code>；</li>
+<li><strong>协作取消</strong>：<code>cancel()</code> 只创建一个空文件 <code>&lt;jobId&gt;.cancel</code>，由工作线程在安全检查点抛出 <code>MigrationCancelled</code>，保留已验证文件和可续传进度。</li>
+</ul>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br><span class="line">91</span><br><span class="line">92</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># services/prediction/app/migration_jobs.py（R4 核心：后台执行、协作取消与崩溃重启对账）</span></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">_read_state_progress</span>(<span class="params">self, state_path: Path</span>):</span><br><span class="line">    path_guard.assert_not_symlink_raw(state_path, <span class="string">&quot;迁移进度数据库&quot;</span>)</span><br><span class="line">    <span class="keyword">if</span> <span class="keyword">not</span> state_path.is_file():</span><br><span class="line">        <span class="keyword">return</span> <span class="literal">None</span></span><br><span class="line">    last_exc: Exception | <span class="literal">None</span> = <span class="literal">None</span></span><br><span class="line">    <span class="keyword">for</span> attempt <span class="keyword">in</span> <span class="built_in">range</span>(<span class="number">5</span>):</span><br><span class="line">        <span class="keyword">try</span>:</span><br><span class="line">            <span class="keyword">with</span> contextlib.closing(</span><br><span class="line">                sqlite3.connect(state_path.as_uri() + <span class="string">&quot;?mode=ro&quot;</span>, uri=<span class="literal">True</span>, timeout=<span class="number">1.0</span>)</span><br><span class="line">            ) <span class="keyword">as</span> db:</span><br><span class="line">                row = db.execute(<span class="string">&quot;&quot;&quot;</span></span><br><span class="line"><span class="string">                    SELECT COUNT(*), COALESCE(SUM(bytes_copied),0),</span></span><br><span class="line"><span class="string">                           COALESCE(SUM(CASE WHEN state=&#x27;DONE&#x27; THEN 1 ELSE 0 END),0),</span></span><br><span class="line"><span class="string">                           COALESCE(SUM(CASE WHEN state=&#x27;DONE&#x27; THEN size_bytes ELSE 0 END),0)</span></span><br><span class="line"><span class="string">                    FROM file_state</span></span><br><span class="line"><span class="string">                &quot;&quot;&quot;</span>).fetchone()</span><br><span class="line">            <span class="keyword">return</span> &#123;</span><br><span class="line">                <span class="string">&quot;registered_files&quot;</span>: <span class="built_in">int</span>(row[<span class="number">0</span>] <span class="keyword">or</span> <span class="number">0</span>),</span><br><span class="line">                <span class="string">&quot;bytes_copied&quot;</span>: <span class="built_in">int</span>(row[<span class="number">1</span>] <span class="keyword">or</span> <span class="number">0</span>),</span><br><span class="line">                <span class="string">&quot;done_count&quot;</span>: <span class="built_in">int</span>(row[<span class="number">2</span>] <span class="keyword">or</span> <span class="number">0</span>),</span><br><span class="line">                <span class="string">&quot;done_bytes&quot;</span>: <span class="built_in">int</span>(row[<span class="number">3</span>] <span class="keyword">or</span> <span class="number">0</span>),</span><br><span class="line">            &#125;</span><br><span class="line">        <span class="keyword">except</span> (OSError, sqlite3.Error) <span class="keyword">as</span> exc:</span><br><span class="line">            last_exc = exc</span><br><span class="line">            time.sleep(<span class="number">0.03</span> * (attempt + <span class="number">1</span>))</span><br><span class="line">    <span class="keyword">raise</span> last_exc <span class="keyword">if</span> last_exc <span class="keyword">is</span> <span class="keyword">not</span> <span class="literal">None</span> <span class="keyword">else</span> OSError(<span class="string">&quot;无法读取迁移进度数据库&quot;</span>)</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">get</span>(<span class="params">self, job_id</span>):</span><br><span class="line">    record = <span class="variable language_">self</span>._read(job_id)</span><br><span class="line">    <span class="keyword">if</span> record[<span class="string">&quot;status&quot;</span>] <span class="keyword">in</span> ACTIVE:</span><br><span class="line">        lock = <span class="variable language_">self</span>._lock(job_id)</span><br><span class="line">        <span class="keyword">if</span> lock.acquire():</span><br><span class="line">            <span class="keyword">try</span>:</span><br><span class="line">                <span class="comment"># 持锁后重读，避免覆盖刚刚完成的任务。</span></span><br><span class="line">                record = <span class="variable language_">self</span>._read(job_id)</span><br><span class="line">                <span class="keyword">if</span> record[<span class="string">&quot;status&quot;</span>] <span class="keyword">in</span> ACTIVE:</span><br><span class="line">                    <span class="variable language_">self</span>._snapshot_progress(record)</span><br><span class="line">                    record.update(</span><br><span class="line">                        status=<span class="string">&quot;INTERRUPTED&quot;</span>,</span><br><span class="line">                        error_message=<span class="string">&quot;迁移执行进程已退出；已保留进度，请人工确认后续传&quot;</span>,</span><br><span class="line">                    )</span><br><span class="line">                    <span class="variable language_">self</span>._write(record)</span><br><span class="line">            <span class="keyword">finally</span>:</span><br><span class="line">                lock.release()</span><br><span class="line">    <span class="keyword">return</span> <span class="variable language_">self</span>._summary(record)</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">_execute</span>(<span class="params">self, record, lock</span>):</span><br><span class="line">    job_id = record[<span class="string">&quot;job_id&quot;</span>]</span><br><span class="line">    target_lock = schedule_manager.CrossProcessFileLock(...)</span><br><span class="line"></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">check_cancel</span>():</span><br><span class="line">        <span class="keyword">if</span> <span class="variable language_">self</span>._path(job_id, <span class="string">&quot;.cancel&quot;</span>).exists():</span><br><span class="line">            <span class="keyword">raise</span> MigrationCancelled(<span class="string">&quot;用户已取消迁移；已验证文件和可续传进度保留&quot;</span>)</span><br><span class="line"></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">preflight_done</span>(<span class="params">pre</span>):</span><br><span class="line">        record.update(</span><br><span class="line">            total_files=pre[<span class="string">&quot;total_files&quot;</span>],</span><br><span class="line">            total_bytes=pre[<span class="string">&quot;total_bytes&quot;</span>],</span><br><span class="line">            progress_available=<span class="literal">True</span>,</span><br><span class="line">        )</span><br><span class="line">        <span class="variable language_">self</span>._write(record)</span><br><span class="line"></span><br><span class="line">    <span class="keyword">try</span>:</span><br><span class="line">        check_cancel()</span><br><span class="line">        <span class="keyword">while</span> <span class="keyword">not</span> target_lock.acquire():</span><br><span class="line">            check_cancel()</span><br><span class="line">            time.sleep(<span class="number">0.15</span>)</span><br><span class="line">        check_cancel()</span><br><span class="line">        record[<span class="string">&quot;status&quot;</span>] = <span class="string">&quot;RUNNING&quot;</span></span><br><span class="line">        <span class="variable language_">self</span>._write(record)</span><br><span class="line">        report = migration_engine.execute_streaming_migration(</span><br><span class="line">            **record[<span class="string">&quot;request&quot;</span>],</span><br><span class="line">            job_id=job_id,</span><br><span class="line">            cancel_check=check_cancel,</span><br><span class="line">            on_preflight=preflight_done,</span><br><span class="line">        )</span><br><span class="line">        record.update(status=report[<span class="string">&quot;status&quot;</span>], report=report)</span><br><span class="line">        <span class="variable language_">self</span>._write(record)</span><br><span class="line">    <span class="keyword">except</span> MigrationCancelled <span class="keyword">as</span> exc:</span><br><span class="line">        <span class="variable language_">self</span>._snapshot_progress(record)</span><br><span class="line">        record.update(status=<span class="string">&quot;CANCELLED&quot;</span>, error_message=<span class="built_in">str</span>(exc))</span><br><span class="line">        <span class="variable language_">self</span>._write(record)</span><br><span class="line">    <span class="keyword">except</span> Exception <span class="keyword">as</span> exc:</span><br><span class="line">        <span class="variable language_">self</span>._snapshot_progress(record)</span><br><span class="line">        record.update(status=<span class="string">&quot;FAILED&quot;</span>, error_message=<span class="string">f&quot;<span class="subst">&#123;<span class="built_in">type</span>(exc).__name__&#125;</span>: <span class="subst">&#123;exc&#125;</span>&quot;</span>)</span><br><span class="line">        <span class="variable language_">self</span>._write(record)</span><br><span class="line">    <span class="keyword">finally</span>:</span><br><span class="line">        target_lock.release()</span><br><span class="line">        lock.release()</span><br></pre></td></tr></table></figure>
+
+<p>Java 侧 <code>MigrationJobService.java</code> 和 <code>DiskOpsController.java</code> 同步改造：先落库 <code>QUEUED</code> 再短请求投递 Python，返回 <code>202</code>；遇到网络暂不可达时绝不把正在拷贝的任务标成 <code>FAILED</code>，而是提示暂不可达等待对账；前端 <code>MigrationWorkbench.vue</code> 提交后立即退出忙态，按 2 秒周期轮询活动任务，并把「已写入」和「已校验」两条数字分开展示。最终在 <strong>128 秒延迟的真实便携网页入口</strong>上验证了页面刷新、Java 重启与最终文件 SHA-256 一致。</p>
+<hr>
+<h2 id="三、R5–R10-与-O1–O2-一气呵成落地（4ffa280、c6a2720）"><a href="#三、R5–R10-与-O1–O2-一气呵成落地（4ffa280、c6a2720）" class="headerlink" title="三、R5–R10 与 O1–O2 一气呵成落地（4ffa280、c6a2720）"></a>三、R5–R10 与 O1–O2 一气呵成落地（<code>4ffa280</code>、<code>c6a2720</code>）</h2><p>完成 R1–R4 后，趁热在同一晚把其余 8 项全部打通，并立刻吃了一轮复审反馈（<code>c6a2720</code>）。</p>
+<h3 id="3-1-R5-工单闭环与-R6-PhotoRec-恢复持久化"><a href="#3-1-R5-工单闭环与-R6-PhotoRec-恢复持久化" class="headerlink" title="3.1 R5 工单闭环与 R6 PhotoRec 恢复持久化"></a>3.1 R5 工单闭环与 R6 PhotoRec 恢复持久化</h3><ul>
+<li><strong>R5 工单同事务闭环（<code>FleetService.java</code> + <code>MigrationJobService.java</code>）</strong>：绑定 <code>ticketId</code> 时严格拦截草稿、已取消、跨场景和并发任务；在同一个数据库事务里完成「工单转 <code>IN_PROGRESS</code> + 扣减&#x2F;锁定空间预留 + 写入迁移任务记录」；Java 启动时自动执行 <code>reconcileBoundTicketsOnStartup()</code>，补账重启前遗留的活跃态与已终态绑定任务；前端进入 <code>diskops</code>&#x2F;<code>schedules</code> 自动拉取工单并在任务终态刷新。</li>
+<li><strong>R6 恢复任务索引落盘与 <code>DataClient</code> 错误映射（<code>recovery_engine.py</code> + <code>DataClient.java</code> + <code>RecoveryJobService.java</code>）</strong>：<ul>
+<li>恢复元数据、跨进程锁与完整文件索引落盘，彻底突破内存 <code>_jobs</code> 的 200 条限制，重启后可直接读盘或从 <code>report.xml</code> 重建分页，进程异常退出后自动对账为 <code>INTERRUPTED</code>；</li>
+<li><code>DataClient.get()</code> 之前把上游 Python 的 404&#x2F;400&#x2F;403&#x2F;409&#x2F;422 全部吃成笼统异常；改造后精确透传上游 <code>detail</code>，并新增真实本地 <code>HttpServer</code> 单测 <code>DataClientErrorMappingTest</code>（117 行）；</li>
+<li><code>RecoveryJobService.startJob()</code> 改为仅对明确的 4xx 标 <code>FAILED</code>，遇到网络超时或 5xx 保留 <code>PENDING</code> 由 <code>refreshJob</code> 后续对账，避免误把已经启动的 PhotoRec 判死。</li>
+</ul>
+</li>
+</ul>
+<h3 id="3-2-R7-PostgreSQL-恢复所有权与真实-PG-17-实测"><a href="#3-2-R7-PostgreSQL-恢复所有权与真实-PG-17-实测" class="headerlink" title="3.2 R7 PostgreSQL 恢复所有权与真实 PG 17 实测"></a>3.2 R7 PostgreSQL 恢复所有权与真实 PG 17 实测</h3><p>以前 <code>restore-postgres.ps1</code> 只给应用账号 <code>GRANT ALL ON TABLES</code>，恢复后一旦后续版本跑 Flyway <code>ALTER TABLE</code>，就会因表 <code>OWNER</code> 仍是超级用户而失败。改造后加入 <code>ALTER SCHEMA public OWNER TO</code>、<code>pg_restore --role</code> 以及对 <code>public</code> 下全部表、序列、视图、函数的 <code>OWNER TO</code> 转移。当晚在本机真实 <strong>PostgreSQL 17 独立测试库</strong>实跑了完整链路：<code>backup-postgres.ps1</code> → <code>restore-postgres.ps1</code> → 用非管理员应用角色 <code>sentinel_app</code> 执行 DML + <code>ALTER TABLE</code> + <code>CREATE TABLE</code>，全过并清理临时库与 <code>subst</code> 盘符。</p>
+<h3 id="3-3-核心代码：R8-真流式-SSE-代理（serve-web-py）"><a href="#3-3-核心代码：R8-真流式-SSE-代理（serve-web-py）" class="headerlink" title="3.3 核心代码：R8 真流式 SSE 代理（serve-web.py）"></a>3.3 核心代码：R8 真流式 SSE 代理（<code>serve-web.py</code>）</h3><p><code>scripts/serve-web.py</code> 原本用 <code>resp.read(1024)</code> 读上游 SSE，单个几十字节的事件要凑满 1024 字节或者等连接断开才会下发给浏览器。同时 <code>c6a2720</code> 复审还抓出非 SSE 响应会重复输出两次 <code>Content-Length</code> 头。修复后用 <code>resp.read1(4096)</code> 做到上游来多少字节就立刻吐给浏览器，并禁用 Nagle 算法（<code>TCP_NODELAY</code>）和 SSE 读超时：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># scripts/serve-web.py（R8 真流式 SSE 转发与单值 Content-Length）</span></span><br><span class="line"><span class="keyword">if</span> stream:</span><br><span class="line">    <span class="keyword">if</span> <span class="keyword">not</span> has_cache_control:</span><br><span class="line">        <span class="variable language_">self</span>.send_header(<span class="string">&quot;Cache-Control&quot;</span>, <span class="string">&quot;no-cache&quot;</span>)</span><br><span class="line">    <span class="keyword">if</span> <span class="keyword">not</span> has_accel_buffering:</span><br><span class="line">        <span class="variable language_">self</span>.send_header(<span class="string">&quot;X-Accel-Buffering&quot;</span>, <span class="string">&quot;no&quot;</span>)</span><br><span class="line">    <span class="variable language_">self</span>.send_header(<span class="string">&quot;Connection&quot;</span>, <span class="string">&quot;close&quot;</span>)</span><br><span class="line">    <span class="variable language_">self</span>.end_headers()</span><br><span class="line">    headers_sent = <span class="literal">True</span></span><br><span class="line">    <span class="keyword">try</span>:</span><br><span class="line">        <span class="variable language_">self</span>.connection.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, <span class="number">1</span>)</span><br><span class="line">    <span class="keyword">except</span> OSError:</span><br><span class="line">        <span class="keyword">pass</span></span><br><span class="line">    <span class="keyword">if</span> conn.sock <span class="keyword">is</span> <span class="keyword">not</span> <span class="literal">None</span>:</span><br><span class="line">        <span class="keyword">try</span>:</span><br><span class="line">            conn.sock.settimeout(<span class="literal">None</span>)</span><br><span class="line">        <span class="keyword">except</span> OSError:</span><br><span class="line">            <span class="keyword">pass</span></span><br><span class="line">    <span class="keyword">while</span> <span class="literal">True</span>:</span><br><span class="line">        <span class="comment"># read1 立即返回上游到达的任意字节，避免 read(1024) 凑满缓冲导致单个小 SSE 事件卡死</span></span><br><span class="line">        chunk = resp.read1(<span class="number">4096</span>)</span><br><span class="line">        <span class="keyword">if</span> <span class="keyword">not</span> chunk:</span><br><span class="line">            <span class="keyword">break</span></span><br><span class="line">        <span class="keyword">try</span>:</span><br><span class="line">            <span class="variable language_">self</span>.wfile.write(chunk)</span><br><span class="line">            <span class="variable language_">self</span>.wfile.flush()</span><br><span class="line">        <span class="keyword">except</span> (BrokenPipeError, ConnectionResetError, ConnectionAbortedError, OSError):</span><br><span class="line">            <span class="keyword">break</span></span><br></pre></td></tr></table></figure>
+
+<p>新增 <code>tests/tools/test_serve_web_sse.py</code>（123 行），起真实 HTTP 上游发一条 30 字节小事件并保持长连接不关，实测经 <code>serve-web.py</code> 转发毫秒级送达，且客户端断开后上游句柄及时释放。</p>
+<h3 id="3-4-核心代码：O1-采集停报自动-COLLECTOR-STALE-SSE（LiveIngestService-java）"><a href="#3-4-核心代码：O1-采集停报自动-COLLECTOR-STALE-SSE（LiveIngestService-java）" class="headerlink" title="3.4 核心代码：O1 采集停报自动 COLLECTOR_STALE SSE（LiveIngestService.java）"></a>3.4 核心代码：O1 采集停报自动 <code>COLLECTOR_STALE</code> SSE（<code>LiveIngestService.java</code>）</h3><p>实盘采集器停报后，主表原来只能等用户手动刷新才变「数据过期」。在 <code>LiveIngestService.java</code> 加上 5 秒定时巡检，用内存幂等表 <code>notifiedStaleDeviceObservation</code> 防止对同一次观测反复刷屏，超时即推 <code>COLLECTOR_STALE</code> 事件，<code>App.vue</code> 收到后同步刷新舰队主表和已打开的硬盘详情抽屉：</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">// services/backend/src/main/java/com/drivesentinel/LiveIngestService.java（O1 停报定时巡检）</span></span><br><span class="line"><span class="meta">@Scheduled(fixedDelay = 5000)</span></span><br><span class="line"><span class="meta">@Transactional</span></span><br><span class="line"><span class="keyword">public</span> <span class="type">void</span> <span class="title function_">checkStaleCollectors</span><span class="params">()</span> &#123;</span><br><span class="line">  detectAndPublishStale();</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="meta">@Transactional</span></span><br><span class="line"><span class="keyword">public</span> <span class="type">int</span> <span class="title function_">detectAndPublishStale</span><span class="params">()</span> &#123;</span><br><span class="line">  <span class="type">int</span> <span class="variable">published</span> <span class="operator">=</span> <span class="number">0</span>;</span><br><span class="line">  <span class="type">Instant</span> <span class="variable">now</span> <span class="operator">=</span> Instant.now();</span><br><span class="line">  <span class="keyword">for</span> (<span class="keyword">var</span> c : collectors.findAll()) &#123;</span><br><span class="line">    <span class="type">var</span> <span class="variable">run</span> <span class="operator">=</span> sessions.findById(c.runId).orElse(<span class="literal">null</span>);</span><br><span class="line">    <span class="keyword">if</span> (run == <span class="literal">null</span>) <span class="keyword">continue</span>;</span><br><span class="line">    <span class="type">boolean</span> <span class="variable">collectorExpired</span> <span class="operator">=</span></span><br><span class="line">        c.lastSeenAt != <span class="literal">null</span></span><br><span class="line">            &amp;&amp; <span class="string">&quot;ACTIVE&quot;</span>.equals(c.status)</span><br><span class="line">            &amp;&amp; Instant.parse(c.lastSeenAt).plusSeconds(c.staleAfterSeconds).isBefore(now);</span><br><span class="line">    <span class="keyword">if</span> (collectorExpired) &#123;</span><br><span class="line">      c.status = <span class="string">&quot;STALE&quot;</span>;</span><br><span class="line">      collectors.save(c);</span><br><span class="line">      events.publish(c.runId, <span class="string">&quot;COLLECTOR_STALE&quot;</span>, <span class="literal">null</span>, run.currentDate);</span><br><span class="line">      published++;</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">for</span> (<span class="keyword">var</span> d : devices.findByCollectorId(c.collectorId)) &#123;</span><br><span class="line">      <span class="keyword">if</span> (d.lastSuccessAt == <span class="literal">null</span> || d.lastError != <span class="literal">null</span>) <span class="keyword">continue</span>;</span><br><span class="line">      <span class="type">boolean</span> <span class="variable">deviceExpired</span> <span class="operator">=</span></span><br><span class="line">          Instant.parse(d.lastSuccessAt).plusSeconds(c.staleAfterSeconds).isBefore(now);</span><br><span class="line">      <span class="keyword">if</span> (deviceExpired) &#123;</span><br><span class="line">        <span class="type">String</span> <span class="variable">prevNotified</span> <span class="operator">=</span> notifiedStaleDeviceObservation.put(d.id, d.lastSuccessAt);</span><br><span class="line">        <span class="keyword">if</span> (!d.lastSuccessAt.equals(prevNotified)) &#123;</span><br><span class="line">          events.publish(c.runId, <span class="string">&quot;COLLECTOR_STALE&quot;</span>, d.serialHash, run.currentDate);</span><br><span class="line">          published++;</span><br><span class="line">        &#125;</span><br><span class="line">      &#125; <span class="keyword">else</span> &#123;</span><br><span class="line">        notifiedStaleDeviceObservation.remove(d.id);</span><br><span class="line">      &#125;</span><br><span class="line">    &#125;</span><br><span class="line">  &#125;</span><br><span class="line">  <span class="keyword">return</span> published;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>当晚直接经真实 <code>serve-web.py</code> 代理跑 Playwright 浏览器用例 <code>apps/web/e2e/collection.spec.ts</code>：采集夹具停止上报后 <strong>11.5 秒</strong>，主表未做任何手动刷新就自动切成了「数据过期（STALE）」。</p>
+<h3 id="3-5-O2-零系统盘写入（project-env-ps1）与-R9-R10"><a href="#3-5-O2-零系统盘写入（project-env-ps1）与-R9-R10" class="headerlink" title="3.5 O2 零系统盘写入（project-env.ps1）与 R9 &#x2F; R10"></a>3.5 O2 零系统盘写入（<code>project-env.ps1</code>）与 R9 &#x2F; R10</h3><ul>
+<li><strong>O2 项目内缓存隔离</strong>：抽出 <code>scripts/project-env.ps1</code>，把 <code>UV_CACHE_DIR</code>、<code>UV_PYTHON_INSTALL_DIR</code>、<code>npm_config_cache</code>、Maven 本地仓和 <code>TEMP/TMP</code> 统一约束到项目 <code>var/</code> 内，接入 <code>setup.ps1</code>、<code>setup-postgres.ps1</code>、<code>setup-photorec.ps1</code>、<code>setup-smartctl.ps1</code>、<code>setup-network.ps1</code>、<code>setup-ai-insight.ps1</code>、<code>start.ps1</code> 与 <code>package-portable.ps1</code>。实跑打包后核对用户目录 <code>.m2/repository</code>，文件数保持 <strong><code>5682 → 5682</code></strong> 零写入；</li>
+<li><strong>R9 Docker 对齐</strong>：<code>infra/compose.yaml</code> 与 <code>backend</code>&#x2F;<code>prediction</code> Dockerfile 统一 UID <code>10001:10001</code>、共享卷与 <code>/workspace</code> 根路径；</li>
+<li><strong>R10 CI 补强</strong>：<code>apps/web/package.json</code> 增加 <code>test:unit</code>，<code>.github/workflows/ci.yml</code> 接入前端单测及 R6&#x2F;R7&#x2F;R8&#x2F;O2 回归；<code>RobustnessV23IntegrationTest.java</code> 单文件新增 443 行 Java 端到端集成测试。</li>
+</ul>
+<hr>
+<h2 id="四、当天收尾小结"><a href="#四、当天收尾小结" class="headerlink" title="四、当天收尾小结"></a>四、当天收尾小结</h2><p>12 月 27 日这一天把 v2.3 最重的骨架全部立起来了：3 个提交、68 个文件次改动、+3,296 行，R1–R10 与 O1–O2 全部有对应的自动化回归和实机&#x2F;代理验证。但也清楚地留着两块硬仗给第二天：一份针对 <code>bf0fe96</code> 的 18 项全面只读审计报告刚出炉，以及 Docker 四服务 PhotoRec 真正拉起实跑和跨语言 HMAC v2 协议升级还没收尾。</p>
+<blockquote>
+<p>上一篇：<a href="/2026/12/26/2026-12-26-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9CDriveSentinel-v2.2%E6%94%B6%E5%8F%A3%E5%90%8E%E6%95%85%E9%9A%9C%E6%A0%91%E5%A4%8D%E7%9B%98%E4%B8%8Ev2.3%E5%8D%81%E4%BA%8C%E9%A1%B9%E5%81%A5%E5%A3%AE%E6%80%A7%E6%9E%B6%E6%9E%84%E8%AE%BE%E8%AE%A1/">2026-12-26｜v2.2 收口后故障树复盘与 v2.3 十二项健壮性架构设计</a><br>下一篇：<a href="/2026/12/28/2026-12-28-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9CDriveSentinel-bf0fe96%E5%8D%81%E5%85%AB%E9%A1%B9%E5%8F%AA%E8%AF%BB%E5%AE%A1%E8%AE%A1%E3%80%81HMAC-v2%E5%8D%8F%E8%AE%AE%E4%B8%8EDocker%E5%9B%9B%E6%9C%8D%E5%8A%A1%E9%97%AD%E7%8E%AF/">2026-12-28｜bf0fe96 十八项只读审计、HMAC v2 协议与 Docker 四服务闭环</a></p>
+</blockquote>
+</div>
+        
+          <div class="post-copyright">
+                  <div class="copyright-item">
+                      <span> 作者: JeremyWard</span>
+                  </div>
+                  <div class="copyright-item">
+                      <span> 链接: <a href="https://iwen-source.github.io/2026/12/27/2026-12-27-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9CDriveSentinel-v2.3%E9%87%8D%E5%81%9A%EF%BC%9AR1%E5%88%B0R10%E5%BC%82%E6%AD%A5%E8%BF%81%E7%A7%BB%E5%BC%95%E6%93%8E%E3%80%81%E5%B7%A5%E5%8D%95%E9%97%AD%E7%8E%AF%E4%B8%8E%E7%9C%9F%E6%B5%81%E5%BC%8FSSE%E8%90%BD%E5%9C%B0/">https://iwen-source.github.io/2026/12/27/2026-12-27-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9CDriveSentinel-v2.3%E9%87%8D%E5%81%9A%EF%BC%9AR1%E5%88%B0R10%E5%BC%82%E6%AD%A5%E8%BF%81%E7%A7%BB%E5%BC%95%E6%93%8E%E3%80%81%E5%B7%A5%E5%8D%95%E9%97%AD%E7%8E%AF%E4%B8%8E%E7%9C%9F%E6%B5%81%E5%BC%8FSSE%E8%90%BD%E5%9C%B0/</a></span>
+                  </div>
+                  <div class="copyright-item">
+                      <span> 声明: 本博客所有文章除特别声明外，均采用许可协议 <a target="_blank" rel="noopener" href="http://creativecommons.org/licenses/by-nc/4.0/">CC-BY-NC-4.0</a> 转载请注明出处！</span>
+                  </div>
+          </div>
+        
+  </div>
+
+    <div class="post_tags">
+      
+        <i class="fas fa-tag"></i> <a href="/tags/%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97/" class="tag">开发日志</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/Vue3/" class="tag">Vue3</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/Spring-Boot/" class="tag">Spring Boot</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/PostgreSQL/" class="tag">PostgreSQL</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/FastAPI/" class="tag">FastAPI</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/%E6%95%B0%E6%8D%AE%E6%81%A2%E5%A4%8D/" class="tag">数据恢复</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/%E6%95%B0%E6%8D%AE%E8%BF%81%E7%A7%BB/" class="tag">数据迁移</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/SSE/" class="tag">SSE</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/%E5%BC%82%E6%AD%A5%E4%BB%BB%E5%8A%A1/" class="tag">异步任务</a>
+      
+    </div>
+    <div class="post-nav">
+      
+        <div class="post-nav-prev post-nav-item">
+            <a href="/2026/12/28/2026-12-28-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9CDriveSentinel-bf0fe96%E5%8D%81%E5%85%AB%E9%A1%B9%E5%8F%AA%E8%AF%BB%E5%AE%A1%E8%AE%A1%E3%80%81HMAC-v2%E5%8D%8F%E8%AE%AE%E4%B8%8EDocker%E5%9B%9B%E6%9C%8D%E5%8A%A1%E9%97%AD%E7%8E%AF/" >开发日志｜DriveSentinel bf0fe96 十八项只读审计、HMAC v2 协议与 Docker 四服务闭环<i class="fa fa-chevron-left"></i></a>
+        </div>
+      
+      
+        <div class="post-nav-next post-nav-item">
+            <a href="/2026/12/26/2026-12-26-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9CDriveSentinel-v2.2%E6%94%B6%E5%8F%A3%E5%90%8E%E6%95%85%E9%9A%9C%E6%A0%91%E5%A4%8D%E7%9B%98%E4%B8%8Ev2.3%E5%8D%81%E4%BA%8C%E9%A1%B9%E5%81%A5%E5%A3%AE%E6%80%A7%E6%9E%B6%E6%9E%84%E8%AE%BE%E8%AE%A1/" >开发日志｜DriveSentinel v2.2 收口后故障树复盘与 v2.3 十二项健壮性架构设计<i class="fa fa-chevron-right"></i></a>
+        </div>
+      
+    </div>
+      
+
+
+
+
+</article>
+
+
+    
+<a id="gotop" href="javascript:" title="返回顶部"><i class="fa fa-arrow-up"></i></a>
+    
+
+
+
+
+
+
+    <div id="bottom-outer">
+    <div id="bottom-inner">
+        © 2026 <i class="fa fa-heart" id="heart"></i> JeremyWard
+        <br>
+        由 <a target="_blank" rel="noopener" href="http://hexo.io">Hexo</a> 装订 · Theme 御猫手作 · Bug 已归档
+        
+    </div>  
+  </div>
+  
+<script src="https://cdn.jsdelivr.net/npm/layui-src@2.5.5/dist/layui.min.js"></script>
+
+
+
+  
+    <script src="/js/script.js"></script>
+  
+    <script src="https://cdn.jsdelivr.net/npm/jquery@latest/dist/jquery.min.js"></script>
+  
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+  
+
+ 
+
+
+
+
+
+  <script>
+    var images = $('img').not('.nav-logo img').not('.card img').not($('a>img')).not('.reward-content img')
+    images.each(function (i, o) {
+      var lazyloadSrc = $(o).attr('data-src') ? $(o).attr('data-src') : $(o).attr('src')
+      $(o).wrap(`<a href="${lazyloadSrc}" data-fancybox="group" data-caption="${$(o).attr('alt')}" class="fancybox"></a>`)
+    })
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.5.7/dist/jquery.fancybox.min.js"></script>
+  <script>
+        $().fancybox({
+      selector: '[data-fancybox]',
+      loop: true,
+      transitionEffect: 'slide',
+      protect: true,
+      buttons: ['slideShow', 'fullScreen', 'thumbs', 'close']
+    })
+  </script>   
+  
+
+
+
+
+  
+<script>
+if (document.getElementsByClassName('mermaid').length) {
+    if (window.mermaidJsLoad) {
+      mermaid.run ? mermaid.run() : mermaid.init()
+    } else {
+      $.getScript("https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js", function () {
+        window.mermaidJsLoad = true
+        mermaid.initialize({
+          theme: "default",
+        })
+        mermaid.run ? mermaid.run() : mermaid.init()
+      })
+    }
+  }
+  </script>
+  
+
+
+
+
+
+
+  <script src="https://cdn.jsdelivr.net/npm/instant.page/instantpage.min.js" type="module" defer></script>
+  
+
+
+  <script src="/js/firework.js"></script>
+  
+
+
+  
+<script src="https://cdn.jsdelivr.net/npm/clipboard@2.0.4/dist/clipboard.min.js"></script>
+<script>
+!function (e, t, a) {
+  var initCopyCode = function(){
+    var copyHtml = '';
+    copyHtml += '<button class="btn-copy" data-clipboard-snippet="">';
+    copyHtml += '  <i class="fa fa-clipboard"></i><span>复制</span>';
+    copyHtml += '</button>';
+    $(".highlight .code pre").before(copyHtml);
+    new ClipboardJS('.btn-copy', {
+      target: function(trigger) {
+        return trigger.nextElementSibling;
+      }
+    });
+  }
+  initCopyCode();
+}(window, document);
+</script>  
+  
+
+<script>
+  var btntop = $('#gotop');
+  btntop.on('click', function (e) {
+    e.preventDefault();
+    $('html, body').animate({ scrollTop: 0 }, '300');
+  });
+
+  var $table = $('.content table').not($('figure.highlight > table'))
+$table.each(function () {
+  $(this).wrap('<div class="table-wrap"></div>')
+})
+</script>
+
+
+  </body>
+</html>

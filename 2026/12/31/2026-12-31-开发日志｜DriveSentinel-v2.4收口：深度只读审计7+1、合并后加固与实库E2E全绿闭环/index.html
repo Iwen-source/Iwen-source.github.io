@@ -1,0 +1,592 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+  <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  
+    <link rel="icon" href="/img/avatar.png">
+  
+  
+      <meta name="author" content="JeremyWard">
+  
+  
+      <meta name="subtitle" content="AI Agent · FDE工程师 · 全栈开发工程师 · 软件工程">
+  
+  
+      <meta name="description" content="记录AI Agent、大模型应用、后端开发、项目实战，作为个人技术作品集，展示实习、课程项目与竞赛经历">
+  
+  
+      <meta name="keywords" content=",AI Agent,大模型应用,全栈开发,后端开发,软件工程,Python,PyTorch,Spring Cloud,Vue3,LangChain,FastAPI,C/C++,Linux,RAG,项目作品集">
+  
+  
+
+  
+
+  <title>开发日志｜DriveSentinel v2.4 收口：深度只读审计 7+1、合并后加固与实库 E2E 全绿闭环 | JeremyWard✨ | 个人博客</title>
+
+  
+
+  
+
+  
+
+  <link rel="stylesheet" href="/css/style.css" >
+  <link rel="stylesheet" href="/css/partial/dark.css" >
+
+  
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin="">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;700&amp;display=swap"  media="print" onload="this.media='all'">
+  
+  
+  
+
+  
+    
+      <link rel="stylesheet" href="/css/partial/highlight/atom-one-light.css">
+    
+      <link rel="stylesheet" href="/css/about-projects.css">
+    
+      <link rel="stylesheet" href="/css/post-demos.css">
+    
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free/css/all.min.css">
+    
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@latest/dist/jquery.fancybox.min.css">
+    
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/a2396837/CDN@latest/css/iconfont.css">
+    
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css">
+    
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.5.7/dist/jquery.fancybox.min.css">
+    
+  
+
+  
+    <script src="/js/todark.js"></script>
+    
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+  <body>
+    
+<div class="nav index" style="height: 60px;">
+    <div class="title animated fadeInDown">
+        <div class="layui-container">
+                <div class="nav-title"><a href="/" title="JeremyWard✨ | 个人博客">JeremyWard✨ | 个人博客</a></div>
+            <div class="nav-list">
+                <button type="button" aria-label="站点导航" aria-controls="site-navigation" aria-expanded="false"><span></span><span></span><span></span></button>
+                <ul class="layui-nav" id="site-navigation" lay-filter="">
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/search/ ">
+                            <i class=" fas fa-search-plus " style="color: rgb(3 169 244);"></i>
+                            <span class="layui-nav-item-name">搜索</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/ ">
+                            <i class=" fab fa-fort-awesome " style="color: rgb(255 107 107);"></i>
+                            <span class="layui-nav-item-name">首页</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/archives/ ">
+                            <i class=" fas fa-archive " style="color: rgb(10 189 227);"></i>
+                            <span class="layui-nav-item-name">时间线</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/tags/ ">
+                            <i class=" fas fa-hashtag " style="color: rgb(254 202 87);"></i>
+                            <span class="layui-nav-item-name">标签</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/categories/ ">
+                            <i class=" far fa-folder-open " style="color: rgb(29 209 161);"></i>
+                            <span class="layui-nav-item-name">分类</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/about/ ">
+                            <i class=" fab fa-grav " style="color: rgb(154 106 247);"></i>
+                            <span class="layui-nav-item-name">关于</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/guestbook/ ">
+                            <i class=" fab fa-telegram " style="color: hsl(205deg 100% 50%);"></i>
+                            <span class="layui-nav-item-name">留言</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/link/ ">
+                            <i class=" fab fa-weixin " style="color: hsl(152deg 73% 45%);"></i>
+                            <span class="layui-nav-item-name">友链</span>
+                        </a>
+                    </li>
+                    
+                        
+                        
+                        
+                        
+                    <li class="layui-nav-item">
+                        <a href="/shuoshuo/ ">
+                            <i class=" fas fa-coffee " style="color:#31c7c1;"></i>
+                            <span class="layui-nav-item-name">说说</span>
+                        </a>
+                    </li>
+                    
+                    
+                        <li class="layui-nav-item" id="btn-toggle-dark">🌙</li>
+                    
+                    <span class="layui-nav-bar" style="left: 342px; top: 78px; width: 0px; opacity: 0;"></span>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+    
+<header class="header">
+        
+            <div class="logo">
+                    <a href="/"><img src="/img/avatar.png" alt="JeremyWard✨ | 个人博客"></a>
+            </div>
+         
+     
+
+            <div class="motto">
+                <span>AI Agent · FDE工程师 · 全栈开发工程师 · 软件工程</span>
+            </div>
+    
+    
+            <div class="social">
+                
+                        <a class="social-icon" href="https://github.com/Iwen-source" target="_blank" rel="noopener" aria-label="GitHub" style="color:#1898ed">
+                            <i class="fab fa-github" aria-hidden="true"></i>
+                          </a>
+                 
+                        <a class="social-icon" href="mailto:dod98017@gmail.com" target="_blank" rel="noopener" aria-label="Email" style="color:#dc2685">
+                            <i class="far fa-envelope" aria-hidden="true"></i>
+                          </a>
+                 
+            </div>
+     
+</header>
+
+    
+<article id="post">
+  <div class="post-title">开发日志｜DriveSentinel v2.4 收口：深度只读审计 7+1、合并后加固与实库 E2E 全绿闭环</div>
+  
+<div class="post-meta">
+    
+    
+      <div class="post-meta-item date">
+        <span title="发表于 2026.12.31"><i class="far fa-calendar-alt"></i> 2026.12.31</span>
+      </div>
+      
+     
+    
+      <div class="post-meta-item categories">
+        
+          <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/AI-Agent/">AI Agent</a>
+        
+      </div>
+     
+    
+     <div class="post-meta-item wordcount">
+        
+          <i class="fas fa-pencil-alt"></i> <span class="post-count">4.3k 字</span>
+           
+        
+          <i class="far fa-clock"></i> <span class="post-count">18 分钟</span>
+                               
+      </div>
+     
+</div>
+
+
+  
+  
+    <div id="toc" class="toc">
+          <h1>目录</h1>
+          <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E3%80%81%E6%B7%B1%E5%BA%A6%E5%8F%AA%E8%AF%BB%E5%AE%A1%E8%AE%A1-7-1-%E9%80%90%E6%9D%A1%E6%8B%86%E8%A7%A3%E4%B8%8E%E6%A0%B8%E5%BF%83%E4%BB%A3%E7%A0%81%EF%BC%88PR-2-a3c05b0%EF%BC%89"><span class="toc-number">1.</span> <span class="toc-text">一、深度只读审计 7+1 逐条拆解与核心代码（PR #2 a3c05b0）</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-1-%E7%BB%AD%E4%BC%A0%E6%BC%8F%E6%96%87%E4%BB%B6%E9%98%B2%E5%81%87%E7%BB%BF%EF%BC%9A%E9%9D%9E%E7%BB%88%E6%80%81%E8%A1%8C%E6%8B%A6%E6%88%AA-%E9%80%90%E6%96%87%E4%BB%B6%E5%AE%9E%E7%9B%98-lstat-%E5%AF%B9%E8%B4%A6%EF%BC%88219dd09%EF%BC%89"><span class="toc-number">1.1.</span> <span class="toc-text">1.1 续传漏文件防假绿：非终态行拦截 + 逐文件实盘 lstat 对账（219dd09）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#1-2-%E5%B7%A5%E5%8D%95%E6%8C%81%E4%B9%85%E5%8C%96-activeJobId%EF%BC%9A%E9%98%BB%E6%AD%A2%E5%8E%86%E5%8F%B2-FAILED-%E5%9B%9E%E5%88%B7%E8%A6%86%E7%9B%96%E6%96%B0%E4%BB%BB%E5%8A%A1%EF%BC%880bcceb4%EF%BC%89"><span class="toc-number">1.2.</span> <span class="toc-text">1.2 工单持久化 activeJobId：阻止历史 FAILED 回刷覆盖新任务（0bcceb4）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#1-3-%E5%B5%8C%E5%A5%97%E7%9B%AE%E6%A0%87%E7%9B%AE%E5%BD%95%E5%8F%8C%E4%BF%9D%E9%99%A9%EF%BC%9A%E7%88%B6%E5%AD%90%E7%9B%AE%E5%BD%95%E4%BA%92%E6%96%A5%E9%94%81-%E5%8E%9F%E5%AD%90%E4%B8%8D%E8%A6%86%E7%9B%96%E6%8F%90%E4%BA%A4%EF%BC%88b2363f7%EF%BC%89"><span class="toc-number">1.3.</span> <span class="toc-text">1.3 嵌套目标目录双保险：父子目录互斥锁 + 原子不覆盖提交（b2363f7）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#1-4-%E6%81%A2%E5%A4%8D%E6%97%A7%E5%BA%93%E6%8C%89%E7%9B%AE%E6%A0%87%E5%93%88%E5%B8%8C%E5%89%8D%E7%BC%80%E9%9A%94%E7%A6%BB%E4%B8%94%E9%AA%8C%E8%AF%81%E6%A8%A1%E5%BC%8F%E7%A6%81%E8%A3%81%E5%89%AA%EF%BC%8875ba92d%EF%BC%89"><span class="toc-number">1.4.</span> <span class="toc-text">1.4 恢复旧库按目标哈希前缀隔离且验证模式禁裁剪（75ba92d）</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C%E3%80%81%E5%90%88%E5%B9%B6%E5%90%8E-6-%E9%A1%B9%E6%94%B6%E5%B0%BE%E5%8A%A0%E5%9B%BA%EF%BC%88PR-3-43095ba%EF%BC%89"><span class="toc-number">2.</span> <span class="toc-text">二、合并后 6 项收尾加固（PR #3 43095ba）</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#2-1-%E6%A0%B8%E5%BF%83%E4%BB%A3%E7%A0%81%EF%BC%9A%E9%94%81%E6%B3%A8%E5%86%8C%E8%A1%A8%E6%8D%9F%E5%9D%8F-fail-closed-%E9%98%BB%E6%96%AD%EF%BC%881313e09%EF%BC%89"><span class="toc-number">2.1.</span> <span class="toc-text">2.1 核心代码：锁注册表损坏 fail-closed 阻断（1313e09）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-2-%E6%A0%B8%E5%BF%83%E4%BB%A3%E7%A0%81%EF%BC%9A%E5%8E%86%E5%8F%B2%E6%97%A0%E6%A0%87%E7%AD%BE%E6%97%A7%E5%BA%93%E5%91%8A%E8%AD%A6%E4%B8%8E%E6%98%BE%E5%BC%8F%E6%B8%85%E7%90%86%E9%80%9A%E9%81%93%EF%BC%88b6415da%EF%BC%89"><span class="toc-number">2.2.</span> <span class="toc-text">2.2 核心代码：历史无标签旧库告警与显式清理通道（b6415da）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-3-%E4%B8%A4%E6%AC%A1%E8%B7%A8%E5%B9%B3%E5%8F%B0-Linux-CI-%E7%9C%9F%E5%AE%9E%E6%8A%93-Bug-%E5%AE%9E%E5%BD%95%EF%BC%887ad2e3d%E3%80%81564ed77%EF%BC%89"><span class="toc-number">2.3.</span> <span class="toc-text">2.3 两次跨平台 Linux CI 真实抓 Bug 实录（7ad2e3d、564ed77）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-4-VERSION-%E5%8D%87%E7%BA%A7%E8%87%B3-v2-4-portable%EF%BC%882ec657c%EF%BC%89%E4%B8%8E-Linux-%E7%89%88%E6%BC%82%E7%A7%BB%E7%9B%98%E7%82%B9"><span class="toc-number">2.4.</span> <span class="toc-text">2.4 VERSION 升级至 v2.4-portable（2ec657c）与 Linux 版漂移盘点</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89%E3%80%81%E9%9A%94%E7%A6%BB%E5%AE%9E%E5%BA%93%E6%BC%94%E7%BB%83%E3%80%81%E4%B8%89%E6%9C%8D%E5%8A%A1-Playwright-E2E-%E4%B8%8E%E5%9B%9B%E7%AB%AF-CI-%E5%85%A8%E7%BB%BF%E5%8F%B0%E8%B4%A6"><span class="toc-number">3.</span> <span class="toc-text">三、隔离实库演练、三服务 Playwright E2E 与四端 CI 全绿台账</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B%E3%80%81%E4%BA%94%E5%A4%A9%E6%94%B6%E5%8F%A3%E7%BB%88%E7%9B%98%E5%AF%B9%E8%B4%A6%E4%B8%8E%E8%AF%9A%E5%AE%9E%E8%BE%B9%E7%95%8C"><span class="toc-number">4.</span> <span class="toc-text">四、五天收口终盘对账与诚实边界</span></a></li></ol>
+      </div>
+    
+  <div class="content">
+        <div><p>前一天刚刚跑完 6 项真机补测、把 Dockerfile 重建压到 1.66 秒并完成了 Docker 数据盘迁移（见<a href="/2026/12/30/2026-12-30-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9CDriveSentinel-%E5%85%AD%E9%A1%B9%E7%9C%9F%E6%9C%BA%E8%A1%A5%E6%B5%8B%E5%85%A8%E8%BF%87%E3%80%81Dockerfile%E7%BC%93%E5%AD%981.66%E7%A7%92%E4%B8%8EDocker%E6%95%B0%E6%8D%AE%E7%9B%98%E8%BF%81%E7%A7%BB/">《六项真机补测全过、Dockerfile 缓存 1.66 秒与 Docker 数据盘迁移》</a>）。本以为 <code>fix/v2.3-real-machine-findings</code> 可以直接合入 <code>main</code> 了，但合入前针对 <code>060ee76</code> 做了一轮极细的<strong>深度只读审计</strong>，又揪出了 <strong>7 条真 bug + 1 项依赖版本钉死</strong>。</p>
+<p><code>12 月 31 日</code> 凌晨到早晨连轴打完两场收口仗：先把 <strong>7+1 审计项</strong> 按先红后绿逐条独立提交并合入 <strong>PR #2（<code>a3c05b0</code>）</strong>；接着立刻从新 <code>main</code> 拉出 <code>fix/post-merge-polish</code>，做完 <strong>6 项合并后收尾</strong>（锁注册表损坏 <code>fail-closed</code>、历史无标签旧库显式清理通道、<code>VERSION</code> 升至 <strong><code>v2.4-portable</code></strong>、Linux 版漂移盘点、隔离真实 PostgreSQL 覆盖恢复演练、隔离三服务 Playwright E2E <strong>10&#x2F;10 PASS</strong>），在四端 CI 全绿后合入 <strong>PR #3（<code>43095ba</code>）</strong>。</p>
+<p>这一天共落 <strong>13 个精准提交 + 2 次 merge commit 合并主线</strong>，把 <code>v2.2</code> 到 <code>v2.4</code> 这场长达五天的收口马拉松画上句号。</p>
+<span id="more"></span>
+
+<div class="note note-info">
+            <p><strong>12-31 两场合并与核心战果（<code>main</code> &#x3D; <code>43095ba</code> &#x2F; <code>v2.4-portable</code>）</strong></p><ul><li><strong>PR #2（<code>a3c05b0</code>）</strong>：合入 21 个独立提交（7 大历史痛点 + 6 项真机补测 + Dockerfile 缓存层 + <strong>深度审计 7+1</strong> + 跨平台 Linux <code>pwsh</code> 沙盒回归）；合入前独立备份生产库（761,680 B），真实 PostgreSQL 上验证 Flyway <code>V10/V11/V12</code>（<code>12/12 success=true</code>）与业务表完好。</li><li><strong>PR #3（<code>43095ba</code>）</strong>：合入 4 个收尾提交（<code>1313e09</code>、<code>b6415da</code>、<code>2ec657c</code>、<code>564ed77</code>），CI Run <code>52807314067</code> 四 job 全绿（<code>python</code> 171 passed &#x2F; <code>backend</code> 74 run &#x2F; <code>windows</code> 175 passed &#x2F; <code>web</code> 18 passed + build）。</li><li><strong>实机验证闭环</strong>：隔离真实 PostgreSQL 覆盖恢复与无标签旧库清理实测 PASS；隔离三服务 Playwright E2E <strong>10&#x2F;10 PASS（1.2 m）</strong>，明确标注使用 <code>E2E_MANUAL_WITHOUT_LLM=1</code> 无在线 LLM 模式；凭据审计 327 文件 0 命中。</li><li><strong>持续不变的边界</strong>：预测模型维持 <strong><code>BLOCKED</code></strong>（<code>2026 Q3</code> 封存，不出假概率）；物理盘直扫默认关闭（仅验门禁）；独立 Linux 原生版经盘点未开工（以主仓 Docker Linux 形态统一）；仓库保持 <code>private=true</code>，暂不打发行 tag。</li></ul>
+          </div>
+
+<hr>
+<h2 id="一、深度只读审计-7-1-逐条拆解与核心代码（PR-2-a3c05b0）"><a href="#一、深度只读审计-7-1-逐条拆解与核心代码（PR-2-a3c05b0）" class="headerlink" title="一、深度只读审计 7+1 逐条拆解与核心代码（PR #2 a3c05b0）"></a>一、深度只读审计 7+1 逐条拆解与核心代码（PR #2 <code>a3c05b0</code>）</h2><p>这轮审计抓的全是「正常跑一百次都不会响，偏偏在续传、重跑、嵌套并发、损坏文件、多库并存时出大事」的暗门。逐项按先红后绿独立提交：</p>
+<table>
+<thead>
+<tr>
+<th align="center">序号</th>
+<th align="center">级别</th>
+<th align="left">提交号</th>
+<th align="left">审计暴露的真实问题</th>
+<th align="left">核心修法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="center"><strong>1</strong></td>
+<td align="center">P1</td>
+<td align="left"><code>219dd09</code></td>
+<td align="left">续传漏掉源文件仍报 <code>COMPLETED</code>（SQLite 旧 <code>COPYING</code> 行不算问题且混进统计）</td>
+<td align="left">终态判定纳入全部非 <code>&#123;DONE, SKIPPED, FAILED&#125;</code> 未完成行，统计仅计本次有效行，并对所有 <code>DONE</code> 逐文件 <code>lstat</code> 实盘对账</td>
+</tr>
+<tr>
+<td align="center"><strong>2</strong></td>
+<td align="center">P1</td>
+<td align="left"><code>0bcceb4</code></td>
+<td align="left">历史 <code>FAILED</code> 任务在刷新列表时回刷改写同工单新任务的结算与空间预留</td>
+<td align="left">新增 Flyway <code>V12__ticket_active_job_id.sql</code> 持久化 <code>activeJobId</code>，对账只认当前任务 ID</td>
+</tr>
+<tr>
+<td align="center"><strong>3</strong></td>
+<td align="center">P1</td>
+<td align="left"><code>b2363f7</code></td>
+<td align="left">目标锁按路径哈希，父目录 <code>/dst</code> 与子目录 <code>/dst/sub</code> 不互斥；文件提交先查后 <code>replace</code> 无原子保护</td>
+<td align="left">实现 <code>NestedTargetDirLock</code> 父子前缀重叠互斥 + 文件提交改 <code>_atomic_commit_no_overwrite</code> 原子不覆盖双保险</td>
+</tr>
+<tr>
+<td align="center"><strong>4</strong></td>
+<td align="center">P2</td>
+<td align="left"><code>80574b2</code></td>
+<td align="left">勾选「重建基线」后预检仍把不可用基线阻断，前端禁用启动形成死循环</td>
+<td align="left">勾选重建时预检放行并明确提示将重建，仅未勾选且基线不可用才阻断</td>
+</tr>
+<tr>
+<td align="center"><strong>5</strong></td>
+<td align="center">P2</td>
+<td align="left"><code>386cb48</code></td>
+<td align="left">只读预检调用基线加载器顺手把损坏 JSON 改名备份，第二次预检莫名变绿</td>
+<td align="left">预检改为 <code>allow_backup=False</code> 纯只读，损坏基线原件不动且持续阻断直到用户显式重建</td>
+</tr>
+<tr>
+<td align="center"><strong>6</strong></td>
+<td align="center">P1</td>
+<td align="left"><code>75ba92d</code></td>
+<td align="left">旧库裁剪按 <code>ds_restore_prev_%</code> 扫全实例，恢复 A 库可能误删 B 库旧库，且验证模式也触发裁剪</td>
+<td align="left">旧库命名绑定目标哈希前缀 <code>ds_restore_prev_&lt;hash8&gt;_&lt;ts&gt;_&lt;rand8&gt;</code>，裁剪严格限定当前目标且 <code>-DropAfterVerify</code> 永不触发</td>
+</tr>
+<tr>
+<td align="center"><strong>7</strong></td>
+<td align="center">P3</td>
+<td align="left"><code>9c092d7</code></td>
+<td align="left">只有空子目录的源目录触发 DS-02 拒迁但提示含糊，且空目录重建逻辑走不到</td>
+<td align="left">保持 DS-02 空源拒绝语义不变，前后端明确提示「源目录仅包含空子目录，不支持纯空目录结构迁移」</td>
+</tr>
+<tr>
+<td align="center"><strong>8</strong></td>
+<td align="center">低</td>
+<td align="left"><code>3de2953</code></td>
+<td align="left">Dockerfile 预下载 <code>setuptools&gt;=68</code> 未锁版本，存在上游升级漂移风险</td>
+<td align="left">钉死 <code>&quot;setuptools==84.2.1&quot;</code> 并补充 <code>test_prediction_dockerfile_pins_setuptools_version</code> 回归</td>
+</tr>
+</tbody></table>
+<p>下面挑其中最硬核的四处直接看 <code>main</code> 上的真实实现。</p>
+<h3 id="1-1-续传漏文件防假绿：非终态行拦截-逐文件实盘-lstat-对账（219dd09）"><a href="#1-1-续传漏文件防假绿：非终态行拦截-逐文件实盘-lstat-对账（219dd09）" class="headerlink" title="1.1 续传漏文件防假绿：非终态行拦截 + 逐文件实盘 lstat 对账（219dd09）"></a>1.1 续传漏文件防假绿：非终态行拦截 + 逐文件实盘 <code>lstat</code> 对账（<code>219dd09</code>）</h3><p>旧汇总代码直接遍历 SQLite 全表，把 <code>state == &quot;FAILED&quot;</code> 和部分 <code>SKIPPED</code> 当问题，结果续传残留的 <code>COPYING</code> 行被当成了「无问题」，甚至还被算进了 <code>total_files</code> 和 <code>bytes_copied</code>。修复后同时做两道硬核算：<strong>所有非终态行归入 <code>incomplete_rows</code> 一票否决 <code>COMPLETED</code></strong> + <strong>每个 <code>DONE</code> 条目落盘 <code>lstat</code> 复核是常规文件、非符号链接且大小匹配</strong>：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># services/prediction/app/migration_engine.py（219dd09：非终态行与逐文件实盘对账）</span></span><br><span class="line">all_rows = store.all_files()</span><br><span class="line">effective_rows = [r <span class="keyword">for</span> r <span class="keyword">in</span> all_rows <span class="keyword">if</span> r[<span class="string">&quot;rel_path&quot;</span>] <span class="keyword">in</span> active_rel_paths]</span><br><span class="line">stale_rows = [r <span class="keyword">for</span> r <span class="keyword">in</span> all_rows <span class="keyword">if</span> r[<span class="string">&quot;rel_path&quot;</span>] <span class="keyword">not</span> <span class="keyword">in</span> active_rel_paths]</span><br><span class="line">_terminal_file_states = &#123;<span class="string">&quot;DONE&quot;</span>, <span class="string">&quot;SKIPPED&quot;</span>, <span class="string">&quot;FAILED&quot;</span>&#125;</span><br><span class="line">_normal_inc_skip_reasons = &#123;</span><br><span class="line">    <span class="string">&quot;UNCHANGED_FAST_SKIP&quot;</span>,</span><br><span class="line">    <span class="string">&quot;UNCHANGED_STRICT_SKIP&quot;</span>,</span><br><span class="line">    <span class="string">&quot;SOURCE_DELETED_REPORT_ONLY&quot;</span>,</span><br><span class="line">    <span class="string">&quot;QUARANTINED&quot;</span>,</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line">done_rows = [r <span class="keyword">for</span> r <span class="keyword">in</span> effective_rows <span class="keyword">if</span> r[<span class="string">&quot;state&quot;</span>] == <span class="string">&quot;DONE&quot;</span>]</span><br><span class="line">skipped_rows = [r <span class="keyword">for</span> r <span class="keyword">in</span> effective_rows <span class="keyword">if</span> r[<span class="string">&quot;state&quot;</span>] == <span class="string">&quot;SKIPPED&quot;</span>]</span><br><span class="line">failed_rows = [r <span class="keyword">for</span> r <span class="keyword">in</span> effective_rows <span class="keyword">if</span> r[<span class="string">&quot;state&quot;</span>] == <span class="string">&quot;FAILED&quot;</span>]</span><br><span class="line">incomplete_rows = [r <span class="keyword">for</span> r <span class="keyword">in</span> all_rows <span class="keyword">if</span> r[<span class="string">&quot;state&quot;</span>] <span class="keyword">not</span> <span class="keyword">in</span> _terminal_file_states]</span><br><span class="line">problem_skipped_rows = [</span><br><span class="line">    r <span class="keyword">for</span> r <span class="keyword">in</span> skipped_rows <span class="keyword">if</span> r.get(<span class="string">&quot;skip_reason&quot;</span>) <span class="keyword">not</span> <span class="keyword">in</span> _normal_inc_skip_reasons</span><br><span class="line">]</span><br><span class="line"></span><br><span class="line"><span class="comment"># 逐文件对账：确认本次扫描项均已落状态、DONE 目标文件真实存在且大小匹配、续传遗留未完成项未静默丢失</span></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">_target_regular_matches</span>(<span class="params">rel_path: <span class="built_in">str</span>, expected_size: <span class="built_in">int</span></span>) -&gt; <span class="built_in">bool</span>:</span><br><span class="line">    os_target = path_guard.to_os_path(dst / rel_path)</span><br><span class="line">    <span class="keyword">try</span>:</span><br><span class="line">        st_t = os.lstat(os_target)</span><br><span class="line">    <span class="keyword">except</span> OSError:</span><br><span class="line">        <span class="keyword">return</span> <span class="literal">False</span></span><br><span class="line">    <span class="keyword">return</span> (</span><br><span class="line">        stat.S_ISREG(st_t.st_mode)</span><br><span class="line">        <span class="keyword">and</span> <span class="keyword">not</span> stat.S_ISLNK(st_t.st_mode)</span><br><span class="line">        <span class="keyword">and</span> st_t.st_size == expected_size</span><br><span class="line">    )</span><br></pre></td></tr></table></figure>
+
+<h3 id="1-2-工单持久化-activeJobId：阻止历史-FAILED-回刷覆盖新任务（0bcceb4）"><a href="#1-2-工单持久化-activeJobId：阻止历史-FAILED-回刷覆盖新任务（0bcceb4）" class="headerlink" title="1.2 工单持久化 activeJobId：阻止历史 FAILED 回刷覆盖新任务（0bcceb4）"></a>1.2 工单持久化 <code>activeJobId</code>：阻止历史 <code>FAILED</code> 回刷覆盖新任务（<code>0bcceb4</code>）</h3><p>之前工单表没存当前绑定任务 ID，只在备注文本里拼了字符串。列表刷新或服务启动时会对该工单关联的历史任务重新走一遍对账；同工单第一次 <code>FAILED</code>、第二次重跑已经 <code>IN_PROGRESS</code> 或 <code>COMPLETED</code> 时，刷新列表会把工单重新打回 <code>FAILED</code> 并清零预留。</p>
+<p>通过 Flyway <strong><code>V12__ticket_active_job_id.sql</code></strong> 持久化 <code>ds2_ticket.active_job_id</code>，对账入口只认 <code>activeJobId</code> 匹配的任务，同时安全兼容升级前旧库 <code>active_job_id IS NULL</code> 的遗留工单：</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">// services/backend/src/main/java/com/drivesentinel/FleetService.java（0bcceb4：V12 activeJobId 强归属结算）</span></span><br><span class="line"><span class="meta">@Transactional</span></span><br><span class="line"><span class="keyword">public</span> <span class="type">void</span> <span class="title function_">reconcileTicketFromStreamingJob</span><span class="params">(MigrationJob job)</span> &#123;</span><br><span class="line">  <span class="keyword">if</span> (job == <span class="literal">null</span> || job.ticketId == <span class="literal">null</span>) <span class="keyword">return</span>;</span><br><span class="line">  <span class="keyword">if</span> (MigrationJobService.ACTIVE_STATUSES.contains(job.status)) <span class="keyword">return</span>;</span><br><span class="line">  <span class="type">var</span> <span class="variable">t</span> <span class="operator">=</span> tickets.findForUpdate(job.ticketId).orElse(<span class="literal">null</span>);</span><br><span class="line">  <span class="keyword">if</span> (t == <span class="literal">null</span> || !Set.of(<span class="string">&quot;IN_PROGRESS&quot;</span>, <span class="string">&quot;CONFIRMED&quot;</span>).contains(t.status)) <span class="keyword">return</span>;</span><br><span class="line"></span><br><span class="line">  <span class="comment">// 只认工单当前持久化的 activeJobId；历史任务终态绝不得改写工单状态与空间预留。</span></span><br><span class="line">  <span class="comment">// 兼容升级前旧库 active_job_id 为空的 IN_PROGRESS 遗留工单：仅在无任何活跃任务且该任务为最新任务时补偿结算。</span></span><br><span class="line">  <span class="keyword">if</span> (t.activeJobId != <span class="literal">null</span> &amp;&amp; !t.activeJobId.isBlank()) &#123;</span><br><span class="line">    <span class="keyword">if</span> (!t.activeJobId.equals(job.jobId)) <span class="keyword">return</span>;</span><br><span class="line">  &#125; <span class="keyword">else</span> &#123;</span><br><span class="line">    <span class="keyword">if</span> (!<span class="string">&quot;IN_PROGRESS&quot;</span>.equals(t.status)) <span class="keyword">return</span>;</span><br><span class="line">    <span class="keyword">if</span> (migrationJobs.existsByTicketIdAndStatusIn(t.id, MigrationJobService.ACTIVE_STATUSES)) &#123;</span><br><span class="line">      <span class="keyword">return</span>;</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="type">var</span> <span class="variable">latest</span> <span class="operator">=</span> migrationJobs.findFirstByTicketIdOrderByCreatedAtDesc(t.id).orElse(<span class="literal">null</span>);</span><br><span class="line">    <span class="keyword">if</span> (latest == <span class="literal">null</span> || !latest.jobId.equals(job.jobId)) <span class="keyword">return</span>;</span><br><span class="line">  &#125;</span><br><span class="line">  ...</span><br></pre></td></tr></table></figure>
+
+<h3 id="1-3-嵌套目标目录双保险：父子目录互斥锁-原子不覆盖提交（b2363f7）"><a href="#1-3-嵌套目标目录双保险：父子目录互斥锁-原子不覆盖提交（b2363f7）" class="headerlink" title="1.3 嵌套目标目录双保险：父子目录互斥锁 + 原子不覆盖提交（b2363f7）"></a>1.3 嵌套目标目录双保险：父子目录互斥锁 + 原子不覆盖提交（<code>b2363f7</code>）</h3><p>父目录 <code>/dst</code> 和子目录 <code>/dst/sub</code> 字符串哈希不同，单靠目标路径哈希锁挡不住嵌套并发写同一路径。这里做了<strong>双保险</strong>——既在编排层用 <code>NestedTargetDirLock</code> 登记活跃目标并检查 <code>_target_keys_overlap</code> 父子包含关系（进程异常退出靠探活独立 holder OS 锁自动回收陈旧登记），又在落盘提交层把无覆盖确认的路径改为 <code>_atomic_commit_no_overwrite(os_part, os_dst)</code>，即使锁外有并发也能捕获 <code>FileExistsError</code> 报 <code>TargetConflictError</code> 绝不静默覆盖原文件。</p>
+<h3 id="1-4-恢复旧库按目标哈希前缀隔离且验证模式禁裁剪（75ba92d）"><a href="#1-4-恢复旧库按目标哈希前缀隔离且验证模式禁裁剪（75ba92d）" class="headerlink" title="1.4 恢复旧库按目标哈希前缀隔离且验证模式禁裁剪（75ba92d）"></a>1.4 恢复旧库按目标哈希前缀隔离且验证模式禁裁剪（<code>75ba92d</code>）</h3><p>新覆盖恢复保留旧库改为 <code>ds_restore_prev_&lt;targetHash8&gt;_&lt;UTC时间戳&gt;_&lt;rand8&gt;</code>，裁剪查询严格 <code>WHERE LEFT(datname, $prevPrefixLen) = &#39;$targetPrevPrefix&#39;</code>，且把整段裁剪代码收进非 <code>-DropAfterVerify</code> 分支，保证验证恢复模式绝不碰任何历史旧库，多库并存时恢复 A 库绝不误删 B 库的回退点。</p>
+<hr>
+<h2 id="二、合并后-6-项收尾加固（PR-3-43095ba）"><a href="#二、合并后-6-项收尾加固（PR-3-43095ba）" class="headerlink" title="二、合并后 6 项收尾加固（PR #3 43095ba）"></a>二、合并后 6 项收尾加固（PR #3 <code>43095ba</code>）</h2><p>PR #2（<code>a3c05b0</code>）在备份生产库（761,680 B）并核验 Flyway <code>V10/V11/V12</code> <code>12/12 success=true</code> 后合入 <code>main</code>。随后立刻拉出 <code>fix/post-merge-polish</code> 清理最后 6 个扣分项，全部独立提交。</p>
+<h3 id="2-1-核心代码：锁注册表损坏-fail-closed-阻断（1313e09）"><a href="#2-1-核心代码：锁注册表损坏-fail-closed-阻断（1313e09）" class="headerlink" title="2.1 核心代码：锁注册表损坏 fail-closed 阻断（1313e09）"></a>2.1 核心代码：锁注册表损坏 <code>fail-closed</code> 阻断（<code>1313e09</code>）</h3><p>复查 <code>NestedTargetDirLock</code> 时发现一条最后防线漏洞：如果 <code>target-holders.json</code> 损坏或不可解析，旧的 <code>_load_holders()</code> 捕获异常直接返回 <code>&#123;&#125;</code>，相当于静默绕过了嵌套目录冲突保护。<code>1313e09</code> 改为严格 <code>fail-closed</code>——遇符号链接、JSON 损坏、顶层非对象或条目缺少有效 <code>lock_file</code>&#x2F;<code>target_key</code> 一律抛 <code>TargetLockRegistryCorruptError</code>，直接阻断任务并附带人工备份移走重建步骤：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># services/prediction/app/schedule_manager.py（1313e09：NestedTargetDirLock 损坏 fail-closed）</span></span><br><span class="line"><span class="keyword">class</span> <span class="title class_">TargetLockRegistryCorruptError</span>(<span class="title class_ inherited__">RuntimeError</span>):</span><br><span class="line">    <span class="string">&quot;&quot;&quot;目标目录互斥锁注册表损坏或不可解析时的 fail-closed 阻断异常。&quot;&quot;&quot;</span></span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">class</span> <span class="title class_">NestedTargetDirLock</span>:</span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">_corrupt_error</span>(<span class="params">self, detail: <span class="built_in">str</span></span>) -&gt; TargetLockRegistryCorruptError:</span><br><span class="line">        <span class="keyword">return</span> TargetLockRegistryCorruptError(</span><br><span class="line">            <span class="string">f&quot;目标目录锁注册表损坏或不可解析（<span class="subst">&#123;self._holders_path&#125;</span>）：<span class="subst">&#123;detail&#125;</span>。&quot;</span></span><br><span class="line">            <span class="string">&quot;为防止父/子嵌套目标目录并发覆盖，已按 fail-closed 阻断执行；&quot;</span></span><br><span class="line">            <span class="string">&quot;请先确认当前无迁移或定时任务运行，将该文件备份移走（如改名为 target-holders.corrupt.json）后再重试以重建注册表。&quot;</span></span><br><span class="line">        )</span><br><span class="line"></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">_load_holders</span>(<span class="params">self</span>) -&gt; <span class="built_in">dict</span>[<span class="built_in">str</span>, <span class="type">Any</span>]:</span><br><span class="line">        os_p = path_guard.to_os_path(<span class="variable language_">self</span>._holders_path)</span><br><span class="line">        <span class="keyword">if</span> <span class="keyword">not</span> os.path.lexists(os_p):</span><br><span class="line">            <span class="keyword">return</span> &#123;&#125;</span><br><span class="line">        <span class="keyword">if</span> os.path.islink(os_p):</span><br><span class="line">            <span class="keyword">raise</span> <span class="variable language_">self</span>._corrupt_error(<span class="string">&quot;注册表路径为符号链接，拒绝读取&quot;</span>)</span><br><span class="line">        <span class="keyword">try</span>:</span><br><span class="line">            <span class="keyword">with</span> <span class="built_in">open</span>(os_p, <span class="string">&quot;r&quot;</span>, encoding=<span class="string">&quot;utf-8&quot;</span>) <span class="keyword">as</span> f:</span><br><span class="line">                doc = json.load(f)</span><br><span class="line">        <span class="keyword">except</span> (OSError, ValueError) <span class="keyword">as</span> exc:</span><br><span class="line">            <span class="keyword">raise</span> <span class="variable language_">self</span>._corrupt_error(<span class="string">f&quot;读取或 JSON 解析失败（<span class="subst">&#123;exc&#125;</span>）&quot;</span>) <span class="keyword">from</span> exc</span><br><span class="line">        <span class="keyword">if</span> <span class="keyword">not</span> <span class="built_in">isinstance</span>(doc, <span class="built_in">dict</span>):</span><br><span class="line">            <span class="keyword">raise</span> <span class="variable language_">self</span>._corrupt_error(<span class="string">&quot;顶层结构不是 JSON 对象&quot;</span>)</span><br><span class="line">        <span class="keyword">for</span> hid, meta <span class="keyword">in</span> doc.items():</span><br><span class="line">            <span class="keyword">if</span> (</span><br><span class="line">                <span class="keyword">not</span> <span class="built_in">isinstance</span>(hid, <span class="built_in">str</span>) <span class="keyword">or</span> <span class="keyword">not</span> hid.strip()</span><br><span class="line">                <span class="keyword">or</span> <span class="keyword">not</span> <span class="built_in">isinstance</span>(meta, <span class="built_in">dict</span>)</span><br><span class="line">                <span class="keyword">or</span> <span class="keyword">not</span> <span class="built_in">isinstance</span>(meta.get(<span class="string">&quot;lock_file&quot;</span>), <span class="built_in">str</span>) <span class="keyword">or</span> <span class="keyword">not</span> meta[<span class="string">&quot;lock_file&quot;</span>].strip()</span><br><span class="line">                <span class="keyword">or</span> <span class="keyword">not</span> <span class="built_in">isinstance</span>(meta.get(<span class="string">&quot;target_key&quot;</span>), <span class="built_in">str</span>) <span class="keyword">or</span> <span class="keyword">not</span> meta[<span class="string">&quot;target_key&quot;</span>].strip()</span><br><span class="line">            ):</span><br><span class="line">                <span class="keyword">raise</span> <span class="variable language_">self</span>._corrupt_error(<span class="string">f&quot;条目 <span class="subst">&#123;hid!r&#125;</span> 缺少有效的 lock_file 或 target_key&quot;</span>)</span><br><span class="line">        <span class="keyword">return</span> doc</span><br></pre></td></tr></table></figure>
+
+<h3 id="2-2-核心代码：历史无标签旧库告警与显式清理通道（b6415da）"><a href="#2-2-核心代码：历史无标签旧库告警与显式清理通道（b6415da）" class="headerlink" title="2.2 核心代码：历史无标签旧库告警与显式清理通道（b6415da）"></a>2.2 核心代码：历史无标签旧库告警与显式清理通道（<code>b6415da</code>）</h3><p>旧库裁剪按目标前缀隔离后，早期没有目标哈希标签的 <code>ds_restore_prev_*</code> 旧库为了防误删不会自动裁剪，但放着不管会一直占空间。<code>b6415da</code> 保持「绝不自动删历史库」底线不变，拆成两层治理：</p>
+<ol>
+<li><code>restore-postgres.ps1</code> 每次真实切换时统计无标签旧库的数量和总字节，在控制台发出警告、写入报告字段并给出显式清理命令；</li>
+<li>新增独立工具 <code>scripts/cleanup-legacy-restore-dbs.ps1</code>：<strong>默认 <code>LIST_ONLY</code> 只列不删</strong>；只有显式传入 <code>-ConfirmDropLegacy</code> 且库无活跃连接时，才删除无标签旧库，严格跳过带目标标签旧库、当前业务库和系统库（<code>postgres</code>&#x2F;<code>template0</code>&#x2F;<code>template1</code>），并在 <code>finally</code> 完整恢复调用方环境变量 <code>$env:PGPASSWORD</code>：</li>
+</ol>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># scripts/cleanup-legacy-restore-dbs.ps1（b6415da：区分带标签与无标签旧库，默认只列不删）</span></span><br><span class="line"><span class="function"><span class="keyword">function</span> <span class="title">Test-IsTargetTaggedRestoreDatabase</span></span> &#123;</span><br><span class="line">    <span class="keyword">param</span>([<span class="built_in">string</span>]<span class="variable">$Name</span>)</span><br><span class="line">    <span class="keyword">return</span> (<span class="variable">$Name</span> <span class="operator">-match</span> <span class="string">&#x27;^ds_restore_prev_[0-9A-Fa-f]&#123;8&#125;_\d&#123;8&#125;T\d&#123;6&#125;Z_[0-9A-Fa-f]&#123;8&#125;$&#x27;</span>)</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="keyword">function</span> <span class="title">Test-IsLegacyUntaggedRestoreDatabase</span></span> &#123;</span><br><span class="line">    <span class="keyword">param</span>([<span class="built_in">string</span>]<span class="variable">$Name</span>, [<span class="built_in">string</span>]<span class="variable">$CurrentDatabase</span>)</span><br><span class="line">    <span class="keyword">if</span> ([<span class="built_in">string</span>]::IsNullOrWhiteSpace(<span class="variable">$Name</span>)) &#123; <span class="keyword">return</span> <span class="variable">$false</span> &#125;</span><br><span class="line">    <span class="variable">$trimmed</span> = <span class="variable">$Name</span>.Trim()</span><br><span class="line">    <span class="keyword">if</span> (<span class="selector-tag">@</span>(<span class="string">&#x27;postgres&#x27;</span>, <span class="string">&#x27;template0&#x27;</span>, <span class="string">&#x27;template1&#x27;</span>) <span class="operator">-contains</span> <span class="variable">$trimmed</span>.ToLowerInvariant()) &#123; <span class="keyword">return</span> <span class="variable">$false</span> &#125;</span><br><span class="line">    <span class="keyword">if</span> (<span class="variable">$CurrentDatabase</span> <span class="operator">-and</span> <span class="variable">$trimmed</span>.Equals(<span class="variable">$CurrentDatabase</span>, [<span class="built_in">String</span><span class="type">Comparison</span>]::OrdinalIgnoreCase)) &#123; <span class="keyword">return</span> <span class="variable">$false</span> &#125;</span><br><span class="line">    <span class="keyword">if</span> (<span class="variable">$trimmed</span> <span class="operator">-notmatch</span> <span class="string">&#x27;^ds_restore_prev_[A-Za-z0-9_]+$&#x27;</span>) &#123; <span class="keyword">return</span> <span class="variable">$false</span> &#125;</span><br><span class="line">    <span class="keyword">if</span> (<span class="built_in">Test-IsTargetTaggedRestoreDatabase</span> <span class="literal">-Name</span> <span class="variable">$trimmed</span>) &#123; <span class="keyword">return</span> <span class="variable">$false</span> &#125;</span><br><span class="line">    <span class="keyword">return</span> <span class="variable">$true</span></span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<h3 id="2-3-两次跨平台-Linux-CI-真实抓-Bug-实录（7ad2e3d、564ed77）"><a href="#2-3-两次跨平台-Linux-CI-真实抓-Bug-实录（7ad2e3d、564ed77）" class="headerlink" title="2.3 两次跨平台 Linux CI 真实抓 Bug 实录（7ad2e3d、564ed77）"></a>2.3 两次跨平台 Linux CI 真实抓 Bug 实录（<code>7ad2e3d</code>、<code>564ed77</code>）</h3><p>这一天 GitHub Actions 的 Ubuntu <code>python</code> job 两次真枪实弹地帮我们抓出了本地 Windows 根本跑不到的缺陷：</p>
+<ol>
+<li><strong><code>7ad2e3d</code>（Linux <code>pwsh</code> 函数命名限制）</strong>：Windows 沙盒测试里用 <code>Set-Item -Path &quot;Function:\$psqlPath&quot;</code> 劫持 <code>psql.exe</code> 调用，到了 Linux <code>pwsh</code> 上函数名不能以 <code>/</code> 开头直接报错；改为在 POSIX 分支落盘可执行 Python mock 驱动，让真实 <code>restore-postgres.ps1</code> 与 <code>cleanup-legacy-restore-dbs.ps1</code> 能在 Linux CI 上实跑通过；</li>
+<li><strong><code>564ed77</code>（外层 f-string 漏转义 <code>&#123;d&#125;</code>）</strong>：PR #3 首次 CI 时 <code>windows</code>&#x2F;<code>backend</code>&#x2F;<code>web</code> 全绿，唯独 Linux <code>python</code> job 在 <code>test_restore_postgres_prune.py:128</code> 抛出 <code>NameError: name &#39;d&#39; is not defined</code>——因为 Windows 走的是 PowerShell mock 分支，只有 Linux 才会执行那段生成 Python mock 脚本的 f-string，里面漏写了一对双花括号 <code>&#123;&#123;d&#125;&#125;</code>。修复后当场加了 Python <code>ast.parse</code> 校验两段 Linux mock 脚本生成物语法，重推后四端全绿。</li>
+</ol>
+<h3 id="2-4-VERSION-升级至-v2-4-portable（2ec657c）与-Linux-版漂移盘点"><a href="#2-4-VERSION-升级至-v2-4-portable（2ec657c）与-Linux-版漂移盘点" class="headerlink" title="2.4 VERSION 升级至 v2.4-portable（2ec657c）与 Linux 版漂移盘点"></a>2.4 <code>VERSION</code> 升级至 <code>v2.4-portable</code>（<code>2ec657c</code>）与 Linux 版漂移盘点</h3><ul>
+<li><code>VERSION</code> 升至 <code>v2.4-portable</code>，同步 <code>apps/web/version-meta.mjs</code> fallback、<code>docs/acceptance/README.md</code> 与 <code>apps/web/tests/version.test.mjs</code>；全仓 <code>git grep &quot;v2\.3-portable&quot;</code> 确认无活跃代码遗漏，本轮按要求不打 tag、不发版；</li>
+<li>对独立 Linux 版做了全盘 + 云端 12 个仓库 + 全部分支&#x2F;tag&#x2F;WSL 只读盘点：确认无独立 Linux 原生代码或分支（与交接文档中「先做好 Windows 版、暂不开工 Linux 原生版」的决策一致），主仓自带 Docker Compose 与三服务 Dockerfile 均与 <code>main</code> 同步。</li>
+</ul>
+<hr>
+<h2 id="三、隔离实库演练、三服务-Playwright-E2E-与四端-CI-全绿台账"><a href="#三、隔离实库演练、三服务-Playwright-E2E-与四端-CI-全绿台账" class="headerlink" title="三、隔离实库演练、三服务 Playwright E2E 与四端 CI 全绿台账"></a>三、隔离实库演练、三服务 Playwright E2E 与四端 CI 全绿台账</h2><p>这一天把之前还欠着的两项重量级实机验收全部补齐，全程只碰隔离库与隔离目录，生产业务库 <code>drivesentinel</code> 零写入、不读取任何真实本地登录凭据：</p>
+<table>
+<thead>
+<tr>
+<th align="left">验收项</th>
+<th align="center">实测结果</th>
+<th align="left">详细过程与边界披露</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>隔离真实 PostgreSQL 覆盖恢复演练</strong></td>
+<td align="center"><strong>PASS</strong></td>
+<td align="left">创建隔离库 <code>ds_drill_alpha</code>（3 行基准数据）、<code>ds_drill_beta</code> 与异目标带标签旧库 → 真实 <code>backup-postgres.ps1</code> 备份（1,711 B，<code>archive_verified=True</code>）→ 篡改 <code>ds_drill_alpha</code> 数据 → 第一次 <code>restore-postgres.ps1 -ConfirmOverwrite</code> 恢复回精确备份点（<code>promoted=True, matched=True</code>）并保留篡改态回退旧库 → 第二次加 <code>-RetainPreviousCount 1</code> 仅裁剪 <code>ds_drill_alpha</code> 较早旧库，异目标 <code>ds_drill_beta</code> 旧库完好（<code>beta_prev_exists=1</code>），生产库 <code>drivesentinel</code> <code>ds2_ticket</code> 保持 <code>28→28</code></td>
+</tr>
+<tr>
+<td align="left"><strong>隔离历史无标签旧库清理实测</strong></td>
+<td align="center"><strong>PASS</strong></td>
+<td align="left">隔离创建 2 个无标签旧库（15.31 MB）+ 1 个带标签旧库：默认 <code>LIST_ONLY</code> 输出告警不删（<code>dropped=0</code>）；传 <code>-ConfirmDropLegacy</code> 仅删 2 个无标签旧库，带标签旧库与生产库完好</td>
+</tr>
+<tr>
+<td align="left"><strong>隔离三服务 Playwright E2E 联调</strong></td>
+<td align="center"><strong>10&#x2F;10 PASS（1.2 m）</strong></td>
+<td align="left">创建隔离库 <code>ds_e2e_iso</code> + 隔离 <code>DRIVESENTINEL_ROOT</code>（不含 <code>llm-provider.json</code>）+ 内存随机临时三角色账号 + <code>serve-web.py</code> 托管 <code>v2.4-portable</code> 前端，零修改用例跑完 10 条 E2E：<code>alerts</code>、<code>auth</code>、<code>collection</code>×2（含 O1 STALE）、<code>datajobs</code>（含 Q3 封存拒绝）、<code>fleet</code>、<code>migration</code>×2（生命周期 + 并发预留不超卖）、<code>replay</code>、<code>reports</code>；<strong>显式采用 <code>E2E_MANUAL_WITHOUT_LLM=1</code> 无在线 LLM 模式</strong>；<code>sanitize_reports.py</code> 与 <code>audit_credentials.py</code>（327 文件 0 命中）PASS，测后彻底清理隔离库与临时盘符</td>
+</tr>
+<tr>
+<td align="left"><strong>PR #3 最新 CI 四 job（Run <code>52807314067</code>）</strong></td>
+<td align="center"><strong>4&#x2F;4 <code>success</code></strong></td>
+<td align="left"><code>python</code>（Linux）：<code>171 passed, 6 skipped</code>（44 s）；<code>backend</code>（Maven + PG）：<code>74 run, 0 fail, 1 skipped</code>（78 s）；<code>windows</code>：<code>175 passed, 2 skipped</code> + PS7 门禁 + 凭据扫描 PASS（84 s）；<code>web</code>：Prettier + <code>18 passed</code> + <code>vite build</code>（25 s）</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="四、五天收口终盘对账与诚实边界"><a href="#四、五天收口终盘对账与诚实边界" class="headerlink" title="四、五天收口终盘对账与诚实边界"></a>四、五天收口终盘对账与诚实边界</h2><p>从 <code>12-26</code> 故障树推演到 <code>12-31</code> 合入 PR #3（<code>43095ba</code>），五天累计 <strong>4 条分支、33 个提交、119 个文件（<code>+10,562 / -1,176</code> 行）</strong>，回头核销 12-25 <code>v2.2</code> 日志结尾留下的全部挂账：</p>
+<ul>
+<li><strong>已全部核销</strong>：Docker 四服务全栈真跑与 PhotoRec 容器集成、管理员终端 VSS 实测与系统定时任务实测、真实 PostgreSQL 覆盖恢复演练与无标签旧库治理、Playwright 三服务 E2E（无 LLM 模式）；</li>
+<li><strong>继续坚持的诚实边界与未测项</strong>：<ol>
+<li><strong>预测模型维持 <code>BLOCKED</code></strong>：样本门槛不降、<code>2026 Q3</code> 最终留出集继续封存，生产注册表为空，不输出假概率；</li>
+<li><strong>在线 LLM 研判未在本轮 E2E 中复测</strong>：本次三服务 E2E 明确运行在 <code>E2E_MANUAL_WITHOUT_LLM=1</code> 人工确认模式，不冒充在线 LLM 验收；</li>
+<li><strong>物理盘直扫默认关闭</strong>：<code>ENABLE_RAW_DEVICE_SCAN = False</code>，只验门禁不真扫；</li>
+<li><strong>独立 Linux 原生版未开工</strong>：当前 Linux 形态统一由主仓 Docker Compose 覆盖，明确不含 Windows VSS 与 Windows 任务计划程序；</li>
+<li><strong>私有仓口径</strong>：<code>Iwen-source/DriveSentinel</code> 保持 <code>private=true</code>，暂不打发行 tag。</li>
+</ol>
+</li>
+</ul>
+<p>五天连续打磨下来，感受最深的其实就一句话：<strong>高危运维软件的可靠性，从来不是靠主路径跑通一次证明的，而是靠把每一个「损坏、中断、重跑、并发嵌套、多库并存、跨平台差异」的异常分支都压到 <code>fail-closed</code> 和可验证证据上攒出来的。</strong> <code>v2.4-portable</code> 现在稳稳落在 <code>main</code>（<code>43095ba</code>），从 12-26 到 12-31 这六篇日更也把全部过程如实留底了。</p>
+<blockquote>
+<p>上一篇：<a href="/2026/12/30/2026-12-30-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9CDriveSentinel-%E5%85%AD%E9%A1%B9%E7%9C%9F%E6%9C%BA%E8%A1%A5%E6%B5%8B%E5%85%A8%E8%BF%87%E3%80%81Dockerfile%E7%BC%93%E5%AD%981.66%E7%A7%92%E4%B8%8EDocker%E6%95%B0%E6%8D%AE%E7%9B%98%E8%BF%81%E7%A7%BB/">2026-12-30｜六项真机补测全过、Dockerfile 缓存 1.66 秒与 Docker 数据盘迁移</a></p>
+</blockquote>
+</div>
+        
+          <div class="post-copyright">
+                  <div class="copyright-item">
+                      <span> 作者: JeremyWard</span>
+                  </div>
+                  <div class="copyright-item">
+                      <span> 链接: <a href="https://iwen-source.github.io/2026/12/31/2026-12-31-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9CDriveSentinel-v2.4%E6%94%B6%E5%8F%A3%EF%BC%9A%E6%B7%B1%E5%BA%A6%E5%8F%AA%E8%AF%BB%E5%AE%A1%E8%AE%A17+1%E3%80%81%E5%90%88%E5%B9%B6%E5%90%8E%E5%8A%A0%E5%9B%BA%E4%B8%8E%E5%AE%9E%E5%BA%93E2E%E5%85%A8%E7%BB%BF%E9%97%AD%E7%8E%AF/">https://iwen-source.github.io/2026/12/31/2026-12-31-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9CDriveSentinel-v2.4%E6%94%B6%E5%8F%A3%EF%BC%9A%E6%B7%B1%E5%BA%A6%E5%8F%AA%E8%AF%BB%E5%AE%A1%E8%AE%A17+1%E3%80%81%E5%90%88%E5%B9%B6%E5%90%8E%E5%8A%A0%E5%9B%BA%E4%B8%8E%E5%AE%9E%E5%BA%93E2E%E5%85%A8%E7%BB%BF%E9%97%AD%E7%8E%AF/</a></span>
+                  </div>
+                  <div class="copyright-item">
+                      <span> 声明: 本博客所有文章除特别声明外，均采用许可协议 <a target="_blank" rel="noopener" href="http://creativecommons.org/licenses/by-nc/4.0/">CC-BY-NC-4.0</a> 转载请注明出处！</span>
+                  </div>
+          </div>
+        
+  </div>
+
+    <div class="post_tags">
+      
+        <i class="fas fa-tag"></i> <a href="/tags/%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97/" class="tag">开发日志</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/Spring-Boot/" class="tag">Spring Boot</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/PostgreSQL/" class="tag">PostgreSQL</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/FastAPI/" class="tag">FastAPI</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/%E5%AE%89%E5%85%A8%E5%8A%A0%E5%9B%BA/" class="tag">安全加固</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/%E6%95%B0%E6%8D%AE%E8%BF%81%E7%A7%BB/" class="tag">数据迁移</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/%E4%BB%A3%E7%A0%81%E5%AE%A1%E6%A0%B8/" class="tag">代码审核</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/%E5%B9%B6%E5%8F%91%E6%8E%A7%E5%88%B6/" class="tag">并发控制</a>
+      
+        <i class="fas fa-tag"></i> <a href="/tags/Playwright/" class="tag">Playwright</a>
+      
+    </div>
+    <div class="post-nav">
+      
+      
+        <div class="post-nav-next post-nav-item">
+            <a href="/2026/12/30/2026-12-30-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9CDriveSentinel-%E5%85%AD%E9%A1%B9%E7%9C%9F%E6%9C%BA%E8%A1%A5%E6%B5%8B%E5%85%A8%E8%BF%87%E3%80%81Dockerfile%E7%BC%93%E5%AD%981.66%E7%A7%92%E4%B8%8EDocker%E6%95%B0%E6%8D%AE%E7%9B%98%E8%BF%81%E7%A7%BB/" >开发日志｜DriveSentinel 六项真机补测全过、Dockerfile 缓存 1.66 秒与 Docker 数据盘迁移<i class="fa fa-chevron-right"></i></a>
+        </div>
+      
+    </div>
+      
+
+
+
+
+</article>
+
+
+    
+<a id="gotop" href="javascript:" title="返回顶部"><i class="fa fa-arrow-up"></i></a>
+    
+
+
+
+
+
+
+    <div id="bottom-outer">
+    <div id="bottom-inner">
+        © 2026 <i class="fa fa-heart" id="heart"></i> JeremyWard
+        <br>
+        由 <a target="_blank" rel="noopener" href="http://hexo.io">Hexo</a> 装订 · Theme 御猫手作 · Bug 已归档
+        
+    </div>  
+  </div>
+  
+<script src="https://cdn.jsdelivr.net/npm/layui-src@2.5.5/dist/layui.min.js"></script>
+
+
+
+  
+    <script src="/js/script.js"></script>
+  
+    <script src="https://cdn.jsdelivr.net/npm/jquery@latest/dist/jquery.min.js"></script>
+  
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+  
+
+ 
+
+
+
+
+
+  <script>
+    var images = $('img').not('.nav-logo img').not('.card img').not($('a>img')).not('.reward-content img')
+    images.each(function (i, o) {
+      var lazyloadSrc = $(o).attr('data-src') ? $(o).attr('data-src') : $(o).attr('src')
+      $(o).wrap(`<a href="${lazyloadSrc}" data-fancybox="group" data-caption="${$(o).attr('alt')}" class="fancybox"></a>`)
+    })
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3.5.7/dist/jquery.fancybox.min.js"></script>
+  <script>
+        $().fancybox({
+      selector: '[data-fancybox]',
+      loop: true,
+      transitionEffect: 'slide',
+      protect: true,
+      buttons: ['slideShow', 'fullScreen', 'thumbs', 'close']
+    })
+  </script>   
+  
+
+
+
+
+  
+<script>
+if (document.getElementsByClassName('mermaid').length) {
+    if (window.mermaidJsLoad) {
+      mermaid.run ? mermaid.run() : mermaid.init()
+    } else {
+      $.getScript("https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js", function () {
+        window.mermaidJsLoad = true
+        mermaid.initialize({
+          theme: "default",
+        })
+        mermaid.run ? mermaid.run() : mermaid.init()
+      })
+    }
+  }
+  </script>
+  
+
+
+
+
+
+
+  <script src="https://cdn.jsdelivr.net/npm/instant.page/instantpage.min.js" type="module" defer></script>
+  
+
+
+  <script src="/js/firework.js"></script>
+  
+
+
+  
+<script src="https://cdn.jsdelivr.net/npm/clipboard@2.0.4/dist/clipboard.min.js"></script>
+<script>
+!function (e, t, a) {
+  var initCopyCode = function(){
+    var copyHtml = '';
+    copyHtml += '<button class="btn-copy" data-clipboard-snippet="">';
+    copyHtml += '  <i class="fa fa-clipboard"></i><span>复制</span>';
+    copyHtml += '</button>';
+    $(".highlight .code pre").before(copyHtml);
+    new ClipboardJS('.btn-copy', {
+      target: function(trigger) {
+        return trigger.nextElementSibling;
+      }
+    });
+  }
+  initCopyCode();
+}(window, document);
+</script>  
+  
+
+<script>
+  var btntop = $('#gotop');
+  btntop.on('click', function (e) {
+    e.preventDefault();
+    $('html, body').animate({ scrollTop: 0 }, '300');
+  });
+
+  var $table = $('.content table').not($('figure.highlight > table'))
+$table.each(function () {
+  $(this).wrap('<div class="table-wrap"></div>')
+})
+</script>
+
+
+  </body>
+</html>

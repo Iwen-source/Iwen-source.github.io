@@ -220,7 +220,7 @@
     
       <div class="recent-post-item">
           <div class="post-title ">
-            <a href="/2026/12/31/2026-12-31-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9CDriveSentinel-%E4%BB%8Ev2.2%E5%88%B0v2.4%E7%9C%9F%E6%9C%BA%E9%AA%8C%E6%94%B6%E4%B8%8E%E4%B8%89%E8%BD%AE%E5%AE%A1%E8%AE%A1%E6%94%B6%E5%8F%A3/">开发日志｜DriveSentinel 从 v2.2 到 v2.4（33 次提交全记录）：R1–R10 异步架构重做、两轮深度审计与真机容器闭环</a>
+            <a href="/2026/12/31/2026-12-31-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9CDriveSentinel-v2.4%E6%94%B6%E5%8F%A3%EF%BC%9A%E6%B7%B1%E5%BA%A6%E5%8F%AA%E8%AF%BB%E5%AE%A1%E8%AE%A17+1%E3%80%81%E5%90%88%E5%B9%B6%E5%90%8E%E5%8A%A0%E5%9B%BA%E4%B8%8E%E5%AE%9E%E5%BA%93E2E%E5%85%A8%E7%BB%BF%E9%97%AD%E7%8E%AF/">开发日志｜DriveSentinel v2.4 收口：深度只读审计 7+1、合并后加固与实库 E2E 全绿闭环</a>
           </div>
           <div class="post-meta">
             
@@ -240,25 +240,238 @@
             
              <div class="post-meta-item wordcount">
                 
-                  <i class="fas fa-pencil-alt"></i> <span class="post-count">11k 字</span>
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">4.3k 字</span>
                    
                 
-                  <i class="far fa-clock"></i> <span class="post-count">47 分钟</span>
+                  <i class="far fa-clock"></i> <span class="post-count">18 分钟</span>
                                        
               </div>
              
         </div>
           <div class="content">
             
-              <p>上一篇开发日志停在 <code>2026-12-25</code> 的 <code>v2.2</code> 收口（见<a href="/2026/12/25/2026-12-25-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9CDriveSentinel-%E7%AC%AC%E5%85%AD%E8%BD%AE%E6%A0%B8%E5%BF%83%E5%8A%9F%E8%83%BD%E9%87%8D%E5%81%9A%E4%B8%8Ev2.2%E5%81%A5%E5%A3%AE%E6%80%A7%E6%94%B6%E5%8F%A3/">《第六轮核心功能重做与 v2.2 健壮性收口》</a>，基线 <code>bf0fe96</code>）。从那天晚上到 <code>2026-12-31</code>，中间断更了五天——这五天没有停下来，而是沿着 <strong>4 条特性分支、3 个 PR、33 个提交，改了 119 个文件（<code>+10,562 / -1,176</code> 行）</strong>，把系统从 <code>v2.2</code> 一路推到合入 <code>main</code>（<code>43095ba</code>）的 <strong><code>v2.4-portable</code></strong>。</p>
-<p>这五天做的是最重的一轮工程深水区改造：先用 <strong>R1–R10 + O1–O2</strong> 十二项改造把迁移引擎从同步 HTTP 改成持久化异步后台任务、补齐工单闭环与 PhotoRec 索引持久化；接着消化了针对 <code>bf0fe96</code> 的 <strong>18 项全面只读审计</strong>；再往后把 <strong>HMAC v2 长度前缀 6 字段授权根协议</strong>、Docker 四服务 PhotoRec 容器化、NVMe 介质硬隔离、无 LLM 人工确认和 <strong>DS-01 &#x2F; DS-02</strong> 全部落地；随后在真机上连续揪出 <strong>7 个长跑痛点</strong>、补完 <strong>6 项真机实测</strong>、重排 Dockerfile 依赖缓存层（改 <code>.py</code> 重建 <strong>1.66 s</strong>）；最后又吃透一轮 <strong>7+1 深度只读审计</strong> 与 <strong>6 项合并后收尾</strong>，跑通隔离真实 PostgreSQL 覆盖恢复演练和三服务 Playwright E2E <strong>10&#x2F;10 PASS</strong>。</p>
-<p>这篇把 12 月 27 日到 31 日这五天断档的全部改动、每条分支的演变脉络、11 段 <code>main</code> 上的核心代码、踩过的真坑以及 12-25 挂账的逐条核销，一笔不漏全部摊开。</p>
+              <p>前一天刚刚跑完 6 项真机补测、把 Dockerfile 重建压到 1.66 秒并完成了 Docker 数据盘迁移（见<a href="/2026/12/30/2026-12-30-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9CDriveSentinel-%E5%85%AD%E9%A1%B9%E7%9C%9F%E6%9C%BA%E8%A1%A5%E6%B5%8B%E5%85%A8%E8%BF%87%E3%80%81Dockerfile%E7%BC%93%E5%AD%981.66%E7%A7%92%E4%B8%8EDocker%E6%95%B0%E6%8D%AE%E7%9B%98%E8%BF%81%E7%A7%BB/">《六项真机补测全过、Dockerfile 缓存 1.66 秒与 Docker 数据盘迁移》</a>）。本以为 <code>fix/v2.3-real-machine-findings</code> 可以直接合入 <code>main</code> 了，但合入前针对 <code>060ee76</code> 做了一轮极细的<strong>深度只读审计</strong>，又揪出了 <strong>7 条真 bug + 1 项依赖版本钉死</strong>。</p>
+<p><code>12 月 31 日</code> 凌晨到早晨连轴打完两场收口仗：先把 <strong>7+1 审计项</strong> 按先红后绿逐条独立提交并合入 <strong>PR #2（<code>a3c05b0</code>）</strong>；接着立刻从新 <code>main</code> 拉出 <code>fix/post-merge-polish</code>，做完 <strong>6 项合并后收尾</strong>（锁注册表损坏 <code>fail-closed</code>、历史无标签旧库显式清理通道、<code>VERSION</code> 升至 <strong><code>v2.4-portable</code></strong>、Linux 版漂移盘点、隔离真实 PostgreSQL 覆盖恢复演练、隔离三服务 Playwright E2E <strong>10&#x2F;10 PASS</strong>），在四端 CI 全绿后合入 <strong>PR #3（<code>43095ba</code>）</strong>。</p>
+<p>这一天共落 <strong>13 个精准提交 + 2 次 merge commit 合并主线</strong>，把 <code>v2.2</code> 到 <code>v2.4</code> 这场长达五天的收口马拉松画上句号。</p>
              
           </div>
         </div>
       <div class="post-footer">
         
-        <div class="readmore"><a href="/2026/12/31/2026-12-31-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9CDriveSentinel-%E4%BB%8Ev2.2%E5%88%B0v2.4%E7%9C%9F%E6%9C%BA%E9%AA%8C%E6%94%B6%E4%B8%8E%E4%B8%89%E8%BD%AE%E5%AE%A1%E8%AE%A1%E6%94%B6%E5%8F%A3/">阅读全文 »</a></div>   
+        <div class="readmore"><a href="/2026/12/31/2026-12-31-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9CDriveSentinel-v2.4%E6%94%B6%E5%8F%A3%EF%BC%9A%E6%B7%B1%E5%BA%A6%E5%8F%AA%E8%AF%BB%E5%AE%A1%E8%AE%A17+1%E3%80%81%E5%90%88%E5%B9%B6%E5%90%8E%E5%8A%A0%E5%9B%BA%E4%B8%8E%E5%AE%9E%E5%BA%93E2E%E5%85%A8%E7%BB%BF%E9%97%AD%E7%8E%AF/">阅读全文 »</a></div>   
+        
+    </div>
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
+            <a href="/2026/12/30/2026-12-30-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9CDriveSentinel-%E5%85%AD%E9%A1%B9%E7%9C%9F%E6%9C%BA%E8%A1%A5%E6%B5%8B%E5%85%A8%E8%BF%87%E3%80%81Dockerfile%E7%BC%93%E5%AD%981.66%E7%A7%92%E4%B8%8EDocker%E6%95%B0%E6%8D%AE%E7%9B%98%E8%BF%81%E7%A7%BB/">开发日志｜DriveSentinel 六项真机补测全过、Dockerfile 缓存 1.66 秒与 Docker 数据盘迁移</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2026.12.30"><i class="far fa-calendar-alt"></i> 2026.12.30</span>
+              </div>
+              
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/AI-Agent/">AI Agent</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">2.4k 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">10 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+              <p>12 月 29 日把真机长跑暴露的 7 大历史痛点全部钉死之后（见<a href="/2026/12/29/2026-12-29-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9CDriveSentinel-%E7%9C%9F%E6%9C%BA%E9%95%BF%E8%B7%91%E6%8F%AA%E5%87%BA%E4%B8%83%E5%A4%A7%E5%8E%86%E5%8F%B2%E7%97%9B%E7%82%B9%EF%BC%9A%E5%8F%A5%E6%9F%84%E5%A4%8D%E6%A0%B8%E3%80%81%E7%BB%AD%E4%BC%A0%E9%92%89%E6%AD%BB%E4%B8%8E%E6%81%A2%E5%A4%8D%E4%BA%8B%E5%8A%A1%E9%87%8D%E6%9E%84/">《真机长跑揪出七大历史痛点：句柄复核、续传钉死与恢复事务重构》</a>），<code>12 月 30 日</code> 专门拿出一整天做<strong>真机验收、容器构建提速和底层环境治理</strong>：把 <code>services/prediction/Dockerfile</code> 的依赖缓存层彻底重排（改完 <code>.py</code> 重建耗时压到 <strong>1.66 秒</strong>，提交 <code>54f400e</code>）；把 12-25 以来一直挂账的 <strong>6 项真机补测</strong>（含管理员终端 VSS 实测）全部跑通签字；顺带把日渐膨胀的 Docker Desktop WSL 数据目录从系统盘完整迁到数据盘，并做完<strong>整机冷重启复核</strong>。</p>
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2026/12/30/2026-12-30-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9CDriveSentinel-%E5%85%AD%E9%A1%B9%E7%9C%9F%E6%9C%BA%E8%A1%A5%E6%B5%8B%E5%85%A8%E8%BF%87%E3%80%81Dockerfile%E7%BC%93%E5%AD%981.66%E7%A7%92%E4%B8%8EDocker%E6%95%B0%E6%8D%AE%E7%9B%98%E8%BF%81%E7%A7%BB/">阅读全文 »</a></div>   
+        
+    </div>
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
+            <a href="/2026/12/29/2026-12-29-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9CDriveSentinel-%E7%9C%9F%E6%9C%BA%E9%95%BF%E8%B7%91%E6%8F%AA%E5%87%BA%E4%B8%83%E5%A4%A7%E5%8E%86%E5%8F%B2%E7%97%9B%E7%82%B9%EF%BC%9A%E5%8F%A5%E6%9F%84%E5%A4%8D%E6%A0%B8%E3%80%81%E7%BB%AD%E4%BC%A0%E9%92%89%E6%AD%BB%E4%B8%8E%E6%81%A2%E5%A4%8D%E4%BA%8B%E5%8A%A1%E9%87%8D%E6%9E%84/">开发日志｜DriveSentinel 真机长跑揪出七大历史痛点：句柄复核、续传钉死与恢复事务重构</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2026.12.29"><i class="far fa-calendar-alt"></i> 2026.12.29</span>
+              </div>
+              
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/AI-Agent/">AI Agent</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">3.3k 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">13 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+              <p>昨天把 <code>bf0fe96</code> 18 项审计、HMAC v2 和 Docker 四服务闭环推上去了（见<a href="/2026/12/28/2026-12-28-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9CDriveSentinel-bf0fe96%E5%8D%81%E5%85%AB%E9%A1%B9%E5%8F%AA%E8%AF%BB%E5%AE%A1%E8%AE%A1%E3%80%81HMAC-v2%E5%8D%8F%E8%AE%AE%E4%B8%8EDocker%E5%9B%9B%E6%9C%8D%E5%8A%A1%E9%97%AD%E7%8E%AF/">《bf0fe96 十八项只读审计、HMAC v2 协议与 Docker 四服务闭环》</a>）。<code>12 月 29 日</code> 把精力全部放到真机高强度折腾上——在真实 Windows 硬盘上反复拉长迁移、中途改源文件、半路断点续传改选项、排队时暂停&#x2F;删除定时计划、强杀 PhotoRec、连续覆盖恢复 PostgreSQL、以及在干净目录中途掐断便携包初始化。</p>
+<p>一轮真机压测直接撞出了 <strong>7 个历史级痛点 + 1 项旧库裁剪排序残余</strong>。当天拉出 <code>fix/v2.3-real-machine-findings</code>，一口气打了 <strong>8 个高密度修复提交</strong>（<code>33d4ed8</code>、<code>8a68501</code>、<code>635ac18</code>、<code>caed1f3</code>、<code>e997c8c</code>、<code>70983b5</code>、<code>03f9214</code>、<code>060ee76</code>），合计改动 <strong>+2,168 &#x2F; -704 行</strong>。这篇把 7 个真机痛点逐个拆开看原代码盲区和核心修复代码。</p>
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2026/12/29/2026-12-29-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9CDriveSentinel-%E7%9C%9F%E6%9C%BA%E9%95%BF%E8%B7%91%E6%8F%AA%E5%87%BA%E4%B8%83%E5%A4%A7%E5%8E%86%E5%8F%B2%E7%97%9B%E7%82%B9%EF%BC%9A%E5%8F%A5%E6%9F%84%E5%A4%8D%E6%A0%B8%E3%80%81%E7%BB%AD%E4%BC%A0%E9%92%89%E6%AD%BB%E4%B8%8E%E6%81%A2%E5%A4%8D%E4%BA%8B%E5%8A%A1%E9%87%8D%E6%9E%84/">阅读全文 »</a></div>   
+        
+    </div>
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
+            <a href="/2026/12/28/2026-12-28-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9CDriveSentinel-bf0fe96%E5%8D%81%E5%85%AB%E9%A1%B9%E5%8F%AA%E8%AF%BB%E5%AE%A1%E8%AE%A1%E3%80%81HMAC-v2%E5%8D%8F%E8%AE%AE%E4%B8%8EDocker%E5%9B%9B%E6%9C%8D%E5%8A%A1%E9%97%AD%E7%8E%AF/">开发日志｜DriveSentinel bf0fe96 十八项只读审计、HMAC v2 协议与 Docker 四服务闭环</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2026.12.28"><i class="far fa-calendar-alt"></i> 2026.12.28</span>
+              </div>
+              
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/AI-Agent/">AI Agent</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">3.3k 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">14 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+              <p>前一天刚刚把 <code>v2.3</code> 的 R1–R10 与 O1–O2 主体落地（见<a href="/2026/12/27/2026-12-27-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9CDriveSentinel-v2.3%E9%87%8D%E5%81%9A%EF%BC%9AR1%E5%88%B0R10%E5%BC%82%E6%AD%A5%E8%BF%81%E7%A7%BB%E5%BC%95%E6%93%8E%E3%80%81%E5%B7%A5%E5%8D%95%E9%97%AD%E7%8E%AF%E4%B8%8E%E7%9C%9F%E6%B5%81%E5%BC%8FSSE%E8%90%BD%E5%9C%B0/">《v2.3 重做：R1 到 R10 异步迁移引擎、工单闭环与真流式 SSE 落地》</a>）。<code>12 月 28 日</code> 是这周代码改动密度最高的一天：上午消化针对 <code>bf0fe96</code> 的 <strong>18 项全面只读审计</strong> 并修掉 Windows 文件锁三坑，把 <strong>PR #1（<code>980bb4c</code>）</strong> 正式合入 <code>main</code>；下午到晚上紧接着拉出 <code>fix/v2.3-acceptance-followup</code>，连下三个大提交（<code>fe458c9</code>、<code>7e9f9a9</code>、<code>fdc6b60</code>），拿下 <strong>HMAC v2 长度前缀 6 字段协议</strong>、<strong>Docker 四服务 PhotoRec 容器化实跑</strong>、<strong>NVMe 介质硬隔离</strong>、<strong>无 LLM 人工确认链路</strong> 以及 <strong>DS-01 &#x2F; DS-02</strong>。</p>
+<p>全天累计 <strong>6 个提交（含 PR #1 合并）、115+ 文件次、+3,453 &#x2F; -489 行</strong>，把很多藏在协议细节、硬件分类和容器运行时里的暗伤全部清理干净。</p>
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2026/12/28/2026-12-28-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9CDriveSentinel-bf0fe96%E5%8D%81%E5%85%AB%E9%A1%B9%E5%8F%AA%E8%AF%BB%E5%AE%A1%E8%AE%A1%E3%80%81HMAC-v2%E5%8D%8F%E8%AE%AE%E4%B8%8EDocker%E5%9B%9B%E6%9C%8D%E5%8A%A1%E9%97%AD%E7%8E%AF/">阅读全文 »</a></div>   
+        
+    </div>
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
+            <a href="/2026/12/27/2026-12-27-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9CDriveSentinel-v2.3%E9%87%8D%E5%81%9A%EF%BC%9AR1%E5%88%B0R10%E5%BC%82%E6%AD%A5%E8%BF%81%E7%A7%BB%E5%BC%95%E6%93%8E%E3%80%81%E5%B7%A5%E5%8D%95%E9%97%AD%E7%8E%AF%E4%B8%8E%E7%9C%9F%E6%B5%81%E5%BC%8FSSE%E8%90%BD%E5%9C%B0/">开发日志｜DriveSentinel v2.3 重做：R1 到 R10 异步迁移引擎、工单闭环与真流式 SSE 落地</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2026.12.27"><i class="far fa-calendar-alt"></i> 2026.12.27</span>
+              </div>
+              
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/AI-Agent/">AI Agent</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">3.6k 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">15 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+              <p>前一天把 <code>v2.2</code>（<code>bf0fe96</code>）的故障树拆透、定下了 <strong>R1–R10 + O1–O2</strong> 十二项健壮性蓝图（见<a href="/2026/12/26/2026-12-26-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9CDriveSentinel-v2.2%E6%94%B6%E5%8F%A3%E5%90%8E%E6%95%85%E9%9A%9C%E6%A0%91%E5%A4%8D%E7%9B%98%E4%B8%8Ev2.3%E5%8D%81%E4%BA%8C%E9%A1%B9%E5%81%A5%E5%A3%AE%E6%80%A7%E6%9E%B6%E6%9E%84%E8%AE%BE%E8%AE%A1/">《v2.2 收口后故障树复盘与 v2.3 十二项健壮性架构设计》</a>）。<code>12 月 27 日</code> 正式拉出特性分支 <code>fix/migration-reliability-v2.3</code>，连续推进三个大提交（<code>663e8db</code>、<code>4ffa280</code>、<code>c6a2720</code>），一天内落地 <strong>+3,296 &#x2F; -332 行</strong>代码，把十二项改造从头到尾做成真实可测的实现，并在当晚完成一轮针对 R1&#x2F;R5&#x2F;R6&#x2F;R8&#x2F;R9 与 O1&#x2F;O2 的复审打回修复。</p>
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2026/12/27/2026-12-27-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9CDriveSentinel-v2.3%E9%87%8D%E5%81%9A%EF%BC%9AR1%E5%88%B0R10%E5%BC%82%E6%AD%A5%E8%BF%81%E7%A7%BB%E5%BC%95%E6%93%8E%E3%80%81%E5%B7%A5%E5%8D%95%E9%97%AD%E7%8E%AF%E4%B8%8E%E7%9C%9F%E6%B5%81%E5%BC%8FSSE%E8%90%BD%E5%9C%B0/">阅读全文 »</a></div>   
+        
+    </div>
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
+            <a href="/2026/12/26/2026-12-26-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9CDriveSentinel-v2.2%E6%94%B6%E5%8F%A3%E5%90%8E%E6%95%85%E9%9A%9C%E6%A0%91%E5%A4%8D%E7%9B%98%E4%B8%8Ev2.3%E5%8D%81%E4%BA%8C%E9%A1%B9%E5%81%A5%E5%A3%AE%E6%80%A7%E6%9E%B6%E6%9E%84%E8%AE%BE%E8%AE%A1/">开发日志｜DriveSentinel v2.2 收口后故障树复盘与 v2.3 十二项健壮性架构设计</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2026.12.26"><i class="far fa-calendar-alt"></i> 2026.12.26</span>
+              </div>
+              
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/AI-Agent/">AI Agent</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">3.8k 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">14 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+              <p>昨天把第六轮核心重做收口到了 <code>v2.2</code>（<code>bf0fe96</code>，见<a href="/2026/12/25/2026-12-25-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9CDriveSentinel-%E7%AC%AC%E5%85%AD%E8%BD%AE%E6%A0%B8%E5%BF%83%E5%8A%9F%E8%83%BD%E9%87%8D%E5%81%9A%E4%B8%8Ev2.2%E5%81%A5%E5%A3%AE%E6%80%A7%E6%94%B6%E5%8F%A3/">《第六轮核心功能重做与 v2.2 健壮性收口》</a>）。<code>v2.2</code> 跑通了跨盘流式迁移、PhotoRec 7.2 大镜像恢复、Windows VSS 占用文件快照、增量基线隔离区、定时任务和脱敏 AI 解释层，看起来已经能交卷了。</p>
+<p>但 <code>12 月 26 日</code> 这一天没有急着往仓库塞新代码——当天零代码提交，全部时间用来把 <code>bf0fe96</code> 这版代码从头到尾按<strong>异常路径故障树</strong>拆了一遍：把每一个「演示全绿、放进真实硬盘长期跑就会炸」的隐患列成清单，再逐项定出不引入重型中间件的改造方案、状态机契约、分层验收标准和回滚步骤。这份设计直接成为第二天 <code>v2.3</code> 落地的总蓝图（对应仓库 <code>docs/plans/robustness-v2.3-plan.md</code>）。</p>
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2026/12/26/2026-12-26-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9CDriveSentinel-v2.2%E6%94%B6%E5%8F%A3%E5%90%8E%E6%95%85%E9%9A%9C%E6%A0%91%E5%A4%8D%E7%9B%98%E4%B8%8Ev2.3%E5%8D%81%E4%BA%8C%E9%A1%B9%E5%81%A5%E5%A3%AE%E6%80%A7%E6%9E%B6%E6%9E%84%E8%AE%BE%E8%AE%A1/">阅读全文 »</a></div>   
         
     </div>
     
@@ -431,227 +644,6 @@
       <div class="post-footer">
         
         <div class="readmore"><a href="/2026/12/21/2026-12-21-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9CDriveSentinel-%E9%A6%96%E7%89%88%E8%90%BD%E5%9C%B0/">阅读全文 »</a></div>   
-        
-    </div>
-    
-      <div class="recent-post-item">
-          <div class="post-title ">
-            <a href="/2026/12/20/2026-12-20-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9Cmock-reality-check-v0.1%E5%88%B0v0.2.1-%E4%B8%A4%E8%BD%AE%E5%AE%A1%E6%9F%A5%E5%8A%A0%E5%9B%BA%E4%B8%8E%E5%B8%82%E5%9C%BA%E7%BA%A7%E8%BE%BE%E6%A0%87/">开发日志｜mock-reality-check v0.1.1 → v0.2.1：两轮审查加固、消灭工具自身假绿与市场级达标</a>
-          </div>
-          <div class="post-meta">
-            
-            
-              <div class="post-meta-item date">
-                <span title="发表于 2026.12.20"><i class="far fa-calendar-alt"></i> 2026.12.20</span>
-              </div>
-              
-             
-            
-              <div class="post-meta-item categories">
-                
-                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/AI-Agent/">AI Agent</a>
-                
-              </div>
-             
-            
-             <div class="post-meta-item wordcount">
-                
-                  <i class="fas fa-pencil-alt"></i> <span class="post-count">3.3k 字</span>
-                   
-                
-                  <i class="far fa-clock"></i> <span class="post-count">12 分钟</span>
-                                       
-              </div>
-             
-        </div>
-          <div class="content">
-            
-              <blockquote>
-<p>专治 AI 幻觉 Mock、契约漂移与假绿灯单测的双层测试审计工具——<a target="_blank" rel="noopener" href="https://github.com/Iwen-source/mock-reality-check"><code>mock-reality-check</code></a>（Agent Skill &#x2F; DSH 插件 &#x2F; 独立 Python CLI）。</p>
-<p>从 <code>v0.1.1</code> 到 <code>v0.2.1</code>（JSON Report <code>schema_version: 1.1</code>），我们对照 25 项深度审计清单 + 13 项第二轮边界核实清单，完成了从「原型能跑」到「陌生人拿去就能放心用」的系统级加固：全仓清零误导性的「隔离沙盒」措辞并改为默认全复制 + 环境变量白名单；把 <code>TIMEOUT</code> 与启发式 <code>ERROR</code> 移出击杀分子并堵死零候选&#x2F;全基础设施失败的退出码假绿；补齐 Python <code>conftest.py</code>&#x2F;继承&#x2F;别名 与 TS 类方法&#x2F;<code>interface extends</code>&#x2F;<code>beforeEach</code>&#x2F;<code>Class.prototype</code> 审计；修复 <code>--diff</code> 源码契约穿透与中文路径转义；Python 测试从基线 <code>17</code> 项扩展至 <strong><code>48 passed</code></strong>，Node 插件打包验收 <strong><code>3/3 passed</code></strong>，GitHub Actions 三 OS × Python 3.10&#x2F;3.12 <strong>6&#x2F;6 全绿</strong>。</p>
-</blockquote>
-             
-          </div>
-        </div>
-      <div class="post-footer">
-        
-        <div class="readmore"><a href="/2026/12/20/2026-12-20-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9Cmock-reality-check-v0.1%E5%88%B0v0.2.1-%E4%B8%A4%E8%BD%AE%E5%AE%A1%E6%9F%A5%E5%8A%A0%E5%9B%BA%E4%B8%8E%E5%B8%82%E5%9C%BA%E7%BA%A7%E8%BE%BE%E6%A0%87/">阅读全文 »</a></div>   
-        
-    </div>
-    
-      <div class="recent-post-item">
-          <div class="post-title ">
-            <a href="/2026/12/20/2026-12-20-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9Cdeadline-debt-auditor-v1.2%E5%88%B0v1.4-%E4%B8%89%E8%BD%AE%E5%AE%A1%E6%9F%A5%E4%B8%8E%E5%AE%9E%E6%B5%8B%E8%BE%BE%E6%A0%87/">开发日志｜deadline-debt-auditor v1.2 → v1.4：三轮核实、双口径建模与真实项目误报压降（55.9% → 4.5%）</a>
-          </div>
-          <div class="post-meta">
-            
-            
-              <div class="post-meta-item date">
-                <span title="发表于 2026.12.20"><i class="far fa-calendar-alt"></i> 2026.12.20</span>
-              </div>
-              
-             
-            
-              <div class="post-meta-item categories">
-                
-                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/AI-Agent/">AI Agent</a>
-                
-              </div>
-             
-            
-             <div class="post-meta-item wordcount">
-                
-                  <i class="fas fa-pencil-alt"></i> <span class="post-count">2.9k 字</span>
-                   
-                
-                  <i class="far fa-clock"></i> <span class="post-count">12 分钟</span>
-                                       
-              </div>
-             
-        </div>
-          <div class="content">
-            
-              <blockquote>
-<p>给 Spring Cloud + axios 微服务项目做超时预算、重试放大与僵尸工作静态审计的 Agent Skill 与 Python 引擎——<a target="_blank" rel="noopener" href="https://github.com/Iwen-source/deadline-debt-auditor"><code>deadline-debt-auditor</code></a>。</p>
-<p>从 <code>v1.2.0</code> 到 <code>v1.4.0</code>（<code>schema_version: 1.4</code>），我们针对 3 轮外部审核清单执行了「先核实、再修复、拒绝凑绿」的完整返工：重构了慢服务端对齐与墙钟上界双口径模型，用 <code>javap</code> 字节码核实了 OpenFeign 默认值，在真实多模块项目 <code>cloud-hospital-ct-workbench</code>（6 服务、2 前端、473 条前端请求）上完成 <strong>100% 全量逐条对账</strong>，将前端误报率从最初粗粒度口径的 <strong>55.9%</strong>（逐条核实基线 <strong>49.6%</strong>）压降至 <strong>4.5%</strong>，前端 <code>UNKNOWN</code> 目标占比从 <strong>94.7%</strong> 降至 <strong>32.8%</strong>，单测从 173 增至 <strong>198 passed</strong>，GitHub Actions CI <strong>7&#x2F;7 全绿</strong>。</p>
-</blockquote>
-             
-          </div>
-        </div>
-      <div class="post-footer">
-        
-        <div class="readmore"><a href="/2026/12/20/2026-12-20-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9Cdeadline-debt-auditor-v1.2%E5%88%B0v1.4-%E4%B8%89%E8%BD%AE%E5%AE%A1%E6%9F%A5%E4%B8%8E%E5%AE%9E%E6%B5%8B%E8%BE%BE%E6%A0%87/">阅读全文 »</a></div>   
-        
-    </div>
-    
-      <div class="recent-post-item">
-          <div class="post-title ">
-            <a href="/2026/12/18/2026-12-19-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9Cmock-reality-check-%E4%B8%93%E6%B2%BB%E5%B9%BB%E8%A7%89Mock%E4%B8%8E%E5%81%87%E7%BB%BF%E7%81%AF%E5%8D%95%E6%B5%8B%E7%9A%84%E5%8F%8C%E5%B1%82%E5%AE%A1%E8%AE%A1%E6%8A%80%E8%83%BD/">开发日志｜mock-reality-check：专治 AI 幻觉 Mock 与假绿灯单测的双层审计技能</a>
-          </div>
-          <div class="post-meta">
-            
-            
-              <div class="post-meta-item date">
-                <span title="发表于 2026.12.18"><i class="far fa-calendar-alt"></i> 2026.12.18</span>
-              </div>
-              
-             
-            
-              <div class="post-meta-item categories">
-                
-                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/AI-Agent/">AI Agent</a>
-                
-              </div>
-             
-            
-             <div class="post-meta-item wordcount">
-                
-                  <i class="fas fa-pencil-alt"></i> <span class="post-count">6.3k 字</span>
-                   
-                
-                  <i class="far fa-clock"></i> <span class="post-count">28 分钟</span>
-                                       
-              </div>
-             
-        </div>
-          <div class="content">
-            
-              <blockquote>
-<p>一个面向 Coding Agent 与 CI 门禁的双层单测真伪审计工具：静态层用 AST 提取业务源码里的真实数据契约与函数签名，逐处对撞单测里的 Mock 返回值和调用断言；动态层在非系统盘隔离沙盒中注入单点微变异，把业务改错后依然绿灯通过的假测试当场打回。</p>
-<p>纯 Python 3.10+ 标准库零第三方依赖实现，原生覆盖 Python（<code>pytest</code> &#x2F; <code>unittest.mock</code>）与 TypeScript &#x2F; JavaScript（<code>vitest</code> &#x2F; <code>jest</code> &#x2F; <code>playwright</code> &#x2F; <code>node:test</code>）。核心实现约 3900 行，并在本地 4 个真实代码库、6631 条测试用例上跑通零误报实战校验。</p>
-</blockquote>
-             
-          </div>
-        </div>
-      <div class="post-footer">
-        
-        <div class="readmore"><a href="/2026/12/18/2026-12-19-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9Cmock-reality-check-%E4%B8%93%E6%B2%BB%E5%B9%BB%E8%A7%89Mock%E4%B8%8E%E5%81%87%E7%BB%BF%E7%81%AF%E5%8D%95%E6%B5%8B%E7%9A%84%E5%8F%8C%E5%B1%82%E5%AE%A1%E8%AE%A1%E6%8A%80%E8%83%BD/">阅读全文 »</a></div>   
-        
-    </div>
-    
-      <div class="recent-post-item">
-          <div class="post-title ">
-            <a href="/2026/12/17/2026-12-19-deadline-debt-auditor-1-2-devlog/">开发日志｜deadline-debt-auditor 1.2：把超时审计 Skill 放进真实项目后，我重做了哪些东西</a>
-          </div>
-          <div class="post-meta">
-            
-            
-              <div class="post-meta-item date">
-                <span title="发表于 2026.12.17"><i class="far fa-calendar-alt"></i> 2026.12.17</span>
-              </div>
-              
-             
-            
-              <div class="post-meta-item categories">
-                
-                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/AI-Agent/">AI Agent</a>
-                
-              </div>
-             
-            
-             <div class="post-meta-item wordcount">
-                
-                  <i class="fas fa-pencil-alt"></i> <span class="post-count">7k 字</span>
-                   
-                
-                  <i class="far fa-clock"></i> <span class="post-count">27 分钟</span>
-                                       
-              </div>
-             
-        </div>
-          <div class="content">
-            
-              <p>写一个能谈论超时与重试的 Skill 并不困难；让它读进真实仓库后，能够区分“源码已经证明”“还需要部署证据”“当前根本没有分析到”，困难得多。</p>
-<p><code>deadline-debt-auditor</code> 的目标很具体：审查 Spring Cloud 与 axios 项目里的超时和重试配置，找出候选调用链上的预算冲突、潜在重试放大和写请求重试风险，并给出能回到源码核对的证据。它随 Skill 附带一个 Python 分析引擎，而不是让模型凭印象填写一份检查清单。</p>
-<p>这篇日志记录的是 1.2.0 的一次通用改造。过程中发现了跨文件封装漏识别、共享 Feign 归属错误、未知信息被压成确定结论、Diff 身份不稳定，以及 Windows 原生解析器崩溃和控制台编码问题。最终本地 173 项测试通过，云端 5 个任务全部成功；四个真实项目的扫描结果仍然是 <code>partial</code>。这两个结果同时成立，文章后面会解释原因。</p>
-             
-          </div>
-        </div>
-      <div class="post-footer">
-        
-        <div class="readmore"><a href="/2026/12/17/2026-12-19-deadline-debt-auditor-1-2-devlog/">阅读全文 »</a></div>   
-        
-    </div>
-    
-      <div class="recent-post-item">
-          <div class="post-title ">
-            <a href="/2026/12/15/2026-12-13-%E4%B8%80%E5%8F%A5%E6%8F%90%E7%A4%BA%E8%AF%8D%E9%80%A0%E4%B8%80%E5%BA%A7%E7%B4%AB%E7%A6%81%E5%9F%8E-%E6%95%85%E5%AE%AB3D%E5%BB%BA%E6%A8%A1%E4%B8%8E%E5%AE%9E%E6%97%B6%E6%BC%AB%E6%B8%B8/">一句提示词造一座紫禁城：2866 个构件的故宫、四季天气与能跑图的第一人称漫游</a>
-          </div>
-          <div class="post-meta">
-            
-            
-              <div class="post-meta-item date">
-                <span title="发表于 2026.12.15"><i class="far fa-calendar-alt"></i> 2026.12.15</span>
-              </div>
-              
-             
-            
-              <div class="post-meta-item categories">
-                
-                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/AI-%E5%AE%9E%E8%B7%B5/">AI 实践</a>
-                
-              </div>
-             
-            
-             <div class="post-meta-item wordcount">
-                
-                  <i class="fas fa-pencil-alt"></i> <span class="post-count">3.1k 字</span>
-                   
-                
-                  <i class="far fa-clock"></i> <span class="post-count">11 分钟</span>
-                                       
-              </div>
-             
-        </div>
-          <div class="content">
-            
-              <p>两个半小时，一条提示词起手，两次被我自己推翻重做，最后交出来的是这样一套东西：一座 2866 个构件、686 万三角面的故宫，四季与昼夜在 2880 帧里轮转，天气接的是北京实时数据，角色可以直接在广场上跑，整个实时端压成一个 42.7MB 的 HTML 文件，双击就能开。下面放成品、提示词原文、我从 .blend 和统计文件里核对过的数字，以及这次真正卡住的地方。</p>
-             
-          </div>
-        </div>
-      <div class="post-footer">
-        
-        <div class="readmore"><a href="/2026/12/15/2026-12-13-%E4%B8%80%E5%8F%A5%E6%8F%90%E7%A4%BA%E8%AF%8D%E9%80%A0%E4%B8%80%E5%BA%A7%E7%B4%AB%E7%A6%81%E5%9F%8E-%E6%95%85%E5%AE%AB3D%E5%BB%BA%E6%A8%A1%E4%B8%8E%E5%AE%9E%E6%97%B6%E6%BC%AB%E6%B8%B8/">阅读全文 »</a></div>   
         
     </div>
     

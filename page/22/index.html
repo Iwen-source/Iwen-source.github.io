@@ -220,6 +220,236 @@
     
       <div class="recent-post-item">
           <div class="post-title ">
+            <a href="/2025/03/24/2025-03-24-%E8%BE%93%E5%85%A5%E5%A4%84%E7%90%86%EF%BD%9C%E5%AE%A2%E6%88%B7%E7%AB%AF%E6%8C%87%E4%BB%A4%E6%B5%81%E8%BD%AC/">输入处理｜客户端指令流转</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2025.03.24"><i class="far fa-calendar-alt"></i> 2025.03.24</span>
+              </div>
+              
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E5%A4%9A%E4%BA%BA%E8%81%94%E6%9C%BA%E5%AF%B9%E6%88%98/">多人联机对战</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">479 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+                  今天打通输入通道：客户端按键 → 服务器 → 游戏逻辑的完整链路。
+客户端（采集输入）：
+123456789/* 键盘状态（SDL 事件更新） */static uint8_t g_keys[512];void collect_input(InputPayload *in) &#123;    in-&gt;move_x = (g_keys[SDLK_d]||g_keys[SDLK_RIGHT]) - (g_keys[SDLK_a]||g_keys[SDLK_LEFT]);    in-&...
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2025/03/24/2025-03-24-%E8%BE%93%E5%85%A5%E5%A4%84%E7%90%86%EF%BD%9C%E5%AE%A2%E6%88%B7%E7%AB%AF%E6%8C%87%E4%BB%A4%E6%B5%81%E8%BD%AC/">阅读全文 »</a></div>   
+        
+    </div>
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
+            <a href="/2025/03/22/2025-03-22-%E7%8A%B6%E6%80%81%E5%90%8C%E6%AD%A5%EF%BD%9C%E6%9C%8D%E5%8A%A1%E5%99%A8%E5%B9%BF%E6%92%AD%E6%9C%BA%E5%88%B6/">状态同步｜服务器广播机制</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2025.03.22"><i class="far fa-calendar-alt"></i> 2025.03.22</span>
+              </div>
+              
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E5%A4%9A%E4%BA%BA%E8%81%94%E6%9C%BA%E5%AF%B9%E6%88%98/">多人联机对战</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">454 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+                  今天实现状态广播——服务器权威模型的”输出通道”。
+广播流程：
+123456逻辑线程 tick（50Hz）  → 处理输入队列  → 更新游戏状态  → 序列化 GameState  → 入队到每个客户端的 send_queue  → 各连接线程发送
+
+广播频率：默认 20Hz（50ms），配置可调 10~30Hz。
+实现：
+123456789void broadcast_state(Server *srv) &#123;    char buf[2048];    size_t len ...
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2025/03/22/2025-03-22-%E7%8A%B6%E6%80%81%E5%90%8C%E6%AD%A5%EF%BD%9C%E6%9C%8D%E5%8A%A1%E5%99%A8%E5%B9%BF%E6%92%AD%E6%9C%BA%E5%88%B6/">阅读全文 »</a></div>   
+        
+    </div>
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
+            <a href="/2025/03/20/2025-03-20-%E8%83%9C%E8%B4%9F%E5%88%A4%E5%AE%9A%EF%BD%9C%E6%B7%98%E6%B1%B0%E4%B8%8E%E6%8E%92%E5%90%8D%E7%BB%93%E7%AE%97/">胜负判定｜淘汰与排名结算</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2025.03.20"><i class="far fa-calendar-alt"></i> 2025.03.20</span>
+              </div>
+              
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E5%A4%9A%E4%BA%BA%E8%81%94%E6%9C%BA%E5%AF%B9%E6%88%98/">多人联机对战</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">452 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+                  今天实现胜负判定与结算逻辑。
+胜负规则：
+
+每局 3 条命，生命归零出局（观战模式）；
+存活到最后 1 人 → 该玩家获胜；
+若多人同时存活到时间上限（2分钟）→ 按得分排序。
+
+逻辑实现：
+123456789101112131415int check_game_over(GameState *g) &#123;    int alive_count = 0, winner = -1;    for (int i = 0; i &lt; g-&gt;count; i++) &#123;  ...
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2025/03/20/2025-03-20-%E8%83%9C%E8%B4%9F%E5%88%A4%E5%AE%9A%EF%BD%9C%E6%B7%98%E6%B1%B0%E4%B8%8E%E6%8E%92%E5%90%8D%E7%BB%93%E7%AE%97/">阅读全文 »</a></div>   
+        
+    </div>
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
+            <a href="/2025/03/18/2025-03-18-%E5%B0%84%E5%87%BB%E4%B8%8E%E5%AD%90%E5%BC%B9%EF%BD%9C%E5%86%B7%E5%8D%B4%E4%B8%8E%E7%A2%B0%E6%92%9E/">射击与子弹｜冷却与碰撞</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2025.03.18"><i class="far fa-calendar-alt"></i> 2025.03.18</span>
+              </div>
+              
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E5%A4%9A%E4%BA%BA%E8%81%94%E6%9C%BA%E5%AF%B9%E6%88%98/">多人联机对战</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">480 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">2 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+                  今天实现射击与子弹系统。
+射击逻辑（服务器权威）：
+12345678910111213141516171819202122232425typedef struct &#123;    float x, y;    float vx, vy;    int owner_id;    int alive;    float life;       /* 子弹寿命（飞出边界前） */&#125; Bullet;#define MAX_BULLETS 64#define SHOOT_COOLDOW...
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2025/03/18/2025-03-18-%E5%B0%84%E5%87%BB%E4%B8%8E%E5%AD%90%E5%BC%B9%EF%BD%9C%E5%86%B7%E5%8D%B4%E4%B8%8E%E7%A2%B0%E6%92%9E/">阅读全文 »</a></div>   
+        
+    </div>
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
+            <a href="/2025/03/15/2025-03-15-%E6%B8%B8%E6%88%8F%E9%80%BB%E8%BE%91%EF%BD%9C%E5%9D%A6%E5%85%8B%E5%AE%9E%E4%BD%93%E4%B8%8E%E7%A7%BB%E5%8A%A8/">游戏逻辑｜坦克实体与移动</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2025.03.15"><i class="far fa-calendar-alt"></i> 2025.03.15</span>
+              </div>
+              
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E5%A4%9A%E4%BA%BA%E8%81%94%E6%9C%BA%E5%AF%B9%E6%88%98/">多人联机对战</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">426 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+                  今天开始写游戏逻辑核心：坦克实体、移动、碰撞。
+坦克结构：
+12345678910111213typedef struct &#123;    int id;    float x, y;          // 位置（竞技场 2000x1500）    float angle;         // 朝向    float speed;         // 当前速度    int hp;              // 生命    int alive;    int score;   ...
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2025/03/15/2025-03-15-%E6%B8%B8%E6%88%8F%E9%80%BB%E8%BE%91%EF%BD%9C%E5%9D%A6%E5%85%8B%E5%AE%9E%E4%BD%93%E4%B8%8E%E7%A7%BB%E5%8A%A8/">阅读全文 »</a></div>   
+        
+    </div>
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
             <a href="/2025/03/13/2025-03-13-%E5%BA%8F%E5%88%97%E5%8C%96%E6%96%B9%E6%A1%88%EF%BD%9C%E6%B8%B8%E6%88%8F%E7%8A%B6%E6%80%81%E7%BC%96%E8%A7%A3%E7%A0%81/">序列化方案｜游戏状态编解码</a>
           </div>
           <div class="post-meta">
@@ -469,238 +699,6 @@ epoll 事件驱动
       <div class="post-footer">
         
         <div class="readmore"><a href="/2025/03/04/2025-03-04-%E6%96%AD%E7%BA%BF%E9%87%8D%E8%BF%9E%EF%BD%9C%E6%8E%89%E7%BA%BF%E6%81%A2%E5%A4%8D%E6%96%B9%E6%A1%88/">阅读全文 »</a></div>   
-        
-    </div>
-    
-      <div class="recent-post-item">
-          <div class="post-title ">
-            <a href="/2025/03/02/2025-03-02-%E5%BF%83%E8%B7%B3%E6%A3%80%E6%B5%8B%EF%BD%9C%E6%96%AD%E7%BA%BF%E6%84%9F%E7%9F%A5%E4%B8%8E%E4%BF%9D%E6%B4%BB/">心跳检测｜断线感知与保活</a>
-          </div>
-          <div class="post-meta">
-            
-            
-              <div class="post-meta-item date">
-                <span title="发表于 2025.03.02"><i class="far fa-calendar-alt"></i> 2025.03.02</span>
-              </div>
-              
-             
-            
-              <div class="post-meta-item categories">
-                
-                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E5%A4%9A%E4%BA%BA%E8%81%94%E6%9C%BA%E5%AF%B9%E6%88%98/">多人联机对战</a>
-                
-              </div>
-             
-            
-             <div class="post-meta-item wordcount">
-                
-                  <i class="fas fa-pencil-alt"></i> <span class="post-count">302 字</span>
-                   
-                
-                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
-                                       
-              </div>
-             
-        </div>
-          <div class="content">
-            
-                  今天实现心跳机制，解决两个问题：①客户端断线后服务器及时感知（TCP 断线有时不通知）；②空闲连接保活。
-方案：客户端每 2 秒发 MSG_PING（空负载），服务器收到回 MSG_PONG，服务器记录每个连接最后活跃时间。
-12345678910111213141516/* 服务器侧：每连接记录活跃时间 */typedef struct &#123;    ...    time_t last_active;&#125; ClientConn;/* 逻辑线程每 1 秒检查一次 */voi...
-             
-          </div>
-        </div>
-      <div class="post-footer">
-        
-        <div class="readmore"><a href="/2025/03/02/2025-03-02-%E5%BF%83%E8%B7%B3%E6%A3%80%E6%B5%8B%EF%BD%9C%E6%96%AD%E7%BA%BF%E6%84%9F%E7%9F%A5%E4%B8%8E%E4%BF%9D%E6%B4%BB/">阅读全文 »</a></div>   
-        
-    </div>
-    
-      <div class="recent-post-item">
-          <div class="post-title ">
-            <a href="/2025/02/28/2025-02-28-%E6%B6%88%E6%81%AF%E5%88%86%E5%8F%91%E5%99%A8%EF%BD%9C%E6%9C%8D%E5%8A%A1%E5%99%A8%E6%B6%88%E6%81%AF%E8%B7%AF%E7%94%B1/">消息分发器｜服务器消息路由</a>
-          </div>
-          <div class="post-meta">
-            
-            
-              <div class="post-meta-item date">
-                <span title="发表于 2025.02.28"><i class="far fa-calendar-alt"></i> 2025.02.28</span>
-              </div>
-              
-             
-            
-              <div class="post-meta-item categories">
-                
-                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E5%A4%9A%E4%BA%BA%E8%81%94%E6%9C%BA%E5%AF%B9%E6%88%98/">多人联机对战</a>
-                
-              </div>
-             
-            
-             <div class="post-meta-item wordcount">
-                
-                  <i class="fas fa-pencil-alt"></i> <span class="post-count">468 字</span>
-                   
-                
-                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
-                                       
-              </div>
-             
-        </div>
-          <div class="content">
-            
-                  今天实现消息分发器——服务器收到各种消息后怎么路由到对应处理函数。
-分发器设计（表驱动，避免一长串 if-else）：
-123456789101112131415161718192021222324252627typedef void (*MsgHandler)(ClientConn *c, const MsgHeader *hdr, const char *payload);typedef struct &#123;    uint16_t type;    MsgHandler han...
-             
-          </div>
-        </div>
-      <div class="post-footer">
-        
-        <div class="readmore"><a href="/2025/02/28/2025-02-28-%E6%B6%88%E6%81%AF%E5%88%86%E5%8F%91%E5%99%A8%EF%BD%9C%E6%9C%8D%E5%8A%A1%E5%99%A8%E6%B6%88%E6%81%AF%E8%B7%AF%E7%94%B1/">阅读全文 »</a></div>   
-        
-    </div>
-    
-      <div class="recent-post-item">
-          <div class="post-title ">
-            <a href="/2025/02/25/2025-02-25-%E6%88%BF%E9%97%B4%E7%B3%BB%E7%BB%9F%EF%BD%9C%E5%88%9B%E5%BB%BA%E5%8A%A0%E5%85%A5%E6%BB%A1%E5%91%98%E5%A4%84%E7%90%86/">房间系统｜创建加入满员处理</a>
-          </div>
-          <div class="post-meta">
-            
-            
-              <div class="post-meta-item date">
-                <span title="发表于 2025.02.25"><i class="far fa-calendar-alt"></i> 2025.02.25</span>
-              </div>
-              
-             
-            
-              <div class="post-meta-item categories">
-                
-                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E5%A4%9A%E4%BA%BA%E8%81%94%E6%9C%BA%E5%AF%B9%E6%88%98/">多人联机对战</a>
-                
-              </div>
-             
-            
-             <div class="post-meta-item wordcount">
-                
-                  <i class="fas fa-pencil-alt"></i> <span class="post-count">424 字</span>
-                   
-                
-                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
-                                       
-              </div>
-             
-        </div>
-          <div class="content">
-            
-                  今天实现房间系统：创建、加入、满员、开局。
-房间数据结构：
-1234567891011#define ROOM_CAPACITY 4typedef struct &#123;    int room_id;              // 4位数字房号    int host_id;              // 房主 player_id    int members[ROOM_CAPACITY];  // 成员 player_id，-1 为空    int member_count; ...
-             
-          </div>
-        </div>
-      <div class="post-footer">
-        
-        <div class="readmore"><a href="/2025/02/25/2025-02-25-%E6%88%BF%E9%97%B4%E7%B3%BB%E7%BB%9F%EF%BD%9C%E5%88%9B%E5%BB%BA%E5%8A%A0%E5%85%A5%E6%BB%A1%E5%91%98%E5%A4%84%E7%90%86/">阅读全文 »</a></div>   
-        
-    </div>
-    
-      <div class="recent-post-item">
-          <div class="post-title ">
-            <a href="/2025/02/23/2025-02-23-%E8%BF%9E%E6%8E%A5%E7%AE%A1%E7%90%86%EF%BD%9C%E5%AE%A2%E6%88%B7%E7%AB%AF%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F/">连接管理｜客户端生命周期</a>
-          </div>
-          <div class="post-meta">
-            
-            
-              <div class="post-meta-item date">
-                <span title="发表于 2025.02.23"><i class="far fa-calendar-alt"></i> 2025.02.23</span>
-              </div>
-              
-             
-            
-              <div class="post-meta-item categories">
-                
-                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E5%A4%9A%E4%BA%BA%E8%81%94%E6%9C%BA%E5%AF%B9%E6%88%98/">多人联机对战</a>
-                
-              </div>
-             
-            
-             <div class="post-meta-item wordcount">
-                
-                  <i class="fas fa-pencil-alt"></i> <span class="post-count">430 字</span>
-                   
-                
-                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
-                                       
-              </div>
-             
-        </div>
-          <div class="content">
-            
-                  今天实现连接管理：客户端从连接到断开的完整生命周期。
-状态机：
-12CONNECTED → AUTHED → IN_ROOM → PLAYING → DISCONNECTED   （已连接）  （已验证）  （在房间）  （对局中）
-
-各阶段职责：
-
-CONNECTED：分配 player_id、发送欢迎消息；
-AUTHED：客户端发 JOIN（含昵称）→ 服务器登记；
-IN_ROOM：加入&#x2F;创建房间、房间内通信；
-PLAYING：对局中输入转发、状态广播；
-DISCONNECT...
-             
-          </div>
-        </div>
-      <div class="post-footer">
-        
-        <div class="readmore"><a href="/2025/02/23/2025-02-23-%E8%BF%9E%E6%8E%A5%E7%AE%A1%E7%90%86%EF%BD%9C%E5%AE%A2%E6%88%B7%E7%AB%AF%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F/">阅读全文 »</a></div>   
-        
-    </div>
-    
-      <div class="recent-post-item">
-          <div class="post-title ">
-            <a href="/2025/02/21/2025-02-21-%E5%A4%9A%E7%BA%BF%E7%A8%8B%E6%A8%A1%E5%9E%8B%EF%BD%9C%E5%B9%B6%E5%8F%91%E5%AE%89%E5%85%A8%E4%B8%8E%E4%BA%92%E6%96%A5%E9%94%81/">多线程模型｜并发安全与互斥锁</a>
-          </div>
-          <div class="post-meta">
-            
-            
-              <div class="post-meta-item date">
-                <span title="发表于 2025.02.21"><i class="far fa-calendar-alt"></i> 2025.02.21</span>
-              </div>
-              
-             
-            
-              <div class="post-meta-item categories">
-                
-                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E5%A4%9A%E4%BA%BA%E8%81%94%E6%9C%BA%E5%AF%B9%E6%88%98/">多人联机对战</a>
-                
-              </div>
-             
-            
-             <div class="post-meta-item wordcount">
-                
-                  <i class="fas fa-pencil-alt"></i> <span class="post-count">355 字</span>
-                   
-                
-                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
-                                       
-              </div>
-             
-        </div>
-          <div class="content">
-            
-                  今天专注多线程并发安全，这是服务器稳定性（NFR3）的根基。
-共享数据清单（哪些要锁）：
-123456/* 全局客户端表：所有线程都可能访问 */static ClientConn *g_clients[MAX_PLAYERS];static pthread_mutex_t g_clients_lock;/* 房间状态：逻辑线程独占（不锁，靠线程隔离保证） */static GameState g_game;
-
-锁策略（原则：锁粒度小、持有时间短）：
-
-客户端表：增删查都加 g_clien...
-             
-          </div>
-        </div>
-      <div class="post-footer">
-        
-        <div class="readmore"><a href="/2025/02/21/2025-02-21-%E5%A4%9A%E7%BA%BF%E7%A8%8B%E6%A8%A1%E5%9E%8B%EF%BD%9C%E5%B9%B6%E5%8F%91%E5%AE%89%E5%85%A8%E4%B8%8E%E4%BA%92%E6%96%A5%E9%94%81/">阅读全文 »</a></div>   
         
     </div>
     

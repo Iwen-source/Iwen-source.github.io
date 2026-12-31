@@ -220,6 +220,224 @@
     
       <div class="recent-post-item">
           <div class="post-title ">
+            <a href="/2024/08/02/2024-08-02-%E7%94%9F%E5%91%BD%E4%B8%8E%E4%BC%A4%E5%AE%B3%EF%BD%9C%E5%8F%97%E5%87%BB%E6%97%A0%E6%95%8C%E5%B8%A7%E4%B8%8E%E5%87%BB%E9%80%80/">生命与伤害｜受击无敌帧与击退</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2024.08.02"><i class="far fa-calendar-alt"></i> 2024.08.02</span>
+              </div>
+              
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/2D%E6%A8%AA%E7%89%88%E9%97%AF%E5%85%B3%E6%B8%B8%E6%88%8F/">2D横版闯关游戏</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">406 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+                  今天把玩家的生命与伤害系统完善，这是游戏”惩罚机制”的核心。
+生命值管理：
+1234567891011class Player : public Entity &#123;public:    void takeDamage(int dmg, const Vec2&amp; fromDir);    void heal(int amount);    int  hp() const &#123; return m_hp; &#125;    bool isDead() const &#12...
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2024/08/02/2024-08-02-%E7%94%9F%E5%91%BD%E4%B8%8E%E4%BC%A4%E5%AE%B3%EF%BD%9C%E5%8F%97%E5%87%BB%E6%97%A0%E6%95%8C%E5%B8%A7%E4%B8%8E%E5%87%BB%E9%80%80/">阅读全文 »</a></div>   
+        
+    </div>
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
+            <a href="/2024/08/01/2024-08-01-%E9%81%93%E5%85%B7%E7%B3%BB%E7%BB%9F%EF%BD%9C%E9%87%91%E5%B8%81%E4%B8%8E%E5%A2%9E%E7%9B%8A%E6%95%88%E6%9E%9C/">道具系统｜金币与增益效果</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2024.08.01"><i class="far fa-calendar-alt"></i> 2024.08.01</span>
+              </div>
+              
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/2D%E6%A8%AA%E7%89%88%E9%97%AF%E5%85%B3%E6%B8%B8%E6%88%8F/">2D横版闯关游戏</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">272 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+                  今天实现道具系统，第一波道具：金币、红心（回血）、护盾。
+123456789101112enum class ItemType &#123; COIN, HEART, SHIELD, POWERUP &#125;;struct ItemData &#123;    ItemType type;    int value;&#125;;class Item : public Entity &#123;public:    void init(ItemType type, const Vec2...
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2024/08/01/2024-08-01-%E9%81%93%E5%85%B7%E7%B3%BB%E7%BB%9F%EF%BD%9C%E9%87%91%E5%B8%81%E4%B8%8E%E5%A2%9E%E7%9B%8A%E6%95%88%E6%9E%9C/">阅读全文 »</a></div>   
+        
+    </div>
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
+            <a href="/2024/07/30/2024-07-30-%E6%95%8C%E4%BA%BAAI%EF%BD%9C%E8%BF%BD%E5%87%BB%E4%B8%8E%E6%94%BB%E5%87%BB%E8%A1%8C%E4%B8%BA/">敌人AI｜追击与攻击行为</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2024.07.30"><i class="far fa-calendar-alt"></i> 2024.07.30</span>
+              </div>
+              
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/2D%E6%A8%AA%E7%89%88%E9%97%AF%E5%85%B3%E6%B8%B8%E6%88%8F/">2D横版闯关游戏</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">414 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+                  今天实现第二种敌人：追击型敌人（飞鸟），玩家进入检测范围后追击，碰到就造成伤害。
+12345678class ChaserEnemy : public Enemy &#123;public:    void update(float dt) override;private:    float m_detectRadius = 250.0f;  // 索敌范围    float m_chaseSpeed = 120.0f;    bool m_inRange = false;&#125;;...
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2024/07/30/2024-07-30-%E6%95%8C%E4%BA%BAAI%EF%BD%9C%E8%BF%BD%E5%87%BB%E4%B8%8E%E6%94%BB%E5%87%BB%E8%A1%8C%E4%B8%BA/">阅读全文 »</a></div>   
+        
+    </div>
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
+            <a href="/2024/07/29/2024-07-29-%E6%95%8C%E4%BA%BA%E5%9F%BA%E7%A1%80%EF%BD%9C%E5%B7%A1%E9%80%BBAI%E7%8A%B6%E6%80%81%E6%9C%BA/">敌人基础｜巡逻AI状态机</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2024.07.29"><i class="far fa-calendar-alt"></i> 2024.07.29</span>
+              </div>
+              
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/2D%E6%A8%AA%E7%89%88%E9%97%AF%E5%85%B3%E6%B8%B8%E6%88%8F/">2D横版闯关游戏</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">401 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+                  今天写敌人的第一个类型：巡逻型敌人（蘑菇怪）。它沿平台来回走，碰到墙壁或悬崖掉头。
+用状态机实现 AI：
+1234567891011enum class EnemyState &#123; PATROL, IDLE, CHASE, ATTACK, DEAD &#125;;class Enemy : public Entity &#123;public:    void update(float dt) override;private:    EnemyState m_state = En...
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2024/07/29/2024-07-29-%E6%95%8C%E4%BA%BA%E5%9F%BA%E7%A1%80%EF%BD%9C%E5%B7%A1%E9%80%BBAI%E7%8A%B6%E6%80%81%E6%9C%BA/">阅读全文 »</a></div>   
+        
+    </div>
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
+            <a href="/2024/07/27/2024-07-27-%E8%A7%86%E5%B7%AE%E8%83%8C%E6%99%AF%EF%BD%9C%E5%A4%9A%E5%B1%82%E6%BB%9A%E5%8A%A8%E6%95%88%E6%9E%9C/">视差背景｜多层滚动效果</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2024.07.27"><i class="far fa-calendar-alt"></i> 2024.07.27</span>
+              </div>
+              
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/2D%E6%A8%AA%E7%89%88%E9%97%AF%E5%85%B3%E6%B8%B8%E6%88%8F/">2D横版闯关游戏</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">410 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+                  今天实现视差滚动背景，让画面有纵深感。
+原理：不同层背景以不同速度跟随镜头滚动，远层慢、近层快。
+12345678910111213struct ParallaxLayer &#123;    SDL_Texture* tex;    float factor;      // 0.2 = 20% 镜头速度    float yOffset;     // 垂直位置&#125;;class ParallaxBackground &#123;public:    void addLayer(...
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2024/07/27/2024-07-27-%E8%A7%86%E5%B7%AE%E8%83%8C%E6%99%AF%EF%BD%9C%E5%A4%9A%E5%B1%82%E6%BB%9A%E5%8A%A8%E6%95%88%E6%9E%9C/">阅读全文 »</a></div>   
+        
+    </div>
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
             <a href="/2024/07/26/2024-07-26-%E6%91%84%E5%83%8F%E6%9C%BA%E8%B7%9F%E9%9A%8F%EF%BD%9C%E5%B9%B3%E6%BB%91%E8%B7%9F%E9%9A%8F%E4%B8%8E%E8%BE%B9%E7%95%8C%E9%99%90%E5%88%B6/">摄像机跟随｜平滑跟随与边界限制</a>
           </div>
           <div class="post-meta">
@@ -437,230 +655,6 @@ AABB 重叠检测：
       <div class="post-footer">
         
         <div class="readmore"><a href="/2024/07/20/2024-07-20-%E7%8E%A9%E5%AE%B6%E6%8E%A7%E5%88%B6%EF%BD%9C%E7%A7%BB%E5%8A%A8%E4%B8%8E%E8%B7%B3%E8%B7%83%E6%89%8B%E6%84%9F/">阅读全文 »</a></div>   
-        
-    </div>
-    
-      <div class="recent-post-item">
-          <div class="post-title ">
-            <a href="/2024/07/18/2024-07-18-%E5%B8%A7%E5%8A%A8%E7%94%BB%EF%BD%9C%E5%8A%A8%E7%94%BB%E6%92%AD%E6%94%BE%E5%99%A8%E5%AE%9E%E7%8E%B0/">帧动画｜动画播放器实现</a>
-          </div>
-          <div class="post-meta">
-            
-            
-              <div class="post-meta-item date">
-                <span title="发表于 2024.07.18"><i class="far fa-calendar-alt"></i> 2024.07.18</span>
-              </div>
-              
-             
-            
-              <div class="post-meta-item categories">
-                
-                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/2D%E6%A8%AA%E7%89%88%E9%97%AF%E5%85%B3%E6%B8%B8%E6%88%8F/">2D横版闯关游戏</a>
-                
-              </div>
-             
-            
-             <div class="post-meta-item wordcount">
-                
-                  <i class="fas fa-pencil-alt"></i> <span class="post-count">413 字</span>
-                   
-                
-                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
-                                       
-              </div>
-             
-        </div>
-          <div class="content">
-            
-                  今天实现帧动画播放器，让角色”动起来”。
-设计 Animation 类：
-12345678910111213class Animation &#123;public:    struct Frame &#123; SDL_Rect srcRect; float duration; &#125;;    void addFrame(const Frame&amp; f);    void update(float dt);    void reset();    const SDL_Rect...
-             
-          </div>
-        </div>
-      <div class="post-footer">
-        
-        <div class="readmore"><a href="/2024/07/18/2024-07-18-%E5%B8%A7%E5%8A%A8%E7%94%BB%EF%BD%9C%E5%8A%A8%E7%94%BB%E6%92%AD%E6%94%BE%E5%99%A8%E5%AE%9E%E7%8E%B0/">阅读全文 »</a></div>   
-        
-    </div>
-    
-      <div class="recent-post-item">
-          <div class="post-title ">
-            <a href="/2024/07/17/2024-07-17-%E7%B2%BE%E7%81%B5%E7%B3%BB%E7%BB%9F%EF%BD%9C%E7%BA%B9%E7%90%86%E5%8A%A0%E8%BD%BD%E4%B8%8E%E7%BB%98%E5%88%B6/">精灵系统｜纹理加载与绘制</a>
-          </div>
-          <div class="post-meta">
-            
-            
-              <div class="post-meta-item date">
-                <span title="发表于 2024.07.17"><i class="far fa-calendar-alt"></i> 2024.07.17</span>
-              </div>
-              
-             
-            
-              <div class="post-meta-item categories">
-                
-                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/2D%E6%A8%AA%E7%89%88%E9%97%AF%E5%85%B3%E6%B8%B8%E6%88%8F/">2D横版闯关游戏</a>
-                
-              </div>
-             
-            
-             <div class="post-meta-item wordcount">
-                
-                  <i class="fas fa-pencil-alt"></i> <span class="post-count">372 字</span>
-                   
-                
-                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
-                                       
-              </div>
-             
-        </div>
-          <div class="content">
-            
-                  迭代2开始，今天实现精灵系统——让游戏对象真正有”形象”。
-Sprite 组件：
-123456789class Sprite &#123;public:    void setTexture(const std::string&amp; path);    void setSrcRect(const SDL_Rect&amp; r);  // 纹理中的子区域（动画帧）    void draw(Renderer&amp; ren, const Vec2&amp; pos, float sc...
-             
-          </div>
-        </div>
-      <div class="post-footer">
-        
-        <div class="readmore"><a href="/2024/07/17/2024-07-17-%E7%B2%BE%E7%81%B5%E7%B3%BB%E7%BB%9F%EF%BD%9C%E7%BA%B9%E7%90%86%E5%8A%A0%E8%BD%BD%E4%B8%8E%E7%BB%98%E5%88%B6/">阅读全文 »</a></div>   
-        
-    </div>
-    
-      <div class="recent-post-item">
-          <div class="post-title ">
-            <a href="/2024/07/15/2024-07-15-%E6%9E%B6%E6%9E%84%E8%AF%84%E5%AE%A1%EF%BD%9CCode%20Review%E4%B8%8E%E7%BB%93%E6%9E%84%E8%B0%83%E6%95%B4/">架构评审｜Code Review与结构调整</a>
-          </div>
-          <div class="post-meta">
-            
-            
-              <div class="post-meta-item date">
-                <span title="发表于 2024.07.15"><i class="far fa-calendar-alt"></i> 2024.07.15</span>
-              </div>
-              
-             
-            
-              <div class="post-meta-item categories">
-                
-                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/2D%E6%A8%AA%E7%89%88%E9%97%AF%E5%85%B3%E6%B8%B8%E6%88%8F/">2D横版闯关游戏</a>
-                
-              </div>
-             
-            
-             <div class="post-meta-item wordcount">
-                
-                  <i class="fas fa-pencil-alt"></i> <span class="post-count">354 字</span>
-                   
-                
-                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
-                                       
-              </div>
-             
-        </div>
-          <div class="content">
-            
-                  迭代1结束，今天做了一次正式的架构评审（Code Review）。全员参加，逐模块过代码。
-主要发现的问题：
-
-主循环里耦合了场景切换逻辑 → 抽出 Game 类统一管理 SceneManager、Renderer、InputManager，主循环只做编排；
-InputManager 的 m_justPressed 每帧末尾清空的位置不统一 → 规定在 handleEvents 结束后统一调用 endFrame()；
-Entity 的 getComponent 用 typeid 做运行时查...
-             
-          </div>
-        </div>
-      <div class="post-footer">
-        
-        <div class="readmore"><a href="/2024/07/15/2024-07-15-%E6%9E%B6%E6%9E%84%E8%AF%84%E5%AE%A1%EF%BD%9CCode%20Review%E4%B8%8E%E7%BB%93%E6%9E%84%E8%B0%83%E6%95%B4/">阅读全文 »</a></div>   
-        
-    </div>
-    
-      <div class="recent-post-item">
-          <div class="post-title ">
-            <a href="/2024/07/14/2024-07-14-%E6%9B%B4%E6%96%B0%E4%B8%8E%E6%B8%B2%E6%9F%93%E5%88%86%E7%A6%BB%EF%BD%9C%E9%80%BB%E8%BE%91%E5%B8%A7%E4%B8%8E%E6%B8%B2%E6%9F%93%E5%B8%A7/">更新与渲染分离｜逻辑帧与渲染帧</a>
-          </div>
-          <div class="post-meta">
-            
-            
-              <div class="post-meta-item date">
-                <span title="发表于 2024.07.14"><i class="far fa-calendar-alt"></i> 2024.07.14</span>
-              </div>
-              
-             
-            
-              <div class="post-meta-item categories">
-                
-                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/2D%E6%A8%AA%E7%89%88%E9%97%AF%E5%85%B3%E6%B8%B8%E6%88%8F/">2D横版闯关游戏</a>
-                
-              </div>
-             
-            
-             <div class="post-meta-item wordcount">
-                
-                  <i class="fas fa-pencil-alt"></i> <span class="post-count">403 字</span>
-                   
-                
-                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
-                                       
-              </div>
-             
-        </div>
-          <div class="content">
-            
-                  今天把”更新（逻辑）”和”渲染”彻底分离，为稳定的物理和可预测的行为打基础。
-思路：固定时间步长更新 + 尽可能渲染。逻辑固定 60Hz 跑，渲染按实际能力跑：
-1234567891011121314151617const float FIXED_DT = 1.0f / 60.0f;float accumulator = 0.0f;Uint32 last = SDL_GetTicks();while (running) &#123;    Uint32 now = SDL_GetTicks...
-             
-          </div>
-        </div>
-      <div class="post-footer">
-        
-        <div class="readmore"><a href="/2024/07/14/2024-07-14-%E6%9B%B4%E6%96%B0%E4%B8%8E%E6%B8%B2%E6%9F%93%E5%88%86%E7%A6%BB%EF%BD%9C%E9%80%BB%E8%BE%91%E5%B8%A7%E4%B8%8E%E6%B8%B2%E6%9F%93%E5%B8%A7/">阅读全文 »</a></div>   
-        
-    </div>
-    
-      <div class="recent-post-item">
-          <div class="post-title ">
-            <a href="/2024/07/12/2024-07-12-DeltaTime%EF%BD%9C%E5%B8%A7%E7%8E%87%E6%97%A0%E5%85%B3%E8%BF%90%E5%8A%A8%E5%AE%9E%E7%8E%B0/">DeltaTime｜帧率无关运动实现</a>
-          </div>
-          <div class="post-meta">
-            
-            
-              <div class="post-meta-item date">
-                <span title="发表于 2024.07.12"><i class="far fa-calendar-alt"></i> 2024.07.12</span>
-              </div>
-              
-             
-            
-              <div class="post-meta-item categories">
-                
-                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/2D%E6%A8%AA%E7%89%88%E9%97%AF%E5%85%B3%E6%B8%B8%E6%88%8F/">2D横版闯关游戏</a>
-                
-              </div>
-             
-            
-             <div class="post-meta-item wordcount">
-                
-                  <i class="fas fa-pencil-alt"></i> <span class="post-count">388 字</span>
-                   
-                
-                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
-                                       
-              </div>
-             
-        </div>
-          <div class="content">
-            
-                  今天把”帧率无关”这件事彻底做对。之前写移动用的是 pos += vel（每帧固定速度），这样在 60FPS 和 30FPS 下速度会差一倍，必须引入 deltaTime。
-12345// 错误写法（帧率相关）m_pos.x += m_vel.x;// 正确写法（帧率无关）m_pos.x += m_vel.x * dt;   // dt = 0.016s 时每秒移动 vel 像素
-
-原理：速度单位是”像素&#x2F;秒”，位移 &#x3D; 速度 × 时间。dt 是上一帧耗时（秒），所以不...
-             
-          </div>
-        </div>
-      <div class="post-footer">
-        
-        <div class="readmore"><a href="/2024/07/12/2024-07-12-DeltaTime%EF%BD%9C%E5%B8%A7%E7%8E%87%E6%97%A0%E5%85%B3%E8%BF%90%E5%8A%A8%E5%AE%9E%E7%8E%B0/">阅读全文 »</a></div>   
         
     </div>
     
