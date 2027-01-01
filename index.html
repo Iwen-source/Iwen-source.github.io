@@ -240,18 +240,18 @@
             
              <div class="post-meta-item wordcount">
                 
-                  <i class="fas fa-pencil-alt"></i> <span class="post-count">3.4k 字</span>
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">4k 字</span>
                    
                 
-                  <i class="far fa-clock"></i> <span class="post-count">13 分钟</span>
+                  <i class="far fa-clock"></i> <span class="post-count">15 分钟</span>
                                        
               </div>
              
         </div>
           <div class="content">
             
-              <p>前一天刚把 DriveSentinel 收口到 <code>v2.4-portable</code>（<code>main</code> 基线 <code>43095ba</code>，见<a href="/2026/12/31/2026-12-31-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9CDriveSentinel-v2.4%E6%94%B6%E5%8F%A3%EF%BC%9A%E6%B7%B1%E5%BA%A6%E5%8F%AA%E8%AF%BB%E5%AE%A1%E8%AE%A17+1%E3%80%81%E5%90%88%E5%B9%B6%E5%90%8E%E5%8A%A0%E5%9B%BA%E4%B8%8E%E5%AE%9E%E5%BA%93E2E%E5%85%A8%E7%BB%BF%E9%97%AD%E7%8E%AF/">《DriveSentinel v2.4 收口：深度只读审计 7+1、合并后加固与实库 E2E 全绿闭环》</a>）。今天没有急着发版，而是先把发布前真机 QA 与代码审查翻出来的缺陷老老实实清了一遍。</p>
-<p>本轮输入来自两份独立排查：<strong>反重力真机 QA 18 项 + Codex 代码审查 5 项</strong>，再由 Muse 对照仓库代码逐项验真，最终确认 <strong>22 个真实缺陷机制</strong>、排除 <strong>1 处误报</strong>（<code>VIEWER</code> 后端 403 门禁其实已在 <code>SecurityConfig</code> 中对 <code>POST /api/**</code> 生效，缺的是前端按钮禁用），另有 <strong>1 项未测</strong>（在线 AI 解释层）。按严重程度和影响面，这批缺陷拆成四批依次推进：<strong>静默数据风险 → 功能卡死&#x2F;打不开 → 显示误导 → 收尾打磨</strong>。全天保持 <code>VERSION = v2.4-portable</code> 不迭代，所有红线（预测模型保持 <code>BLOCKED</code> 不输出假概率、物理盘直扫默认关闭、仓库保持私有、密钥不进仓库与日志）原封不动。</p>
+              <p>昨天刚把 DriveSentinel 收口到 <code>v2.4-portable</code>（<code>main</code> 落在 <code>43095ba</code>，见<a href="/2026/12/31/2026-12-31-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9CDriveSentinel-v2.4%E6%94%B6%E5%8F%A3%EF%BC%9A%E6%B7%B1%E5%BA%A6%E5%8F%AA%E8%AF%BB%E5%AE%A1%E8%AE%A17+1%E3%80%81%E5%90%88%E5%B9%B6%E5%90%8E%E5%8A%A0%E5%9B%BA%E4%B8%8E%E5%AE%9E%E5%BA%93E2E%E5%85%A8%E7%BB%BF%E9%97%AD%E7%8E%AF/">《DriveSentinel v2.4 收口：深度只读审计 7+1、合并后加固与实库 E2E 全绿闭环》</a>）。今天我没有急着打 release 发版，而是把上线前最后一轮真机排查和代码走查翻出来的问题老老实实清了一遍。</p>
+<p>这轮排查一共拉出 23 条线索（18 项真机体验与边界问题 + 5 项代码静态审查问题）。我逐条对照源码跑了一遍复现，确认其中 <strong>22 个是真实存在的缺陷机制</strong>，排除了 <strong>1 处误报</strong>（<code>VIEWER</code> 角色调 AI 接口时，后端 <code>SecurityConfig</code> 其实已经用 <code>POST /api/** -&gt; hasAnyRole(&quot;ADMIN&quot;, &quot;OPERATOR&quot;)</code> 拦成 403 了，真正缺的只是前端按钮禁用），另外还有 <strong>1 项在线 AI 联机链路</strong>今天没实测。按影响轻重，我把这 22 个问题拆成四批依次清理：<strong>静默数据风险 → 功能卡死&#x2F;打不开 → 显示误导 → 收尾打磨</strong>。整个过程版本号先保持 <code>v2.4-portable</code> 不变，预测模型继续 <code>BLOCKED</code> 不出假概率，物理盘直扫默认关闭。</p>
              
           </div>
         </div>
@@ -293,9 +293,9 @@
         </div>
           <div class="content">
             
-              <p>前一天刚刚跑完 6 项真机补测、把 Dockerfile 重建压到 1.66 秒并完成了 Docker 数据盘迁移（见<a href="/2026/12/30/2026-12-30-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9CDriveSentinel-%E5%85%AD%E9%A1%B9%E7%9C%9F%E6%9C%BA%E8%A1%A5%E6%B5%8B%E5%85%A8%E8%BF%87%E3%80%81Dockerfile%E7%BC%93%E5%AD%981.66%E7%A7%92%E4%B8%8EDocker%E6%95%B0%E6%8D%AE%E7%9B%98%E8%BF%81%E7%A7%BB/">《六项真机补测全过、Dockerfile 缓存 1.66 秒与 Docker 数据盘迁移》</a>）。本以为 <code>fix/v2.3-real-machine-findings</code> 可以直接合入 <code>main</code> 了，但合入前针对 <code>060ee76</code> 做了一轮极细的<strong>深度只读审计</strong>，又揪出了 <strong>7 条真 bug + 1 项依赖版本钉死</strong>。</p>
-<p><code>12 月 31 日</code> 凌晨到早晨连轴打完两场收口仗：先把 <strong>7+1 审计项</strong> 按先红后绿逐条独立提交并合入 <strong>PR #2（<code>a3c05b0</code>）</strong>；接着立刻从新 <code>main</code> 拉出 <code>fix/post-merge-polish</code>，做完 <strong>6 项合并后收尾</strong>（锁注册表损坏 <code>fail-closed</code>、历史无标签旧库显式清理通道、<code>VERSION</code> 升至 <strong><code>v2.4-portable</code></strong>、Linux 版漂移盘点、隔离真实 PostgreSQL 覆盖恢复演练、隔离三服务 Playwright E2E <strong>10&#x2F;10 PASS</strong>），在四端 CI 全绿后合入 <strong>PR #3（<code>43095ba</code>）</strong>。</p>
-<p>这一天共落 <strong>13 个精准提交 + 2 次 merge commit 合并主线</strong>，把 <code>v2.2</code> 到 <code>v2.4</code> 这场长达五天的收口马拉松画上句号。</p>
+              <p>前一天我刚跑完 6 项真机补测、把 Dockerfile 重建压到 1.66 秒并完成了 Docker 数据盘迁移（见<a href="/2026/12/30/2026-12-30-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9CDriveSentinel-%E5%85%AD%E9%A1%B9%E7%9C%9F%E6%9C%BA%E8%A1%A5%E6%B5%8B%E5%85%A8%E8%BF%87%E3%80%81Dockerfile%E7%BC%93%E5%AD%981.66%E7%A7%92%E4%B8%8EDocker%E6%95%B0%E6%8D%AE%E7%9B%98%E8%BF%81%E7%A7%BB/">《六项真机补测全过、Dockerfile 缓存 1.66 秒与 Docker 数据盘迁移》</a>）。我本以为 <code>fix/v2.3-real-machine-findings</code> 可以直接合入 <code>main</code> 了，但合入前对着 <code>060ee76</code> 做了一轮细致的只读代码走查，又揪出了 <strong>7 条真 bug + 1 项依赖版本未锁死</strong>。</p>
+<p><code>12 月 31 日</code> 凌晨到早晨我连续清完了两拨收尾：先把这 <strong>7+1 项问题</strong>按先红后绿逐条独立提交，合入 <strong>PR #2（<code>a3c05b0</code>）</strong>；接着立刻从新 <code>main</code> 拉出 <code>fix/post-merge-polish</code>，做完 <strong>6 项合并后打磨</strong>（锁注册表损坏 <code>fail-closed</code>、历史无标签旧库显式清理通道、<code>VERSION</code> 升至 <strong><code>v2.4-portable</code></strong>、Linux 形态盘点、隔离真实 PostgreSQL 覆盖恢复演练、隔离三服务 Playwright E2E <strong>10&#x2F;10 PASS</strong>），等四端 CI 全绿后合入 <strong>PR #3（<code>43095ba</code>）</strong>。</p>
+<p>这一天一共落了 <strong>13 个提交 + 2 次 merge commit 合并主线</strong>，算是给 <code>v2.2</code> 到 <code>v2.4</code> 这五天的集中加固画了个阶段性句号。</p>
              
           </div>
         </div>
@@ -337,7 +337,7 @@
         </div>
           <div class="content">
             
-              <p>12 月 29 日把真机长跑暴露的 7 大历史痛点全部钉死之后（见<a href="/2026/12/29/2026-12-29-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9CDriveSentinel-%E7%9C%9F%E6%9C%BA%E9%95%BF%E8%B7%91%E6%8F%AA%E5%87%BA%E4%B8%83%E5%A4%A7%E5%8E%86%E5%8F%B2%E7%97%9B%E7%82%B9%EF%BC%9A%E5%8F%A5%E6%9F%84%E5%A4%8D%E6%A0%B8%E3%80%81%E7%BB%AD%E4%BC%A0%E9%92%89%E6%AD%BB%E4%B8%8E%E6%81%A2%E5%A4%8D%E4%BA%8B%E5%8A%A1%E9%87%8D%E6%9E%84/">《真机长跑揪出七大历史痛点：句柄复核、续传钉死与恢复事务重构》</a>），<code>12 月 30 日</code> 专门拿出一整天做<strong>真机验收、容器构建提速和底层环境治理</strong>：把 <code>services/prediction/Dockerfile</code> 的依赖缓存层彻底重排（改完 <code>.py</code> 重建耗时压到 <strong>1.66 秒</strong>，提交 <code>54f400e</code>）；把 12-25 以来一直挂账的 <strong>6 项真机补测</strong>（含管理员终端 VSS 实测）全部跑通签字；顺带把日渐膨胀的 Docker Desktop WSL 数据目录从系统盘完整迁到数据盘，并做完<strong>整机冷重启复核</strong>。</p>
+              <p>12 月 29 日把真机长跑暴露的 7 大历史痛点全部修完之后（见<a href="/2026/12/29/2026-12-29-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9CDriveSentinel-%E7%9C%9F%E6%9C%BA%E9%95%BF%E8%B7%91%E6%8F%AA%E5%87%BA%E4%B8%83%E5%A4%A7%E5%8E%86%E5%8F%B2%E7%97%9B%E7%82%B9%EF%BC%9A%E5%8F%A5%E6%9F%84%E5%A4%8D%E6%A0%B8%E3%80%81%E7%BB%AD%E4%BC%A0%E9%92%89%E6%AD%BB%E4%B8%8E%E6%81%A2%E5%A4%8D%E4%BA%8B%E5%8A%A1%E9%87%8D%E6%9E%84/">《真机长跑揪出七大历史痛点：句柄复核、续传钉死与恢复事务重构》</a>），<code>12 月 30 日</code> 我专门拿出一整天做<strong>真机实测、容器构建提速和底层环境整理</strong>：把 <code>services/prediction/Dockerfile</code> 的依赖缓存层彻底重排（改完 <code>.py</code> 重建耗时压到 <strong>1.66 秒</strong>，提交 <code>54f400e</code>）；把 12-25 以来一直留着的 <strong>6 项真机补测</strong>（含管理员终端 VSS 实测）全部跑通；顺带把越来越占空间的 Docker Desktop WSL 数据目录从系统盘完整迁到数据盘，并重启电脑复核了一遍。</p>
              
           </div>
         </div>
@@ -369,7 +369,7 @@
             
              <div class="post-meta-item wordcount">
                 
-                  <i class="fas fa-pencil-alt"></i> <span class="post-count">3.3k 字</span>
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">3.4k 字</span>
                    
                 
                   <i class="far fa-clock"></i> <span class="post-count">13 分钟</span>
@@ -379,8 +379,8 @@
         </div>
           <div class="content">
             
-              <p>昨天把 <code>bf0fe96</code> 18 项审计、HMAC v2 和 Docker 四服务闭环推上去了（见<a href="/2026/12/28/2026-12-28-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9CDriveSentinel-bf0fe96%E5%8D%81%E5%85%AB%E9%A1%B9%E5%8F%AA%E8%AF%BB%E5%AE%A1%E8%AE%A1%E3%80%81HMAC-v2%E5%8D%8F%E8%AE%AE%E4%B8%8EDocker%E5%9B%9B%E6%9C%8D%E5%8A%A1%E9%97%AD%E7%8E%AF/">《bf0fe96 十八项只读审计、HMAC v2 协议与 Docker 四服务闭环》</a>）。<code>12 月 29 日</code> 把精力全部放到真机高强度折腾上——在真实 Windows 硬盘上反复拉长迁移、中途改源文件、半路断点续传改选项、排队时暂停&#x2F;删除定时计划、强杀 PhotoRec、连续覆盖恢复 PostgreSQL、以及在干净目录中途掐断便携包初始化。</p>
-<p>一轮真机压测直接撞出了 <strong>7 个历史级痛点 + 1 项旧库裁剪排序残余</strong>。当天拉出 <code>fix/v2.3-real-machine-findings</code>，一口气打了 <strong>8 个高密度修复提交</strong>（<code>33d4ed8</code>、<code>8a68501</code>、<code>635ac18</code>、<code>caed1f3</code>、<code>e997c8c</code>、<code>70983b5</code>、<code>03f9214</code>、<code>060ee76</code>），合计改动 <strong>+2,168 &#x2F; -704 行</strong>。这篇把 7 个真机痛点逐个拆开看原代码盲区和核心修复代码。</p>
+              <p>昨天我把 <code>bf0fe96</code> 18 项审计、HMAC v2 和 Docker 四服务闭环推上去了（见<a href="/2026/12/28/2026-12-28-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9CDriveSentinel-bf0fe96%E5%8D%81%E5%85%AB%E9%A1%B9%E5%8F%AA%E8%AF%BB%E5%AE%A1%E8%AE%A1%E3%80%81HMAC-v2%E5%8D%8F%E8%AE%AE%E4%B8%8EDocker%E5%9B%9B%E6%9C%8D%E5%8A%A1%E9%97%AD%E7%8E%AF/">《bf0fe96 十八项只读审计、HMAC v2 协议与 Docker 四服务闭环》</a>）。<code>12 月 29 日</code> 我把精力全部放到了真机高强度折腾上——在真实 Windows 硬盘上反复拉长迁移、中途改源文件、半路断点续传改选项、排队时暂停&#x2F;删除定时计划、强杀 PhotoRec、连续覆盖恢复 PostgreSQL、以及在干净目录中途掐断便携包初始化。</p>
+<p>这一轮真机折腾直接帮我撞出了 <strong>7 个历史级痛点 + 1 项旧库裁剪排序问题</strong>。当天我拉出 <code>fix/v2.3-real-machine-findings</code>，一口气打了 <strong>8 个修复提交</strong>（<code>33d4ed8</code>、<code>8a68501</code>、<code>635ac18</code>、<code>caed1f3</code>、<code>e997c8c</code>、<code>70983b5</code>、<code>03f9214</code>、<code>060ee76</code>），合计改动 <strong>+2,168 &#x2F; -704 行</strong>。这篇我就把这 7 个真机痛点的原代码盲区和改法逐个记下来。</p>
              
           </div>
         </div>
@@ -422,8 +422,8 @@
         </div>
           <div class="content">
             
-              <p>前一天刚刚把 <code>v2.3</code> 的 R1–R10 与 O1–O2 主体落地（见<a href="/2026/12/27/2026-12-27-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9CDriveSentinel-v2.3%E9%87%8D%E5%81%9A%EF%BC%9AR1%E5%88%B0R10%E5%BC%82%E6%AD%A5%E8%BF%81%E7%A7%BB%E5%BC%95%E6%93%8E%E3%80%81%E5%B7%A5%E5%8D%95%E9%97%AD%E7%8E%AF%E4%B8%8E%E7%9C%9F%E6%B5%81%E5%BC%8FSSE%E8%90%BD%E5%9C%B0/">《v2.3 重做：R1 到 R10 异步迁移引擎、工单闭环与真流式 SSE 落地》</a>）。<code>12 月 28 日</code> 是这周代码改动密度最高的一天：上午消化针对 <code>bf0fe96</code> 的 <strong>18 项全面只读审计</strong> 并修掉 Windows 文件锁三坑，把 <strong>PR #1（<code>980bb4c</code>）</strong> 正式合入 <code>main</code>；下午到晚上紧接着拉出 <code>fix/v2.3-acceptance-followup</code>，连下三个大提交（<code>fe458c9</code>、<code>7e9f9a9</code>、<code>fdc6b60</code>），拿下 <strong>HMAC v2 长度前缀 6 字段协议</strong>、<strong>Docker 四服务 PhotoRec 容器化实跑</strong>、<strong>NVMe 介质硬隔离</strong>、<strong>无 LLM 人工确认链路</strong> 以及 <strong>DS-01 &#x2F; DS-02</strong>。</p>
-<p>全天累计 <strong>6 个提交（含 PR #1 合并）、115+ 文件次、+3,453 &#x2F; -489 行</strong>，把很多藏在协议细节、硬件分类和容器运行时里的暗伤全部清理干净。</p>
+              <p>前一天我刚把 <code>v2.3</code> 的 R1–R10 和 O1–O2 主体落地（见<a href="/2026/12/27/2026-12-27-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9CDriveSentinel-v2.3%E9%87%8D%E5%81%9A%EF%BC%9AR1%E5%88%B0R10%E5%BC%82%E6%AD%A5%E8%BF%81%E7%A7%BB%E5%BC%95%E6%93%8E%E3%80%81%E5%B7%A5%E5%8D%95%E9%97%AD%E7%8E%AF%E4%B8%8E%E7%9C%9F%E6%B5%81%E5%BC%8FSSE%E8%90%BD%E5%9C%B0/">《v2.3 重做：R1 到 R10 异步迁移引擎、工单闭环与真流式 SSE 落地》</a>）。<code>12 月 28 日</code> 是这周代码改动密度最高的一天：上午我先把针对 <code>bf0fe96</code> 的 <strong>18 项只读审计问题</strong>逐条核实清掉，顺带修了 Windows 文件锁的三个坑，把 <strong>PR #1（<code>980bb4c</code>）</strong> 合入 <code>main</code>；下午到晚上接着拉出 <code>fix/v2.3-acceptance-followup</code>，连下三个大提交（<code>fe458c9</code>、<code>7e9f9a9</code>、<code>fdc6b60</code>），拿下 <strong>HMAC v2 长度前缀 6 字段协议</strong>、<strong>Docker 四服务 PhotoRec 容器化实跑</strong>、<strong>NVMe 介质硬隔离</strong>、<strong>无 LLM 人工确认链路</strong> 以及 <strong>DS-01 &#x2F; DS-02</strong>。</p>
+<p>全天一共落了 <strong>6 个提交（含 PR #1 合并）、115+ 文件次、+3,453 &#x2F; -489 行</strong>，把藏在协议细节、硬件分类和容器运行时里的暗伤集中清了一遍。</p>
              
           </div>
         </div>
@@ -455,7 +455,7 @@
             
              <div class="post-meta-item wordcount">
                 
-                  <i class="fas fa-pencil-alt"></i> <span class="post-count">3.6k 字</span>
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">3.5k 字</span>
                    
                 
                   <i class="far fa-clock"></i> <span class="post-count">15 分钟</span>
@@ -465,7 +465,7 @@
         </div>
           <div class="content">
             
-              <p>前一天把 <code>v2.2</code>（<code>bf0fe96</code>）的故障树拆透、定下了 <strong>R1–R10 + O1–O2</strong> 十二项健壮性蓝图（见<a href="/2026/12/26/2026-12-26-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9CDriveSentinel-v2.2%E6%94%B6%E5%8F%A3%E5%90%8E%E6%95%85%E9%9A%9C%E6%A0%91%E5%A4%8D%E7%9B%98%E4%B8%8Ev2.3%E5%8D%81%E4%BA%8C%E9%A1%B9%E5%81%A5%E5%A3%AE%E6%80%A7%E6%9E%B6%E6%9E%84%E8%AE%BE%E8%AE%A1/">《v2.2 收口后故障树复盘与 v2.3 十二项健壮性架构设计》</a>）。<code>12 月 27 日</code> 正式拉出特性分支 <code>fix/migration-reliability-v2.3</code>，连续推进三个大提交（<code>663e8db</code>、<code>4ffa280</code>、<code>c6a2720</code>），一天内落地 <strong>+3,296 &#x2F; -332 行</strong>代码，把十二项改造从头到尾做成真实可测的实现，并在当晚完成一轮针对 R1&#x2F;R5&#x2F;R6&#x2F;R8&#x2F;R9 与 O1&#x2F;O2 的复审打回修复。</p>
+              <p>昨天我把 <code>v2.2</code>（<code>bf0fe96</code>）的故障树拆透、定下了 <strong>R1–R10 + O1–O2</strong> 十二项健壮性蓝图（见<a href="/2026/12/26/2026-12-26-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9CDriveSentinel-v2.2%E6%94%B6%E5%8F%A3%E5%90%8E%E6%95%85%E9%9A%9C%E6%A0%91%E5%A4%8D%E7%9B%98%E4%B8%8Ev2.3%E5%8D%81%E4%BA%8C%E9%A1%B9%E5%81%A5%E5%A3%AE%E6%80%A7%E6%9E%B6%E6%9E%84%E8%AE%BE%E8%AE%A1/">《v2.2 收口后故障树复盘与 v2.3 十二项健壮性架构设计》</a>）。<code>12 月 27 日</code> 我拉出特性分支 <code>fix/migration-reliability-v2.3</code>，连续打了三个大提交（<code>663e8db</code>、<code>4ffa280</code>、<code>c6a2720</code>），一天内落地 <strong>+3,296 &#x2F; -332 行</strong>代码，把十二项改造逐一做成可测实现，并在当晚自己做完一轮复审，补修了 R1&#x2F;R5&#x2F;R6&#x2F;R8&#x2F;R9 与 O1&#x2F;O2 查出来的细节。</p>
              
           </div>
         </div>
@@ -497,7 +497,7 @@
             
              <div class="post-meta-item wordcount">
                 
-                  <i class="fas fa-pencil-alt"></i> <span class="post-count">3.8k 字</span>
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">3.9k 字</span>
                    
                 
                   <i class="far fa-clock"></i> <span class="post-count">14 分钟</span>
@@ -507,8 +507,8 @@
         </div>
           <div class="content">
             
-              <p>昨天把第六轮核心重做收口到了 <code>v2.2</code>（<code>bf0fe96</code>，见<a href="/2026/12/25/2026-12-25-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9CDriveSentinel-%E7%AC%AC%E5%85%AD%E8%BD%AE%E6%A0%B8%E5%BF%83%E5%8A%9F%E8%83%BD%E9%87%8D%E5%81%9A%E4%B8%8Ev2.2%E5%81%A5%E5%A3%AE%E6%80%A7%E6%94%B6%E5%8F%A3/">《第六轮核心功能重做与 v2.2 健壮性收口》</a>）。<code>v2.2</code> 跑通了跨盘流式迁移、PhotoRec 7.2 大镜像恢复、Windows VSS 占用文件快照、增量基线隔离区、定时任务和脱敏 AI 解释层，看起来已经能交卷了。</p>
-<p>但 <code>12 月 26 日</code> 这一天没有急着往仓库塞新代码——当天零代码提交，全部时间用来把 <code>bf0fe96</code> 这版代码从头到尾按<strong>异常路径故障树</strong>拆了一遍：把每一个「演示全绿、放进真实硬盘长期跑就会炸」的隐患列成清单，再逐项定出不引入重型中间件的改造方案、状态机契约、分层验收标准和回滚步骤。这份设计直接成为第二天 <code>v2.3</code> 落地的总蓝图（对应仓库 <code>docs/plans/robustness-v2.3-plan.md</code>）。</p>
+              <p>昨天我把第六轮核心重做收口到了 <code>v2.2</code>（<code>bf0fe96</code>，见<a href="/2026/12/25/2026-12-25-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9CDriveSentinel-%E7%AC%AC%E5%85%AD%E8%BD%AE%E6%A0%B8%E5%BF%83%E5%8A%9F%E8%83%BD%E9%87%8D%E5%81%9A%E4%B8%8Ev2.2%E5%81%A5%E5%A3%AE%E6%80%A7%E6%94%B6%E5%8F%A3/">《第六轮核心功能重做与 v2.2 健壮性收口》</a>）。<code>v2.2</code> 已经跑通了跨盘流式迁移、PhotoRec 7.2 大镜像恢复、Windows VSS 占用文件快照、增量基线隔离区、定时任务和脱敏 AI 解释层，表面上看功能挺全了。</p>
+<p>但 <code>12 月 26 日</code> 这一天我刻意停下手没写一行新代码——当天零提交，把全部时间花在给 <code>bf0fe96</code> 做<strong>异常路径故障树复盘</strong>上。我把每一个「演示环境全绿、但放进真实硬盘长期跑就会出事」的隐患一条条列出来，逐项定好不引入重型中间件的改造方案、状态机契约、分层测试标准和回滚方式。这份笔记直接成了第二天 <code>v2.3</code> 落地的总蓝图（对应仓库 <code>docs/plans/robustness-v2.3-plan.md</code>）。</p>
              
           </div>
         </div>

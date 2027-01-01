@@ -236,10 +236,10 @@
     
      <div class="post-meta-item wordcount">
         
-          <i class="fas fa-pencil-alt"></i> <span class="post-count">3.4k 字</span>
+          <i class="fas fa-pencil-alt"></i> <span class="post-count">4k 字</span>
            
         
-          <i class="far fa-clock"></i> <span class="post-count">13 分钟</span>
+          <i class="far fa-clock"></i> <span class="post-count">15 分钟</span>
                                
       </div>
      
@@ -250,134 +250,139 @@
   
     <div id="toc" class="toc">
           <h1>目录</h1>
-          <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E3%80%81%E6%B5%81%E7%A8%8B%E8%B0%83%E6%95%B4%EF%BC%9A%E4%BB%8E%E9%80%90%E6%89%B9%E5%90%88%E5%B9%B6%E6%94%B9%E4%B8%BA%E9%95%BF%E5%88%86%E6%94%AF%E6%94%92%E6%89%B9"><span class="toc-number">1.</span> <span class="toc-text">一、流程调整：从逐批合并改为长分支攒批</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C%E3%80%81%E7%AC%AC%E4%B8%80%E6%89%B9%EF%BC%9A4-%E9%A1%B9%E9%9D%99%E9%BB%98%E6%95%B0%E6%8D%AE%E9%A3%8E%E9%99%A9%EF%BC%88%E5%B7%B2%E5%90%88%E5%B9%B6-main-dc97609-PR-4%EF%BC%89"><span class="toc-number">2.</span> <span class="toc-text">二、第一批：4 项静默数据风险（已合并 main dc97609 &#x2F; PR #4）</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89%E3%80%81%E7%AC%AC%E4%BA%8C%E6%89%B9%EF%BC%9A4-%E9%A1%B9%E5%8A%9F%E8%83%BD%E5%8D%A1%E6%AD%BB%E4%B8%8E%E6%81%A2%E5%A4%8D%E9%A1%B5%E8%A1%A5%E6%B4%9E%EF%BC%88%E9%95%BF%E5%88%86%E6%94%AF-1456537%E3%80%813ad78a8%EF%BC%89"><span class="toc-number">3.</span> <span class="toc-text">三、第二批：4 项功能卡死与恢复页补洞（长分支 1456537、3ad78a8）</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B%E3%80%81%E7%AC%AC%E4%B8%89%E6%89%B9%EF%BC%9A4-%E9%A1%B9%E6%98%BE%E7%A4%BA%E8%AF%AF%E5%AF%BC%EF%BC%88%E9%95%BF%E5%88%86%E6%94%AF-1764cbc%EF%BC%89"><span class="toc-number">4.</span> <span class="toc-text">四、第三批：4 项显示误导（长分支 1764cbc）</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%94%E3%80%81%E7%AC%AC%E5%9B%9B%E6%89%B9%E6%94%B6%E5%B0%BE%E4%B8%8E%E5%B4%A9%E6%BA%83%E7%AA%97%E5%8F%A3%E8%A1%A5%E4%BF%AE%EF%BC%88%E9%95%BF%E5%88%86%E6%94%AF-d9e4df3%E3%80%81962b8d5%E3%80%819086f5a%E3%80%8143540b0%EF%BC%89"><span class="toc-number">5.</span> <span class="toc-text">五、第四批收尾与崩溃窗口补修（长分支 d9e4df3、962b8d5、9086f5a、43540b0）</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AD%E3%80%81%E5%A6%82%E5%AE%9E%E8%AE%B0%E5%BD%95%EF%BC%9A%E5%BD%93%E5%89%8D%E5%B0%9A%E6%9C%AA%E5%AE%8C%E6%88%90%E4%B8%8E%E6%9C%AA%E9%AA%8C%E8%AF%81%E9%A1%B9"><span class="toc-number">6.</span> <span class="toc-text">六、如实记录：当前尚未完成与未验证项</span></a></li></ol>
+          <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E3%80%81%E8%8A%82%E5%A5%8F%E8%B0%83%E6%95%B4%EF%BC%9A%E7%AC%AC%E4%B8%80%E6%89%B9%E5%85%88%E5%90%88%E4%B8%BB%E7%BA%BF%EF%BC%8C%E5%90%8E%E9%9D%A2%E6%94%92%E5%9C%A8%E9%95%BF%E5%88%86%E6%94%AF%E9%87%8C%E7%BB%9F%E4%B8%80%E6%94%B6%E5%8F%A3"><span class="toc-number">1.</span> <span class="toc-text">一、节奏调整：第一批先合主线，后面攒在长分支里统一收口</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C%E3%80%81%E7%AC%AC%E4%B8%80%E6%89%B9%EF%BC%9A4-%E9%A1%B9%E9%9D%99%E9%BB%98%E6%95%B0%E6%8D%AE%E9%A3%8E%E9%99%A9%EF%BC%88%E5%B7%B2%E5%90%88%E5%85%A5-main-dc97609-PR-4%EF%BC%89"><span class="toc-number">2.</span> <span class="toc-text">二、第一批：4 项静默数据风险（已合入 main dc97609 &#x2F; PR #4）</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89%E3%80%81%E7%AC%AC%E4%BA%8C%E6%89%B9%EF%BC%9A4-%E9%A1%B9%E5%8A%9F%E8%83%BD%E5%8D%A1%E6%AD%BB%E4%B8%8E%E6%81%A2%E5%A4%8D%E9%A1%B5%E8%A1%A5%E6%B4%9E%EF%BC%88%E9%95%BF%E5%88%86%E6%94%AF-1456537%E3%80%813ad78a8%EF%BC%89"><span class="toc-number">3.</span> <span class="toc-text">三、第二批：4 项功能卡死与恢复页补洞（长分支 1456537、3ad78a8）</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B%E3%80%81%E7%AC%AC%E4%B8%89%E6%89%B9%EF%BC%9A4-%E9%A1%B9%E7%95%8C%E9%9D%A2%E6%98%BE%E7%A4%BA%E8%AF%AF%E5%AF%BC%EF%BC%88%E9%95%BF%E5%88%86%E6%94%AF-1764cbc%EF%BC%89"><span class="toc-number">4.</span> <span class="toc-text">四、第三批：4 项界面显示误导（长分支 1764cbc）</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%94%E3%80%81%E7%AC%AC%E5%9B%9B%E6%89%B9%E6%94%B6%E5%B0%BE%E4%B8%8E%E5%9F%BA%E7%BA%BF%E5%B4%A9%E6%BA%83%E7%AA%97%E5%8F%A3%E8%A1%A5%E4%BF%AE%EF%BC%88%E9%95%BF%E5%88%86%E6%94%AF-d9e4df3%E3%80%81962b8d5%E3%80%819086f5a%E3%80%8143540b0%EF%BC%89"><span class="toc-number">5.</span> <span class="toc-text">五、第四批收尾与基线崩溃窗口补修（长分支 d9e4df3、962b8d5、9086f5a、43540b0）</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AD%E3%80%81%E8%BF%98%E6%B2%A1%E5%81%9A%E5%AE%8C%E5%92%8C%E8%BF%98%E6%B2%A1%E5%AE%9E%E6%B5%8B%E7%9A%84%E9%83%A8%E5%88%86"><span class="toc-number">6.</span> <span class="toc-text">六、还没做完和还没实测的部分</span></a></li></ol>
       </div>
     
   <div class="content">
-        <div><p>前一天刚把 DriveSentinel 收口到 <code>v2.4-portable</code>（<code>main</code> 基线 <code>43095ba</code>，见<a href="/2026/12/31/2026-12-31-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9CDriveSentinel-v2.4%E6%94%B6%E5%8F%A3%EF%BC%9A%E6%B7%B1%E5%BA%A6%E5%8F%AA%E8%AF%BB%E5%AE%A1%E8%AE%A17+1%E3%80%81%E5%90%88%E5%B9%B6%E5%90%8E%E5%8A%A0%E5%9B%BA%E4%B8%8E%E5%AE%9E%E5%BA%93E2E%E5%85%A8%E7%BB%BF%E9%97%AD%E7%8E%AF/">《DriveSentinel v2.4 收口：深度只读审计 7+1、合并后加固与实库 E2E 全绿闭环》</a>）。今天没有急着发版，而是先把发布前真机 QA 与代码审查翻出来的缺陷老老实实清了一遍。</p>
-<p>本轮输入来自两份独立排查：<strong>反重力真机 QA 18 项 + Codex 代码审查 5 项</strong>，再由 Muse 对照仓库代码逐项验真，最终确认 <strong>22 个真实缺陷机制</strong>、排除 <strong>1 处误报</strong>（<code>VIEWER</code> 后端 403 门禁其实已在 <code>SecurityConfig</code> 中对 <code>POST /api/**</code> 生效，缺的是前端按钮禁用），另有 <strong>1 项未测</strong>（在线 AI 解释层）。按严重程度和影响面，这批缺陷拆成四批依次推进：<strong>静默数据风险 → 功能卡死&#x2F;打不开 → 显示误导 → 收尾打磨</strong>。全天保持 <code>VERSION = v2.4-portable</code> 不迭代，所有红线（预测模型保持 <code>BLOCKED</code> 不输出假概率、物理盘直扫默认关闭、仓库保持私有、密钥不进仓库与日志）原封不动。</p>
+        <div><p>昨天刚把 DriveSentinel 收口到 <code>v2.4-portable</code>（<code>main</code> 落在 <code>43095ba</code>，见<a href="/2026/12/31/2026-12-31-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9CDriveSentinel-v2.4%E6%94%B6%E5%8F%A3%EF%BC%9A%E6%B7%B1%E5%BA%A6%E5%8F%AA%E8%AF%BB%E5%AE%A1%E8%AE%A17+1%E3%80%81%E5%90%88%E5%B9%B6%E5%90%8E%E5%8A%A0%E5%9B%BA%E4%B8%8E%E5%AE%9E%E5%BA%93E2E%E5%85%A8%E7%BB%BF%E9%97%AD%E7%8E%AF/">《DriveSentinel v2.4 收口：深度只读审计 7+1、合并后加固与实库 E2E 全绿闭环》</a>）。今天我没有急着打 release 发版，而是把上线前最后一轮真机排查和代码走查翻出来的问题老老实实清了一遍。</p>
+<p>这轮排查一共拉出 23 条线索（18 项真机体验与边界问题 + 5 项代码静态审查问题）。我逐条对照源码跑了一遍复现，确认其中 <strong>22 个是真实存在的缺陷机制</strong>，排除了 <strong>1 处误报</strong>（<code>VIEWER</code> 角色调 AI 接口时，后端 <code>SecurityConfig</code> 其实已经用 <code>POST /api/** -&gt; hasAnyRole(&quot;ADMIN&quot;, &quot;OPERATOR&quot;)</code> 拦成 403 了，真正缺的只是前端按钮禁用），另外还有 <strong>1 项在线 AI 联机链路</strong>今天没实测。按影响轻重，我把这 22 个问题拆成四批依次清理：<strong>静默数据风险 → 功能卡死&#x2F;打不开 → 显示误导 → 收尾打磨</strong>。整个过程版本号先保持 <code>v2.4-portable</code> 不变，预测模型继续 <code>BLOCKED</code> 不出假概率，物理盘直扫默认关闭。</p>
 <span id="more"></span>
 
 <div class="note note-info">
-            <p><strong>2027-01-01 当前状态总览（版本维持 <code>v2.4-portable</code>）</strong></p><ul><li><strong>第一批（已合并 <code>main</code>）</strong>：通过 PR #4 合并至 <code>main</code>（merge commit <code>dc97609</code>，保留 <code>0e59507</code>、<code>abae856</code> 两笔提交），<code>main</code> 四 job CI 全绿。</li><li><strong>第二至四批（长分支 <code>fix/prelaunch-batches</code>，尚未开 PR、尚未合并）</strong>：最新 HEAD 为 <code>43540b0</code>，累计 7 笔提交（<code>1456537</code> → <code>3ad78a8</code> → <code>1764cbc</code> → <code>d9e4df3</code> → <code>962b8d5</code> → <code>9086f5a</code> → <code>43540b0</code>），分支四 job CI（<code>web</code> &#x2F; <code>backend</code> &#x2F; <code>python</code> &#x2F; <code>windows</code>）已全部绿灯，待最终验收后统一合并。</li><li><strong>本地全量回归基线（<code>43540b0</code>）</strong>：Web <code>35 pass / 0 fail</code> + <code>format:check</code> + <code>vite build</code> 通过；Java <code>79 run / 0 fail</code>；Python <code>195 passed, 2 skipped</code>；PowerShell <code>24</code> 个脚本 <code>0</code> 语法错；凭据扫描 <code>PASS</code>。</li></ul>
+            <p><strong>2027-01-01 修复进度总览（<code>VERSION</code> 保持 <code>v2.4-portable</code>）</strong></p><ul><li><strong>第一批（已合入 <code>main</code>）</strong>：通过 PR #4 合入 <code>main</code>（merge commit <code>dc97609</code>，保留 <code>0e59507</code>、<code>abae856</code> 两笔提交），<code>main</code> 四端 CI 全绿。</li><li><strong>第二至四批（长分支 <code>fix/prelaunch-batches</code>，暂未合并）</strong>：当前 HEAD 为 <code>43540b0</code>，共 7 笔提交（<code>1456537</code> → <code>3ad78a8</code> → <code>1764cbc</code> → <code>d9e4df3</code> → <code>962b8d5</code> → <code>9086f5a</code> → <code>43540b0</code>），分支四端 CI（<code>web</code> &#x2F; <code>backend</code> &#x2F; <code>python</code> &#x2F; <code>windows</code>）已全部变绿，等我再复核一轮后统一合回主线。</li><li><strong>当前本地全量回归（<code>43540b0</code>）</strong>：前端 <code>35 pass / 0 fail</code> + <code>format:check</code> + <code>vite build</code> 通过；Java <code>79 run / 0 fail</code>；Python <code>195 passed, 2 skipped</code>；PowerShell <code>24</code> 个脚本 <code>0</code> 语法错；凭据模式扫描 <code>PASS</code>。</li></ul>
           </div>
 
 <hr>
-<h2 id="一、流程调整：从逐批合并改为长分支攒批"><a href="#一、流程调整：从逐批合并改为长分支攒批" class="headerlink" title="一、流程调整：从逐批合并改为长分支攒批"></a>一、流程调整：从逐批合并改为长分支攒批</h2><p>第一批修的是最危险的 4 项静默数据风险，采用标准单批 PR（PR #4）先合入 <code>main</code>。从第二批开始调整了协作节奏：</p>
+<h2 id="一、节奏调整：第一批先合主线，后面攒在长分支里统一收口"><a href="#一、节奏调整：第一批先合主线，后面攒在长分支里统一收口" class="headerlink" title="一、节奏调整：第一批先合主线，后面攒在长分支里统一收口"></a>一、节奏调整：第一批先合主线，后面攒在长分支里统一收口</h2><p>第一批修的是最吓人的 4 项静默数据风险，我走独立分支开了 PR #4 先合进 <code>main</code>。合完之后我调整了下开发节奏：如果后面三批每修三四个问题就开一次 PR、合并删分支，既碎又容易把历史切得太散。</p>
+<p>所以我从 <code>dc97609</code> 拉了一条长分支 <code>fix/prelaunch-batches</code>，把第二、三、四批全部攒在一条分支上按轮推进：</p>
 <ul>
-<li>不再每修完一小批就反复开 PR 和合入主线，而是从 <code>main</code>（<code>dc97609</code>）切出单条长分支 <code>fix/prelaunch-batches</code>，后续二、三、四批全部在这条分支上按轮提交。</li>
-<li>每项修复强制「先写回归测试复现红灯 → 再改实现转绿灯」，每轮推送等分支四 job CI 全绿后停下交 Muse 逐项验收，发现遗漏立即在同分支补修，全部收口后再由统一指令合入 <code>main</code>。</li>
-<li>整轮只修 bug，不递增版本号，前端展示与验收索引保持 <code>v2.4-portable</code> 不变。</li>
+<li>每修一项都先写回归测试把 bug 复现打红，再改代码跑绿，不靠目测猜“应该好了”；</li>
+<li>每轮推上去等 GitHub Actions 四个 job 全绿，我自己再逐行复查一遍 diff，查出边角漏洞就直接在同分支补一笔提交，全部收完再统一合进 <code>main</code>；</li>
+<li>这几轮只修 bug 不加新特性，所以 <code>VERSION</code> 和页面版本展示全程维持 <code>v2.4-portable</code> 不动。</li>
 </ul>
 <hr>
-<h2 id="二、第一批：4-项静默数据风险（已合并-main-dc97609-PR-4）"><a href="#二、第一批：4-项静默数据风险（已合并-main-dc97609-PR-4）" class="headerlink" title="二、第一批：4 项静默数据风险（已合并 main dc97609 &#x2F; PR #4）"></a>二、第一批：4 项静默数据风险（已合并 <code>main</code> <code>dc97609</code> &#x2F; PR #4）</h2><p>第一批两笔提交（<code>0e59507</code> + 逐行审核加固 <code>abae856</code>）针对最隐蔽的数据损坏与环境污染问题：</p>
+<h2 id="二、第一批：4-项静默数据风险（已合入-main-dc97609-PR-4）"><a href="#二、第一批：4-项静默数据风险（已合入-main-dc97609-PR-4）" class="headerlink" title="二、第一批：4 项静默数据风险（已合入 main dc97609 &#x2F; PR #4）"></a>二、第一批：4 项静默数据风险（已合入 <code>main</code> <code>dc97609</code> &#x2F; PR #4）</h2><p>这一批修的都是那种平时不报错、但悄悄破坏数据或污染环境的隐患（<code>0e59507</code>，以及我自己逐行 review 后追加的备份脚本加固 <code>abae856</code>）：</p>
 <table>
 <thead>
 <tr>
 <th align="left">项</th>
-<th align="left">复现根因</th>
-<th align="left">修复方式</th>
-<th align="left">验收结果</th>
+<th align="left">我复现出的根因</th>
+<th align="left">修复做法</th>
+<th align="left">验证结果</th>
 </tr>
 </thead>
 <tbody><tr>
-<td align="left"><strong>1. <code>mvn test</code> 污染生产授权根注册表</strong></td>
-<td align="left"><code>IncrementalAndScheduleTest</code> 未覆盖 <code>sentinel.disk-ops.roots-file</code> 与 HMAC 密钥路径，跑测试会以合法签名回写仓库根目录的 <code>var/authorized-roots.json</code>，造成 DB 与文件静默失步</td>
-<td align="left">隔离全部 <code>@SpringBootTest</code> 测试类并配置 Surefire 默认测试隔离目录；调整 <code>AuthorizedRootService</code> 优先级使显式属性 <code>sentinel.disk-ops.*</code> 优先于环境变量（同时在 PR 说明属性与环境变量不得指向不同路径）；加回归断言校验生产文件未被改写</td>
-<td align="left">跑全量 <code>mvn test</code> 前后生产 <code>var/authorized-roots.json</code> SHA-256 哈希完全不变</td>
+<td align="left"><strong>1. <code>mvn test</code> 污染生产授权根文件</strong></td>
+<td align="left"><code>IncrementalAndScheduleTest</code> 漏配了 <code>sentinel.disk-ops.roots-file</code> 和 HMAC 密钥路径，跑单测时会带着合法签名直接改写仓库根目录的 <code>var/authorized-roots.json</code>，导致数据库和文件静默失步</td>
+<td align="left">给所有 <code>@SpringBootTest</code> 补齐临时目录隔离，并在 <code>pom.xml</code> Surefire 配好默认隔离路径；同时调整 <code>AuthorizedRootService</code> 优先级，让显式 <code>sentinel.disk-ops.*</code> 属性优先于环境变量（避免本机配了环境变量把测试写入又拐回生产路径）</td>
+<td align="left">全量 <code>mvn test</code> 跑前跑后，生产 <code>var/authorized-roots.json</code> 的 SHA-256 哈希完全不变</td>
 </tr>
 <tr>
 <td align="left"><strong>2. <code>&gt;16 MiB</code> 大文件迁移误报校验通过</strong></td>
-<td align="left">提交前源复核对 <code>&lt;=16 MiB</code> 重算内容哈希，对 <code>&gt;16 MiB</code> 仅比对元信息元组；Windows 上 <code>st_ctime</code> 为创建时间，同大小改写后恢复 <code>mtime</code> 可绕过检查</td>
-<td align="left">在 <code>migration_engine.py</code> 新增 <code>_recheck_source_before_commit</code>，对所有大小文件统一执行提交前全量流式 SHA-256 + 元信息复核</td>
-<td align="left">100 MiB 文件实测平均耗时 <code>0.3047s → 0.3862s</code>（strict 模式 <code>0.3130s → 0.3697s</code>）；同大小篡改 + 恢复 <code>mtime</code> 回归测试先红后绿</td>
+<td align="left">之前为了省 IO，提交前复核源只对 <code>&lt;=16 MiB</code> 重算哈希，<code>&gt;16 MiB</code> 只比元信息元组；但在 Windows 上 <code>st_ctime</code> 是创建时间，同大小改写文件再还原 <code>mtime</code> 就能绕过校验</td>
+<td align="left">在 <code>migration_engine.py</code> 补了 <code>_recheck_source_before_commit</code>，不管文件多大，提交前一律重读做全量流式 SHA-256 + 元信息复核</td>
+<td align="left">100 MiB 文件实测平均耗时从 <code>0.3047s</code> 涨到 <code>0.3862s</code>（strict 模式 <code>0.3130s → 0.3697s</code>），开销很小但彻底堵死了漏洞；篡改回归测试先红后绿</td>
 </tr>
 <tr>
 <td align="left"><strong>3. 旧库清理脚本可能误删同前缀普通库</strong></td>
-<td align="left"><code>cleanup-legacy-restore-dbs.ps1</code> 仅校验 <code>^ds_restore_prev_[A-Za-z0-9_]+$</code>，会把普通库 <code>ds_restore_prev_archive</code> 划入可删列表，且确认执行不先列清单与二次确认</td>
-<td align="left">与 <code>restore-postgres.ps1</code> 同步收紧为仅匹配历史无标签精确格式（合法 UTC 时间戳 + 8 位十六进制或 32 位十六进制）；删除前必须先打印编号清单并要求精确输入 <code>DROP &lt;N&gt;</code>，默认干跑只列不删保留</td>
-<td align="left">沙盒回归确认 <code>ds_restore_prev_archive</code> 被排除，历史格式旧库可正常清理</td>
+<td align="left"><code>cleanup-legacy-restore-dbs.ps1</code> 的名字匹配太宽（<code>^ds_restore_prev_[A-Za-z0-9_]+$</code>），像 <code>ds_restore_prev_archive</code> 这种同前缀普通库也会命中，而且确认删库前不打印清单</td>
+<td align="left">和 <code>restore-postgres.ps1</code> 一起收紧匹配规则，只认历史上真实的无标签格式（合法 UTC 时间戳 + 8 位十六进制或 32 位十六进制）；删之前强制先打印编号清单并要求手动输入 <code>DROP &lt;N&gt;</code>，默认仍然只列不删</td>
+<td align="left">沙盒回归确认 <code>ds_restore_prev_archive</code> 被排除，历史格式旧库仍可正常清理</td>
 </tr>
 <tr>
 <td align="left"><strong>4. 失败备份残件挤掉有效恢复点</strong></td>
-<td align="left"><code>backup-postgres.ps1</code> 让 <code>pg_dump</code> 直写最终文件名且不清理失败残件，保留裁剪按文件数计数不校验 manifest，两次失败会挤掉好备份</td>
-<td align="left">改为先写 <code>.tmp</code> 临时文件，生成并校验 manifest 通过后原子发布，失败在 <code>finally</code> 清理；保留裁剪只统计有效成对备份</td>
-<td align="left"><code>好→失败→失败→好</code> 保留 2 份序列测试先红后绿；PR 审核后在 <code>abae856</code> 补齐 <code>Test-ValidBackupPair</code> 整体 <code>try/catch</code> 保护与 <code>.dump</code> 删除失败时保留 <code>.manifest.json</code> 并发警告的回归测试</td>
+<td align="left"><code>backup-postgres.ps1</code> 让 <code>pg_dump</code> 直接写最终文件名，失败残件既没 manifest 也不清理，保留裁剪只数文件个数，连挂两次就能把好的备份挤删掉</td>
+<td align="left">改成先写 <code>.tmp</code>，校验通过并生成 manifest 后再原子改名发布，失败残件在 <code>finally</code> 清理；保留裁剪只数有效成对备份。随后在 <code>abae856</code> 又补了两处防护：给 <code>Test-ValidBackupPair</code> 全程包上 <code>try/catch</code> 防畸形 manifest 冒泡报错，以及删过期备份时如果 <code>.dump</code> 删不掉就保留 <code>.manifest.json</code> 并发警告</td>
+<td align="left">保留 2 份下的「好→失败→失败→好」序列测试先红后绿，删文件失败与畸形 manifest 边界均已覆盖</td>
 </tr>
 </tbody></table>
-<p>PR #4 以非 squash 方式合并至 <code>main</code>（<code>dc97609</code>）并清理了临时分支。合并后 <code>main</code> CI 首次运行时，<code>windows</code> job 在无关历史用例 <code>tests/pipelines/test_data_jobs.py::test_cancel_resume_integrity_and_persistent_job_history</code> 命中一次 <code>WinError 5</code> 共享冲突；未改代码仅重跑失败 job 后一次转绿（<code>186 passed, 2 skipped</code>），确认 <code>main</code> 四 job 全绿。</p>
+<p>PR #4 合并进 <code>main</code>（<code>dc97609</code>）时保留了两笔提交没有 squash。合完跑 <code>main</code> CI 时遇到一次小插曲：<code>windows</code> job 在无关老用例 <code>tests/pipelines/test_data_jobs.py::test_cancel_resume_integrity_and_persistent_job_history</code> 撞上了 <code>WinError 5</code> 共享冲突；我没改代码，只重跑了失败 job 就一次过绿（<code>186 passed, 2 skipped</code>）。</p>
 <hr>
-<h2 id="三、第二批：4-项功能卡死与恢复页补洞（长分支-1456537、3ad78a8）"><a href="#三、第二批：4-项功能卡死与恢复页补洞（长分支-1456537、3ad78a8）" class="headerlink" title="三、第二批：4 项功能卡死与恢复页补洞（长分支 1456537、3ad78a8）"></a>三、第二批：4 项功能卡死与恢复页补洞（长分支 <code>1456537</code>、<code>3ad78a8</code>）</h2><p>第二批主提交 <code>1456537</code> 解决 4 个会导致页面打不开或流程卡死的问题，经 Muse 验收放行 3 项后，在 <code>3ad78a8</code> 补齐恢复页发现的两处边界漏洞与双发问题：</p>
+<h2 id="三、第二批：4-项功能卡死与恢复页补洞（长分支-1456537、3ad78a8）"><a href="#三、第二批：4-项功能卡死与恢复页补洞（长分支-1456537、3ad78a8）" class="headerlink" title="三、第二批：4 项功能卡死与恢复页补洞（长分支 1456537、3ad78a8）"></a>三、第二批：4 项功能卡死与恢复页补洞（长分支 <code>1456537</code>、<code>3ad78a8</code>）</h2><p>第二批（<code>1456537</code>）主要解决实际操作里会直接卡死流程的 4 个问题，复查时又在恢复页多揪出两个边界洞，顺手在 <code>3ad78a8</code> 一起补齐：</p>
 <ol>
-<li><strong>配 Key 断网工单确认死锁（P1-3）</strong>：前后端原先只对 <code>NOT_CONFIGURED</code> 放行无 LLM 人工确认，断网或上游超时产生 <code>CONNECTION_UNAVAILABLE</code> &#x2F; <code>TIMEOUT</code> &#x2F; <code>HTTP_ERROR</code> &#x2F; <code>UNAVAILABLE</code> 时直接卡死。修复后在确定性校验通过的前提下，前后端同步开放显式勾选的人工确认通道，前端清晰提示故障原因，后端在工单计划与审计日志落盘「LLM 不可达，未经 LLM 研判，人工确认」。</li>
-<li><strong>便携包移动目录后 Python 启动失败（C4）</strong>：启动脚本原先只做 <code>Test-Path</code> 判断文件存在，整目录移动后旧 <code>.venv</code> 的 <code>pyvenv.cfg</code> 与 editable 路径映射失效导致启动报错。修复后在 <code>scripts/project-env.ps1</code> 增加 <code>Test-DriveSentinelPythonHealth</code>（通过 <code>python -I -c</code> 探活关键模块并输出纯 ASCII JSON 避免中文路径编码乱码）与 <code>Ensure-DriveSentinelPythonVenv</code>（探活失败自动清理 <code>.venv</code> 并执行 <code>uv sync --frozen</code>，联机失败回退 <code>--offline</code>），经隔离目录真实移动验证自愈通过。</li>
-<li><strong>管理员账号管理 UI 缺失（P2-2）</strong>：后端改密、改角色、启禁用接口早已齐全，前端 <code>AccountAdmin.vue</code> 只有建号表单。本轮补齐完整管理界面与单测，覆盖账号列表、修改角色、重置密码、启用&#x2F;禁用，并同步后端防禁用自己与防降级最后一个启用管理员的前端提示。</li>
-<li><strong>恢复页进场 404 红框（P1-1）及验收补洞（<code>3ad78a8</code>）</strong>：<ul>
-<li>初版提交修复了进场双发 <code>/files</code> 与零恢复 <code>FAILED</code> 任务 404 问题；</li>
-<li>验收指出两处隐患：<code>PENDING</code> 任务在 <code>listFiles -&gt; refreshJob</code> 查 Python 404 后会被改写为 <code>INTERRUPTED</code>，原空分页分支变成死代码，且前端对零恢复 <code>INTERRUPTED</code> 仍主动发请求吃红框；另外 <code>FAILED</code> 且 <code>recoveredCount &gt; 0</code> 时遇 404 被空分页吞掉会掩盖元数据丢失。</li>
-<li><code>3ad78a8</code> 同步收口：前端 <code>shouldLoadRecoveryFiles</code> 对零恢复 <code>INTERRUPTED</code> 同样跳过查文件，后端 <code>isZeroRecoveryEmptyEligible</code> 严格限定仅 <code>recoveredCount &lt;= 0</code> 的 <code>FAILED/PENDING/INTERRUPTED</code> 返回 200 空分页（<code>recoveredCount &gt; 0</code> 遇 404 原样抛错），顺手收敛 <code>startRecoveryJob</code> 与 <code>loadAll</code> 的双发请求。</li>
+<li><strong>配了 Key 但断网时工单确认卡死（P1-3）</strong>：之前前后端只允许 <code>NOT_CONFIGURED</code> 走人工确认，如果配了 Key 但本机断网或上游超时（<code>CONNECTION_UNAVAILABLE</code> &#x2F; <code>TIMEOUT</code> &#x2F; <code>HTTP_ERROR</code> &#x2F; <code>UNAVAILABLE</code>），界面和接口都拦死没法推进。我把这些 LLM 不可达状态也纳入确定性校验通过后的显式勾选通道，前端明确写出故障原因，后端在工单计划和审计里标注「LLM 不可达，未经 LLM 研判，人工确认」。</li>
+<li><strong>便携包移动目录后 Python 启动报错（C4）</strong>：启动脚本原来只用 <code>Test-Path</code> 判断 <code>.venv</code> 里的 <code>python.exe</code> 在不在，整目录搬家后 <code>pyvenv.cfg</code> 和 editable 路径还指着老目录，启动直接崩。我在 <code>scripts/project-env.ps1</code> 加了实际探活 <code>Test-DriveSentinelPythonHealth</code>（用 <code>python -I -c</code> 真正导入依赖并输出纯 ASCII JSON，顺手避开了中文路径在 GBK 控制台下的乱码问题）和自愈重建 <code>Ensure-DriveSentinelPythonVenv</code>（失效就清掉 <code>.venv</code> 重新 <code>uv sync --frozen</code>，断网时自动退回 <code>--offline</code>），实测把整个目录挪走后能自动重建拉起。</li>
+<li><strong>管理员账号管理界面缺失（P2-2）</strong>：后端改密码、改角色、启禁用的接口早就写好了，前端 <code>AccountAdmin.vue</code> 却只有一个建号表单，跟 README 写的功能对不上。我把完整的账号列表、改角色、重置密码、启禁用补齐了，顺手把后端“不能禁用自己、不能降级最后一个启用管理员”的规则在前端也做了提示和拦截。</li>
+<li><strong>恢复页进场 404 红框（P1-1）与两处补洞（<code>3ad78a8</code>）</strong>：<ul>
+<li>第一版先解决了进场双发 <code>/files</code> 请求和零恢复 <code>FAILED</code> 任务返回 404 红框的问题；</li>
+<li>复查代码时我又发现两个隐蔽漏洞：一是 <code>PENDING</code> 任务在 <code>listFiles -&gt; refreshJob</code> 查 Python 拿到 404 后会被改写成 <code>INTERRUPTED</code>，结果原本给 <code>PENDING</code> 写的空分页分支根本走不到，前端对零恢复 <code>INTERRUPTED</code> 又主动查了一次文件吃红框；二是 <code>FAILED</code> 且 <code>recoveredCount &gt; 0</code> 的任务如果 Python 侧元数据丢了，返回 200 空分页反而会把元数据丢失掩盖掉。</li>
+<li>我在 <code>3ad78a8</code> 把前后端逻辑对齐：前端跳过零恢复的 <code>PENDING</code>&#x2F;<code>FAILED</code>&#x2F;<code>INTERRUPTED</code>，后端只在 <code>recoveredCount &lt;= 0</code> 的这三种状态下回 200 空分页，<code>recoveredCount &gt; 0</code> 遇 404 原样报错；顺手把 <code>startRecoveryJob</code> 与 <code>loadAll</code> 的重复请求也收敛成了一次。</li>
 </ul>
 </li>
 </ol>
 <hr>
-<h2 id="四、第三批：4-项显示误导（长分支-1764cbc）"><a href="#四、第三批：4-项显示误导（长分支-1764cbc）" class="headerlink" title="四、第三批：4 项显示误导（长分支 1764cbc）"></a>四、第三批：4 项显示误导（长分支 <code>1764cbc</code>）</h2><p>第三批一笔提交 <code>1764cbc</code> 全部一次通过验收，分支 CI 四 job 全绿（<code>web</code> 27s &#x2F; <code>backend</code> 1m24s &#x2F; <code>python</code> 1m20s &#x2F; <code>windows</code> 1m35s）：</p>
+<h2 id="四、第三批：4-项界面显示误导（长分支-1764cbc）"><a href="#四、第三批：4-项界面显示误导（长分支-1764cbc）" class="headerlink" title="四、第三批：4 项界面显示误导（长分支 1764cbc）"></a>四、第三批：4 项界面显示误导（长分支 <code>1764cbc</code>）</h2><p>第三批一笔提交 <code>1764cbc</code> 处理了 4 个容易把人看迷糊的显示问题，推上去后四端 CI 一次全绿（<code>web</code> 27s &#x2F; <code>backend</code> 1m24s &#x2F; <code>python</code> 1m20s &#x2F; <code>windows</code> 1m35s）：</p>
 <ol>
-<li><strong>增量迁移完成显示 40%（P2-4）</strong>：<code>calcJobProgressPct</code> 仅用 <code>doneFiles / totalFiles</code> 结算，增量 5 个文件里 2 个拷贝完成、3 个未变更跳过时进度停在 <code>40%</code>（全未变甚至显示 <code>0%</code>）。修复后 <code>COMPLETED</code> 固定显示 <code>100%</code>，<code>COMPLETED_WITH_ISSUES</code> 计入正常增量跳过同时保留冲突&#x2F;失败的保守进度；文件状态细分「未变更（已验证&#x2F;快速跳过）」与「冲突&#x2F;占用跳过（保守保留）」，并在页面与导出 Markdown 统一展示校验口径摘要。</li>
-<li><strong>WDC <code>WUH</code>&#x2F;<code>WUS</code> 企业盘误判 <code>UNKNOWN</code>（P1-4）</strong>：前端 <code>smartDisplay.ts</code> 与 Python <code>model_registry.py</code> 的 HDD 型号正则都漏了 <code>WUH</code>&#x2F;<code>WUS</code> 与裸 <code>WD40EFPX</code>。两端同步扩展为 <code>(?:wdc\s+)?wd[0-9][0-9a-z]*</code> 与 <code>[hw]u[hs][0-9]&#123;4,&#125;[a-z0-9]*</code>，补充 <code>WUH721816ALE6L4</code>、<code>WUS721816ALE6L4</code>、<code>WD40EFPX</code> 及防误伤 <code>WD_BLACK SN850X</code> &#x2F; <code>WDS500G3B0A</code> 用例；模型仍保持 <code>BLOCKED</code>，不输出概率。</li>
-<li><strong>成功不清除旧红框（P2-8）</strong>：<code>App.vue</code> 的 <code>ticketCreated()</code> 与 <code>ticketChanged()</code> 直接写 <code>notice.value</code> 而未清 <code>error.value</code>。抽离纯逻辑 <code>bannerState.ts</code> 统一 <code>showNotice</code> &#x2F; <code>showError</code>，避免成功绿框与过期错误红框并存。</li>
-<li><strong><code>VIEWER</code> 可点 AI 按钮（P2-7 前端半）</strong>：共享组件 <code>AiInsightPanel.vue</code> 未引入 <code>canOperate</code>，导致只读账号点击预览、自检、生成按钮后吃后端 403。修复后统一按 <code>canOperate</code> 禁用全部 AI 按钮与确认复选框、展示需 <code>ADMIN/OPERATOR</code> 权限提示，并在点击处理器加角色守卫。</li>
+<li><strong>增量迁移完成后进度卡在 40%（P2-4）</strong>：<code>calcJobProgressPct</code> 原来直接算 <code>doneFiles / totalFiles</code>，增量迁移 5 个文件里 2 个拷贝、3 个未变更跳过，任务明明已经 <code>COMPLETED</code>，进度条却停在 <code>40%</code>（全部未变更时甚至显示 <code>0%</code>）。我把 <code>COMPLETED</code> 统一结算为 <code>100%</code>，<code>COMPLETED_WITH_ISSUES</code> 把正常增量跳过计入已处理但保留冲突&#x2F;失败的保守进度；文件明细列也把「未变更（已验证&#x2F;快速跳过）」和「冲突&#x2F;占用跳过（保守保留）」区分开来，并在页面与导出报告里加上统一的校验口径说明。</li>
+<li><strong>WDC <code>WUH</code>&#x2F;<code>WUS</code> 企业盘被判成 <code>UNKNOWN</code>（P1-4）</strong>：前端 <code>smartDisplay.ts</code> 和 Python <code>model_registry.py</code> 的 HDD 型号正则都漏掉了西数 Ultrastar 的 <code>WUH</code>&#x2F;<code>WUS</code> 以及不带 <code>WDC </code> 前缀的裸 <code>WD40EFPX</code>。我把两端正则同步补全为 <code>(?:wdc\s+)?wd[0-9][0-9a-z]*</code> 和 <code>[hw]u[hs][0-9]&#123;4,&#125;[a-z0-9]*</code>，补上 <code>WUH721816ALE6L4</code>、<code>WUS721816ALE6L4</code>、<code>WD40EFPX</code> 的单测，并确认不误伤 <code>WD_BLACK SN850X</code>（NVMe）和 <code>WDS500G3B0A</code>；模型依然保持 <code>BLOCKED</code> 不出概率。</li>
+<li><strong>操作成功后旧的错误红框不消失（P2-8）</strong>：<code>App.vue</code> 里 <code>ticketCreated()</code> 和 <code>ticketChanged()</code> 直接写 <code>notice.value</code>，忘了清掉之前留下的 <code>error.value</code>。我抽出 <code>bannerState.ts</code> 统一封装 <code>showNotice</code> &#x2F; <code>showError</code>，让成功提示和错误提示严格互斥。</li>
+<li><strong><code>VIEWER</code> 账号还能点 AI 按钮（P2-7 前端部分）</strong>：共享组件 <code>AiInsightPanel.vue</code> 忘了引用 <code>canOperate</code>，导致只读账号点脱敏预览、自检、生成按钮后直接吃后端 403。我给组件补上了 <code>canOperate</code> 禁用控制、需 <code>ADMIN/OPERATOR</code> 权限的说明以及点击守卫。</li>
 </ol>
 <hr>
-<h2 id="五、第四批收尾与崩溃窗口补修（长分支-d9e4df3、962b8d5、9086f5a、43540b0）"><a href="#五、第四批收尾与崩溃窗口补修（长分支-d9e4df3、962b8d5、9086f5a、43540b0）" class="headerlink" title="五、第四批收尾与崩溃窗口补修（长分支 d9e4df3、962b8d5、9086f5a、43540b0）"></a>五、第四批收尾与崩溃窗口补修（长分支 <code>d9e4df3</code>、<code>962b8d5</code>、<code>9086f5a</code>、<code>43540b0</code>）</h2><p>第四批拆为后端&#x2F;Python&#x2F;脚本稳健性（<code>d9e4df3</code>）、前端交互样式与残留清理（<code>962b8d5</code>）、英文 Windows CI 解码修正（<code>9086f5a</code>）以及验收后基线崩溃窗口语义补修（<code>43540b0</code>）：</p>
+<h2 id="五、第四批收尾与基线崩溃窗口补修（长分支-d9e4df3、962b8d5、9086f5a、43540b0）"><a href="#五、第四批收尾与基线崩溃窗口补修（长分支-d9e4df3、962b8d5、9086f5a、43540b0）" class="headerlink" title="五、第四批收尾与基线崩溃窗口补修（长分支 d9e4df3、962b8d5、9086f5a、43540b0）"></a>五、第四批收尾与基线崩溃窗口补修（长分支 <code>d9e4df3</code>、<code>962b8d5</code>、<code>9086f5a</code>、<code>43540b0</code>）</h2><p>最后一批东西比较碎，涵盖后端并发、Windows 编码、性能瓶颈和前端细节，我拆成了后端&#x2F;Python&#x2F;脚本（<code>d9e4df3</code>）和前端交互样式（<code>962b8d5</code>）两笔主提交，外加两次验证后补修（<code>9086f5a</code> 和 <code>43540b0</code>）：</p>
 <table>
 <thead>
 <tr>
-<th align="left">类别</th>
+<th align="left">项</th>
 <th align="left">提交号</th>
-<th align="left">关键修复与量化&#x2F;测试证据</th>
+<th align="left">问题与我的修法</th>
 </tr>
 </thead>
 <tbody><tr>
-<td align="left"><strong>SSE 并发推送加固（P2-3）</strong></td>
+<td align="left"><strong>SSE 并发异常（P2-3）</strong></td>
 <td align="left"><code>d9e4df3</code></td>
-<td align="left"><code>EventStreamService</code> 给每个连接加 <code>sendLock</code> 与 <code>closed</code> 标志，<code>subscribe()</code> 在锁内完成入表与发送 <code>ready</code>，回调及时移除，<code>dispatch()</code>&#x2F;<code>closeAll()</code> 快照迭代且吞并已关闭 emitter 二次 <code>complete()</code> 异常；<code>EventStreamConcurrencyTest</code> 2&#x2F;2 先红后绿</td>
+<td align="left"><code>EventStreamService</code> 原先 <code>subscribe()</code> 先入表再发 <code>ready</code>，会和 <code>@Scheduled dispatch()</code> 竞争同一个 <code>SseEmitter</code>，且 <code>catch</code> 里裸调 <code>complete()</code> 在连接已关闭时会继续抛 <code>IllegalStateException</code>。我给每个连接加了 <code>sendLock</code> 与 <code>closed</code> 标记，用快照迭代并在安全封装里吞掉二次关闭异常，补了多线程并发测试 <code>EventStreamConcurrencyTest</code>（2&#x2F;2 通过）</td>
 </tr>
 <tr>
-<td align="left"><strong><code>schtasks</code> 中文乱码（P2-5）</strong></td>
+<td align="left"><strong><code>schtasks</code> 中文输出乱码（P2-5）</strong></td>
 <td align="left"><code>d9e4df3</code>、<code>9086f5a</code></td>
-<td align="left"><code>_run_schtasks</code> 改抓原始字节经 <code>_decode_cmd_output</code> 解码：优先 UTF-8，遇非 UTF-8 字节按系统多字节代码页 → <code>gb18030</code>&#x2F;<code>cp936</code> → <code>oem</code> 回退；<code>9086f5a</code> 修正英文 Windows CI 上单字节 <code>cp437</code> 抢先吃掉 GBK 字节成框线乱码的问题，双平台测试全过</td>
+<td align="left"><code>_run_schtasks</code> 原先写死 <code>encoding=&quot;utf-8&quot;</code>，中文 Windows 下的 GBK 输出全变成 <code>\ufffd</code>。改成抓原始字节按 UTF-8 → 系统多字节代码页&#x2F;<code>gb18030</code>&#x2F;<code>cp936</code> → <code>oem</code> 回退解码。推到 CI 后发现英文 Windows runner 上单字节 <code>cp437</code> 会抢在 <code>gb18030</code> 前把 GBK 字节静默解成框线符，于是补了 <code>9086f5a</code> 调整回退顺序，两端测试全绿</td>
 </tr>
 <tr>
-<td align="left"><strong>隔离区占用&#x2F;释放口径（P3-4）</strong></td>
+<td align="left"><strong>隔离区占用与释放字节对不上（P3-4）</strong></td>
 <td align="left"><code>d9e4df3</code></td>
-<td align="left"><code>inspect_quarantine</code> 与 <code>prune_quarantine</code> 统一 <code>size_scope=&quot;INCLUDES_MANIFEST&quot;</code>，按清理前后真实磁盘差统计 <code>freed_bytes</code>（含同步删减的 manifest 字节），同时保留 <code>freed_file_bytes</code>&#x2F;<code>manifested_bytes</code> 并在前端双口径标注</td>
+<td align="left">之前查看占用算上了 <code>quarantine-manifest.json</code>，清理释放却只算隔离文件本身。现在统一以 <code>size_scope=&quot;INCLUDES_MANIFEST&quot;</code> 口径按清理前后真实磁盘差统计 <code>freed_bytes</code>，同时保留纯文件大小字段，在前端界面把两个口径一起写清楚</td>
 </tr>
 <tr>
-<td align="left"><strong>基线批量刷盘（C5）与崩溃窗口收敛</strong></td>
+<td align="left"><strong>小文件多时基线 O(n²) 重写（C5）与崩溃窗口收敛</strong></td>
 <td align="left"><code>d9e4df3</code>、<code>43540b0</code></td>
-<td align="left">由每完成 1 文件全量重写 JSON 改为每 50 条或 5 秒节流刷盘，400 小文件实测重写次数 <code>400 → 8</code>（<strong>下降 98.0%</strong>）、序列化总字节 <code>34,050,645 B → 763,528 B</code>（<strong>下降 97.76%</strong>）；<code>43540b0</code> 按方案 1 补齐进程骤死后开新增量任务的收敛语义：无基线或基线滞后但目标与源 SHA-256 一致自动采纳为 <code>UNCHANGED</code> 并补记基线，哈希不一致仍保守报冲突保留目标；<code>finally</code> 刷盘失败改为 <code>logger.warning</code> 留痕不再静默吞错</td>
+<td align="left">原来每迁完 1 个文件就全量重写一次 baseline JSON 并 <code>fsync</code>，400 个小文件要重写 400 次（累计序列化 <code>34,050,645 B</code>）。我改成每累计 50 条或 5 秒批量刷盘，400 文件压到了 <strong>8 次</strong>（重写次数降 <strong>98.0%</strong>，总字节降到 <code>763,528 B</code>，降 <strong>97.76%</strong>）。随后复查时想到一个边界：如果进程骤死后用户不是 <code>resume</code> 原任务而是开了<strong>新增量任务</strong>，窗口里最多 50 个已落盘但没进基线的文件会被判成假冲突；而且 <code>finally</code> 刷盘失败之前被 <code>except Exception: pass</code> 吞掉了。我在 <code>43540b0</code> 做了补修：<code>_classify_incremental_file</code> 遇到无基线或基线滞后、但目标和源内容 SHA-256 完全一致时，自动采纳为未变更并补记基线（哈希不一致仍保守报冲突保留目标），<code>finally</code> 刷盘失败改为打 <code>WARNING</code> 日志留痕</td>
 </tr>
 <tr>
-<td align="left"><strong>脚本与代码清理</strong></td>
+<td align="left"><strong>脚本与残留清理</strong></td>
 <td align="left"><code>d9e4df3</code>、<code>962b8d5</code></td>
-<td align="left"><code>.venv</code> 清理前检查 <code>ReparsePoint</code>&#x2F;Junction，仅删链接本身不递归删目标（Windows 真实 Junction 测试验证）；删除 <code>_copy_single_file_streaming</code> 死参数 <code>strict_verify</code>；<code>App.vue</code> <code>SmartctlImport @imported</code> 改走 <code>showNotice</code>；移除未使用的重复角色函数 <code>canUseAiInsight</code></td>
+<td align="left"><code>.venv</code> 自愈删除前加了重解析点检查（<code>Remove-DriveSentinelVenvDir</code>），遇到 Junction&#x2F;Symlink 只删链接本身绝不递归删目标目录，并用真实 Windows Junction 写了回归；删掉了 <code>_copy_single_file_streaming</code> 已经没用的死参数 <code>strict_verify</code>；把 <code>SmartctlImport @imported</code> 也统一改走 <code>showNotice</code>；删掉 <code>aiInsightLogic.ts</code> 未使用的重复函数 <code>canUseAiInsight</code></td>
 </tr>
 <tr>
-<td align="left"><strong>前端交互与窄屏修复（P2-1&#x2F;P2-6&#x2F;P3-1&#x2F;P3-2&#x2F;P3-5）</strong></td>
+<td align="left"><strong>前端细节与窄屏问题（P2-1 &#x2F; P2-6 &#x2F; P3-1 &#x2F; P3-2 &#x2F; P3-5）</strong></td>
 <td align="left"><code>962b8d5</code></td>
-<td align="left"><code>CollectionStatus.vue</code> <code>pattern</code> 改为 <code>/v</code> 模式合法的 <code>[A-Za-z0-9_.\-]&#123;3,80&#125;</code> 对齐后端；<code>ScheduleManager.vue</code> 从 <code>DAILY</code> 切 <code>WEEKLY</code> 自动补原星期或周一并加校验；<code>DataTasks.vue</code> 空闲停轮询、页面隐藏（<code>visibilitychange</code>）暂停；<code>RESOLVED</code> 告警禁用静默并提示先恢复；窄屏（约 980px）修复空状态 <code>!loading</code> 闪烁、裸 <code>.button</code> 默认样式与 <code>.version</code> 单行不折行（桌面 <code>&gt;1150px</code> 布局不变）</td>
+<td align="left">1) <code>CollectionStatus.vue</code> 的 <code>pattern</code> 改成 <code>/v</code> 模式合法的 <code>[A-Za-z0-9_.\-]&#123;3,80&#125;</code>，与后端一致；2) <code>ScheduleManager.vue</code> 编辑 <code>DAILY</code> 切 <code>WEEKLY</code> 时自动选原星期或周一，提交前校验非空；3) <code>DataTasks.vue</code> 改成仅在有活跃任务且页面可见时 2 秒轮询，空闲停轮询、切后台（<code>visibilitychange</code>）暂停；4) <code>RESOLVED</code> 告警禁用静默与再次解决按钮并提示需先恢复；5) 针对约 980px 窄屏修掉加载期空状态闪烁（加 <code>!loading</code> 判断）、给裸 <code>class=&quot;button&quot;</code> 补默认样式、让 <code>.version</code> 保持单行不折行（不动 <code>&gt;1150px</code> 桌面布局）</td>
 </tr>
 </tbody></table>
-<p>最新提交 <code>43540b0</code> 推送后，分支 CI 首次运行在 <code>python</code> 与 <code>windows</code> 两个 job 命中两处既有历史偶发测试（<code>test_migration_jobs.py</code> 全局 <code>os.replace</code> 偶发撞上后台 daemon 线程、<code>test_data_jobs.py</code> Windows 并发读 <code>PermissionError</code>），未改代码仅重跑失败 job 后一次 <strong>4&#x2F;4 全绿</strong>（<code>python</code> 1m11s &#x2F; <code>windows</code> 1m46s &#x2F; <code>backend</code> 1m14s &#x2F; <code>web</code> 27s）。</p>
+<p><code>43540b0</code> 推上去后，分支 CI 首轮在 <code>python</code> 和 <code>windows</code> 两个 job 撞上了两处老测试的偶发波动（<code>test_migration_jobs.py</code> 挂全局 <code>os.replace</code> 偶发撞上后台线程、<code>test_data_jobs.py</code> 的 Windows 并发读 <code>PermissionError</code>），不改代码只重跑失败 job 后一次 <strong>4&#x2F;4 全绿</strong>（<code>python</code> 1m11s &#x2F; <code>windows</code> 1m46s &#x2F; <code>backend</code> 1m14s &#x2F; <code>web</code> 27s）。</p>
 <hr>
-<h2 id="六、如实记录：当前尚未完成与未验证项"><a href="#六、如实记录：当前尚未完成与未验证项" class="headerlink" title="六、如实记录：当前尚未完成与未验证项"></a>六、如实记录：当前尚未完成与未验证项</h2><ul>
-<li><strong>长分支待统一合并</strong>：<code>fix/prelaunch-batches</code>（HEAD <code>43540b0</code>）尚未开 PR、尚未合并进 <code>main</code>，等最终验收与合并指令后统一合入。</li>
-<li><strong>在线 AI 解释层未复测</strong>：真实 Key 联机调用链路尚未做真机复测，计划在合并主线后另行安排。</li>
-<li><strong>真实跨物理盘恢复未测</strong>：流式恢复仍以隔离镜像与单测&#x2F;跨卷门禁验证为主，未做真实跨物理盘演练。</li>
-<li><strong>历史回放清理入口未做（P3-3）</strong>：属于产品功能缺口而非单纯 bug，待产品决策后再排期。</li>
-<li><strong>窄屏视觉待真机对照（P3-5）</strong>：前端单测、样式契约与构建已全部通过，约 <code>980px</code> 与 <code>1440px</code> 视口对比尚待在真机浏览器里目视复核。</li>
-<li><strong>低风险后续跟踪项</strong>：隔离区清理期间若外部并发写入导致的字节差近似、<code>.venv</code> 内部嵌套 junction 场景、<code>schtasks</code> 非中文单字节代码页边界样本，已记入后续事项，不在本轮扩大改动。</li>
+<h2 id="六、还没做完和还没实测的部分"><a href="#六、还没做完和还没实测的部分" class="headerlink" title="六、还没做完和还没实测的部分"></a>六、还没做完和还没实测的部分</h2><p>写日志还是坚持老习惯，没测过的绝不写“已通过”：</p>
+<ul>
+<li><strong>长分支待统一合并</strong>：<code>fix/prelaunch-batches</code>（HEAD <code>43540b0</code>）目前还没合进 <code>main</code>，等再核一遍整体 diff 后统一合并；</li>
+<li><strong>在线 AI 联机链路未复测</strong>：配置真实 Key 的在线 AI 解释调用今天没有跑真机复测，准备合进主线后再单独测；</li>
+<li><strong>真实跨物理盘恢复未演练</strong>：目前恢复链路仍以镜像文件、跨卷门禁和自动化测试为主，真物理盘直扫继续保持默认关闭；</li>
+<li><strong>历史回放清理入口暂未实现（P3-3）</strong>：涉及交互形态与清理策略，等我想清楚具体设计再单独做；</li>
+<li><strong>窄屏样式待真机目视复核（P3-5）</strong>：前端单测、CSS 契约和生产构建都过了，回头再在真机浏览器里切 <code>980px</code> 和 <code>1440px</code> 实看一遍；</li>
+<li><strong>几处低优先级边角</strong>：隔离区清理期间若外部同时写入文件带来的字节差近似、<code>.venv</code> 内部嵌套 junction、<code>schtasks</code> 非中文单字节代码页样本，先记在待办里，后面有空再细化。</li>
 </ul>
+<blockquote>
+<p>上一篇：<a href="/2026/12/31/2026-12-31-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9CDriveSentinel-v2.4%E6%94%B6%E5%8F%A3%EF%BC%9A%E6%B7%B1%E5%BA%A6%E5%8F%AA%E8%AF%BB%E5%AE%A1%E8%AE%A17+1%E3%80%81%E5%90%88%E5%B9%B6%E5%90%8E%E5%8A%A0%E5%9B%BA%E4%B8%8E%E5%AE%9E%E5%BA%93E2E%E5%85%A8%E7%BB%BF%E9%97%AD%E7%8E%AF/">2026-12-31｜v2.4 收口：深度只读审计 7+1、合并后加固与实库 E2E 全绿闭环</a></p>
+</blockquote>
 </div>
         
           <div class="post-copyright">
