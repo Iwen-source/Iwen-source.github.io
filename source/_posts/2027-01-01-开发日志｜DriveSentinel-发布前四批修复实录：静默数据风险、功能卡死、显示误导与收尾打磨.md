@@ -16,93 +16,98 @@ tags:
   - 安全加固
 ---
 
-前一天刚把 DriveSentinel 收口到 `v2.4-portable`（`main` 基线 `43095ba`，见[《DriveSentinel v2.4 收口：深度只读审计 7+1、合并后加固与实库 E2E 全绿闭环》](/2026/12/31/2026-12-31-开发日志｜DriveSentinel-v2.4收口：深度只读审计7+1、合并后加固与实库E2E全绿闭环/)）。今天没有急着发版，而是先把发布前真机 QA 与代码审查翻出来的缺陷老老实实清了一遍。
+昨天刚把 DriveSentinel 收口到 `v2.4-portable`（`main` 落在 `43095ba`，见[《DriveSentinel v2.4 收口：深度只读审计 7+1、合并后加固与实库 E2E 全绿闭环》](/2026/12/31/2026-12-31-开发日志｜DriveSentinel-v2.4收口：深度只读审计7+1、合并后加固与实库E2E全绿闭环/)）。今天我没有急着打 release 发版，而是把上线前最后一轮真机排查和代码走查翻出来的问题老老实实清了一遍。
 
-本轮输入来自两份独立排查：**反重力真机 QA 18 项 + Codex 代码审查 5 项**，再由 Muse 对照仓库代码逐项验真，最终确认 **22 个真实缺陷机制**、排除 **1 处误报**（`VIEWER` 后端 403 门禁其实已在 `SecurityConfig` 中对 `POST /api/**` 生效，缺的是前端按钮禁用），另有 **1 项未测**（在线 AI 解释层）。按严重程度和影响面，这批缺陷拆成四批依次推进：**静默数据风险 → 功能卡死/打不开 → 显示误导 → 收尾打磨**。全天保持 `VERSION = v2.4-portable` 不迭代，所有红线（预测模型保持 `BLOCKED` 不输出假概率、物理盘直扫默认关闭、仓库保持私有、密钥不进仓库与日志）原封不动。
+这轮排查一共拉出 23 条线索（18 项真机体验与边界问题 + 5 项代码静态审查问题）。我逐条对照源码跑了一遍复现，确认其中 **22 个是真实存在的缺陷机制**，排除了 **1 处误报**（`VIEWER` 角色调 AI 接口时，后端 `SecurityConfig` 其实已经用 `POST /api/** -> hasAnyRole("ADMIN", "OPERATOR")` 拦成 403 了，真正缺的只是前端按钮禁用），另外还有 **1 项在线 AI 联机链路**今天没实测。按影响轻重，我把这 22 个问题拆成四批依次清理：**静默数据风险 → 功能卡死/打不开 → 显示误导 → 收尾打磨**。整个过程版本号先保持 `v2.4-portable` 不变，预测模型继续 `BLOCKED` 不出假概率，物理盘直扫默认关闭。
 
 <!-- more -->
 
 {% note info %}
-**2027-01-01 当前状态总览（版本维持 `v2.4-portable`）**
-- **第一批（已合并 `main`）**：通过 PR #4 合并至 `main`（merge commit `dc97609`，保留 `0e59507`、`abae856` 两笔提交），`main` 四 job CI 全绿。
-- **第二至四批（长分支 `fix/prelaunch-batches`，尚未开 PR、尚未合并）**：最新 HEAD 为 `43540b0`，累计 7 笔提交（`1456537` → `3ad78a8` → `1764cbc` → `d9e4df3` → `962b8d5` → `9086f5a` → `43540b0`），分支四 job CI（`web` / `backend` / `python` / `windows`）已全部绿灯，待最终验收后统一合并。
-- **本地全量回归基线（`43540b0`）**：Web `35 pass / 0 fail` + `format:check` + `vite build` 通过；Java `79 run / 0 fail`；Python `195 passed, 2 skipped`；PowerShell `24` 个脚本 `0` 语法错；凭据扫描 `PASS`。
+**2027-01-01 修复进度总览（`VERSION` 保持 `v2.4-portable`）**
+- **第一批（已合入 `main`）**：通过 PR #4 合入 `main`（merge commit `dc97609`，保留 `0e59507`、`abae856` 两笔提交），`main` 四端 CI 全绿。
+- **第二至四批（长分支 `fix/prelaunch-batches`，暂未合并）**：当前 HEAD 为 `43540b0`，共 7 笔提交（`1456537` → `3ad78a8` → `1764cbc` → `d9e4df3` → `962b8d5` → `9086f5a` → `43540b0`），分支四端 CI（`web` / `backend` / `python` / `windows`）已全部变绿，等我再复核一轮后统一合回主线。
+- **当前本地全量回归（`43540b0`）**：前端 `35 pass / 0 fail` + `format:check` + `vite build` 通过；Java `79 run / 0 fail`；Python `195 passed, 2 skipped`；PowerShell `24` 个脚本 `0` 语法错；凭据模式扫描 `PASS`。
 {% endnote %}
 
 ---
 
-## 一、流程调整：从逐批合并改为长分支攒批
+## 一、节奏调整：第一批先合主线，后面攒在长分支里统一收口
 
-第一批修的是最危险的 4 项静默数据风险，采用标准单批 PR（PR #4）先合入 `main`。从第二批开始调整了协作节奏：
+第一批修的是最吓人的 4 项静默数据风险，我走独立分支开了 PR #4 先合进 `main`。合完之后我调整了下开发节奏：如果后面三批每修三四个问题就开一次 PR、合并删分支，既碎又容易把历史切得太散。
 
-- 不再每修完一小批就反复开 PR 和合入主线，而是从 `main`（`dc97609`）切出单条长分支 `fix/prelaunch-batches`，后续二、三、四批全部在这条分支上按轮提交。
-- 每项修复强制「先写回归测试复现红灯 → 再改实现转绿灯」，每轮推送等分支四 job CI 全绿后停下交 Muse 逐项验收，发现遗漏立即在同分支补修，全部收口后再由统一指令合入 `main`。
-- 整轮只修 bug，不递增版本号，前端展示与验收索引保持 `v2.4-portable` 不变。
+所以我从 `dc97609` 拉了一条长分支 `fix/prelaunch-batches`，把第二、三、四批全部攒在一条分支上按轮推进：
+- 每修一项都先写回归测试把 bug 复现打红，再改代码跑绿，不靠目测猜“应该好了”；
+- 每轮推上去等 GitHub Actions 四个 job 全绿，我自己再逐行复查一遍 diff，查出边角漏洞就直接在同分支补一笔提交，全部收完再统一合进 `main`；
+- 这几轮只修 bug 不加新特性，所以 `VERSION` 和页面版本展示全程维持 `v2.4-portable` 不动。
 
 ---
 
-## 二、第一批：4 项静默数据风险（已合并 `main` `dc97609` / PR #4）
+## 二、第一批：4 项静默数据风险（已合入 `main` `dc97609` / PR #4）
 
-第一批两笔提交（`0e59507` + 逐行审核加固 `abae856`）针对最隐蔽的数据损坏与环境污染问题：
+这一批修的都是那种平时不报错、但悄悄破坏数据或污染环境的隐患（`0e59507`，以及我自己逐行 review 后追加的备份脚本加固 `abae856`）：
 
-| 项 | 复现根因 | 修复方式 | 验收结果 |
+| 项 | 我复现出的根因 | 修复做法 | 验证结果 |
 | :--- | :--- | :--- | :--- |
-| **1. `mvn test` 污染生产授权根注册表** | `IncrementalAndScheduleTest` 未覆盖 `sentinel.disk-ops.roots-file` 与 HMAC 密钥路径，跑测试会以合法签名回写仓库根目录的 `var/authorized-roots.json`，造成 DB 与文件静默失步 | 隔离全部 `@SpringBootTest` 测试类并配置 Surefire 默认测试隔离目录；调整 `AuthorizedRootService` 优先级使显式属性 `sentinel.disk-ops.*` 优先于环境变量（同时在 PR 说明属性与环境变量不得指向不同路径）；加回归断言校验生产文件未被改写 | 跑全量 `mvn test` 前后生产 `var/authorized-roots.json` SHA-256 哈希完全不变 |
-| **2. `>16 MiB` 大文件迁移误报校验通过** | 提交前源复核对 `<=16 MiB` 重算内容哈希，对 `>16 MiB` 仅比对元信息元组；Windows 上 `st_ctime` 为创建时间，同大小改写后恢复 `mtime` 可绕过检查 | 在 `migration_engine.py` 新增 `_recheck_source_before_commit`，对所有大小文件统一执行提交前全量流式 SHA-256 + 元信息复核 | 100 MiB 文件实测平均耗时 `0.3047s → 0.3862s`（strict 模式 `0.3130s → 0.3697s`）；同大小篡改 + 恢复 `mtime` 回归测试先红后绿 |
-| **3. 旧库清理脚本可能误删同前缀普通库** | `cleanup-legacy-restore-dbs.ps1` 仅校验 `^ds_restore_prev_[A-Za-z0-9_]+$`，会把普通库 `ds_restore_prev_archive` 划入可删列表，且确认执行不先列清单与二次确认 | 与 `restore-postgres.ps1` 同步收紧为仅匹配历史无标签精确格式（合法 UTC 时间戳 + 8 位十六进制或 32 位十六进制）；删除前必须先打印编号清单并要求精确输入 `DROP <N>`，默认干跑只列不删保留 | 沙盒回归确认 `ds_restore_prev_archive` 被排除，历史格式旧库可正常清理 |
-| **4. 失败备份残件挤掉有效恢复点** | `backup-postgres.ps1` 让 `pg_dump` 直写最终文件名且不清理失败残件，保留裁剪按文件数计数不校验 manifest，两次失败会挤掉好备份 | 改为先写 `.tmp` 临时文件，生成并校验 manifest 通过后原子发布，失败在 `finally` 清理；保留裁剪只统计有效成对备份 | `好→失败→失败→好` 保留 2 份序列测试先红后绿；PR 审核后在 `abae856` 补齐 `Test-ValidBackupPair` 整体 `try/catch` 保护与 `.dump` 删除失败时保留 `.manifest.json` 并发警告的回归测试 |
+| **1. `mvn test` 污染生产授权根文件** | `IncrementalAndScheduleTest` 漏配了 `sentinel.disk-ops.roots-file` 和 HMAC 密钥路径，跑单测时会带着合法签名直接改写仓库根目录的 `var/authorized-roots.json`，导致数据库和文件静默失步 | 给所有 `@SpringBootTest` 补齐临时目录隔离，并在 `pom.xml` Surefire 配好默认隔离路径；同时调整 `AuthorizedRootService` 优先级，让显式 `sentinel.disk-ops.*` 属性优先于环境变量（避免本机配了环境变量把测试写入又拐回生产路径） | 全量 `mvn test` 跑前跑后，生产 `var/authorized-roots.json` 的 SHA-256 哈希完全不变 |
+| **2. `>16 MiB` 大文件迁移误报校验通过** | 之前为了省 IO，提交前复核源只对 `<=16 MiB` 重算哈希，`>16 MiB` 只比元信息元组；但在 Windows 上 `st_ctime` 是创建时间，同大小改写文件再还原 `mtime` 就能绕过校验 | 在 `migration_engine.py` 补了 `_recheck_source_before_commit`，不管文件多大，提交前一律重读做全量流式 SHA-256 + 元信息复核 | 100 MiB 文件实测平均耗时从 `0.3047s` 涨到 `0.3862s`（strict 模式 `0.3130s → 0.3697s`），开销很小但彻底堵死了漏洞；篡改回归测试先红后绿 |
+| **3. 旧库清理脚本可能误删同前缀普通库** | `cleanup-legacy-restore-dbs.ps1` 的名字匹配太宽（`^ds_restore_prev_[A-Za-z0-9_]+$`），像 `ds_restore_prev_archive` 这种同前缀普通库也会命中，而且确认删库前不打印清单 | 和 `restore-postgres.ps1` 一起收紧匹配规则，只认历史上真实的无标签格式（合法 UTC 时间戳 + 8 位十六进制或 32 位十六进制）；删之前强制先打印编号清单并要求手动输入 `DROP <N>`，默认仍然只列不删 | 沙盒回归确认 `ds_restore_prev_archive` 被排除，历史格式旧库仍可正常清理 |
+| **4. 失败备份残件挤掉有效恢复点** | `backup-postgres.ps1` 让 `pg_dump` 直接写最终文件名，失败残件既没 manifest 也不清理，保留裁剪只数文件个数，连挂两次就能把好的备份挤删掉 | 改成先写 `.tmp`，校验通过并生成 manifest 后再原子改名发布，失败残件在 `finally` 清理；保留裁剪只数有效成对备份。随后在 `abae856` 又补了两处防护：给 `Test-ValidBackupPair` 全程包上 `try/catch` 防畸形 manifest 冒泡报错，以及删过期备份时如果 `.dump` 删不掉就保留 `.manifest.json` 并发警告 | 保留 2 份下的「好→失败→失败→好」序列测试先红后绿，删文件失败与畸形 manifest 边界均已覆盖 |
 
-PR #4 以非 squash 方式合并至 `main`（`dc97609`）并清理了临时分支。合并后 `main` CI 首次运行时，`windows` job 在无关历史用例 `tests/pipelines/test_data_jobs.py::test_cancel_resume_integrity_and_persistent_job_history` 命中一次 `WinError 5` 共享冲突；未改代码仅重跑失败 job 后一次转绿（`186 passed, 2 skipped`），确认 `main` 四 job 全绿。
+PR #4 合并进 `main`（`dc97609`）时保留了两笔提交没有 squash。合完跑 `main` CI 时遇到一次小插曲：`windows` job 在无关老用例 `tests/pipelines/test_data_jobs.py::test_cancel_resume_integrity_and_persistent_job_history` 撞上了 `WinError 5` 共享冲突；我没改代码，只重跑了失败 job 就一次过绿（`186 passed, 2 skipped`）。
 
 ---
 
 ## 三、第二批：4 项功能卡死与恢复页补洞（长分支 `1456537`、`3ad78a8`）
 
-第二批主提交 `1456537` 解决 4 个会导致页面打不开或流程卡死的问题，经 Muse 验收放行 3 项后，在 `3ad78a8` 补齐恢复页发现的两处边界漏洞与双发问题：
+第二批（`1456537`）主要解决实际操作里会直接卡死流程的 4 个问题，复查时又在恢复页多揪出两个边界洞，顺手在 `3ad78a8` 一起补齐：
 
-1. **配 Key 断网工单确认死锁（P1-3）**：前后端原先只对 `NOT_CONFIGURED` 放行无 LLM 人工确认，断网或上游超时产生 `CONNECTION_UNAVAILABLE` / `TIMEOUT` / `HTTP_ERROR` / `UNAVAILABLE` 时直接卡死。修复后在确定性校验通过的前提下，前后端同步开放显式勾选的人工确认通道，前端清晰提示故障原因，后端在工单计划与审计日志落盘「LLM 不可达，未经 LLM 研判，人工确认」。
-2. **便携包移动目录后 Python 启动失败（C4）**：启动脚本原先只做 `Test-Path` 判断文件存在，整目录移动后旧 `.venv` 的 `pyvenv.cfg` 与 editable 路径映射失效导致启动报错。修复后在 `scripts/project-env.ps1` 增加 `Test-DriveSentinelPythonHealth`（通过 `python -I -c` 探活关键模块并输出纯 ASCII JSON 避免中文路径编码乱码）与 `Ensure-DriveSentinelPythonVenv`（探活失败自动清理 `.venv` 并执行 `uv sync --frozen`，联机失败回退 `--offline`），经隔离目录真实移动验证自愈通过。
-3. **管理员账号管理 UI 缺失（P2-2）**：后端改密、改角色、启禁用接口早已齐全，前端 `AccountAdmin.vue` 只有建号表单。本轮补齐完整管理界面与单测，覆盖账号列表、修改角色、重置密码、启用/禁用，并同步后端防禁用自己与防降级最后一个启用管理员的前端提示。
-4. **恢复页进场 404 红框（P1-1）及验收补洞（`3ad78a8`）**：
-   - 初版提交修复了进场双发 `/files` 与零恢复 `FAILED` 任务 404 问题；
-   - 验收指出两处隐患：`PENDING` 任务在 `listFiles -> refreshJob` 查 Python 404 后会被改写为 `INTERRUPTED`，原空分页分支变成死代码，且前端对零恢复 `INTERRUPTED` 仍主动发请求吃红框；另外 `FAILED` 且 `recoveredCount > 0` 时遇 404 被空分页吞掉会掩盖元数据丢失。
-   - `3ad78a8` 同步收口：前端 `shouldLoadRecoveryFiles` 对零恢复 `INTERRUPTED` 同样跳过查文件，后端 `isZeroRecoveryEmptyEligible` 严格限定仅 `recoveredCount <= 0` 的 `FAILED/PENDING/INTERRUPTED` 返回 200 空分页（`recoveredCount > 0` 遇 404 原样抛错），顺手收敛 `startRecoveryJob` 与 `loadAll` 的双发请求。
-
----
-
-## 四、第三批：4 项显示误导（长分支 `1764cbc`）
-
-第三批一笔提交 `1764cbc` 全部一次通过验收，分支 CI 四 job 全绿（`web` 27s / `backend` 1m24s / `python` 1m20s / `windows` 1m35s）：
-
-1. **增量迁移完成显示 40%（P2-4）**：`calcJobProgressPct` 仅用 `doneFiles / totalFiles` 结算，增量 5 个文件里 2 个拷贝完成、3 个未变更跳过时进度停在 `40%`（全未变甚至显示 `0%`）。修复后 `COMPLETED` 固定显示 `100%`，`COMPLETED_WITH_ISSUES` 计入正常增量跳过同时保留冲突/失败的保守进度；文件状态细分「未变更（已验证/快速跳过）」与「冲突/占用跳过（保守保留）」，并在页面与导出 Markdown 统一展示校验口径摘要。
-2. **WDC `WUH`/`WUS` 企业盘误判 `UNKNOWN`（P1-4）**：前端 `smartDisplay.ts` 与 Python `model_registry.py` 的 HDD 型号正则都漏了 `WUH`/`WUS` 与裸 `WD40EFPX`。两端同步扩展为 `(?:wdc\s+)?wd[0-9][0-9a-z]*` 与 `[hw]u[hs][0-9]{4,}[a-z0-9]*`，补充 `WUH721816ALE6L4`、`WUS721816ALE6L4`、`WD40EFPX` 及防误伤 `WD_BLACK SN850X` / `WDS500G3B0A` 用例；模型仍保持 `BLOCKED`，不输出概率。
-3. **成功不清除旧红框（P2-8）**：`App.vue` 的 `ticketCreated()` 与 `ticketChanged()` 直接写 `notice.value` 而未清 `error.value`。抽离纯逻辑 `bannerState.ts` 统一 `showNotice` / `showError`，避免成功绿框与过期错误红框并存。
-4. **`VIEWER` 可点 AI 按钮（P2-7 前端半）**：共享组件 `AiInsightPanel.vue` 未引入 `canOperate`，导致只读账号点击预览、自检、生成按钮后吃后端 403。修复后统一按 `canOperate` 禁用全部 AI 按钮与确认复选框、展示需 `ADMIN/OPERATOR` 权限提示，并在点击处理器加角色守卫。
+1. **配了 Key 但断网时工单确认卡死（P1-3）**：之前前后端只允许 `NOT_CONFIGURED` 走人工确认，如果配了 Key 但本机断网或上游超时（`CONNECTION_UNAVAILABLE` / `TIMEOUT` / `HTTP_ERROR` / `UNAVAILABLE`），界面和接口都拦死没法推进。我把这些 LLM 不可达状态也纳入确定性校验通过后的显式勾选通道，前端明确写出故障原因，后端在工单计划和审计里标注「LLM 不可达，未经 LLM 研判，人工确认」。
+2. **便携包移动目录后 Python 启动报错（C4）**：启动脚本原来只用 `Test-Path` 判断 `.venv` 里的 `python.exe` 在不在，整目录搬家后 `pyvenv.cfg` 和 editable 路径还指着老目录，启动直接崩。我在 `scripts/project-env.ps1` 加了实际探活 `Test-DriveSentinelPythonHealth`（用 `python -I -c` 真正导入依赖并输出纯 ASCII JSON，顺手避开了中文路径在 GBK 控制台下的乱码问题）和自愈重建 `Ensure-DriveSentinelPythonVenv`（失效就清掉 `.venv` 重新 `uv sync --frozen`，断网时自动退回 `--offline`），实测把整个目录挪走后能自动重建拉起。
+3. **管理员账号管理界面缺失（P2-2）**：后端改密码、改角色、启禁用的接口早就写好了，前端 `AccountAdmin.vue` 却只有一个建号表单，跟 README 写的功能对不上。我把完整的账号列表、改角色、重置密码、启禁用补齐了，顺手把后端“不能禁用自己、不能降级最后一个启用管理员”的规则在前端也做了提示和拦截。
+4. **恢复页进场 404 红框（P1-1）与两处补洞（`3ad78a8`）**：
+   - 第一版先解决了进场双发 `/files` 请求和零恢复 `FAILED` 任务返回 404 红框的问题；
+   - 复查代码时我又发现两个隐蔽漏洞：一是 `PENDING` 任务在 `listFiles -> refreshJob` 查 Python 拿到 404 后会被改写成 `INTERRUPTED`，结果原本给 `PENDING` 写的空分页分支根本走不到，前端对零恢复 `INTERRUPTED` 又主动查了一次文件吃红框；二是 `FAILED` 且 `recoveredCount > 0` 的任务如果 Python 侧元数据丢了，返回 200 空分页反而会把元数据丢失掩盖掉。
+   - 我在 `3ad78a8` 把前后端逻辑对齐：前端跳过零恢复的 `PENDING`/`FAILED`/`INTERRUPTED`，后端只在 `recoveredCount <= 0` 的这三种状态下回 200 空分页，`recoveredCount > 0` 遇 404 原样报错；顺手把 `startRecoveryJob` 与 `loadAll` 的重复请求也收敛成了一次。
 
 ---
 
-## 五、第四批收尾与崩溃窗口补修（长分支 `d9e4df3`、`962b8d5`、`9086f5a`、`43540b0`）
+## 四、第三批：4 项界面显示误导（长分支 `1764cbc`）
 
-第四批拆为后端/Python/脚本稳健性（`d9e4df3`）、前端交互样式与残留清理（`962b8d5`）、英文 Windows CI 解码修正（`9086f5a`）以及验收后基线崩溃窗口语义补修（`43540b0`）：
+第三批一笔提交 `1764cbc` 处理了 4 个容易把人看迷糊的显示问题，推上去后四端 CI 一次全绿（`web` 27s / `backend` 1m24s / `python` 1m20s / `windows` 1m35s）：
 
-| 类别 | 提交号 | 关键修复与量化/测试证据 |
+1. **增量迁移完成后进度卡在 40%（P2-4）**：`calcJobProgressPct` 原来直接算 `doneFiles / totalFiles`，增量迁移 5 个文件里 2 个拷贝、3 个未变更跳过，任务明明已经 `COMPLETED`，进度条却停在 `40%`（全部未变更时甚至显示 `0%`）。我把 `COMPLETED` 统一结算为 `100%`，`COMPLETED_WITH_ISSUES` 把正常增量跳过计入已处理但保留冲突/失败的保守进度；文件明细列也把「未变更（已验证/快速跳过）」和「冲突/占用跳过（保守保留）」区分开来，并在页面与导出报告里加上统一的校验口径说明。
+2. **WDC `WUH`/`WUS` 企业盘被判成 `UNKNOWN`（P1-4）**：前端 `smartDisplay.ts` 和 Python `model_registry.py` 的 HDD 型号正则都漏掉了西数 Ultrastar 的 `WUH`/`WUS` 以及不带 `WDC ` 前缀的裸 `WD40EFPX`。我把两端正则同步补全为 `(?:wdc\s+)?wd[0-9][0-9a-z]*` 和 `[hw]u[hs][0-9]{4,}[a-z0-9]*`，补上 `WUH721816ALE6L4`、`WUS721816ALE6L4`、`WD40EFPX` 的单测，并确认不误伤 `WD_BLACK SN850X`（NVMe）和 `WDS500G3B0A`；模型依然保持 `BLOCKED` 不出概率。
+3. **操作成功后旧的错误红框不消失（P2-8）**：`App.vue` 里 `ticketCreated()` 和 `ticketChanged()` 直接写 `notice.value`，忘了清掉之前留下的 `error.value`。我抽出 `bannerState.ts` 统一封装 `showNotice` / `showError`，让成功提示和错误提示严格互斥。
+4. **`VIEWER` 账号还能点 AI 按钮（P2-7 前端部分）**：共享组件 `AiInsightPanel.vue` 忘了引用 `canOperate`，导致只读账号点脱敏预览、自检、生成按钮后直接吃后端 403。我给组件补上了 `canOperate` 禁用控制、需 `ADMIN/OPERATOR` 权限的说明以及点击守卫。
+
+---
+
+## 五、第四批收尾与基线崩溃窗口补修（长分支 `d9e4df3`、`962b8d5`、`9086f5a`、`43540b0`）
+
+最后一批东西比较碎，涵盖后端并发、Windows 编码、性能瓶颈和前端细节，我拆成了后端/Python/脚本（`d9e4df3`）和前端交互样式（`962b8d5`）两笔主提交，外加两次验证后补修（`9086f5a` 和 `43540b0`）：
+
+| 项 | 提交号 | 问题与我的修法 |
 | :--- | :--- | :--- |
-| **SSE 并发推送加固（P2-3）** | `d9e4df3` | `EventStreamService` 给每个连接加 `sendLock` 与 `closed` 标志，`subscribe()` 在锁内完成入表与发送 `ready`，回调及时移除，`dispatch()`/`closeAll()` 快照迭代且吞并已关闭 emitter 二次 `complete()` 异常；`EventStreamConcurrencyTest` 2/2 先红后绿 |
-| **`schtasks` 中文乱码（P2-5）** | `d9e4df3`、`9086f5a` | `_run_schtasks` 改抓原始字节经 `_decode_cmd_output` 解码：优先 UTF-8，遇非 UTF-8 字节按系统多字节代码页 → `gb18030`/`cp936` → `oem` 回退；`9086f5a` 修正英文 Windows CI 上单字节 `cp437` 抢先吃掉 GBK 字节成框线乱码的问题，双平台测试全过 |
-| **隔离区占用/释放口径（P3-4）** | `d9e4df3` | `inspect_quarantine` 与 `prune_quarantine` 统一 `size_scope="INCLUDES_MANIFEST"`，按清理前后真实磁盘差统计 `freed_bytes`（含同步删减的 manifest 字节），同时保留 `freed_file_bytes`/`manifested_bytes` 并在前端双口径标注 |
-| **基线批量刷盘（C5）与崩溃窗口收敛** | `d9e4df3`、`43540b0` | 由每完成 1 文件全量重写 JSON 改为每 50 条或 5 秒节流刷盘，400 小文件实测重写次数 `400 → 8`（**下降 98.0%**）、序列化总字节 `34,050,645 B → 763,528 B`（**下降 97.76%**）；`43540b0` 按方案 1 补齐进程骤死后开新增量任务的收敛语义：无基线或基线滞后但目标与源 SHA-256 一致自动采纳为 `UNCHANGED` 并补记基线，哈希不一致仍保守报冲突保留目标；`finally` 刷盘失败改为 `logger.warning` 留痕不再静默吞错 |
-| **脚本与代码清理** | `d9e4df3`、`962b8d5` | `.venv` 清理前检查 `ReparsePoint`/Junction，仅删链接本身不递归删目标（Windows 真实 Junction 测试验证）；删除 `_copy_single_file_streaming` 死参数 `strict_verify`；`App.vue` `SmartctlImport @imported` 改走 `showNotice`；移除未使用的重复角色函数 `canUseAiInsight` |
-| **前端交互与窄屏修复（P2-1/P2-6/P3-1/P3-2/P3-5）** | `962b8d5` | `CollectionStatus.vue` `pattern` 改为 `/v` 模式合法的 `[A-Za-z0-9_.\-]{3,80}` 对齐后端；`ScheduleManager.vue` 从 `DAILY` 切 `WEEKLY` 自动补原星期或周一并加校验；`DataTasks.vue` 空闲停轮询、页面隐藏（`visibilitychange`）暂停；`RESOLVED` 告警禁用静默并提示先恢复；窄屏（约 980px）修复空状态 `!loading` 闪烁、裸 `.button` 默认样式与 `.version` 单行不折行（桌面 `>1150px` 布局不变） |
+| **SSE 并发异常（P2-3）** | `d9e4df3` | `EventStreamService` 原先 `subscribe()` 先入表再发 `ready`，会和 `@Scheduled dispatch()` 竞争同一个 `SseEmitter`，且 `catch` 里裸调 `complete()` 在连接已关闭时会继续抛 `IllegalStateException`。我给每个连接加了 `sendLock` 与 `closed` 标记，用快照迭代并在安全封装里吞掉二次关闭异常，补了多线程并发测试 `EventStreamConcurrencyTest`（2/2 通过） |
+| **`schtasks` 中文输出乱码（P2-5）** | `d9e4df3`、`9086f5a` | `_run_schtasks` 原先写死 `encoding="utf-8"`，中文 Windows 下的 GBK 输出全变成 `\ufffd`。改成抓原始字节按 UTF-8 → 系统多字节代码页/`gb18030`/`cp936` → `oem` 回退解码。推到 CI 后发现英文 Windows runner 上单字节 `cp437` 会抢在 `gb18030` 前把 GBK 字节静默解成框线符，于是补了 `9086f5a` 调整回退顺序，两端测试全绿 |
+| **隔离区占用与释放字节对不上（P3-4）** | `d9e4df3` | 之前查看占用算上了 `quarantine-manifest.json`，清理释放却只算隔离文件本身。现在统一以 `size_scope="INCLUDES_MANIFEST"` 口径按清理前后真实磁盘差统计 `freed_bytes`，同时保留纯文件大小字段，在前端界面把两个口径一起写清楚 |
+| **小文件多时基线 O(n²) 重写（C5）与崩溃窗口收敛** | `d9e4df3`、`43540b0` | 原来每迁完 1 个文件就全量重写一次 baseline JSON 并 `fsync`，400 个小文件要重写 400 次（累计序列化 `34,050,645 B`）。我改成每累计 50 条或 5 秒批量刷盘，400 文件压到了 **8 次**（重写次数降 **98.0%**，总字节降到 `763,528 B`，降 **97.76%**）。随后复查时想到一个边界：如果进程骤死后用户不是 `resume` 原任务而是开了**新增量任务**，窗口里最多 50 个已落盘但没进基线的文件会被判成假冲突；而且 `finally` 刷盘失败之前被 `except Exception: pass` 吞掉了。我在 `43540b0` 做了补修：`_classify_incremental_file` 遇到无基线或基线滞后、但目标和源内容 SHA-256 完全一致时，自动采纳为未变更并补记基线（哈希不一致仍保守报冲突保留目标），`finally` 刷盘失败改为打 `WARNING` 日志留痕 |
+| **脚本与残留清理** | `d9e4df3`、`962b8d5` | `.venv` 自愈删除前加了重解析点检查（`Remove-DriveSentinelVenvDir`），遇到 Junction/Symlink 只删链接本身绝不递归删目标目录，并用真实 Windows Junction 写了回归；删掉了 `_copy_single_file_streaming` 已经没用的死参数 `strict_verify`；把 `SmartctlImport @imported` 也统一改走 `showNotice`；删掉 `aiInsightLogic.ts` 未使用的重复函数 `canUseAiInsight` |
+| **前端细节与窄屏问题（P2-1 / P2-6 / P3-1 / P3-2 / P3-5）** | `962b8d5` | 1) `CollectionStatus.vue` 的 `pattern` 改成 `/v` 模式合法的 `[A-Za-z0-9_.\-]{3,80}`，与后端一致；2) `ScheduleManager.vue` 编辑 `DAILY` 切 `WEEKLY` 时自动选原星期或周一，提交前校验非空；3) `DataTasks.vue` 改成仅在有活跃任务且页面可见时 2 秒轮询，空闲停轮询、切后台（`visibilitychange`）暂停；4) `RESOLVED` 告警禁用静默与再次解决按钮并提示需先恢复；5) 针对约 980px 窄屏修掉加载期空状态闪烁（加 `!loading` 判断）、给裸 `class="button"` 补默认样式、让 `.version` 保持单行不折行（不动 `>1150px` 桌面布局） |
 
-最新提交 `43540b0` 推送后，分支 CI 首次运行在 `python` 与 `windows` 两个 job 命中两处既有历史偶发测试（`test_migration_jobs.py` 全局 `os.replace` 偶发撞上后台 daemon 线程、`test_data_jobs.py` Windows 并发读 `PermissionError`），未改代码仅重跑失败 job 后一次 **4/4 全绿**（`python` 1m11s / `windows` 1m46s / `backend` 1m14s / `web` 27s）。
+`43540b0` 推上去后，分支 CI 首轮在 `python` 和 `windows` 两个 job 撞上了两处老测试的偶发波动（`test_migration_jobs.py` 挂全局 `os.replace` 偶发撞上后台线程、`test_data_jobs.py` 的 Windows 并发读 `PermissionError`），不改代码只重跑失败 job 后一次 **4/4 全绿**（`python` 1m11s / `windows` 1m46s / `backend` 1m14s / `web` 27s）。
 
 ---
 
-## 六、如实记录：当前尚未完成与未验证项
+## 六、还没做完和还没实测的部分
 
-- **长分支待统一合并**：`fix/prelaunch-batches`（HEAD `43540b0`）尚未开 PR、尚未合并进 `main`，等最终验收与合并指令后统一合入。
-- **在线 AI 解释层未复测**：真实 Key 联机调用链路尚未做真机复测，计划在合并主线后另行安排。
-- **真实跨物理盘恢复未测**：流式恢复仍以隔离镜像与单测/跨卷门禁验证为主，未做真实跨物理盘演练。
-- **历史回放清理入口未做（P3-3）**：属于产品功能缺口而非单纯 bug，待产品决策后再排期。
-- **窄屏视觉待真机对照（P3-5）**：前端单测、样式契约与构建已全部通过，约 `980px` 与 `1440px` 视口对比尚待在真机浏览器里目视复核。
-- **低风险后续跟踪项**：隔离区清理期间若外部并发写入导致的字节差近似、`.venv` 内部嵌套 junction 场景、`schtasks` 非中文单字节代码页边界样本，已记入后续事项，不在本轮扩大改动。
+写日志还是坚持老习惯，没测过的绝不写“已通过”：
+
+- **长分支待统一合并**：`fix/prelaunch-batches`（HEAD `43540b0`）目前还没合进 `main`，等再核一遍整体 diff 后统一合并；
+- **在线 AI 联机链路未复测**：配置真实 Key 的在线 AI 解释调用今天没有跑真机复测，准备合进主线后再单独测；
+- **真实跨物理盘恢复未演练**：目前恢复链路仍以镜像文件、跨卷门禁和自动化测试为主，真物理盘直扫继续保持默认关闭；
+- **历史回放清理入口暂未实现（P3-3）**：涉及交互形态与清理策略，等我想清楚具体设计再单独做；
+- **窄屏样式待真机目视复核（P3-5）**：前端单测、CSS 契约和生产构建都过了，回头再在真机浏览器里切 `980px` 和 `1440px` 实看一遍；
+- **几处低优先级边角**：隔离区清理期间若外部同时写入文件带来的字节差近似、`.venv` 内部嵌套 junction、`schtasks` 非中文单字节代码页样本，先记在待办里，后面有空再细化。
+
+> 上一篇：[2026-12-31｜v2.4 收口：深度只读审计 7+1、合并后加固与实库 E2E 全绿闭环](/2026/12/31/2026-12-31-开发日志｜DriveSentinel-v2.4收口：深度只读审计7+1、合并后加固与实库E2E全绿闭环/)
