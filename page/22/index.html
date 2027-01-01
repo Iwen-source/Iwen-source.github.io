@@ -220,6 +220,50 @@
     
       <div class="recent-post-item">
           <div class="post-title ">
+            <a href="/2025/03/26/2025-03-26-%E5%AE%A2%E6%88%B7%E7%AB%AF%E6%9E%B6%E6%9E%84%EF%BD%9C%E7%BD%91%E7%BB%9C%E4%B8%8E%E6%B8%B2%E6%9F%93%E5%88%86%E5%B1%82/">客户端架构｜网络与渲染分层</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2025.03.26"><i class="far fa-calendar-alt"></i> 2025.03.26</span>
+              </div>
+              
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E5%A4%9A%E4%BA%BA%E8%81%94%E6%9C%BA%E5%AF%B9%E6%88%98/">多人联机对战</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">419 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+                  今天搭客户端整体架构。客户端分层清晰，后面功能才加得动。
+客户端分层：
+1234567891011121314main.c ├── NetClient (网络层) │    ├── connect/disconnect │    ├── send_input() │    ├── recv_loop() → 消息分发 │    └── 状态缓存（最新 GameState + 事件队列） ├── Game (逻辑层-本地表现) │    ├── 本地预测（可选） │    ├── 插值渲染缓...
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2025/03/26/2025-03-26-%E5%AE%A2%E6%88%B7%E7%AB%AF%E6%9E%B6%E6%9E%84%EF%BD%9C%E7%BD%91%E7%BB%9C%E4%B8%8E%E6%B8%B2%E6%9F%93%E5%88%86%E5%B1%82/">阅读全文 »</a></div>   
+        
+    </div>
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
             <a href="/2025/03/24/2025-03-24-%E8%BE%93%E5%85%A5%E5%A4%84%E7%90%86%EF%BD%9C%E5%AE%A2%E6%88%B7%E7%AB%AF%E6%8C%87%E4%BB%A4%E6%B5%81%E8%BD%AC/">输入处理｜客户端指令流转</a>
           </div>
           <div class="post-meta">
@@ -652,56 +696,6 @@ epoll 事件驱动
         
     </div>
     
-      <div class="recent-post-item">
-          <div class="post-title ">
-            <a href="/2025/03/04/2025-03-04-%E6%96%AD%E7%BA%BF%E9%87%8D%E8%BF%9E%EF%BD%9C%E6%8E%89%E7%BA%BF%E6%81%A2%E5%A4%8D%E6%96%B9%E6%A1%88/">断线重连｜掉线恢复方案</a>
-          </div>
-          <div class="post-meta">
-            
-            
-              <div class="post-meta-item date">
-                <span title="发表于 2025.03.04"><i class="far fa-calendar-alt"></i> 2025.03.04</span>
-              </div>
-              
-             
-            
-              <div class="post-meta-item categories">
-                
-                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E5%A4%9A%E4%BA%BA%E8%81%94%E6%9C%BA%E5%AF%B9%E6%88%98/">多人联机对战</a>
-                
-              </div>
-             
-            
-             <div class="post-meta-item wordcount">
-                
-                  <i class="fas fa-pencil-alt"></i> <span class="post-count">445 字</span>
-                   
-                
-                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
-                                       
-              </div>
-             
-        </div>
-          <div class="content">
-            
-                  今天做断线重连功能，提升对局体验（网络抖动时玩家不至于直接出局）。
-设计：会话令牌（session token）机制。
-12345/* 连接时发放 */typedef struct &#123;    int player_id;    uint64_t session_token;   // 随机 64 位令牌&#125; Session;
-
-流程：
-
-客户端首次连接 → JOIN 成功后服务器返回 session_token + player_id；
-客户端本地保存；
-断线后，客户端在...
-             
-          </div>
-        </div>
-      <div class="post-footer">
-        
-        <div class="readmore"><a href="/2025/03/04/2025-03-04-%E6%96%AD%E7%BA%BF%E9%87%8D%E8%BF%9E%EF%BD%9C%E6%8E%89%E7%BA%BF%E6%81%A2%E5%A4%8D%E6%96%B9%E6%A1%88/">阅读全文 »</a></div>   
-        
-    </div>
-    
   </div>
 
 
@@ -726,7 +720,7 @@ epoll 事件驱动
 
     <div id="bottom-outer">
     <div id="bottom-inner">
-        © 2026 <i class="fa fa-heart" id="heart"></i> JeremyWard
+        © 2027 <i class="fa fa-heart" id="heart"></i> JeremyWard
         <br>
         由 <a target="_blank" rel="noopener" href="http://hexo.io">Hexo</a> 装订 · Theme 御猫手作 · Bug 已归档
         

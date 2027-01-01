@@ -220,6 +220,56 @@
     
       <div class="recent-post-item">
           <div class="post-title ">
+            <a href="/2025/03/04/2025-03-04-%E6%96%AD%E7%BA%BF%E9%87%8D%E8%BF%9E%EF%BD%9C%E6%8E%89%E7%BA%BF%E6%81%A2%E5%A4%8D%E6%96%B9%E6%A1%88/">断线重连｜掉线恢复方案</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2025.03.04"><i class="far fa-calendar-alt"></i> 2025.03.04</span>
+              </div>
+              
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E5%A4%9A%E4%BA%BA%E8%81%94%E6%9C%BA%E5%AF%B9%E6%88%98/">多人联机对战</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">445 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+                  今天做断线重连功能，提升对局体验（网络抖动时玩家不至于直接出局）。
+设计：会话令牌（session token）机制。
+12345/* 连接时发放 */typedef struct &#123;    int player_id;    uint64_t session_token;   // 随机 64 位令牌&#125; Session;
+
+流程：
+
+客户端首次连接 → JOIN 成功后服务器返回 session_token + player_id；
+客户端本地保存；
+断线后，客户端在...
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2025/03/04/2025-03-04-%E6%96%AD%E7%BA%BF%E9%87%8D%E8%BF%9E%EF%BD%9C%E6%8E%89%E7%BA%BF%E6%81%A2%E5%A4%8D%E6%96%B9%E6%A1%88/">阅读全文 »</a></div>   
+        
+    </div>
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
             <a href="/2025/03/02/2025-03-02-%E5%BF%83%E8%B7%B3%E6%A3%80%E6%B5%8B%EF%BD%9C%E6%96%AD%E7%BA%BF%E6%84%9F%E7%9F%A5%E4%B8%8E%E4%BF%9D%E6%B4%BB/">心跳检测｜断线感知与保活</a>
           </div>
           <div class="post-meta">
@@ -638,51 +688,6 @@ src/common/net.h 接口：
         
     </div>
     
-      <div class="recent-post-item">
-          <div class="post-title ">
-            <a href="/2025/02/10/2025-02-10-%E5%AD%97%E8%8A%82%E5%BA%8F%EF%BD%9C%E5%A4%A7%E5%B0%8F%E7%AB%AF%E4%B8%8E%E5%BA%8F%E5%88%97%E5%8C%96%E5%9F%BA%E7%A1%80/">字节序｜大小端与序列化基础</a>
-          </div>
-          <div class="post-meta">
-            
-            
-              <div class="post-meta-item date">
-                <span title="发表于 2025.02.10"><i class="far fa-calendar-alt"></i> 2025.02.10</span>
-              </div>
-              
-             
-            
-              <div class="post-meta-item categories">
-                
-                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E5%A4%9A%E4%BA%BA%E8%81%94%E6%9C%BA%E5%AF%B9%E6%88%98/">多人联机对战</a>
-                
-              </div>
-             
-            
-             <div class="post-meta-item wordcount">
-                
-                  <i class="fas fa-pencil-alt"></i> <span class="post-count">321 字</span>
-                   
-                
-                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
-                                       
-              </div>
-             
-        </div>
-          <div class="content">
-            
-                  今天处理网络字节序问题，这是跨机器通信的必修课。
-问题：x86 是小端（低字节在前），网络协议规定用大端（网络字节序）。直接 memcpy 结构体发送会出问题——不同架构机器收到后数据错乱。
-处理原则：协议中所有多字节字段显式转网络字节序：
-123456// 发送端：主机序 → 网络序uint16_t hton16 = htons(value);memcpy(buf + off, &amp;hton16, 2);// 接收端：网络序 → 主机序uint16_t value = ntohs(...
-             
-          </div>
-        </div>
-      <div class="post-footer">
-        
-        <div class="readmore"><a href="/2025/02/10/2025-02-10-%E5%AD%97%E8%8A%82%E5%BA%8F%EF%BD%9C%E5%A4%A7%E5%B0%8F%E7%AB%AF%E4%B8%8E%E5%BA%8F%E5%88%97%E5%8C%96%E5%9F%BA%E7%A1%80/">阅读全文 »</a></div>   
-        
-    </div>
-    
   </div>
 
 
@@ -707,7 +712,7 @@ src/common/net.h 接口：
 
     <div id="bottom-outer">
     <div id="bottom-inner">
-        © 2026 <i class="fa fa-heart" id="heart"></i> JeremyWard
+        © 2027 <i class="fa fa-heart" id="heart"></i> JeremyWard
         <br>
         由 <a target="_blank" rel="noopener" href="http://hexo.io">Hexo</a> 装订 · Theme 御猫手作 · Bug 已归档
         
