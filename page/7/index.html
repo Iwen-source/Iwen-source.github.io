@@ -220,6 +220,54 @@
     
       <div class="recent-post-item">
           <div class="post-title ">
+            <a href="/2026/06/11/2026-06-11-%E4%B8%B4%E5%BA%8A%E6%9C%8D%E5%8A%A1%EF%BD%9C%E6%A3%80%E6%9F%A5%E6%A3%80%E9%AA%8C%E7%94%B3%E8%AF%B7/">临床服务｜检查检验申请</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2026.06.11"><i class="far fa-calendar-alt"></i> 2026.06.11</span>
+              </div>
+              
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E4%B8%9C%E8%BD%AF%E5%AE%9E%E4%B9%A0/">东软实习</a>
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E4%B8%9C%E8%BD%AF%E5%AE%9E%E4%B9%A0/LIS/">LIS</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">404 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">2 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+                  检查申请 exam_order 分 EXAM（影像）和 LAB（检验）两类，用 exam_type 区分；技师&#x2F;医生在两个工作台分别处理。
+
+源码：hospital-platform/backend/clinical-service/src/main/java/com/neusoft/service/ExamOrderService.java（ExamOrderService.java#L41-L71）
+
+1234567891011121314151617181920212223...
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2026/06/11/2026-06-11-%E4%B8%B4%E5%BA%8A%E6%9C%8D%E5%8A%A1%EF%BD%9C%E6%A3%80%E6%9F%A5%E6%A3%80%E9%AA%8C%E7%94%B3%E8%AF%B7/">阅读全文 »</a></div>   
+        
+    </div>
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
             <a href="/2026/06/10/2026-06-10-%E4%B8%B4%E5%BA%8A%E6%9C%8D%E5%8A%A1%EF%BD%9C%E5%A4%84%E6%96%B9%E7%AE%A1%E7%90%86/">临床服务｜处方管理</a>
           </div>
           <div class="post-meta">
@@ -644,53 +692,6 @@ Read timed out：Feign 默认 1s 读超时，用户查询这种接口要显式�
       <div class="post-footer">
         
         <div class="readmore"><a href="/2026/06/02/2026-06-02-%E9%A2%84%E7%BA%A6%E6%9C%8D%E5%8A%A1%EF%BD%9C%E6%8E%92%E7%8F%AD%E7%AE%A1%E7%90%86/">阅读全文 »</a></div>   
-        
-    </div>
-    
-      <div class="recent-post-item">
-          <div class="post-title ">
-            <a href="/2026/06/01/2026-06-01-%E9%A2%84%E7%BA%A6%E6%9C%8D%E5%8A%A1%EF%BD%9C%E6%95%B0%E6%8D%AE%E5%BA%93%E8%AE%BE%E8%AE%A1/">预约服务｜建库与表关系</a>
-          </div>
-          <div class="post-meta">
-            
-            
-              <div class="post-meta-item date">
-                <span title="发表于 2026.06.01"><i class="far fa-calendar-alt"></i> 2026.06.01</span>
-              </div>
-              
-             
-            
-              <div class="post-meta-item categories">
-                
-                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E4%B8%9C%E8%BD%AF%E5%AE%9E%E4%B9%A0/">东软实习</a>
-                
-                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E4%B8%9C%E8%BD%AF%E5%AE%9E%E4%B9%A0/PostgreSQL/">PostgreSQL</a>
-                
-              </div>
-             
-            
-             <div class="post-meta-item wordcount">
-                
-                  <i class="fas fa-pencil-alt"></i> <span class="post-count">824 字</span>
-                   
-                
-                  <i class="far fa-clock"></i> <span class="post-count">4 分钟</span>
-                                       
-              </div>
-             
-        </div>
-          <div class="content">
-            
-                  预约、排班、叫号、结算在同一个库：hospital_appointment。设计上先把“号源”和“预约”拆成两张表——schedule 记录某医生某半天的排班与总额度，appointment 是患者实占的号，waiting_queue 只负责现场队列顺序。
-这样做的原因：号源余量可以独立原子扣减，退号只是把 appointment 置为 CANCELLED 并把额度加回去，不用动排班行本身。
-
-源码：hospital-platform/backend/appointment-service...
-             
-          </div>
-        </div>
-      <div class="post-footer">
-        
-        <div class="readmore"><a href="/2026/06/01/2026-06-01-%E9%A2%84%E7%BA%A6%E6%9C%8D%E5%8A%A1%EF%BD%9C%E6%95%B0%E6%8D%AE%E5%BA%93%E8%AE%BE%E8%AE%A1/">阅读全文 »</a></div>   
         
     </div>
     

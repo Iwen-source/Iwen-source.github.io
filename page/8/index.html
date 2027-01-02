@@ -220,6 +220,53 @@
     
       <div class="recent-post-item">
           <div class="post-title ">
+            <a href="/2026/06/01/2026-06-01-%E9%A2%84%E7%BA%A6%E6%9C%8D%E5%8A%A1%EF%BD%9C%E6%95%B0%E6%8D%AE%E5%BA%93%E8%AE%BE%E8%AE%A1/">预约服务｜建库与表关系</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2026.06.01"><i class="far fa-calendar-alt"></i> 2026.06.01</span>
+              </div>
+              
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E4%B8%9C%E8%BD%AF%E5%AE%9E%E4%B9%A0/">东软实习</a>
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E4%B8%9C%E8%BD%AF%E5%AE%9E%E4%B9%A0/PostgreSQL/">PostgreSQL</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">824 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">4 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+                  预约、排班、叫号、结算在同一个库：hospital_appointment。设计上先把“号源”和“预约”拆成两张表——schedule 记录某医生某半天的排班与总额度，appointment 是患者实占的号，waiting_queue 只负责现场队列顺序。
+这样做的原因：号源余量可以独立原子扣减，退号只是把 appointment 置为 CANCELLED 并把额度加回去，不用动排班行本身。
+
+源码：hospital-platform/backend/appointment-service...
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2026/06/01/2026-06-01-%E9%A2%84%E7%BA%A6%E6%9C%8D%E5%8A%A1%EF%BD%9C%E6%95%B0%E6%8D%AE%E5%BA%93%E8%AE%BE%E8%AE%A1/">阅读全文 »</a></div>   
+        
+    </div>
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
             <a href="/2026/05/31/2026-05-31-%E8%AE%A4%E8%AF%81%E6%9C%8D%E5%8A%A1%EF%BD%9C%E6%B5%8B%E8%AF%95%E9%AA%8C%E8%AF%81/">认证服务｜测试验证</a>
           </div>
           <div class="post-meta">
@@ -630,49 +677,6 @@ users 的主键是雪花 ID，实体上标 @TableId(type = IdType.ASSIGN_ID)；s
       <div class="post-footer">
         
         <div class="readmore"><a href="/2026/05/23/2026-05-23-%E7%BD%91%E5%85%B3%E6%9C%8D%E5%8A%A1%EF%BD%9C%E8%B7%AF%E7%94%B1%E9%85%8D%E7%BD%AE/">阅读全文 »</a></div>   
-        
-    </div>
-    
-      <div class="recent-post-item">
-          <div class="post-title ">
-            <a href="/2026/05/22/2026-05-22-Maven%E5%A4%9A%E6%A8%A1%E5%9D%97%E9%A1%B9%E7%9B%AE%E5%88%9D%E5%A7%8B%E5%8C%96/">Maven 多模块项目初始化</a>
-          </div>
-          <div class="post-meta">
-            
-            
-              <div class="post-meta-item date">
-                <span title="发表于 2026.05.22"><i class="far fa-calendar-alt"></i> 2026.05.22</span>
-              </div>
-              
-             
-            
-              <div class="post-meta-item categories">
-                
-                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/%E4%B8%9C%E8%BD%AF%E5%AE%9E%E4%B9%A0/">东软实习</a>
-                
-              </div>
-             
-            
-             <div class="post-meta-item wordcount">
-                
-                  <i class="fas fa-pencil-alt"></i> <span class="post-count">655 字</span>
-                   
-                
-                  <i class="far fa-clock"></i> <span class="post-count">3 分钟</span>
-                                       
-              </div>
-             
-        </div>
-          <div class="content">
-            
-                  父 POM 只做三件事：锁版本、聚合模块、统一编译参数。业务代码一行都不放父 POM。
-12345678&lt;modules&gt;    &lt;module&gt;common-api&lt;/module&gt;    &lt;module&gt;auth-service&lt;/module&gt;    &lt;module&gt;appointment-service&lt;/module&gt;    &lt;module&gt;clinical-service&lt;/m...
-             
-          </div>
-        </div>
-      <div class="post-footer">
-        
-        <div class="readmore"><a href="/2026/05/22/2026-05-22-Maven%E5%A4%9A%E6%A8%A1%E5%9D%97%E9%A1%B9%E7%9B%AE%E5%88%9D%E5%A7%8B%E5%8C%96/">阅读全文 »</a></div>   
         
     </div>
     

@@ -220,6 +220,49 @@
     
       <div class="recent-post-item">
           <div class="post-title ">
+            <a href="/2024/07/06/2024-07-06-%E8%BE%93%E5%85%A5%E7%B3%BB%E7%BB%9F%EF%BD%9C%E9%94%AE%E7%9B%98%E4%BA%8B%E4%BB%B6%E5%A4%84%E7%90%86%E4%B8%8E%E6%98%A0%E5%B0%84/">输入系统｜键盘事件处理与映射</a>
+          </div>
+          <div class="post-meta">
+            
+            
+              <div class="post-meta-item date">
+                <span title="发表于 2024.07.06"><i class="far fa-calendar-alt"></i> 2024.07.06</span>
+              </div>
+              
+             
+            
+              <div class="post-meta-item categories">
+                
+                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/2D%E6%A8%AA%E7%89%88%E9%97%AF%E5%85%B3%E6%B8%B8%E6%88%8F/">2D横版闯关游戏</a>
+                
+              </div>
+             
+            
+             <div class="post-meta-item wordcount">
+                
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">363 字</span>
+                   
+                
+                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
+                                       
+              </div>
+             
+        </div>
+          <div class="content">
+            
+                  今天封装输入系统。目标：让游戏逻辑不直接依赖 SDL 事件，而是通过”抽象按键”判断，方便后面做按键自定义。
+1234567891011enum class Action &#123; MOVE_LEFT, MOVE_RIGHT, JUMP, ATTACK, PAUSE &#125;;class InputManager &#123;public:    void bind(SDL_Keycode key, Action action);  // 按键→动作 映射    bool isAc...
+             
+          </div>
+        </div>
+      <div class="post-footer">
+        
+        <div class="readmore"><a href="/2024/07/06/2024-07-06-%E8%BE%93%E5%85%A5%E7%B3%BB%E7%BB%9F%EF%BD%9C%E9%94%AE%E7%9B%98%E4%BA%8B%E4%BB%B6%E5%A4%84%E7%90%86%E4%B8%8E%E6%98%A0%E5%B0%84/">阅读全文 »</a></div>   
+        
+    </div>
+    
+      <div class="recent-post-item">
+          <div class="post-title ">
             <a href="/2024/07/05/2024-07-05-%E6%B8%B2%E6%9F%93%E6%9E%B6%E6%9E%84%EF%BD%9C%E5%88%86%E5%B1%82%E6%B8%B2%E6%9F%93%E4%B8%8E%E7%BB%98%E5%88%B6%E9%A1%BA%E5%BA%8F/">渲染架构｜分层渲染与绘制顺序</a>
           </div>
           <div class="post-meta">
@@ -616,50 +659,6 @@ fix/*：Bug 修复分支。
       <div class="post-footer">
         
         <div class="readmore"><a href="/2024/06/23/2024-06-23-%E7%AC%AC%E4%B8%80%E4%B8%AASDL%E7%AA%97%E5%8F%A3%EF%BD%9C%E6%9C%80%E5%B0%8F%E5%8F%AF%E8%BF%90%E8%A1%8C%E9%97%AD%E7%8E%AF/">阅读全文 »</a></div>   
-        
-    </div>
-    
-      <div class="recent-post-item">
-          <div class="post-title ">
-            <a href="/2024/06/22/2024-06-22-CMake%E5%B7%A5%E7%A8%8B%E6%90%AD%E5%BB%BA%EF%BD%9C%E7%9B%AE%E5%BD%95%E7%BB%93%E6%9E%84%E8%AE%BE%E8%AE%A1/">CMake工程搭建｜目录结构设计</a>
-          </div>
-          <div class="post-meta">
-            
-            
-              <div class="post-meta-item date">
-                <span title="发表于 2024.06.22"><i class="far fa-calendar-alt"></i> 2024.06.22</span>
-              </div>
-              
-             
-            
-              <div class="post-meta-item categories">
-                
-                  <i class="fas fa-inbox article-meta__icon"></i> <a href="/categories/2D%E6%A8%AA%E7%89%88%E9%97%AF%E5%85%B3%E6%B8%B8%E6%88%8F/">2D横版闯关游戏</a>
-                
-              </div>
-             
-            
-             <div class="post-meta-item wordcount">
-                
-                  <i class="fas fa-pencil-alt"></i> <span class="post-count">295 字</span>
-                   
-                
-                  <i class="far fa-clock"></i> <span class="post-count">1 分钟</span>
-                                       
-              </div>
-             
-        </div>
-          <div class="content">
-            
-                  今天把工程从 Makefile 升级为 CMake。虽然 Makefile 够用，但 CMake 跨平台能力更强、IDE 支持好，后面课程设计演示换机器也方便。
-项目目录结构：
-12345678910111213game/├── CMakeLists.txt├── src/│   ├── core/      # 主循环、引擎核心│   ├── entities/  # 实体（玩家/敌人/道具）│   ├── scenes/    # 场景与状态│   ├── render/    # 渲...
-             
-          </div>
-        </div>
-      <div class="post-footer">
-        
-        <div class="readmore"><a href="/2024/06/22/2024-06-22-CMake%E5%B7%A5%E7%A8%8B%E6%90%AD%E5%BB%BA%EF%BD%9C%E7%9B%AE%E5%BD%95%E7%BB%93%E6%9E%84%E8%AE%BE%E8%AE%A1/">阅读全文 »</a></div>   
         
     </div>
     
