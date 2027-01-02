@@ -283,10 +283,10 @@
             
              <div class="post-meta-item wordcount">
                 
-                  <i class="fas fa-pencil-alt"></i> <span class="post-count">4k 字</span>
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">6.6k 字</span>
                    
                 
-                  <i class="far fa-clock"></i> <span class="post-count">15 分钟</span>
+                  <i class="far fa-clock"></i> <span class="post-count">28 分钟</span>
                                        
               </div>
              
@@ -294,7 +294,7 @@
           <div class="content">
             
               <p>昨天刚把 DriveSentinel 收口到 <code>v2.4-portable</code>（<code>main</code> 落在 <code>43095ba</code>，见<a href="/2026/12/31/2026-12-31-%E5%BC%80%E5%8F%91%E6%97%A5%E5%BF%97%EF%BD%9CDriveSentinel-v2.4%E6%94%B6%E5%8F%A3%EF%BC%9A%E6%B7%B1%E5%BA%A6%E5%8F%AA%E8%AF%BB%E5%AE%A1%E8%AE%A17+1%E3%80%81%E5%90%88%E5%B9%B6%E5%90%8E%E5%8A%A0%E5%9B%BA%E4%B8%8E%E5%AE%9E%E5%BA%93E2E%E5%85%A8%E7%BB%BF%E9%97%AD%E7%8E%AF/">《DriveSentinel v2.4 收口：深度只读审计 7+1、合并后加固与实库 E2E 全绿闭环》</a>）。今天我没有急着打 release 发版，而是把上线前最后一轮真机排查和代码走查翻出来的问题老老实实清了一遍。</p>
-<p>这轮排查一共拉出 23 条线索（18 项真机体验与边界问题 + 5 项代码静态审查问题）。我逐条对照源码跑了一遍复现，确认其中 <strong>22 个是真实存在的缺陷机制</strong>，排除了 <strong>1 处误报</strong>（<code>VIEWER</code> 角色调 AI 接口时，后端 <code>SecurityConfig</code> 其实已经用 <code>POST /api/** -&gt; hasAnyRole(&quot;ADMIN&quot;, &quot;OPERATOR&quot;)</code> 拦成 403 了，真正缺的只是前端按钮禁用），另外还有 <strong>1 项在线 AI 联机链路</strong>今天没实测。按影响轻重，我把这 22 个问题拆成四批依次清理：<strong>静默数据风险 → 功能卡死&#x2F;打不开 → 显示误导 → 收尾打磨</strong>。整个过程版本号先保持 <code>v2.4-portable</code> 不变，预测模型继续 <code>BLOCKED</code> 不出假概率，物理盘直扫默认关闭。</p>
+<p>这轮排查一共拉出 23 条线索（18 项真机体验与边界问题 + 5 项静态代码问题）。我逐条对照源码写复现、跑验证，确认其中 <strong>22 个是真实存在的缺陷机制</strong>，排除了 <strong>1 处误报</strong>（<code>VIEWER</code> 角色调 AI 接口时，后端 <code>SecurityConfig</code> 其实已经用 <code>POST /api/** -&gt; hasAnyRole(&quot;ADMIN&quot;, &quot;OPERATOR&quot;)</code> 拦成 403 了，真正缺的只是前端按钮禁用），另外还有 <strong>1 项在线 AI 联机链路</strong>今天没做真机复测。按影响轻重，我把这 22 个问题拆成四批依次清理：<strong>静默数据风险 → 功能卡死&#x2F;打不开 → 显示误导 → 收尾打磨</strong>。整个过程版本号保持 <code>v2.4-portable</code> 不变，预测模型继续 <code>BLOCKED</code> 不出假概率，物理盘直扫默认关闭。</p>
              
           </div>
         </div>
@@ -370,10 +370,10 @@
             
              <div class="post-meta-item wordcount">
                 
-                  <i class="fas fa-pencil-alt"></i> <span class="post-count">2.4k 字</span>
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">3.1k 字</span>
                    
                 
-                  <i class="far fa-clock"></i> <span class="post-count">10 分钟</span>
+                  <i class="far fa-clock"></i> <span class="post-count">13 分钟</span>
                                        
               </div>
              
@@ -412,10 +412,10 @@
             
              <div class="post-meta-item wordcount">
                 
-                  <i class="fas fa-pencil-alt"></i> <span class="post-count">3.4k 字</span>
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">3.8k 字</span>
                    
                 
-                  <i class="far fa-clock"></i> <span class="post-count">13 分钟</span>
+                  <i class="far fa-clock"></i> <span class="post-count">15 分钟</span>
                                        
               </div>
              
@@ -455,10 +455,10 @@
             
              <div class="post-meta-item wordcount">
                 
-                  <i class="fas fa-pencil-alt"></i> <span class="post-count">3.3k 字</span>
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">3.5k 字</span>
                    
                 
-                  <i class="far fa-clock"></i> <span class="post-count">14 分钟</span>
+                  <i class="far fa-clock"></i> <span class="post-count">15 分钟</span>
                                        
               </div>
              
@@ -540,10 +540,10 @@
             
              <div class="post-meta-item wordcount">
                 
-                  <i class="fas fa-pencil-alt"></i> <span class="post-count">3.9k 字</span>
+                  <i class="fas fa-pencil-alt"></i> <span class="post-count">4.4k 字</span>
                    
                 
-                  <i class="far fa-clock"></i> <span class="post-count">14 分钟</span>
+                  <i class="far fa-clock"></i> <span class="post-count">16 分钟</span>
                                        
               </div>
              
